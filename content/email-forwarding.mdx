@@ -2,11 +2,11 @@
 
 Every workspace has its own email address. Forward an invoice or a receipt to it and it appears in the workspace within about a minute, with no logging in and no manual upload. It is the easiest way to capture the SaaS receipts and supplier invoices that already arrive in your inbox.
 
-Forwarded email lands in **Intake**, the log of everything received at your workspace addresses. Reading and classifying the attachments takes longer than the minute: that is the email showing up, not the invoice being finished.
+Forwarded email lands in the **Inbox**, the one list where the conversations about your records and everything received at your workspace addresses sit together. Reading and classifying the attachments takes longer than the minute: that is the email showing up, not the invoice being finished.
 
 ## Your Address
 
-Open **Settings → Email ingestion**, or **Manage addresses →** at the top of the Intake page. The **Primary address** is a copyable block that looks like this:
+Open **Settings → Email ingestion**, or **Manage addresses →** at the top of the Inbox. The **Primary address** is a copyable block that looks like this:
 
 ```
 in-k7p2xq4m@in.aifinance.team
@@ -54,11 +54,11 @@ Forwarding the same file twice costs nothing: the second copy is recognised by i
 
 ## What Happens Next
 
-1. The email arrives and a row appears in **Intake**.
+1. The email arrives and a row marked **Email** appears in the **Inbox**.
 2. Each attachment is classified: invoice, receipt, credit note, bank statement, contract, supporting document, or something else.
 3. **Invoices, receipts and credit notes** go into extraction and appear on the **Invoices** page like any other upload. A shop or restaurant receipt that states VAT counts as a receipt here.
 4. **Supporting documents** (a performance certificate, a timesheet, a delivery note, a handover record, or a card-terminal slip that only proves a payment) are never turned into invoices. They become invoice attachments: see [below](#invoices-and-their-supporting-documents).
-5. **A bank statement is not extracted this way.** It waits in Intake marked **Awaiting extractor**, and it appears in no queue and carries no badge, so nothing will remind you. Upload it on the **Bank transactions** page instead: see [Uploading Bank Statements](/bank-statement-upload).
+5. **A bank statement is not extracted this way.** It waits on the email's page in the Inbox, marked **Awaiting extractor**, and it appears in no queue and carries no badge, so nothing will remind you. Upload it on the **Bank transactions** page instead: see [Uploading Bank Statements](/bank-statement-upload).
 6. **A contract or anything unrecognised** goes to the **Documents** page, which is accountant-side only. It does not appear under Needs review.
 7. **Anything classified with low confidence** is flagged under **Needs review**, whether or not it also went on to extraction.
 
@@ -66,7 +66,7 @@ Forwarding the same file twice costs nothing: the second copy is recognised by i
 Five destinations. The first two are the ones people expect; the third and fourth are where forwarded documents go quiet.
 </TriageDestinationsFigure>
 
-Nothing is ever sent back to the sender: no reply, no bounce, no confirmation, for success or failure. The only way to know an email arrived is to look at Intake.
+Nothing is ever sent back to the sender: no reply, no bounce, no confirmation, for success or failure. The only way to know an email arrived is to look at the Inbox.
 
 The email itself is never billed to you. Only the attachments that become invoices count, each invoice once: a PDF of an invoice that already arrived from NAV Online Számla does not count again.
 
@@ -82,14 +82,15 @@ Suppliers often send an invoice together with its timesheet or certificate. What
 
 See [Invoice Attachments](/invoice-attachments).
 
-## The Intake Page
+## Emails in the Inbox
 
-Intake has two tabs:
+Emails are rows of the **Inbox** list, mixed in by time with the conversations about your records. An email row shows the **Email** marker, the subject, who sent it and how many attachments were kept, and a status when it is not done. Click it to open the email.
 
-- **All mail** - every email received, newest first, with when it arrived, who sent it, the subject, which of your addresses it was sent to, a status, and how many attachments were kept.
-- **Needs review** - the subset needing a human decision, with an amber count badge.
+- **Unread.** An email stays bold, with a red 1, until you open it, and until then it counts in the Inbox number in the menu and on the bell. Emails that arrived before you joined the workspace count as read.
+- **Not processed** - emails we could read nothing from: no PDF or image attached, for example an invoicing platform's notice with only a download link. They stay out of **All**, never count as unread, and wait under this chip, which appears only when there are some.
+- **Needs review** - attachments that need a human decision, with an amber count. This chip, too, appears only when there are some.
 
-Seeing any of it needs the "View invoices and bank transactions" permission. A member without it sees an empty Intake rather than an error. The addresses themselves stay visible to everyone.
+Seeing them needs the "View invoices and bank transactions" permission. A member without it sees only the emails they sent in themselves. The addresses stay visible to everyone.
 
 ### Status labels
 
@@ -108,7 +109,7 @@ Seeing any of it needs the "View invoices and bank transactions" permission. A m
 
 **Nothing to process** covers two cases: an email with no attachment (a download-link email, for example) and one whose attachments are all unsupported. Open it: the reason and the files are listed.
 
-**A typo in the address leaves no trace at all.** Mail to an address that does not exist is dropped without a row, without a bounce and without an error. If you forwarded something and Intake is empty, check the address first.
+**A typo in the address leaves no trace at all.** Mail to an address that does not exist is dropped without a row, without a bounce and without an error. If you forwarded something and no email row appears in the Inbox, check the address first.
 
 ## When Something Needs Attention
 
