@@ -46,7 +46,7 @@ Zwei Dinge, über die viele stolpern:
 
 - **Eine in den E-Mail-Text eingefügte Rechnung geht verloren.** Der Text wird gespeichert und Sie können ihn an der E-Mail lesen, aber er wird nie als Dokument behandelt. Als Dokumente zählen nur Anhänge.
 - **Bilder unter 10 KB werden als Signaturen und Logos verworfen.** Ein kleiner Screenshot eines Belegs kann so verschwinden. Größere in die Nachricht eingebettete Bilder werden wie jeder Anhang übernommen.
-- **Ein Download-Link ist kein Anhang.** Manche Rechnungsdienste, etwa Billingo, senden statt des PDFs eine Schaltfläche "Rechnung herunterladen". Eine solche E-Mail zeigt **Nichts zu verarbeiten**. Laden Sie die Rechnung herunter und leiten Sie sie als Anhang weiter oder laden Sie sie auf der Seite Dokumente hoch.
+- **Einem Download-Link wird gefolgt.** Manche Rechnungsdienste, etwa Billingo, senden statt des PDFs einen Link "Rechnung herunterladen". Hat eine E-Mail keinen Anhang, aber einen solchen Link, lädt das System die Rechnung im Hintergrund herunter und behandelt sie genau wie einen Anhang. Das funktioniert, wenn der Link die Datei ohne Anmeldung liefert (Billingo, ein direkter PDF-Link oder eine öffentliche Seite mit Download-Schaltfläche). Verlangt der Link eine Anmeldung, funktioniert er nicht mehr oder konnte nicht heruntergeladen werden, zeigt die E-Mail **Nichts zu verarbeiten**, und ihre Zeile sowie die E-Mail selbst zeigen die Schaltfläche **Link öffnen**. Öffnen Sie ihn, laden Sie die Rechnung herunter und laden Sie sie auf der Seite Dokumente hoch. Abmelde-, Bestätigungs-, Zahlungs- und Anmeldelinks werden nie geöffnet.
 
 > **iPhone-Fotos (HEIC) werden per E-Mail nicht angenommen.** Die E-Mail führt das Foto mit dem Grund als nicht verarbeitet auf. Senden Sie es als JPEG oder PDF oder laden Sie es stattdessen in der App hoch: Beim Hochladen werden iPhone-Fotos automatisch in JPEG umgewandelt.
 
@@ -87,7 +87,7 @@ Siehe [Rechnungsanhänge](/invoice-attachments).
 E-Mails sind Zeilen der Liste im **Posteingang**, nach Zeit zwischen die Unterhaltungen zu Ihren Datensätzen gemischt. Eine E-Mail-Zeile zeigt die Markierung **E-Mail**, den Betreff, den Absender und die Anzahl der behaltenen Anhänge, dazu einen Status, solange sie nicht fertig ist. Ein Klick öffnet die E-Mail.
 
 - **Ungelesen.** Eine E-Mail bleibt fett, mit einer roten 1, bis Sie sie öffnen, und zählt bis dahin in der Zahl des Posteingangs im Menü und an der Glocke mit. E-Mails, die eingingen, bevor Sie dem Arbeitsbereich beigetreten sind, gelten als gelesen.
-- **Nicht verarbeitet** - E-Mails, aus denen wir nichts lesen konnten: kein PDF und kein Bild angehängt, zum Beispiel die Benachrichtigung einer Rechnungsplattform mit nur einem Download-Link. Sie stehen nicht unter **Alle**, zählen nie als ungelesen und warten unter diesem Filter, der nur erscheint, wenn es welche gibt.
+- **Nicht verarbeitet** - E-Mails, aus denen wir nichts lesen konnten: kein PDF und kein Bild angehängt, und keine Rechnung, die wir über ihren Link herunterladen konnten. Haben sie einen Link, öffnet ihn die Schaltfläche **Link öffnen** in der Zeile. Sie stehen nicht unter **Alle**, zählen nie als ungelesen und warten unter diesem Filter, der nur erscheint, wenn es welche gibt.
 - **Prüfung erforderlich** - Anhänge, über die ein Mensch entscheiden muss, mit einer bernsteinfarbenen Zahl. Auch dieser Filter erscheint nur, wenn es welche gibt.
 
 Um sie zu sehen, ist die Berechtigung „Rechnungen und Banktransaktionen ansehen“ nötig. Ein Mitglied ohne sie sieht nur die E-Mails, die es selbst eingesandt hat. Die Adressen selbst bleiben für alle sichtbar.
@@ -107,7 +107,7 @@ Um sie zu sehen, ist die Berechtigung „Rechnungen und Banktransaktionen ansehe
 | **Mehrere Dokumente** | Ein PDF enthielt mehrere Dokumente |
 | **Nichts zu verarbeiten** | Kein Anhang, oder keiner, der gelesen werden kann |
 
-**Nichts zu verarbeiten** deckt zwei Fälle ab: eine E-Mail ohne Anhang (etwa eine E-Mail mit Download-Link) und eine, deren Anhänge alle nicht unterstützt werden. Öffnen Sie sie: Grund und Dateien stehen dort.
+**Nichts zu verarbeiten** deckt zwei Fälle ab: eine E-Mail ohne Anhang (und ohne Rechnung, die wir über ihren Link herunterladen konnten) und eine, deren Anhänge alle nicht unterstützt werden. Öffnen Sie sie: Grund und Dateien stehen dort. Während das System über einen Link herunterlädt, zeigt die E-Mail **Wird verarbeitet** und sagt das auf der E-Mail.
 
 **Ein Tippfehler in der Adresse hinterlässt überhaupt keine Spur.** Mail an eine Adresse, die es nicht gibt, wird verworfen, ohne Zeile, ohne Bounce und ohne Fehlermeldung. Wenn Sie etwas weitergeleitet haben und im Posteingang keine E-Mail-Zeile erscheint, prüfen Sie zuerst die Adresse.
 
