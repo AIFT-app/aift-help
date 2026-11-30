@@ -17,6 +17,8 @@ A rekord típusától függően két különböző helyen van, és ezt érdemes 
 
 A banki tranzakcióknál már nincs oldalsó panel: egy sorra kattintva a teljes tranzakcióoldal nyílik meg, és a kártya azon található.
 
+Minden beszélgetést a **Gyűjtő**ben is elolvashat és megválaszolhat, a rekord megnyitása nélkül: lásd [A beszélgetések megtalálása](#a-beszélgetések-megtalálása).
+
 ## Üzenet írása
 
 1. Gépeljen a panel alján lévő mezőbe. A helyőrző szövege **„Írj választ…”**.
@@ -115,26 +117,44 @@ A munkaterület kikapcsolhatja a **Beállítások → E-mail beolvasás → Üze
 
 ## A beszélgetések megtalálása
 
-**A csengő** az oldalsáv fejlécében piros számlálót visel, és megnyitva a legutóbbi beszélgetéseit és olvasatlan e-mailjeit mutatja, az alján az **Összes üzenet** hivatkozással. Az emberektől jött üzeneteket és a még meg nem nyitott e-maileket számolja; az automatikus kérések soha nem számítanak bele.
+**A csengő** az oldalsáv fejlécében piros számlálót visel, és megnyitva a legutóbbi beszélgetéseit és olvasatlan e-mailjeit mutatja, az alján az **Összes üzenet** hivatkozással. Egy sorára kattintva a tétel a Gyűjtőben nyílik meg, a lista melletti panelben.
+
+A számláló **tételeket** számol, nem üzeneteket: minden beszélgetést, amelyben embertől jött olvasatlan üzenet van, egyszer, akárhány olvasatlan üzenet van benne, és minden még meg nem nyitott e-mailt. Ugyanígy számol a menüben a **Gyűjtő** melletti szám és az **Olvasatlan** szűrő is. Az automatikus kérések és a lezárt tételek soha nem számítanak bele.
 
 Két dolog, ami hibának tűnik, de nem az:
 
 - A **számláló** minden munkaterületet figyelembe vesz, amelyhez tartozik, míg a **lista** csak azt a munkaterületet mutatja, amelyben éppen van. Egy piros jelzés üres lista fölött azt jelenti, hogy az üzenetek egy másik munkaterületen vannak.
 - Körülbelül percenként egyszer frissül, így egy vadonatfriss üzenet megjelenése eltarthat egy pillanatig.
 
-**A Gyűjtő** az oldalsávban felsorolja a munkaterület azon beszélgetéseit, amelyekben van embertől jött üzenet, a munkaterület címeire érkezett e-mailekkel együtt, a legújabbal az élen. Egy beszélgetés sorában a rekord, egy előnézet, az időpont és a feladó látszik; kattintson rá, hogy a rekordra ugorjon. A szűrők szűkítik a listát:
+**A Gyűjtő** az oldalsávban felsorolja a munkaterület azon beszélgetéseit, amelyekben van embertől jött üzenet, a munkaterület címeire érkezett e-mailekkel együtt, a legújabbal az élen. Egy sor elején a feladó áll, olvasatlanul félkövéren és egy kék ponttal. Alatta a rekord partnere és összege (e-mailnél a tárgy), majd az utolsó üzenet eleje. Az időpont mai üzenetnél óra és perc (14:32), korábbinál a dátum (2026-11-27).
 
-- **Összes** - minden, kivéve az automatikus kéréseket és azokat az e-maileket, amelyekből semmit nem tudtunk beolvasni.
-- **Olvasatlan** - az olvasatlan üzenetet tartalmazó beszélgetések és a még meg nem nyitott e-mailek.
-- **Válaszra vár** - azok a nyitott beszélgetések, amelyekben utoljára a másik oldal írt: a könyvelőnek egy ügyfél, az ügyfélnek a könyvelő. Ha az Ön oldaláról bárki válaszol, az egész oldalnál megszűnik.
-- **Nekem címzett** - azok a beszélgetések, amelyekben egy üzenet megnevezi Önt. A **Neked címezve** jelzés azokat jelöli, amelyekben Önnek szóló olvasatlan üzenet van.
-- **Automatikus kérések** - az AIFT által magától felvetett kérések.
+**Egy sorra kattintva a tétel a lista mellett nyílik meg**, egy panelben, a lista pedig a helyén marad. Ez 1280 pixeles vagy szélesebb képernyőn van így. Keskenyebb képernyőn és telefonon a tétel kitölti a képernyőt, és a **← Gyűjtő** hivatkozás visz vissza a listához.
 
-A listában szereplő e-mailekről: [E-mailek a Gyűjtőben](/email-forwarding#e-mailek-a-gyűjtőben). Az üzenetek a **Teendők** oldalon is megjelennek.
+- **Beszélgetés.** Felül a rekord, amelyről szól: a típusa, a kódja, a partnere és az összege. Alatta az üzenetek és a válaszmező, ugyanúgy, mint a rekord oldalán. A **Megnyitás teljes oldalon →** a rekord saját oldalát nyitja meg.
+- **E-mail.** Ugyanazt mutatja, mint az e-mail oldala: lásd [E-mailek a Gyűjtőben](/email-forwarding#e-mailek-a-gyűjtőben).
 
-**Az olvasatlanság az oldal betöltésekor szűnik meg, nem akkor, amikor elolvassa.** Banki tranzakción, párosításon vagy kivonaton a szál egy kártya az oldalon, így a rekord puszta megnyitása olvasottnak jelöli a beszélgetést, akkor is, ha soha nem görget le hozzá.
+A szűrők fölötti keresőmező (**„Keresés: küldő, partner, kód, szöveg”**) az éppen kiválasztott szűrő sorait szűkíti. A feladóban, a partnerben, a rekord kódjában, az utolsó üzenet szövegében és az e-mail tárgyában keres. A kis- és nagybetű, valamint az ékezet nem számít.
 
-**Egy beszélgetést nem lehet késznek jelölni.** Előfordulhat, hogy a felületen említve látja a **Megoldva** jelzést; a termékben jelenleg semmi nem állítja be, így egyetlen beszélgetés sem viseli. A beszélgetések a listában maradnak.
+A szűrők szűkítik a listát:
+
+- **Összes**: minden, kivéve az automatikus kéréseket, a lezárt tételeket és azokat az e-maileket, amelyekből semmit nem tudtunk beolvasni.
+- **Olvasatlan**: az olvasatlan üzenetet tartalmazó beszélgetések és a még meg nem nyitott e-mailek. A mellette álló szám ugyanaz, mint a menüben a Gyűjtő mellett.
+- **Válaszra vár**: azok a nyitott beszélgetések, amelyekben utoljára a másik oldal írt: a könyvelőnek egy ügyfél, az ügyfélnek a könyvelő. Ha az Ön oldaláról bárki válaszol, az egész oldalnál megszűnik.
+- **Nekem címzett**: azok a beszélgetések, amelyekben egy üzenet megnevezi Önt. A **Neked címezve** jelzés azokat jelöli, amelyekben Önnek szóló olvasatlan üzenet van.
+- **Lezárt**: a lezárt beszélgetések és e-mailek, lásd lent.
+- **Automatikus kérések**: az AIFT által magától felvetett kérések.
+
+Az **Olvasatlan**, a **Válaszra vár** és a **Nekem címzett** sem mutatja a lezárt tételeket. A listában szereplő e-mailekről: [E-mailek a Gyűjtőben](/email-forwarding#e-mailek-a-gyűjtőben). Az üzenetek a **Teendők** oldalon is megjelennek.
+
+**Az olvasatlanság az oldal betöltésekor szűnik meg, nem akkor, amikor elolvassa.** A Gyűjtőben a tétel megnyitása a panelben olvasottnak jelöli. Banki tranzakción, párosításon vagy kivonaton a szál egy kártya az oldalon, így a rekord puszta megnyitása olvasottnak jelöli a beszélgetést, akkor is, ha soha nem görget le hozzá.
+
+**Olvasatlannak jelölés.** A panel **Olvasatlannak jelöl** gombja a tételt újra olvasatlanná teszi, **csak Önnek**: a többiek semmilyen változást nem látnak. A panel ezzel bezárul, hogy a tétel ne legyen azonnal újra olvasott.
+
+**Lezárás.** Ha egy beszélgetés vagy egy e-mail elintéződött, a panel **Lezárás** gombjával zárja le. Ez a munkaterületen **mindenkinek** lezárja, nem csak Önnek: a tétel kikerül az **Összes** alól, a **Lezárt** szűrő alatt jelenik meg, és nem számít olvasatlannak. Egy lezárt beszélgetés fölött ez áll: **„Lezárta: …”**, annak a nevével, aki lezárta. Az **Újranyitás** visszavonja.
+
+- Ha valaki új üzenetet ír egy lezárt beszélgetésbe, az magától újra megnyílik. Egy privát üzenet nem nyitja újra.
+- Lezárni és újranyitni bárki tudja, aki a tételt látja.
+- A rekordon a lezárás nem változtat semmit: a szál ott ugyanúgy olvasható és megválaszolható.
 
 ## Az Előzmények fül
 

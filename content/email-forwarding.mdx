@@ -54,7 +54,7 @@ Forwarding the same file twice costs nothing: the second copy is recognised by i
 
 ## What Happens Next
 
-1. The email arrives and a row marked **Email** appears in the **Inbox**.
+1. The email arrives and a row appears in the **Inbox**, with the sender first and an envelope icon.
 2. Each attachment is classified: invoice, receipt, credit note, bank statement, contract, supporting document, or something else.
 3. **Invoices, receipts and credit notes** go into extraction and appear on the **Invoices** page like any other upload. A shop or restaurant receipt that states VAT counts as a receipt here.
 4. **Supporting documents** (a performance certificate, a timesheet, a delivery note, a handover record, or a card-terminal slip that only proves a payment) are never turned into invoices. They become invoice attachments: see [below](#invoices-and-their-supporting-documents).
@@ -84,11 +84,12 @@ See [Invoice Attachments](/invoice-attachments).
 
 ## Emails in the Inbox
 
-Emails are rows of the **Inbox** list, mixed in by time with the conversations about your records. An email row shows the **Email** marker, the subject, who sent it and how many attachments were kept, and a status when it is not done. Click it to open the email.
+Emails are rows of the **Inbox** list, mixed in by time with the conversations about your records. An email row starts with the sender, with an envelope icon where a conversation shows initials, and the subject under it. At the end of the row are how many attachments were kept (not on a phone) and the status, when it is not **Completed**. Click it and the email opens beside the list, or fills the screen on a narrow one: the sender, the status, the documents, **Open link** when it has a link, and the body.
 
-- **Unread.** An email stays bold, with a red 1, until you open it, and until then it counts in the Inbox number in the menu and on the bell. Emails that arrived before you joined the workspace count as read.
-- **Not processed** - emails we could read nothing from: no PDF or image attached, and no invoice we could download from their link. When they have a link, the **Open link** button on the row opens it. They stay out of **All**, never count as unread, and wait under this chip, which appears only when there are some.
-- **Needs review** - attachments that need a human decision, with an amber count. This chip, too, appears only when there are some.
+- **Unread.** An email stays bold, with a blue dot, until you open it, and until then it counts in the Inbox number in the menu, on the bell and on the **Unread** chip. Emails that arrived before you joined the workspace count as read.
+- **Marking as unread and closing.** **Mark as unread** and **Close** on an open email work as they do for a conversation: see [Messages](/messages#finding-your-conversations). Closing is for everyone in the workspace: a closed email moves under the **Closed** chip and no longer counts as unread. **Reopen** brings it back.
+- **Not processed**: emails we could read nothing from: no PDF or image attached, and no invoice we could download from their link. When they have a link, the **Open link** button on the row opens it. They stay out of **All**, never count as unread, and wait under this chip, which appears only when there are some.
+- **Needs review**: attachments that need a human decision, with an amber count. This chip, too, appears only when there are some.
 
 Seeing them needs the "View invoices and bank transactions" permission. A member without it sees only the emails they sent in themselves. The addresses stay visible to everyone.
 
@@ -132,3 +133,10 @@ Open an email's row to see its attachments and the body.
 - [Uploading Files](/uploading-files) - the drag-and-drop and bulk-upload alternative
 - [Working with Invoices](/invoices) - what happens after extraction
 - [Messages](/messages) - asking the other side about a specific document
+
+{/*
+  The aift-web files this article describes beyond its figures, one `mirrors:` line each.
+  aift-web scripts/help-impact.mjs reads them (aift-ops/docs/help-drift-guards.md).
+  mirrors: src/components/inbox/InboundEmails.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/intake/[emailId]/page.tsx
+*/}
