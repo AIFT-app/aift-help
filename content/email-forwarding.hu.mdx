@@ -2,11 +2,11 @@
 
 Minden munkaterületnek saját e-mail-címe van. Továbbítson rá egy számlát vagy egy nyugtát, és nagyjából egy percen belül megjelenik a munkaterületen, bejelentkezés és kézi feltöltés nélkül. Ez a legegyszerűbb módja annak, hogy elkapja azokat a SaaS-nyugtákat és szállítói számlákat, amelyek amúgy is a postaládájába érkeznek.
 
-A továbbított levél a **Gyűjtő**be kerül, amely a munkaterület címeire érkezett minden küldemény naplója. A mellékletek beolvasása és besorolása tovább tart annál az egy percnél: az egy perc az e-mail megjelenése, nem a számla elkészülte.
+A továbbított levél a **Gyűjtő**be kerül: ez az az egy lista, ahol a rekordjairól szóló beszélgetések és a munkaterület címeire érkezett minden küldemény együtt van. A mellékletek beolvasása és besorolása tovább tart annál az egy percnél: az egy perc az e-mail megjelenése, nem a számla elkészülte.
 
 ## Az Ön címe
 
-Nyissa meg a **Beállítások → E-mail beolvasás** oldalt, vagy a Gyűjtő oldal tetején a **Címek kezelése →** hivatkozást. Az **Elsődleges cím** másolható blokk, körülbelül így néz ki:
+Nyissa meg a **Beállítások → E-mail beolvasás** oldalt, vagy a Gyűjtő tetején a **Címek kezelése →** hivatkozást. Az **Elsődleges cím** másolható blokk, körülbelül így néz ki:
 
 ```
 in-k7p2xq4m@in.aifinance.team
@@ -54,11 +54,11 @@ Ugyanazt a fájlt kétszer továbbítani nem kerül semmibe: a második példán
 
 ## Mi történik ezután
 
-1. Megérkezik az e-mail, és egy sor jelenik meg a **Gyűjtő**ben.
+1. Megérkezik az e-mail, és egy **E-mail** jelölésű sor jelenik meg a **Gyűjtő**ben.
 2. A rendszer minden mellékletet besorol: számla, nyugta, sztornó számla, bankkivonat, szerződés, alátámasztó dokumentum vagy valami más.
 3. **A számlák, a nyugták és a sztornó számlák** kinyerésre kerülnek, és ugyanúgy megjelennek a **Számlák** oldalon, mint bármely más feltöltés. Az a bolti vagy éttermi nyugta, amelyen ÁFA szerepel, itt nyugtának számít.
 4. **Az alátámasztó dokumentumokból** (teljesítésigazolás, munkaidő-kimutatás, szállítólevél, átadás-átvételi jegyzőkönyv, vagy olyan kártyaterminál-bizonylat, amely csak a fizetést igazolja) soha nem lesz számla. Számlamellékletként kerülnek be: lásd [lent](#számlák-és-alátámasztó-dokumentumaik).
-5. **A bankkivonatot ezen az úton nem nyeri ki a rendszer.** A Gyűjtőben várakozik **Kinyerőre vár** jelöléssel, nem jelenik meg semmilyen várólistán és nem visel jelvényt, tehát semmi nem fogja emlékeztetni rá. Helyette a **Banki tranzakciók** oldalon töltse fel: lásd [Bankszámlakivonatok feltöltése](/bank-statement-upload).
+5. **A bankkivonatot ezen az úton nem nyeri ki a rendszer.** A Gyűjtőben, az e-mail oldalán várakozik **Kinyerőre vár** jelöléssel, nem jelenik meg semmilyen várólistán és nem visel jelvényt, tehát semmi nem fogja emlékeztetni rá. Helyette a **Banki tranzakciók** oldalon töltse fel: lásd [Bankszámlakivonatok feltöltése](/bank-statement-upload).
 6. **A szerződés és minden fel nem ismert fájl** a **Dokumentumok** oldalra kerül, amely csak a könyvelői oldalon érhető el. Az Áttekintés szükséges alatt nem jelenik meg.
 7. **Amit a rendszer alacsony magabiztossággal sorolt be**, azt az **Áttekintés szükséges** alatt jelöli meg, függetlenül attól, hogy utána kinyerésre került-e.
 
@@ -82,14 +82,15 @@ A szállítók gyakran a munkaidő-kimutatással vagy a teljesítésigazolással
 
 Lásd: [Számlamellékletek](/invoice-attachments).
 
-## A Gyűjtő oldal
+## E-mailek a Gyűjtőben
 
-A Gyűjtőnek két füle van:
+Az e-mailek a **Gyűjtő** listájának sorai, idő szerint a rekordjairól szóló beszélgetések közé keverve. Egy e-mail sorában az **E-mail** jelölés, a tárgy, a feladó és a megtartott mellékletek száma látszik, és egy státusz, ha még nincs kész. Kattintson rá az e-mail megnyitásához.
 
-- **Összes levél** - minden beérkezett e-mail, a legújabbal kezdve, az érkezés idejével, a feladóval, a tárggyal, azzal, hogy melyik címére érkezett, egy státusszal, és azzal, hány mellékletet tartott meg a rendszer.
-- **Áttekintés szükséges** - az a részhalmaz, amely emberi döntést igényel, borostyánsárga darabszám-jelvénnyel.
+- **Olvasatlan.** Az e-mail félkövér marad, piros 1-essel, amíg meg nem nyitja, és addig beleszámít a menü Gyűjtő számába és a csengőbe. Azok az e-mailek, amelyek a munkaterülethez való csatlakozása előtt érkeztek, olvasottnak számítanak.
+- **Nem feldolgozott** - azok az e-mailek, amelyekből semmit nem tudtunk beolvasni: nem volt rajtuk PDF vagy kép, például egy számlázó platform értesítője, amelyben csak egy letöltési link van. Az **Összes** alatt nem jelennek meg, soha nem számítanak olvasatlannak, és ez alatt a szűrő alatt várnak, amely csak akkor látszik, ha van ilyen.
+- **Áttekintés szükséges** - azok a mellékletek, amelyekről embernek kell döntenie, borostyánsárga darabszámmal. Ez a szűrő is csak akkor látszik, ha van ilyen.
 
-Bármelyikük megtekintéséhez a „Számlák és banki tranzakciók megtekintése” jogosultság kell. Az a tag, akinek nincs meg, üres Gyűjtőt lát, nem hibaüzenetet. Maguk a címek mindenki számára láthatók maradnak.
+Megtekintésükhöz a „Számlák és banki tranzakciók megtekintése” jogosultság kell. Az a tag, akinek nincs meg, csak az általa beküldött e-maileket látja. Maguk a címek mindenki számára láthatók maradnak.
 
 ### Státuszcímkék
 
@@ -108,7 +109,7 @@ Bármelyikük megtekintéséhez a „Számlák és banki tranzakciók megtekint�
 
 A **Nincs mit feldolgozni** két esetet fed le: az e-mailnek nincs melléklete (például egy letöltési linket tartalmazó e-mail), vagy minden melléklete nem támogatott típusú. Nyissa meg: az okot és a fájlokat ott látja.
 
-**Az elgépelt cím semmilyen nyomot nem hagy.** A nem létező címre küldött levelet a rendszer sor, visszapattanó levél és hibaüzenet nélkül eldobja. Ha továbbított valamit, és a Gyűjtő üres, először a címet ellenőrizze.
+**Az elgépelt cím semmilyen nyomot nem hagy.** A nem létező címre küldött levelet a rendszer sor, visszapattanó levél és hibaüzenet nélkül eldobja. Ha továbbított valamit, és nem jelenik meg e-mail sor a Gyűjtőben, először a címet ellenőrizze.
 
 ## Amikor valami figyelmet igényel
 

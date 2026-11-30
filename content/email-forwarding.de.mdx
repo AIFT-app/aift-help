@@ -2,11 +2,11 @@
 
 Jeder Arbeitsbereich hat seine eigene E-Mail-Adresse. Leiten Sie eine Rechnung oder einen Beleg dorthin weiter, und sie erscheint innerhalb etwa einer Minute im Arbeitsbereich, ohne Anmeldung und ohne manuellen Upload. Das ist der einfachste Weg, die SaaS-Belege und Lieferantenrechnungen einzusammeln, die ohnehin in Ihrem Postfach landen.
 
-Weitergeleitete E-Mails landen in der **Sammelstelle**, dem Protokoll von allem, was an den Adressen Ihres Arbeitsbereichs eingeht. Das Lesen und Klassifizieren der Anhänge dauert länger als diese eine Minute: Die Minute ist der Eingang der E-Mail, nicht die fertige Rechnung.
+Weitergeleitete E-Mails landen im **Posteingang**, der einen Liste, in der die Unterhaltungen zu Ihren Datensätzen und alles, was an den Adressen Ihres Arbeitsbereichs eingeht, zusammen stehen. Das Lesen und Klassifizieren der Anhänge dauert länger als diese eine Minute: Die Minute ist der Eingang der E-Mail, nicht die fertige Rechnung.
 
 ## Ihre Adresse
 
-Öffnen Sie **Einstellungen → E-Mail-Eingang** oder oben auf der Seite Sammelstelle **Adressen verwalten →**. Die **Primäre Adresse** ist ein kopierbarer Block und sieht so aus:
+Öffnen Sie **Einstellungen → E-Mail-Eingang** oder oben im Posteingang **Adressen verwalten →**. Die **Primäre Adresse** ist ein kopierbarer Block und sieht so aus:
 
 ```
 in-k7p2xq4m@in.aifinance.team
@@ -54,11 +54,11 @@ Dieselbe Datei zweimal weiterzuleiten kostet nichts: Die zweite Kopie wird an ih
 
 ## Was danach passiert
 
-1. Die E-Mail trifft ein, und in der **Sammelstelle** erscheint eine Zeile.
+1. Die E-Mail trifft ein, und im **Posteingang** erscheint eine Zeile mit der Markierung **E-Mail**.
 2. Jeder Anhang wird klassifiziert: Rechnung, Beleg, Gutschrift, Kontoauszug, Vertrag, Nachweisdokument oder etwas anderes.
 3. **Rechnungen, Belege und Gutschriften** gehen in die Extraktion und erscheinen auf der Seite **Rechnungen** wie jeder andere Upload. Ein Kassenbon aus einem Geschäft oder Restaurant, der die Umsatzsteuer ausweist, zählt hier als Beleg.
 4. **Nachweisdokumente** (ein Leistungsnachweis, ein Stundenzettel, ein Lieferschein, ein Abnahmeprotokoll oder ein Kartenterminal-Beleg, der nur eine Zahlung nachweist) werden nie zu Rechnungen. Sie werden zu Rechnungsanhängen: siehe [unten](#rechnungen-und-ihre-nachweisdokumente).
-5. **Ein Kontoauszug wird auf diesem Weg nicht extrahiert.** Er wartet in der Sammelstelle mit der Markierung **Wartet auf Extraktor**, er taucht in keiner Warteschlange auf und trägt kein Abzeichen, es wird Sie also nichts daran erinnern. Laden Sie ihn stattdessen auf der Seite **Banktransaktionen** hoch: siehe [Kontoauszüge hochladen](/bank-statement-upload).
+5. **Ein Kontoauszug wird auf diesem Weg nicht extrahiert.** Er wartet im Posteingang auf der Seite der E-Mail, mit der Markierung **Wartet auf Extraktor**, er taucht in keiner Warteschlange auf und trägt kein Abzeichen, es wird Sie also nichts daran erinnern. Laden Sie ihn stattdessen auf der Seite **Banktransaktionen** hoch: siehe [Kontoauszüge hochladen](/bank-statement-upload).
 6. **Ein Vertrag oder etwas Unerkanntes** geht auf die Seite **Dokumente**, die es nur auf der Buchhalterseite gibt. Unter Prüfung erforderlich erscheint er nicht.
 7. **Alles, was mit geringer Konfidenz klassifiziert wurde**, wird unter **Prüfung erforderlich** markiert, gleich ob es danach noch in die Extraktion ging oder nicht.
 
@@ -66,7 +66,7 @@ Dieselbe Datei zweimal weiterzuleiten kostet nichts: Die zweite Kopie wird an ih
 Fünf Ziele. Die ersten beiden sind die erwarteten; beim dritten und vierten verstummen weitergeleitete Dokumente.
 </TriageDestinationsFigure>
 
-An den Absender wird nie etwas zurückgeschickt: keine Antwort, kein Bounce, keine Bestätigung, weder bei Erfolg noch bei Fehler. Ob eine E-Mail angekommen ist, erfahren Sie nur in der Sammelstelle.
+An den Absender wird nie etwas zurückgeschickt: keine Antwort, kein Bounce, keine Bestätigung, weder bei Erfolg noch bei Fehler. Ob eine E-Mail angekommen ist, erfahren Sie nur im Posteingang.
 
 Die E-Mail selbst wird Ihnen nie berechnet. Es zählen nur die Anhänge, aus denen Rechnungen werden, und jede Rechnung nur einmal: Das PDF einer Rechnung, die schon aus NAV Online Számla angekommen ist, zählt nicht noch einmal.
 
@@ -82,14 +82,15 @@ Lieferanten schicken eine Rechnung oft zusammen mit dem Stundenzettel oder dem L
 
 Siehe [Rechnungsanhänge](/invoice-attachments).
 
-## Die Seite Sammelstelle
+## E-Mails im Posteingang
 
-Die Sammelstelle hat zwei Reiter:
+E-Mails sind Zeilen der Liste im **Posteingang**, nach Zeit zwischen die Unterhaltungen zu Ihren Datensätzen gemischt. Eine E-Mail-Zeile zeigt die Markierung **E-Mail**, den Betreff, den Absender und die Anzahl der behaltenen Anhänge, dazu einen Status, solange sie nicht fertig ist. Ein Klick öffnet die E-Mail.
 
-- **Alle E-Mails** - jede eingegangene E-Mail, die neueste zuerst, mit Eingangszeitpunkt, Absender, Betreff, der Angabe, an welche Ihrer Adressen sie ging, einem Status und der Anzahl der behaltenen Anhänge.
-- **Prüfung erforderlich** - die Teilmenge, die eine menschliche Entscheidung braucht, mit einem bernsteinfarbenen Zähler-Abzeichen.
+- **Ungelesen.** Eine E-Mail bleibt fett, mit einer roten 1, bis Sie sie öffnen, und zählt bis dahin in der Zahl des Posteingangs im Menü und an der Glocke mit. E-Mails, die eingingen, bevor Sie dem Arbeitsbereich beigetreten sind, gelten als gelesen.
+- **Nicht verarbeitet** - E-Mails, aus denen wir nichts lesen konnten: kein PDF und kein Bild angehängt, zum Beispiel die Benachrichtigung einer Rechnungsplattform mit nur einem Download-Link. Sie stehen nicht unter **Alle**, zählen nie als ungelesen und warten unter diesem Filter, der nur erscheint, wenn es welche gibt.
+- **Prüfung erforderlich** - Anhänge, über die ein Mensch entscheiden muss, mit einer bernsteinfarbenen Zahl. Auch dieser Filter erscheint nur, wenn es welche gibt.
 
-Um überhaupt etwas davon zu sehen, ist die Berechtigung „Rechnungen und Banktransaktionen ansehen“ nötig. Ein Mitglied ohne sie sieht eine leere Sammelstelle statt einer Fehlermeldung. Die Adressen selbst bleiben für alle sichtbar.
+Um sie zu sehen, ist die Berechtigung „Rechnungen und Banktransaktionen ansehen“ nötig. Ein Mitglied ohne sie sieht nur die E-Mails, die es selbst eingesandt hat. Die Adressen selbst bleiben für alle sichtbar.
 
 ### Statusbezeichnungen
 
@@ -108,7 +109,7 @@ Um überhaupt etwas davon zu sehen, ist die Berechtigung „Rechnungen und Bankt
 
 **Nichts zu verarbeiten** deckt zwei Fälle ab: eine E-Mail ohne Anhang (etwa eine E-Mail mit Download-Link) und eine, deren Anhänge alle nicht unterstützt werden. Öffnen Sie sie: Grund und Dateien stehen dort.
 
-**Ein Tippfehler in der Adresse hinterlässt überhaupt keine Spur.** Mail an eine Adresse, die es nicht gibt, wird verworfen, ohne Zeile, ohne Bounce und ohne Fehlermeldung. Wenn Sie etwas weitergeleitet haben und die Sammelstelle leer ist, prüfen Sie zuerst die Adresse.
+**Ein Tippfehler in der Adresse hinterlässt überhaupt keine Spur.** Mail an eine Adresse, die es nicht gibt, wird verworfen, ohne Zeile, ohne Bounce und ohne Fehlermeldung. Wenn Sie etwas weitergeleitet haben und im Posteingang keine E-Mail-Zeile erscheint, prüfen Sie zuerst die Adresse.
 
 ## Wenn etwas Aufmerksamkeit braucht
 
