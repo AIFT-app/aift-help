@@ -46,7 +46,7 @@ Two things that catch people out:
 
 - **An invoice pasted into the email body is lost.** The body is stored and you can read it on the email, but it is never treated as a document. Only attachments are.
 - **Images under 10 KB are dropped as signatures and logos.** A small screenshot of a receipt can disappear this way. Larger images embedded in the message are ingested like any attachment.
-- **A download link is not an attachment.** Some invoicing services, such as Billingo, email a "download invoice" button instead of the PDF. That email shows **Nothing to process**. Download the invoice and forward it as an attachment, or upload it on the Documents page.
+- **A download link is followed.** Some invoicing services, such as Billingo, email a "download invoice" link instead of the PDF. When an email has no attachment but has such a link, the system downloads the invoice in the background and handles it exactly like an attachment. This works when the link gives the file without a sign-in (Billingo, a direct PDF link, or a public page with a download button). When the link asks for a sign-in, no longer works, or could not be downloaded, the email shows **Nothing to process**, and its row and the email itself show an **Open link** button. Open it, download the invoice and upload it on the Documents page. Unsubscribe, confirm, pay and sign-in links are never opened.
 
 > **iPhone photos (HEIC) are not accepted by email.** The email lists the photo as not processed, with the reason. Send it as JPEG or PDF, or upload it in the app instead: uploads convert iPhone photos to JPEG automatically.
 
@@ -87,7 +87,7 @@ See [Invoice Attachments](/invoice-attachments).
 Emails are rows of the **Inbox** list, mixed in by time with the conversations about your records. An email row shows the **Email** marker, the subject, who sent it and how many attachments were kept, and a status when it is not done. Click it to open the email.
 
 - **Unread.** An email stays bold, with a red 1, until you open it, and until then it counts in the Inbox number in the menu and on the bell. Emails that arrived before you joined the workspace count as read.
-- **Not processed** - emails we could read nothing from: no PDF or image attached, for example an invoicing platform's notice with only a download link. They stay out of **All**, never count as unread, and wait under this chip, which appears only when there are some.
+- **Not processed** - emails we could read nothing from: no PDF or image attached, and no invoice we could download from their link. When they have a link, the **Open link** button on the row opens it. They stay out of **All**, never count as unread, and wait under this chip, which appears only when there are some.
 - **Needs review** - attachments that need a human decision, with an amber count. This chip, too, appears only when there are some.
 
 Seeing them needs the "View invoices and bank transactions" permission. A member without it sees only the emails they sent in themselves. The addresses stay visible to everyone.
@@ -107,7 +107,7 @@ Seeing them needs the "View invoices and bank transactions" permission. A member
 | **Multi-document** | One PDF held several documents |
 | **Nothing to process** | No attachment, or none that could be read |
 
-**Nothing to process** covers two cases: an email with no attachment (a download-link email, for example) and one whose attachments are all unsupported. Open it: the reason and the files are listed.
+**Nothing to process** covers two cases: an email with no attachment (and no invoice we could download from its link) and one whose attachments are all unsupported. Open it: the reason and the files are listed. While the system downloads from a link, the email shows **Processing** and says so on the email.
 
 **A typo in the address leaves no trace at all.** Mail to an address that does not exist is dropped without a row, without a bounce and without an error. If you forwarded something and no email row appears in the Inbox, check the address first.
 
