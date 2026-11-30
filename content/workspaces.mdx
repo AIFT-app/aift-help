@@ -53,6 +53,19 @@ Below the page header, one line sums up your whole client book: bank transaction
 
 Inside a workspace, the sidebar header is a dropdown: every workspace you belong to, each with its base currency underneath, plus **Back to dashboard**. With a single workspace and no admin rights it is just a label.
 
+## A Client's Home Page
+
+When you enter a workspace you land on its **Home** page. It has four sections, in the order a client is worth checking. Every number is a link: it opens the list it was counted from, with the filter already set, and the list shows the same number.
+
+- **Sources**: the bank account connections (red when a connection expired, amber when one expires soon), the last NAV Online Számla sync, documents in the Inbox waiting to be sorted, and the date of the oldest unmatched bank line.
+- **To do**: six tiles. **Needs your knowledge** counts the invoice to-dos, with the three most common causes underneath; **Bank lines** counts the bank transaction to-dos; then **Missing receipts**, **Match suggestions**, **Waiting for approval** (only what you can approve now) and **Unread messages**. A tile at zero stays in its place, greyed out.
+- **Closing**: the last six months, each with its state on the Closing page (**Closed**, **Open**, **In progress**). Clicking a month opens its closing.
+- **Money**: purchase invoices (and sales invoices, unless the workspace is purchases-only) gross for the month against the previous month, and the open supplier debt by due date: not due, due today, overdue 1-30, 31-60 and more than 60 days.
+
+**To do** and **Money** follow the [focused period](/focused-period): when one is set the numbers are for that period and the links carry it. Without focus, To do counts everything open and Money shows the current month.
+
+Client users see a simpler version: **Waiting on you** (approvals, requested receipts, unread messages) and **To pay** (open supplier invoices by due date).
+
 ## Setting Up a New Client
 
 Only **organization admins** create workspaces. If you need to, ask an admin to promote you (see [Roles and Permissions](/roles-and-permissions)).
@@ -106,3 +119,7 @@ Organization admins can change the organization's name under **Organization → 
 - **A workspace cannot be archived or deleted.** There is no way to do it, by design.
 - **There is no limit on how many workspaces you have.** Billing counts invoices per month, not workspaces.
 - **The closing period is the calendar month.** Each tile's footer names the month being closed; quarterly and other cadences are not supported yet.
+
+{/*
+  mirrors: src/app/(app)/workspaces/[workspaceId]/page.tsx
+*/}
