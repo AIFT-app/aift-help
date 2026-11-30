@@ -44,17 +44,17 @@ Every message that named someone shows **"To: …"** with their names under the 
 
 Once you have named at least one recipient, an **Only the recipients can see it** box appears under the field. Tick it and only you, the recipients and the accounting organisation's administrators (for audit) can read the message. The line under the field then says **"Only you and the recipients can see it."**
 
-- **Everyone else sees nothing of it.** Not in the thread, not as a preview on the Messages page, not as unread, and no email. They cannot tell that it exists.
+- **Everyone else sees nothing of it.** Not in the thread, not as a preview in the Inbox, not as unread, and no email. They cannot tell that it exists.
 - **How to recognise one.** A private message has a dashed border, a **Private** badge with a lock next to the sender, and **"only they can see it"** after the recipients.
 - **Replying.** When you reply to a private message, **To** already holds its writer and its other recipients and the box is ticked, so the reply stays private too. Untick it if you mean it for everyone.
 - **It does not change later.** A message cannot be made private after it is sent, and a private message cannot be opened up to everyone. Someone who joins the workspace later does not see earlier private messages either.
 - If you pick everyone, the box disappears, because there is nobody left to hide the message from.
 
-## Most of what you see was not written by a person
+## Automatic requests
 
-Opening a thread, the first thing you are likely to find is a request AIFT raised by itself: a missing receipt, a document it needs from the client. These show the sender as **AI Finance Team** with an **Automatic request** badge instead of a role, and they deliberately send **no email**. They are the large majority of all messages today.
+AIFT raises some requests by itself: a missing receipt, a document it needs from the client. These show the sender as **AI Finance Team** with an **Automatic request** badge instead of a role, and they deliberately send **no email**. They are the large majority of all messages, so the **Inbox** keeps them out of its list, its unread counts and the bell. You find them under its **Automatic requests** chip, on the record, and on [Missing Receipts](/documents-needed).
 
-A human reply to one of them behaves like any other message, email nudge included.
+A human reply to one of them turns the thread into a conversation: it moves into **All** and behaves like any other message, email nudge included.
 
 ## Templates, suggestions and Draft with AI
 
@@ -64,7 +64,7 @@ Three more things sit above the box, and they are easy to confuse because they l
 - **Suggested:** chips appear above it when AIFT has spotted something specific about the record. These are the ones that arrive **already filled in** with that record's values, and they are one tap. Accounting side only.
 - **Draft with AI** writes a first draft for the record, streaming as it goes. It is a starting point, not an auto-send: read it, edit it, click **Send**. Accounting side only.
 
-You can browse every template from **Browse template library** at the top of the Messages page.
+You can browse every template from **Browse template library** at the top of the Inbox.
 
 <MessageComposerFigure>
 The composer with a recipient chosen and a template already dropped in. The numbers match the list below. The name and the invoice details are examples.
@@ -85,7 +85,7 @@ There is no separate "messaging" permission. If you can see the record, you can 
 Two consequences:
 
 - **Your own side reads it too**, as above. Administrators of the accounting organisation can also read threads, private messages included, for audit.
-- **A member whose access to the records has been withdrawn** sees a much smaller Messages page: only conversations about documents they uploaded themselves, or ones they have written in.
+- **A member whose access to the records has been withdrawn** sees a much smaller Inbox: only conversations about documents they uploaded themselves, or ones they have written in.
 
 Every message carries the sender's name and a role badge - **Accountant**, **Accountant admin**, **Finance lead**, **Finance admin** or **Team member**. Someone on a custom role shows the badge of the role it was based on.
 
@@ -105,7 +105,7 @@ Anyone can turn these off for themselves under **Account → Notifications**, wi
 You can simply reply to the email from your mail program. Your reply appears in the conversation as a message from you, marked **by email**.
 
 - **Who it is for.** The person whose message you answered, the way an email reply is. If that was a private message, your reply stays private to the same people.
-- **Attachments.** Files attached to your reply go to the workspace's **Intake**, exactly as if you had [forwarded them by email](/email-forwarding). A link under the message leads to them.
+- **Attachments.** Files attached to your reply are processed exactly as if you had [forwarded them by email](/email-forwarding), and the email shows in the **Inbox**. A link under the message leads to them.
 - **Only from your own address.** A reply is posted only when it came from the email address you sign in to AIFT with, and your mail system confirmed it really came from you (SPF or DKIM). Nobody else can answer a forwarded email in your name.
 - **The quoted part is left out.** Only your new text is posted, not the quoted earlier email or your signature. A reply can be up to 2000 characters.
 - **If it did not work**, for example you replied from another address or the email is older than 90 days, you get a short email at your sign-in address saying why, with a link to the conversation.
@@ -115,14 +115,22 @@ A workspace can turn this off with **Settings → Email ingestion → Messages b
 
 ## Finding your conversations
 
-**The bell** in the sidebar header carries a red count and opens your recent messages, with **View all messages** at the foot.
+**The bell** in the sidebar header carries a red count and opens your recent conversations and unread emails, with **View all messages** at the foot. It counts messages from people and emails you have not opened; automatic requests never count.
 
 Two things about it that look like faults and are not:
 
 - The **count** covers every workspace you belong to, while the **list** shows only the workspace you are in. A red badge over an empty list means the messages are in another workspace.
 - It refreshes about once a minute, so a brand-new message can take a moment to appear.
 
-**The Messages page** in the sidebar lists every conversation in the workspace, newest first, with the record, a preview, the time and who it is from. Click a row to jump to the record. The **Addressed to me** tab keeps only conversations where a message names you, and a **For you** badge marks those with an unread message to you. Messages also surface on **Mission control**.
+**The Inbox** in the sidebar lists the workspace's conversations that hold a message from a person, together with the emails sent to the workspace addresses, newest first. A conversation row shows the record, a preview, the time and who it is from; click it to jump to the record. Chips narrow the list:
+
+- **All** - everything except automatic requests and emails we could read nothing from.
+- **Unread** - conversations with an unread message, and emails you have not opened.
+- **Awaiting reply** - open conversations where the other side wrote last: for the firm, a client; for a client, the firm. A reply from anyone on your side clears it for your whole side.
+- **Addressed to me** - conversations where a message names you. The **For you** badge marks those with an unread message to you.
+- **Automatic requests** - the requests AIFT raised by itself.
+
+Emails in the list: see [Emails in the Inbox](/email-forwarding#emails-in-the-inbox). Messages also surface on **Mission control**.
 
 **Unread clears when the page loads, not when you read.** On a bank transaction, match or statement the thread is a card on the page, so simply opening the record marks the conversation read even if you never scroll down to it.
 
@@ -131,7 +139,7 @@ Two things about it that look like faults and are not:
 ## What Messages is not
 
 - **Not private by default.** Repeating it because it is the one that matters: the client sees everything written on the record, whoever you named in **To**, unless you tick **Only the recipients can see it**.
-- **Not your incoming email.** Documents forwarded by email land in Intake, not here. See [Forwarding Documents by Email](/email-forwarding).
+- **Not where forwarded documents are processed.** Emails sent to the workspace address show up in the same Inbox list, but their attachments go on to Invoices, Documents or elsewhere. See [Forwarding Documents by Email](/email-forwarding).
 - **Not a substitute for fixing the record.** If the answer is "change the category" or "set the partner", make the change. Use a message when you need the other side to do or confirm something.
 
 ## Related
