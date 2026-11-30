@@ -17,6 +17,8 @@ It is in two different places depending on the record, which is worth knowing be
 
 There is no longer a slide-over on bank transactions: clicking a row opens the full transaction page, and the card is on it.
 
+You can also read and answer every conversation in the **Inbox**, without opening the record: see [Finding your conversations](#finding-your-conversations).
+
 ## Writing one
 
 1. Type in the box at the foot of the panel. The placeholder reads **"Write a reply…"**.
@@ -115,26 +117,44 @@ A workspace can turn this off with **Settings → Email ingestion → Messages b
 
 ## Finding your conversations
 
-**The bell** in the sidebar header carries a red count and opens your recent conversations and unread emails, with **View all messages** at the foot. It counts messages from people and emails you have not opened; automatic requests never count.
+**The bell** in the sidebar header carries a red count and opens your recent conversations and unread emails, with **View all messages** at the foot. Clicking one of its rows opens that item in the Inbox, in the pane beside the list.
+
+The count is of **items**, not messages: each conversation holding an unread message from a person counts once, however many unread messages it holds, and so does each email you have not opened. The number next to **Inbox** in the menu and the **Unread** chip count the same way. Automatic requests and closed items never count.
 
 Two things about it that look like faults and are not:
 
 - The **count** covers every workspace you belong to, while the **list** shows only the workspace you are in. A red badge over an empty list means the messages are in another workspace.
 - It refreshes about once a minute, so a brand-new message can take a moment to appear.
 
-**The Inbox** in the sidebar lists the workspace's conversations that hold a message from a person, together with the emails sent to the workspace addresses, newest first. A conversation row shows the record, a preview, the time and who it is from; click it to jump to the record. Chips narrow the list:
+**The Inbox** in the sidebar lists the workspace's conversations that hold a message from a person, together with the emails sent to the workspace addresses, newest first. Each row starts with the sender, in bold with a blue dot while unread. Under it come the record's partner and amount (for an email, its subject) and the start of the last message. The time is hours and minutes for today (14:32), otherwise the date (2026-11-27).
 
-- **All** - everything except automatic requests and emails we could read nothing from.
-- **Unread** - conversations with an unread message, and emails you have not opened.
-- **Awaiting reply** - open conversations where the other side wrote last: for the firm, a client; for a client, the firm. A reply from anyone on your side clears it for your whole side.
-- **Addressed to me** - conversations where a message names you. The **For you** badge marks those with an unread message to you.
-- **Automatic requests** - the requests AIFT raised by itself.
+**Clicking a row opens the item beside the list**, in a pane, and the list stays where it was. That is how it works on screens 1280 pixels wide or wider. On a narrower screen or a phone the item fills the screen, and **← Inbox** takes you back to the list.
 
-Emails in the list: see [Emails in the Inbox](/email-forwarding#emails-in-the-inbox). Messages also surface on **Mission control**.
+- **A conversation.** At the top, the record it is about: its type, code, partner and amount. Below, the messages and the reply box, the same as on the record's page. **Open full page →** opens the record's own page.
+- **An email.** It shows the same as the email's page: see [Emails in the Inbox](/email-forwarding#emails-in-the-inbox).
 
-**Unread clears when the page loads, not when you read.** On a bank transaction, match or statement the thread is a card on the page, so simply opening the record marks the conversation read even if you never scroll down to it.
+The search box above the chips (**"Search: sender, partner, code, text"**) narrows the rows of the chip you are on. It looks in the sender, the partner, the record's code, the last message's text and the email's subject. Capitals and accents do not matter.
 
-**There is no way to mark a conversation done.** You may see a **Resolved** badge mentioned in the interface; nothing in the product currently sets it, so no conversation ever carries it. Conversations stay in the list.
+Chips narrow the list:
+
+- **All**: everything except automatic requests, closed items and emails we could read nothing from.
+- **Unread**: conversations with an unread message, and emails you have not opened. Its number is the same as the one next to Inbox in the menu.
+- **Awaiting reply**: open conversations where the other side wrote last: for the firm, a client; for a client, the firm. A reply from anyone on your side clears it for your whole side.
+- **Addressed to me**: conversations where a message names you. The **For you** badge marks those with an unread message to you.
+- **Closed**: closed conversations and emails, see below.
+- **Automatic requests**: the requests AIFT raised by itself.
+
+**Unread**, **Awaiting reply** and **Addressed to me** leave closed items out too. Emails in the list: see [Emails in the Inbox](/email-forwarding#emails-in-the-inbox). Messages also surface on **Mission control**.
+
+**Unread clears when the page loads, not when you read.** In the Inbox, opening an item in the pane marks it read. On a bank transaction, match or statement the thread is a card on the page, so simply opening the record marks the conversation read even if you never scroll down to it.
+
+**Marking as unread.** **Mark as unread** in the pane makes the item unread again **for you only**: nobody else sees a change. The pane closes, so the item is not read again straight away.
+
+**Closing.** When a conversation or an email is dealt with, close it with **Close** in the pane. That closes it **for everyone** in the workspace, not just for you: the item leaves **All**, appears under the **Closed** chip and no longer counts as unread. A closed conversation shows **"Closed by …"** with the name of the person who closed it. **Reopen** undoes it.
+
+- When someone writes a new message in a closed conversation, it reopens by itself. A private message does not reopen it.
+- Anyone who can see the item can close and reopen it.
+- Closing changes nothing on the record: the thread there can be read and answered as before.
 
 ## The History tab
 
@@ -158,3 +178,10 @@ Emails in the list: see [Emails in the Inbox](/email-forwarding#emails-in-the-in
 - [Missing Receipts](/documents-needed) - the automatic requests, and the page that tracks them
 - [Working with Invoices](/invoices)
 - [Roles & Permissions](/roles-and-permissions)
+
+{/*
+  The aift-web files this article describes beyond its figures, one `mirrors:` line each.
+  aift-web scripts/help-impact.mjs reads them (aift-ops/docs/help-drift-guards.md).
+  mirrors: src/app/(app)/workspaces/[workspaceId]/messages/page.tsx
+  mirrors: src/components/layout/InboxBell.tsx
+*/}
