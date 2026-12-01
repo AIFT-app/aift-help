@@ -71,13 +71,13 @@ Eigene Kategorielisten sind **keine** fünfte Fläche. Korrekturen dort werden f
 | Spalte | Bedeutung |
 |--------|-----------|
 | **Partner** | Der Partner, auf den das Beispiel passt, wo die Fläche ihn verwendet |
-| **Unternehmen** | Nur wenn der Arbeitsbereich zwei oder mehr Unternehmen hat: das Unternehmen, für das das Beispiel gilt, oder **Alle Unternehmen** |
+| **Unternehmen** | Nur wenn der Arbeitsbereich zwei oder mehr Unternehmen hat: die Unternehmen, für die das Beispiel gilt (zwei mit Namen, dann **+N weitere**), oder **Alle Unternehmen** |
 | **Beschreibung** | Der Text, den der Datensatz enthalten muss |
 | **Kategorie** | Was angewendet werden soll. Heißt auf den jeweiligen Flächen **Transaktionstyp** oder **Produkt- / Leistungsgruppe** |
-| **Aufgelöster Code** | Nur bei USt-Beispielen, schreibgeschützt, zeigt, worauf die Gruppe aufgelöst wurde |
+| **Aufgelöster Code** | Nur bei USt-Beispielen: der kleine Code unter der Gruppe, schreibgeschützt, zeigt, worauf die Gruppe aufgelöst wurde |
 | **Entscheidung** | Nur bei Transaktionstyp-Beispielen: ob eine Rechnung nötig ist |
-| **Quelle** | **Automatisch gelernt**, oder **Manuell**, wenn jemand es angelegt hat |
-| **Vorkommen** | Siehe unten |
+| **Quelle** | **Gelernt**, wenn das System es aus einer Korrektur übernommen hat, oder **Manuell**, wenn jemand es angelegt hat |
+| **Vorkommen** | Die Zahl neben der Quelle, zum Beispiel **12×**. Siehe unten |
 | **Aktualisiert** | Wann sich das Beispiel zuletzt geändert hat |
 
 **Vorkommen** bedeutet nicht überall dasselbe. Bei Transaktionstyp- und USt-Beispielen zählt es, wie oft das Muster wieder aufgetreten ist. Bei Kategoriebeispielen zählt es, wie oft **derselbe Datensatz** erneut korrigiert wurde. Ein Muster, das über mehrere Rechnungen hinweg wiederkehrt, erzeugt daher mehrere getrennte Beispiele mit dem Wert eins, nicht ein Beispiel mit einem hohen Wert.
@@ -95,9 +95,9 @@ Zwei Verhaltensweisen sollten Sie kennen:
 - Bei Transaktionstyp- und USt-Beispielen **wird die gelernte Zeile auf Manuell umgestellt** und behält ihre gesammelte Anzahl, wenn Sie eines anlegen, das auf ein bestehendes Muster desselben Unternehmens passt. Es entsteht keine zweite Zeile.
 - Bei Kategoriebeispielen gibt es diese Zusammenführung nicht, deshalb können zwei identische, von Hand angelegte Beispiele nebeneinander bestehen.
 
-Das Feld **Unternehmen** erscheint nur, wenn der Arbeitsbereich zwei oder mehr Unternehmen hat. Lassen Sie es leer, wenn das Beispiel für alle Unternehmen gilt, oder wählen Sie das eine Unternehmen, für das es gilt. Bei Transaktionstyp- und USt-Beispielen hat ein Unternehmen pro Partner oder Text ein Beispiel. Wenn Sie ein Beispiel zu einem Unternehmen verschieben, das schon eines hat, wird das abgelehnt, und der Grund steht neben dem Feld **Unternehmen**.
+Das Feld **Unternehmen** erscheint nur, wenn der Arbeitsbereich zwei oder mehr Unternehmen hat. Kreuzen Sie keines an, wenn das Beispiel für alle Unternehmen gilt, oder kreuzen Sie jedes Unternehmen an, für das es gilt. Das System speichert pro angekreuztem Unternehmen ein Beispiel, und die Liste zeigt sie als eine Zeile mit ihren Unternehmen; Bearbeiten oder Löschen dieser Zeile wirkt auf alle. Ändert eine spätere Korrektur das Beispiel eines Unternehmens, verlässt dieses Unternehmen die gemeinsame Zeile, weil nur dort korrigiert wurde. Bei Transaktionstyp- und USt-Beispielen hat ein Unternehmen pro Partner oder Text ein Beispiel. Fügen Sie ein Unternehmen hinzu, das schon eines hat, wird das abgelehnt, und das Unternehmen wird neben dem Feld **Unternehmen** genannt.
 
-**Löschen** entfernt ein Beispiel endgültig. Die KI verwendet es beim nächsten Lauf nicht mehr, und wird dasselbe später erneut korrigiert, entsteht von selbst ein neues Beispiel.
+**Löschen**, im Menü **⋯** der Zeile neben **Bearbeiten**, entfernt ein Beispiel endgültig. Die KI verwendet es beim nächsten Lauf nicht mehr, und wird dasselbe später erneut korrigiert, entsteht von selbst ein neues Beispiel.
 
 **Hier verarbeitet nichts neu, was Sie schon haben.** Anlegen, Bearbeiten und Löschen wirken nur auf künftige Läufe. Für bestehende Datensätze verwenden Sie **Neu kategorisieren** in der Rechnungs- oder Banktransaktionsliste, das alles unberührt lässt, was ein Mensch gesetzt hat.
 
