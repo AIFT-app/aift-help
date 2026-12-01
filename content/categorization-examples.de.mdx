@@ -32,6 +32,21 @@ Außerhalb dieser Grenzen wird das Beispiel **herabgestuft, nicht verworfen**: E
 
 > **Ein von Hand angelegtes Beispiel hat überhaupt keinen Betragsbereich und bucht daher bedingungslos, bei jedem Betrag und in jeder Währung.** Das ist die scharfe Kante daran, für einen neuen Mandanten Beispiele vorzubereiten. Oft ist es genau das, was Sie wollen, aber es wirkt stärker als ein erfasstes Beispiel.
 
+## Wenn ein Arbeitsbereich mehrere Unternehmen bucht
+
+Hat der Arbeitsbereich zwei oder mehr Unternehmen, zeigt jedes Beispiel, für welches Unternehmen es gilt.
+
+- **Eine Korrektur lehrt das Unternehmen, in dem sie gemacht wurde.** Korrigieren Sie eine Zeile auf der Rechnung oder Banktransaktion eines Unternehmens, entsteht oder ändert sich das Beispiel dieses Unternehmens. Das Beispiel eines anderen Unternehmens für denselben Partner bleibt, wie es ist.
+- **Jedes Unternehmen liest zuerst seine eigenen Beispiele**, danach die mit **Alle Unternehmen** gekennzeichneten.
+- **Ein Unternehmen, bei dem noch niemand korrigiert hat,** liest nur die Beispiele für **Alle Unternehmen**.
+- **Ein Datensatz ohne Unternehmen** liest nur die Beispiele für **Alle Unternehmen**, und eine Korrektur daran lehrt alle Unternehmen.
+
+Beispiele, die vor dieser Änderung gelernt wurden, sind mit **Alle Unternehmen** gekennzeichnet. Die erste Korrektur in einem Unternehmen danach legt dessen eigenes Beispiel an, und ab dann gilt für dieses Unternehmen dieses Beispiel.
+
+Partnerregeln, etwa die feste Kategorie eines Partners oder seine Gruppe **Verkauft immer**, gelten weiterhin für alle Unternehmen.
+
+Mit einem Unternehmen im Arbeitsbereich ändert sich nichts: Beispiele tragen kein Unternehmen, und die Liste hat keine Spalte **Unternehmen**.
+
 ## Die vier Flächen
 
 Sie verhalten sich nicht gleich, und die Unterschiede sind wichtiger als die Gemeinsamkeiten.
@@ -56,6 +71,7 @@ Eigene Kategorielisten sind **keine** fünfte Fläche. Korrekturen dort werden f
 | Spalte | Bedeutung |
 |--------|-----------|
 | **Partner** | Der Partner, auf den das Beispiel passt, wo die Fläche ihn verwendet |
+| **Unternehmen** | Nur wenn der Arbeitsbereich zwei oder mehr Unternehmen hat: das Unternehmen, für das das Beispiel gilt, oder **Alle Unternehmen** |
 | **Beschreibung** | Der Text, den der Datensatz enthalten muss |
 | **Kategorie** | Was angewendet werden soll. Heißt auf den jeweiligen Flächen **Transaktionstyp** oder **Produkt- / Leistungsgruppe** |
 | **Aufgelöster Code** | Nur bei USt-Beispielen, schreibgeschützt, zeigt, worauf die Gruppe aufgelöst wurde |
@@ -76,8 +92,10 @@ Sie können nach Partner oder Beschreibung suchen und nach Kategorie und Quelle 
 
 Zwei Verhaltensweisen sollten Sie kennen:
 
-- Bei Transaktionstyp- und USt-Beispielen **wird die gelernte Zeile auf Manuell umgestellt** und behält ihre gesammelte Anzahl, wenn Sie eines anlegen, das auf ein bestehendes Muster passt. Es entsteht keine zweite Zeile.
+- Bei Transaktionstyp- und USt-Beispielen **wird die gelernte Zeile auf Manuell umgestellt** und behält ihre gesammelte Anzahl, wenn Sie eines anlegen, das auf ein bestehendes Muster desselben Unternehmens passt. Es entsteht keine zweite Zeile.
 - Bei Kategoriebeispielen gibt es diese Zusammenführung nicht, deshalb können zwei identische, von Hand angelegte Beispiele nebeneinander bestehen.
+
+Das Feld **Unternehmen** erscheint nur, wenn der Arbeitsbereich zwei oder mehr Unternehmen hat. Lassen Sie es leer, wenn das Beispiel für alle Unternehmen gilt, oder wählen Sie das eine Unternehmen, für das es gilt. Bei Transaktionstyp- und USt-Beispielen hat ein Unternehmen pro Partner oder Text ein Beispiel. Wenn Sie ein Beispiel zu einem Unternehmen verschieben, das schon eines hat, wird das abgelehnt, und der Grund steht neben dem Feld **Unternehmen**.
 
 **Löschen** entfernt ein Beispiel endgültig. Die KI verwendet es beim nächsten Lauf nicht mehr, und wird dasselbe später erneut korrigiert, entsteht von selbst ein neues Beispiel.
 
