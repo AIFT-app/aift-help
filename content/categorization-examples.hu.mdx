@@ -32,6 +32,21 @@ Ezeken a határokon kívül a példát a rendszer **lefokozza, nem dobja el**: j
 
 > **A kézzel felvett példának egyáltalán nincs összegsávja, ezért feltétel nélkül könyvel, bármilyen összegnél és bármilyen pénznemben.** Ez az éles széle annak, amikor egy új ügyfélhez előre felvesz példákat. Gyakran éppen ezt szeretné, de erősebb annál, amit egy rögzített példa tesz.
 
+## Ha egy munkaterületen több cég van
+
+Ha a munkaterületen két vagy több cég van, minden példán látszik, melyik cégre vonatkozik.
+
+- **Egy javítás annak a cégnek tanít, amelyben történt.** Ha az egyik cég számláján vagy banki tranzakcióján javít egy sort, az ennek a cégnek a példáját hozza létre vagy frissíti. Egy másik cég ugyanarra a partnerre vonatkozó példája változatlan marad.
+- **Minden cég először a saját példáit olvassa**, utána a **Minden cég** jelölésűeket.
+- **Az a cég, amelynél még senki nem javított,** csak a **Minden cég** példákat olvassa.
+- **A céghez még nem rendelt rekord** csak a **Minden cég** példákat olvassa, és az ezen végzett javítás minden cégnek tanít.
+
+Az ennek bevezetése előtt megtanult példák **Minden cég** jelölést kaptak. Egy cégben az ezután végzett első javítás létrehozza a cég saját példáját, és onnantól annál a cégnél az nyer.
+
+A partnerszabályok, például a partner rögzített kategóriája vagy a **Mindig ezt értékesíti** csoportja, továbbra is minden cégre érvényesek.
+
+Ha a munkaterületen egy cég van, semmi nem változik: a példákhoz nem tartozik cég, és a listában nincs **Cég** oszlop.
+
 ## A négy felület
 
 Nem egyformán működnek, és a különbségek fontosabbak, mint a hasonlóságok.
@@ -56,6 +71,7 @@ Az egyéni kategórialisták **nem** ötödik felületet jelentenek. Az ottani j
 | Oszlop | Jelentése |
 |--------|-----------|
 | **Partner** | A partner, amelyre a példa illeszt, ahol az a felület használja |
+| **Cég** | Csak ha a munkaterületen két vagy több cég van: a cég, amelyre a példa vonatkozik, vagy **Minden cég** |
 | **Leírás** | A szöveg, amelyet a rekordnak tartalmaznia kell |
 | **Kategória** | Amit alkalmazni kell. Az adott felületen **Tranzakciótípus** vagy **Termék / szolgáltatás csoport** néven jelenik meg |
 | **Feloldott kód** | Csak az ÁFA-példáknál, csak olvasható, azt mutatja, mire oldódott fel a csoport |
@@ -76,8 +92,10 @@ A **+ Példa hozzáadása** olyat tanít meg a rendszernek, amit az még nem lá
 
 Két viselkedést érdemes tudni:
 
-- A tranzakciótípus- és az ÁFA-példáknál, ha olyat vesz fel, amely meglévő mintára illeszkedik, a rendszer **a tanult sort Kézire váltja** és megtartja a felgyűlt darabszámát, nem hoz létre második sort.
+- A tranzakciótípus- és az ÁFA-példáknál, ha olyat vesz fel, amely ugyanannak a cégnek egy meglévő mintájára illeszkedik, a rendszer **a tanult sort Kézire váltja** és megtartja a felgyűlt darabszámát, nem hoz létre második sort.
 - A kategóriapéldáknál nincs ilyen összevonás, ezért két azonos, kézzel felvett példa egymás mellett is megélhet.
+
+A **Cég** mező csak akkor jelenik meg, ha a munkaterületen két vagy több cég van. Hagyja üresen, ha a példa minden cégre vonatkozik, vagy válassza ki azt az egy céget, amelyre szól. A tranzakciótípus- és az ÁFA-példáknál egy cégnek partnerenként vagy szövegenként egy példája van, ezért ha egy példát olyan céghez tenne át, amelynek már van ilyen, a rendszer ezt elutasítja, és az okot a **Cég** mező mellett jelzi.
 
 A **Törlés** véglegesen eltávolítja a példát. Az AI a következő futásnál már nem használja, és ha ugyanazt később újra javítják, magától új példa keletkezik.
 
