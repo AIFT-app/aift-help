@@ -73,16 +73,16 @@ Custom category lists are **not** a fifth surface. Corrections there are recorde
 | **Partner** | The partner the example matches on, where that surface uses it |
 | **Company** | Only when the workspace has two or more companies: the companies the example is for (two by name, then **+N more**), or **Every company** |
 | **Description** | Text the record should contain |
-| **Category** | What to apply. Reads **Transaction type** or **Product / service group** on those surfaces |
+| **Category** | What to apply. Reads **Transaction type** or **Product / service group** on those surfaces. A badge such as **100% non-deductible** is a setting of the VAT group, not of the example: it links to the **Product / Service VAT Groups** tab, where it is changed |
 | **Resolved code** | VAT examples only: the small code under the group, read-only, showing what the group resolved to |
 | **Verdict** | Transaction-type examples only: whether an invoice is needed |
 | **Source** | **Learned** if the system picked it up from a correction, or **Manual** if someone added it |
-| **Times seen** | The number next to the source, for example **12×**. See below |
+| **Times seen** | The number next to the source, for example **12×**: the learned corrections behind the line, added up over its companies. No number means none yet. See below |
 | **Last updated** | When the example last changed |
 
 **Times seen** does not mean the same thing everywhere. On transaction-type and VAT examples it counts how often the pattern recurred. On category examples it counts how often **that same record** was corrected again, so a pattern recurring across different invoices produces several separate examples sitting at one rather than one example with a high count.
 
-A hand-added example starts at three, deliberately above the noise floor of a single organic correction.
+A hand-added example starts with a weight of three, deliberately above the noise floor of a single organic correction. The weight decides its place in the list and for the AI, but it is not a correction, so it is not shown as a number. A line is **Manual** as soon as a person added or changed any of its examples.
 
 You can search by partner or description, filter by category, and filter by source. The list is ordered by how often an example has been seen.
 
