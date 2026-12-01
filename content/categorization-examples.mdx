@@ -71,13 +71,13 @@ Custom category lists are **not** a fifth surface. Corrections there are recorde
 | Column | Meaning |
 |--------|---------|
 | **Partner** | The partner the example matches on, where that surface uses it |
-| **Company** | Only when the workspace has two or more companies: the company the example is for, or **Every company** |
+| **Company** | Only when the workspace has two or more companies: the companies the example is for (two by name, then **+N more**), or **Every company** |
 | **Description** | Text the record should contain |
 | **Category** | What to apply. Reads **Transaction type** or **Product / service group** on those surfaces |
-| **Resolved code** | VAT examples only, read-only, showing what the group resolved to |
+| **Resolved code** | VAT examples only: the small code under the group, read-only, showing what the group resolved to |
 | **Verdict** | Transaction-type examples only: whether an invoice is needed |
-| **Source** | **Auto-learned**, or **Manual** if someone added it |
-| **Times seen** | See below |
+| **Source** | **Learned** if the system picked it up from a correction, or **Manual** if someone added it |
+| **Times seen** | The number next to the source, for example **12×**. See below |
 | **Last updated** | When the example last changed |
 
 **Times seen** does not mean the same thing everywhere. On transaction-type and VAT examples it counts how often the pattern recurred. On category examples it counts how often **that same record** was corrected again, so a pattern recurring across different invoices produces several separate examples sitting at one rather than one example with a high count.
@@ -95,9 +95,9 @@ Two behaviours to know:
 - On transaction-type and VAT examples, adding one that matches an existing pattern of the same company **converts the learned row to Manual** and keeps its accumulated count, rather than creating a second row.
 - On category examples there is no such merge, so two identical hand-made examples can coexist.
 
-**Company** appears only when the workspace has two or more companies. Leave it empty for an example that applies to every company, or pick the one company it is for. On the transaction-type and VAT lists one company holds one example per partner or text, so moving an example onto a company that already has one is refused, with the reason next to the **Company** field.
+**Company** appears only when the workspace has two or more companies. Tick none for an example that applies to every company, or tick each company it is for. The system keeps one example per ticked company, and the list shows them as one line with their companies; editing or deleting that line acts on all of them. When a later correction changes the example of one company, that company leaves the shared line, because only it was corrected. On the transaction-type and VAT lists one company holds one example per partner or text, so adding a company that already has one is refused, with the company named next to the **Company** field.
 
-**Delete** removes an example for good. The AI stops using it on the next run, and if the same thing is corrected again later a fresh example appears by itself.
+**Delete**, in the row's **⋯** menu next to **Edit**, removes an example for good. The AI stops using it on the next run, and if the same thing is corrected again later a fresh example appears by itself.
 
 **Nothing here re-processes what you already have.** Adding, editing or deleting affects future runs only. To revisit existing records, use **Re-categorize** on the Invoices or Bank transactions list, which leaves anything a person set alone.
 
