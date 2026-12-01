@@ -71,13 +71,13 @@ Az egyéni kategórialisták **nem** ötödik felületet jelentenek. Az ottani j
 | Oszlop | Jelentése |
 |--------|-----------|
 | **Partner** | A partner, amelyre a példa illeszt, ahol az a felület használja |
-| **Cég** | Csak ha a munkaterületen két vagy több cég van: a cég, amelyre a példa vonatkozik, vagy **Minden cég** |
+| **Cég** | Csak ha a munkaterületen két vagy több cég van: a cégek, amelyekre a példa vonatkozik (kettő névvel, utána **+N további**), vagy **Minden cég** |
 | **Leírás** | A szöveg, amelyet a rekordnak tartalmaznia kell |
 | **Kategória** | Amit alkalmazni kell. Az adott felületen **Tranzakciótípus** vagy **Termék / szolgáltatás csoport** néven jelenik meg |
-| **Feloldott kód** | Csak az ÁFA-példáknál, csak olvasható, azt mutatja, mire oldódott fel a csoport |
+| **Feloldott kód** | Csak az ÁFA-példáknál: a csoport alatti kis kód, csak olvasható, azt mutatja, mire oldódott fel a csoport |
 | **Döntés** | Csak a tranzakciótípus-példáknál: kell-e hozzá számla |
-| **Forrás** | **Automatikusan tanult**, vagy **Kézi**, ha valaki felvette |
-| **Előfordulások** | Lásd alább |
+| **Forrás** | **Tanult**, ha a rendszer egy javításból vette fel, vagy **Kézi**, ha valaki felvette |
+| **Előfordulások** | A forrás melletti szám, például **12×**. Lásd alább |
 | **Módosítva** | Mikor változott utoljára a példa |
 
 Az **Előfordulások** nem mindenhol ugyanazt jelenti. A tranzakciótípus- és az ÁFA-példáknál azt számolja, milyen gyakran fordult elő újra a minta. A kategóriapéldáknál azt, hányszor javították újra **ugyanazt a rekordot**, így egy több számlán visszatérő minta több külön, egyes értéken álló példát hoz létre, nem egy magas értékű példát.
@@ -95,9 +95,9 @@ Két viselkedést érdemes tudni:
 - A tranzakciótípus- és az ÁFA-példáknál, ha olyat vesz fel, amely ugyanannak a cégnek egy meglévő mintájára illeszkedik, a rendszer **a tanult sort Kézire váltja** és megtartja a felgyűlt darabszámát, nem hoz létre második sort.
 - A kategóriapéldáknál nincs ilyen összevonás, ezért két azonos, kézzel felvett példa egymás mellett is megélhet.
 
-A **Cég** mező csak akkor jelenik meg, ha a munkaterületen két vagy több cég van. Hagyja üresen, ha a példa minden cégre vonatkozik, vagy válassza ki azt az egy céget, amelyre szól. A tranzakciótípus- és az ÁFA-példáknál egy cégnek partnerenként vagy szövegenként egy példája van, ezért ha egy példát olyan céghez tenne át, amelynek már van ilyen, a rendszer ezt elutasítja, és az okot a **Cég** mező mellett jelzi.
+A **Cég** mező csak akkor jelenik meg, ha a munkaterületen két vagy több cég van. Ne jelöljön be egyet sem, ha a példa minden cégre vonatkozik, vagy jelölje be mindazokat a cégeket, amelyekre szól. A rendszer minden bejelölt céghez külön példát tárol, a lista pedig ezeket egy sorban, a cégeikkel együtt mutatja; a sor szerkesztése vagy törlése mindegyikre hat. Ha egy későbbi javítás az egyik cég példáját megváltoztatja, az a cég kikerül a közös sorból, mert csak nála történt javítás. A tranzakciótípus- és az ÁFA-példáknál egy cégnek partnerenként vagy szövegenként egy példája van, ezért ha olyan céget adna hozzá, amelynek már van ilyen, a rendszer ezt elutasítja, és a céget a **Cég** mező mellett megnevezi.
 
-A **Törlés** véglegesen eltávolítja a példát. Az AI a következő futásnál már nem használja, és ha ugyanazt később újra javítják, magától új példa keletkezik.
+A **Törlés**, a sor **⋯** menüjében a **Szerkesztés** mellett, véglegesen eltávolítja a példát. Az AI a következő futásnál már nem használja, és ha ugyanazt később újra javítják, magától új példa keletkezik.
 
 **Itt semmi nem dolgozza fel újra azt, ami már megvan.** A felvétel, a szerkesztés és a törlés csak a jövőbeli futásokra hat. A meglévő rekordokhoz használja az **Újrakategorizálás** műveletet a Számlák vagy a Banki tranzakciók listán, amely érintetlenül hagyja azt, amit ember állított be.
 
