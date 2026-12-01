@@ -32,6 +32,21 @@ Outside those bounds the example is **demoted, not discarded**: it still rides t
 
 > **A hand-added example has no amount range at all, so it books unconditionally, at any amount and in any currency.** That is the sharp edge of pre-loading examples for a new client. It is often what you want, but it is stronger than what a captured example does.
 
+## When One Workspace Books Several Companies
+
+When the workspace has two or more companies, every example says which company it is for.
+
+- **A correction teaches the company it was made in.** Correcting a line on one company's invoice or bank transaction creates or updates that company's example. Another company's example for the same partner stays as it is.
+- **Each company reads its own examples first**, then the ones marked **Every company**.
+- **A company nobody has corrected yet** reads only the **Every company** examples.
+- **A record without a company** reads only the **Every company** examples, and a correction on it teaches every company.
+
+Examples learned before this was introduced are marked **Every company**. The first correction in a company after that creates the company's own example, and from then on that one wins for the company.
+
+Partner rules, such as a partner's fixed category or its **Always sells** group, still apply to every company.
+
+With one company in the workspace nothing changes: examples carry no company, and the list has no **Company** column.
+
 ## The Four Surfaces
 
 They do not behave alike, and the differences matter more than the similarities.
@@ -56,17 +71,18 @@ Custom category lists are **not** a fifth surface. Corrections there are recorde
 | Column | Meaning |
 |--------|---------|
 | **Partner** | The partner the example matches on, where that surface uses it |
+| **Company** | Only when the workspace has two or more companies: the companies the example is for (two by name, then **+N more**), or **Every company** |
 | **Description** | Text the record should contain |
-| **Category** | What to apply. Reads **Transaction type** or **Product / service group** on those surfaces |
-| **Resolved code** | VAT examples only, read-only, showing what the group resolved to |
+| **Category** | What to apply. Reads **Transaction type** or **Product / service group** on those surfaces. A badge such as **100% non-deductible** is a setting of the VAT group, not of the example: it links to the **Product / Service VAT Groups** tab, where it is changed |
+| **Resolved code** | VAT examples only: the small code under the group, read-only, showing what the group resolved to |
 | **Verdict** | Transaction-type examples only: whether an invoice is needed |
-| **Source** | **Auto-learned**, or **Manual** if someone added it |
-| **Times seen** | See below |
+| **Source** | **Learned** if the system picked it up from a correction, or **Manual** if someone added it |
+| **Times seen** | The number next to the source, for example **12×**: the learned corrections behind the line, added up over its companies. No number means none yet. See below |
 | **Last updated** | When the example last changed |
 
 **Times seen** does not mean the same thing everywhere. On transaction-type and VAT examples it counts how often the pattern recurred. On category examples it counts how often **that same record** was corrected again, so a pattern recurring across different invoices produces several separate examples sitting at one rather than one example with a high count.
 
-A hand-added example starts at three, deliberately above the noise floor of a single organic correction.
+A hand-added example starts with a weight of three, deliberately above the noise floor of a single organic correction. The weight decides its place in the list and for the AI, but it is not a correction, so it is not shown as a number. A line is **Manual** as soon as a person added or changed any of its examples.
 
 You can search by partner or description, filter by category, and filter by source. The list is ordered by how often an example has been seen.
 
@@ -76,10 +92,12 @@ You can search by partner or description, filter by category, and filter by sour
 
 Two behaviours to know:
 
-- On transaction-type and VAT examples, adding one that matches an existing pattern **converts the learned row to Manual** and keeps its accumulated count, rather than creating a second row.
+- On transaction-type and VAT examples, adding one that matches an existing pattern of the same company **converts the learned row to Manual** and keeps its accumulated count, rather than creating a second row.
 - On category examples there is no such merge, so two identical hand-made examples can coexist.
 
-**Delete** removes an example for good. The AI stops using it on the next run, and if the same thing is corrected again later a fresh example appears by itself.
+**Company** appears only when the workspace has two or more companies. Tick none for an example that applies to every company, or tick each company it is for. The system keeps one example per ticked company, and the list shows them as one line with their companies (a line for all of the workspace's companies reads **Every company**, but a company added later is not included); editing or deleting that line acts on all of them. When a later correction changes the example of one company, that company leaves the shared line, because only it was corrected. On the transaction-type and VAT lists one company holds one example per partner or text, so adding a company that already has one is refused, with the company named next to the **Company** field.
+
+**Delete**, in the row's **⋯** menu next to **Edit**, removes an example for good. The AI stops using it on the next run, and if the same thing is corrected again later a fresh example appears by itself.
 
 **Nothing here re-processes what you already have.** Adding, editing or deleting affects future runs only. To revisit existing records, use **Re-categorize** on the Invoices or Bank transactions list, which leaves anything a person set alone.
 
