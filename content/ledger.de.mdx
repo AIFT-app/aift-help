@@ -94,7 +94,7 @@ Die Datei ist nach dem exportierten Zeitraum benannt.
 
 ## Weitere Exporte
 
-Unter **Exporte** liegen neben dem Hauptbuch vier weitere Seiten. Jede ist für ein bestimmtes Buchhaltungsprogramm:
+Unter **Exporte** liegen neben dem Hauptbuch fünf weitere Seiten. Jede ist für ein bestimmtes Buchhaltungsprogramm:
 
 | Seite | Was sie sendet | Wohin |
 |---|---|---|
@@ -102,21 +102,22 @@ Unter **Exporte** liegen neben dem Hauptbuch vier weitere Seiten. Jede ist für 
 | **HessynKettős** | nur ausgehende Rechnungen, in einer CSV-Datei | in HessynKettős, über dessen Számlázz.hu-Import |
 | **Business Central** | Eingangsrechnungen als Entwürfe und Bankzeilen als ungebuchte Erfassungszeilen, direkt geschrieben | in das Business Central des Mandanten |
 | **Profit** | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als DBF-Dateien in einer ZIP-Datei | in das Eurosoft PROFIT der Kanzlei, über den EDI-Empfang |
+| **Kontír.NET** | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als XML-Dateien in einer ZIP-Datei | in das Infotéka Kontír.NET der Kanzlei, über das Laden der XML-Datei |
 
-Alle vier brauchen dieselbe Berechtigung **„Buchhaltungsexporte ausführen“** wie das Hauptbuch, und Benutzer auf Mandantenseite sehen sie nicht. Die Dateien sind unabhängig von Ihrer Oberflächensprache ungarisch, weil die Programme, die sie einlesen, das erwarten. Business Central erscheint erst, wenn es verbunden ist, und hat einen eigenen Artikel: [Business Central](/business-central).
+Alle fünf brauchen dieselbe Berechtigung **„Buchhaltungsexporte ausführen“** wie das Hauptbuch, und Benutzer auf Mandantenseite sehen sie nicht. Die Dateien sind unabhängig von Ihrer Oberflächensprache ungarisch, weil die Programme, die sie einlesen, das erwarten. Business Central erscheint erst, wenn es verbunden ist, und hat einen eigenen Artikel: [Business Central](/business-central).
 
 ### Die Buchhaltungssoftware und die Übergabe
 
-Unter **Einstellungen → Buchungs-Standardwerte → Buchhaltungssoftware** legen Sie fest, an welches Programm dieser Arbeitsbereich seine Rechnungen übergibt: **RLB**, **Eurosoft Profit**, **HessynKettős** oder **Business Central**. Eines pro Arbeitsbereich, denn ein Arbeitsbereich ist ein Mandant. Das Feld kann leer bleiben; dann erscheint nichts von dem Folgenden, und die Exporte funktionieren wie bisher. Wenn Sie zum ersten Mal ein Programm wählen, sagt der Dialog vor dem Speichern, wie viele Rechnungen als **Zu übergeben** erscheinen werden.
+Unter **Einstellungen → Buchungs-Standardwerte → Buchhaltungssoftware** legen Sie fest, an welches Programm dieser Arbeitsbereich seine Rechnungen übergibt: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős** oder **Business Central**. Eines pro Arbeitsbereich, denn ein Arbeitsbereich ist ein Mandant. Das Feld kann leer bleiben; dann erscheint nichts von dem Folgenden, und die Exporte funktionieren wie bisher. Wenn Sie zum ersten Mal ein Programm wählen, sagt der Dialog vor dem Speichern, wie viele Rechnungen als **Zu übergeben** erscheinen werden.
 
-Mit festgelegtem Programm merkt sich die Rechnung jede Übergabe: jeden RLB- und Profit-Export (auch den erneuten Export eines Zeitraums), jede HessynKettős-Datei und jede Übergabe an Business Central. Die Rechnungsliste hat dann die Aufgabe **An die Buchhaltungssoftware zu übergeben** und im Filter **Workflow** die Gruppe **Übergabe**:
+Mit festgelegtem Programm merkt sich die Rechnung jede Übergabe: jeden RLB-, Profit- und Kontír.NET-Export (auch den erneuten Export eines Zeitraums), jede HessynKettős-Datei und jede Übergabe an Business Central. Die Rechnungsliste hat dann die Aufgabe **An die Buchhaltungssoftware zu übergeben** und im Filter **Workflow** die Gruppe **Übergabe**:
 
 | Wert | Bedeutung |
 |---|---|
 | **Zu übergeben** | Mit eingeschalteter Buchungsfreigabe: zur Buchung freigegeben und seit der Freigabe nicht übergeben. Ohne sie: jede Position kontiert und noch nie übergeben oder seitdem geändert |
 | **Übergeben** | Übergeben und seitdem unverändert |
 | **Nach der Übergabe geändert** | Nach der letzten Übergabe haben sich der Betrag, ein Datum, der Partner oder die Kategorie oder der USt-Code einer Position geändert, daher ist sie erneut zu übergeben |
-| **Vom Programm bestätigt** | Das Programm hat die Buchung zurückgemeldet: RLB, wenn sein OSA-Register die Rechnung verknüpft und ihr eine Journalnummer gibt, Business Central, wenn ein erneutes Senden den Beleg gebucht vorfindet. HessynKettős und Profit bestätigen nie |
+| **Vom Programm bestätigt** | Das Programm hat die Buchung zurückgemeldet: RLB, wenn sein OSA-Register die Rechnung verknüpft und ihr eine Journalnummer gibt, Business Central, wenn ein erneutes Senden den Beleg gebucht vorfindet. HessynKettős, Profit und Kontír.NET bestätigen nie |
 
 AI Finance Team weiß, was es übergeben hat, nie, was gebucht ist, daher heißt keine Rechnung „gebucht“. Business Central erhält von AI Finance Team nur Eingangsrechnungen, und die HessynKettős-Datei enthält nur Ausgangsrechnungen. Eine Rechnung in die andere Richtung ist dort ebenfalls zu übergeben, bis Sie sie als manuell übergeben markieren oder mit Nicht zu buchen beiseitelegen (siehe unten). Die Karte **Freigaben** der Rechnung zeigt die letzte Übergabe, ob sich die Rechnung seitdem geändert hat, und die Bestätigung mit ihrem Nachweis.
 
@@ -238,6 +239,57 @@ So kommen Bankbewegungen in Profit: jede ist eine Position im Journal ihres Bank
 Einige Rechnungen werden ausgelassen und gezählt: innergemeinschaftliche Erwerbe, Rechnungen mit Steuerschuldumkehr und Dienstleistungen aus Drittländern (die Profit-Beschreibung hat dafür keinen Bewegungscode) sowie Korrekturrechnungen, die Sie von Hand buchen.
 
 In Profit: kopieren Sie die Dateien des Pakets in den Profit-Programmordner, öffnen Sie ein Journal für Ausgangsrechnungen und starten Sie **Eszközök / EDI fogadása**. Profit zeigt die Positionen vor dem Buchen in einer Tabelle.
+
+### Infotéka Kontír.NET
+
+Die Seite **Kontír.NET** übergibt Ausgangs- und Eingangsrechnungen sowie Bankbewegungen im Format **XML állomány betöltése** (XML-Datei laden) an Infotéka Kontír.NET: eine XML-Datei pro Journal in einer ZIP-Datei namens `kontir_<von>_<bis>.zip`. Die Seite prüft zuerst, und die Schaltfläche **Datei erstellen** bleibt gesperrt, solange etwas blockiert.
+
+Die Dateien des Pakets in der Reihenfolge des Ladens. Eine Datei entsteht nur, wenn sie Positionen enthält:
+
+| Datei | Was sie enthält | In dieses Journal laden |
+|---|---|---|
+| `1-szallito.xml` | die Eingangsrechnungen | Szállító (Lieferanten) |
+| `2-vevo.xml` | die Ausgangsrechnungen | Vevő (Kunden) |
+| `3-vegyes-afa.xml` | die geschuldete und die abziehbare USt. der Erwerbe mit Steuerschuldumkehr | Vegyes (Sonstiges) |
+| `4-bank-<Sachkontonummer>.xml` | die Bankbewegungen, je Sachkontonummer des Bankkontos eine eigene Datei | Bank |
+
+Zwei eingeklappte Karten halten die Einstellungen:
+
+1. **Sachkonten einrichten**: Kunde Inland und Ausland, Lieferant Inland und Ausland, Umsatzsteuer, Vorsteuer und das Verrechnungskonto der selbst berechneten USt., anfangs 311, 317, 4541, 4542, 467, 4661 und 4794. Geben Sie eine Nummer an, auf die Kontír.NET buchen kann, denn ein Sammelkonto lehnt das Programm ab. Die Karte zeigt außerdem, wie viele USt.-Codes einen zweistelligen Kontír.NET-USt.-Sammelcode (áfa gyűjtőkód) tragen. Sie tragen ihn unter **Stammdaten → USt.-Codes** im Feld **Buchhaltungscode** des USt.-Codes ein, nach der Sammelcode-Liste von Kontír.NET.
+2. **Bankkonten**: pro Bankkonto die Sachkontonummer des Kontos in Kontír.NET, zum Beispiel 384. Ohne Sachkontonummer können die Bewegungen des Kontos nicht exportiert werden.
+
+Auf der Karte **Export erstellen**:
+
+- **Rechnungen / Bank / Beides**: was in das Paket kommt. Sobald ein Bankkonto eine Sachkontonummer hat, ist **Beides** voreingestellt.
+- **Neu / Exportiert / Alle**: das Paket enthält genau die Positionen des gewählten Status, mit ihrer Anzahl neben jeder Schaltfläche. Anfangs ist **Neu** gewählt, also was Sie noch nicht übergeben haben.
+- Die Tabelle **Positionen** zeigt Zeile für Zeile, was in das Paket kommt: **Neu** oder **Exportiert** mit Datum. **Blockiert** markiert eine Zeile, die noch nicht hineinkann.
+- Die Liste **Was die übrigen aufhält** nennt die Probleme; **Hier beheben** öffnet die Rechnung, die Bankbewegung oder die Einstellung, wo es behoben wird.
+- Der Kasten **Hinweise, kein Hindernis** zählt, was in Kontír.NET noch zu tun bleibt (siehe unten).
+
+Kontír.NET filtert eine Wiederholung nicht heraus: Was Sie ein zweites Mal laden, wird ein zweites Mal gebucht. Übergeben Sie eine exportierte Position nur erneut, nachdem Sie sie in Kontír.NET gelöscht haben. Die Seite warnt darum gesondert.
+
+So kommen die Rechnungen in die Datei:
+
+| Die Rechnung | Was in die Datei kommt |
+|---|---|
+| Inlandsrechnung | Pro Position ist der **Code** der Kategorie das Aufwands- oder Ertragskonto, das Gegenkonto ist der Lieferant oder der Kunde, und die USt. geht mit dem Sammelcode des USt.-Codes auf das USt.-Konto |
+| Fremdwährungsrechnung | Der Fremdwährungs- und der HUF-Betrag, mit dem auf der Rechnung gespeicherten Kurs |
+| Erwerb mit Steuerschuldumkehr (innergemeinschaftlicher Erwerb, inländische Steuerschuldumkehr, Dienstleistung aus dem Ausland) | Die Rechnung ohne USt. in der Lieferantendatei, die geschuldete und die abziehbare USt. als Paar in der Vegyes-Datei, voll abzugsfähig. Ist die USt. nicht abzugsfähig, ändern Sie den Vegyes-Posten in Kontír.NET |
+| Korrektur- oder Stornorechnung | Mit Vorzeichen. Verknüpfen Sie sie in Kontír.NET mit der ursprünglichen Rechnung |
+| Bar bezahlte Rechnung | Bleibt auf dem Partnerkonto offen. Buchen Sie den Ausgleich im Kassenjournal von Kontír.NET |
+
+Die Bankbewegungen kommen pro Bankkonto und Monat in einen Beleg, datiert auf den letzten Tag des Monats. Das Gegenkonto:
+
+| Die Bankbewegung | Gegenkonto |
+|---|---|
+| Einer Rechnung zugeordnet | Kunde oder Lieferant, mit Verweis auf die Rechnungsnummer, damit Kontír.NET die Rechnung ausgleicht |
+| Mehreren Rechnungen zugeordnet | Eine Zeile pro Rechnung, der Rest auf den Partner |
+| „Keine Rechnung nötig“ | Der **Code** der Kategorie |
+| Nicht zugeordnet | Kunde oder Lieferant nach Zahlungsrichtung, ohne Rechnungsbezug. Ordnen Sie sie in Kontír.NET der Rechnung zu |
+
+Wird eine Fremdwährungsrechnung in HUF bezahlt, bucht Kontír.NET die Kursdifferenz selbst; der Export schreibt dafür keine eigene Zeile.
+
+In Kontír.NET: entpacken Sie das Paket und laden Sie jede Datei in ihrem eigenen Journal mit **XML állomány betöltése**, in der Reihenfolge der Nummer im Dateinamen. Führen Sie nach dem Laden **Ellenőrzés** (Prüfung) und dann **Véglegesítés** (Abschluss) aus. Sehen Sie beim ersten Laden vor dem Abschluss die USt.-Analytik und die Partnersalden durch.
 
 ## Tipps
 

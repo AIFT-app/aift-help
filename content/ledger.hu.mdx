@@ -94,7 +94,7 @@ A fájl neve az exportált időszakra utal.
 
 ## További exportok
 
-Az **Exportok** menüben a Főkönyv mellett még négy oldal van. Mindegyik egyetlen könyvelőprogramnak szól:
+Az **Exportok** menüben a Főkönyv mellett még öt oldal van. Mindegyik egyetlen könyvelőprogramnak szól:
 
 | Oldal | Mit küld | Hová |
 |---|---|---|
@@ -102,21 +102,22 @@ Az **Exportok** menüben a Főkönyv mellett még négy oldal van. Mindegyik egy
 | **HessynKettős** | csak a kimenő számlákat, egy CSV fájlban | a HessynKettősbe, a Számlázz.hu importján át |
 | **Business Central** | a bejövő számlákat piszkozatként, a banki tételeket könyveletlen naplósorként, közvetlenül beírva | az ügyfél Business Centraljába |
 | **Profit** | kimenő és bejövő számlákat és banki tételeket, DBF fájlokban egy ZIP csomagban | az iroda Eurosoft PROFIT programjába, az EDI fogadásán át |
+| **Kontír.NET** | kimenő és bejövő számlákat és banki tételeket, XML fájlokban egy ZIP csomagban | az iroda Infotéka Kontír.NET programjába, az XML állomány betöltésén át |
 
-Mind a négyhez ugyanaz a **„Könyvelési exportok futtatása”** jogosultság kell, mint a Főkönyvhöz, és az ügyféloldali felhasználók nem látják őket. A fájlok a felület nyelvétől függetlenül magyar, mert az őket beolvasó programok ezt várják. A Business Central csak a csatlakoztatása után jelenik meg, és saját cikke van: [Business Central](/business-central).
+Mind az öthöz ugyanaz a **„Könyvelési exportok futtatása”** jogosultság kell, mint a Főkönyvhöz, és az ügyféloldali felhasználók nem látják őket. A fájlok a felület nyelvétől függetlenül magyar, mert az őket beolvasó programok ezt várják. A Business Central csak a csatlakoztatása után jelenik meg, és saját cikke van: [Business Central](/business-central).
 
 ### A könyvelőprogram és az átadás
 
-A **Beállítások → Könyvelési alapértelmezések → Könyvelőprogram** alatt adja meg, melyik programba adja át a munkaterület a számláit: **RLB**, **Eurosoft Profit**, **HessynKettős** vagy **Business Central**. Munkaterületenként egyet, mert egy munkaterület egy ügyfél. Üresen is hagyhatja, ilyenkor az alábbiak közül semmi nem jelenik meg, és az exportok a régi módon működnek. Amikor először választ programot, a párbeszédablak mentés előtt megmondja, hány számla jelenik meg **Átadandóként**.
+A **Beállítások → Könyvelési alapértelmezések → Könyvelőprogram** alatt adja meg, melyik programba adja át a munkaterület a számláit: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős** vagy **Business Central**. Munkaterületenként egyet, mert egy munkaterület egy ügyfél. Üresen is hagyhatja, ilyenkor az alábbiak közül semmi nem jelenik meg, és az exportok a régi módon működnek. Amikor először választ programot, a párbeszédablak mentés előtt megmondja, hány számla jelenik meg **Átadandóként**.
 
-Beállított programnál a számla minden átadást megjegyez: minden RLB és Profit exportot (egy időszak újbóli exportját is), minden HessynKettős fájlt és minden Business Central feladást. A számlalistán ekkor megjelenik az **Átadandó a könyvelőprogramnak** teendő, a **Munkafolyamat** szűrőben pedig az **Átadás** csoport:
+Beállított programnál a számla minden átadást megjegyez: minden RLB, Profit és Kontír.NET exportot (egy időszak újbóli exportját is), minden HessynKettős fájlt és minden Business Central feladást. A számlalistán ekkor megjelenik az **Átadandó a könyvelőprogramnak** teendő, a **Munkafolyamat** szűrőben pedig az **Átadás** csoport:
 
 | Érték | Jelentése |
 |---|---|
 | **Átadandó** | Bekapcsolt könyvelési jóváhagyásnál: könyvelésre jóváhagyva, és a jóváhagyás óta nem adták át. Kikapcsoltnál: minden tételsora kódolt, és még nem adták át, vagy azóta módosult |
 | **Átadva** | Átadták, és azóta nem módosult |
 | **Átadás után módosult** | Az utolsó átadás után megváltozott az összeg, egy dátum, a partner vagy egy tételsor kategóriája vagy ÁFA-kódja, ezért újra át kell adni |
-| **Visszaigazolva** | A program visszajelezte a könyvelést: az RLB, amikor az OSA-nyilvántartása összeköti a számlát és naplósorszámot ad neki, a Business Central, amikor egy újraküldés lekönyvelve találja a bizonylatot. A HessynKettős és a Profit soha nem igazol vissza |
+| **Visszaigazolva** | A program visszajelezte a könyvelést: az RLB, amikor az OSA-nyilvántartása összeköti a számlát és naplósorszámot ad neki, a Business Central, amikor egy újraküldés lekönyvelve találja a bizonylatot. A HessynKettős, a Profit és a Kontír.NET soha nem igazol vissza |
 
 Az AI Finance Team azt tudja, mit adott át, azt nem, mi van lekönyvelve, ezért egyetlen számla sem „Könyvelve”. A Business Central az AI Finance Teamtől csak bejövő számlát kap, a HessynKettős fájlba pedig csak kimenő kerül. A másik irányú számla ott is Átadandó, amíg kézzel átadottnak nem jelöli, vagy Nem könyvelendőként félre nem teszi (lásd lent). A számla **Jóváhagyások** kártyája mutatja az utolsó átadást, azt, hogy módosult-e azóta, és a visszaigazolást a bizonyítékával.
 
@@ -238,6 +239,57 @@ A banki tételek így kerülnek a Profitba: minden banki tétel egy tétel a ban
 Néhány számla kimarad, és az oldal megszámolja: a közösségi beszerzés, a fordított adózású számla és a harmadik országból vett szolgáltatás (ezekre a Profit leírásában nincs mozgáskód), valamint a helyesbítő számla, amelyet kézzel könyveljen.
 
 A Profitban: másolja a csomag fájljait a Profit programmappájába, nyisson meg egy kimenő naplót, és indítsa az **Eszközök / EDI fogadása** menüpontot. A Profit fogadás előtt táblázatban mutatja a tételeket.
+
+### Infotéka Kontír.NET
+
+A **Kontír.NET** oldal a kimenő és bejövő számlákat, valamint a banki tételeket az Infotéka Kontír.NET **XML állomány betöltése** formájában adja át: naplónként egy XML fájl egy ZIP csomagban, `kontir_<tól>_<ig>.zip` néven. Az oldal előbb ellenőriz, és amíg valami akadályoz, a **Fájl előállítása** gomb nem nyomható.
+
+A csomag fájljai, a betöltés sorrendjében. Csak az a fájl készül el, amelyikbe jut tétel:
+
+| Fájl | Mi van benne | Melyik naplóba töltse be |
+|---|---|---|
+| `1-szallito.xml` | a bejövő számlák | Szállító |
+| `2-vevo.xml` | a kimenő számlák | Vevő |
+| `3-vegyes-afa.xml` | a fordított adózású beszerzések fizetendő és levonható áfája | Vegyes |
+| `4-bank-<főkönyvi szám>.xml` | a banki tételek, főkönyvi számonként külön fájlban | Bank |
+
+Két csukott kártya tartja a beállításokat:
+
+1. **Főkönyvi számok beállítása**: belföldi és külföldi vevő, belföldi és külföldi szállító, fizetendő áfa, előzetes áfa és a fordított áfa elszámolási számlája, kezdetben 311, 317, 4541, 4542, 467, 4661 és 4794. Olyan számot adjon meg, amelyre a Kontír.NET-ben könyvelni lehet, mert gyűjtőszámlát a program nem fogad el. A kártya azt is megmutatja, hány ÁFA-kódnak van kétjegyű Kontír.NET áfa gyűjtőkódja. Ezt a **Törzsadatok → ÁFA-kódok** oldalon, az ÁFA-kód **Könyvelési kód** mezőjében adja meg, a Kontír.NET áfa gyűjtőkód törzse szerint.
+2. **Bankszámlák**: bankszámlánként a bankszámla főkönyvi száma a Kontír.NET-ben, például 384. Főkönyvi szám nélkül a bankszámla tételei nem exportálhatók.
+
+Az **Export készítése** kártyán:
+
+- **Számlák / Bank / Mindkettő**: mi kerüljön a csomagba. Ha legalább egy bankszámlának van főkönyvi száma, a **Mindkettő** az alapértelmezett.
+- **Új / Exportálva / Mind**: a csomagba pontosan a kiválasztott állapot tételei kerülnek, a gomb mellett a darabszámukkal. Kezdetben az **Új** van kiválasztva, vagyis amit még nem adott át.
+- A **Tételek** táblázat soronként mutatja, mi kerül a csomagba: **Új**, vagy **Exportálva** a dátummal. Az **Akadály** jelzi, ha egy sor még nem kerülhet bele.
+- A **Mi akadályozza a többit** lista a hibákat sorolja fel, a **Javítás itt** megnyitja a számlát, a banki tételt vagy a beállítást, ahol javítható.
+- A **Tudnivalók, nem akadály** doboz azt számolja meg, amivel a Kontír.NET-ben még dolga lesz (lásd lent).
+
+A Kontír.NET nem szűri ki az ismétlést: amit másodszor tölt be, azt másodszor is lekönyveli. Már exportált tételt csak akkor adjon át újra, ha előbb törölte a Kontír.NET-ben. Az oldal ilyenkor külön figyelmeztet.
+
+A számlák így kerülnek a fájlba:
+
+| A számla | Mi kerül a fájlba |
+|---|---|
+| Belföldi számla | Tételsoronként a kategória **Kódja** a költség- vagy bevételszámla, az ellenszámla a szállító vagy a vevő, az áfa az áfaszámlára megy az ÁFA-kód gyűjtőkódjával |
+| Devizás számla | A deviza- és a forintösszeg is, a számlán tárolt árfolyammal |
+| Fordított adózású beszerzés (közösségi beszerzés, belföldi fordított adózás, külföldről vett szolgáltatás) | A számla áfa nélkül a Szállító fájlba, a fizetendő és a levonható áfa pedig párban a Vegyes fájlba, teljes levonással. Ha az áfa nem vonható le, a Vegyes tételt a Kontír.NET-ben módosítsa |
+| Helyesbítő vagy sztornó számla | Előjelesen. Az eredeti számlához a Kontír.NET-ben kapcsolja |
+| Készpénzes számla | Nyitott marad a partner számláján. A kiegyenlítést a Kontír.NET pénztárában könyvelje |
+
+A banki tételek bankszámlánként és hónaponként egy bizonylatba kerülnek, a hónap utolsó napjával. Az ellenszámla:
+
+| A banki tétel | Ellenszámla |
+|---|---|
+| Számlára párosítva | A vevő vagy a szállító, hivatkozással a számla sorszámára, így a Kontír.NET kiegyenlíti a számlát |
+| Több számlára párosítva | Számlánként egy sor, a maradék a partnerhez |
+| „Nem kell hozzá számla” | A kategória **Kódja** |
+| Párosítatlan | A vevő vagy a szállító a pénz iránya szerint, számlahivatkozás nélkül. A számlával a Kontír.NET-ben vezesse össze |
+
+Forintból fizetett devizás számlánál az árfolyam-különbözetet a Kontír.NET maga könyveli, az export nem ír rá külön sort.
+
+A Kontír.NET-ben: csomagolja ki a csomagot, és minden fájlt a saját naplójában töltsön be az **XML állomány betöltése** funkcióval, a fájlnév száma szerinti sorrendben. Betöltés után futtassa az **Ellenőrzés**, majd a **Véglegesítés** lépést. Az első betöltésnél véglegesítés előtt nézze át az áfaanalitikát és a partnerek folyószámláját.
 
 ## Tippek
 

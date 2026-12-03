@@ -94,7 +94,7 @@ The file is named for the period you exported.
 
 ## Other exports
 
-**Exports** holds four more pages beside the Ledger. Each one is for a single accounting program:
+**Exports** holds five more pages beside the Ledger. Each one is for a single accounting program:
 
 | Page | What it sends | To |
 |---|---|---|
@@ -102,21 +102,22 @@ The file is named for the period you exported.
 | **HessynKettős** | outgoing sales invoices only, in one CSV file | HessynKettős, through its Számlázz.hu import |
 | **Business Central** | expense invoices as drafts and bank lines as unposted journal lines, written straight in | the client's Business Central |
 | **Profit** | customer and supplier invoices and bank movements, as DBF files in one ZIP | the office's Eurosoft PROFIT, through EDI receive |
+| **Kontír.NET** | customer and supplier invoices and bank movements, as XML files in one ZIP | the office's Infotéka Kontír.NET, through its XML file load |
 
-All four need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. Business Central appears only once it is connected, and has its own article: [Business Central](/business-central).
+All five need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. Business Central appears only once it is connected, and has its own article: [Business Central](/business-central).
 
 ### The accounting software and the handover
 
-Under **Settings → Ledger defaults → Accounting software**, name the program this workspace hands its invoices over to: **RLB**, **Eurosoft Profit**, **HessynKettős** or **Business Central**. One per workspace, because a workspace is one client. It can stay empty, and then nothing below appears and the exports work as before. The first time you choose a program, the dialog says how many invoices will show as **To hand over** before you save.
+Under **Settings → Ledger defaults → Accounting software**, name the program this workspace hands its invoices over to: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős** or **Business Central**. One per workspace, because a workspace is one client. It can stay empty, and then nothing below appears and the exports work as before. The first time you choose a program, the dialog says how many invoices will show as **To hand over** before you save.
 
-With a program set, every handover is recorded on the invoice: each RLB and Profit export (a period exported again included), each HessynKettős file, and each Business Central send. The invoice list then has the **To hand over to the accounting software** to-do and a **Handover** group in the **Workflow** filter:
+With a program set, every handover is recorded on the invoice: each RLB, Profit and Kontír.NET export (a period exported again included), each HessynKettős file, and each Business Central send. The invoice list then has the **To hand over to the accounting software** to-do and a **Handover** group in the **Workflow** filter:
 
 | Value | Meaning |
 |---|---|
 | **To hand over** | With bookkeeping approval on: approved for bookkeeping, and not handed over since the approval. With it off: every line coded, and never handed over, or changed since |
 | **Handed over** | Handed over, and nothing changed since |
 | **Changed after the handover** | The amounts, the dates, the partner or a line's category or VAT code changed after the last handover, so it is due again |
-| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted. HessynKettős and Profit never confirm |
+| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted. HessynKettős, Profit and Kontír.NET never confirm |
 
 AI Finance Team knows what it handed over, never what is booked, so no invoice reads "booked". Business Central receives only expense invoices from AI Finance Team and the HessynKettős file carries only sales invoices. An invoice going the other way is still To hand over there, until you mark it handed over manually or set it aside as Not to be booked (see below). The invoice's **Approvals** card shows the last handover, whether the invoice changed since, and the confirmation with its evidence.
 
@@ -238,6 +239,57 @@ This is how bank movements reach Profit: each one is an item in its bank account
 Some invoices are left out and counted: EU purchases, reverse-charge invoices and services bought from outside the EU (Profit's description has no movement code for them), and corrective invoices, which you book by hand.
 
 In Profit: copy the package's files into the Profit program folder, open a customer invoice journal, and start **Eszközök / EDI fogadása**. Profit shows the items in a table before it books them.
+
+### Infotéka Kontír.NET
+
+The **Kontír.NET** page hands customer and supplier invoices and bank movements to Infotéka Kontír.NET in its **XML állomány betöltése** (load XML file) format: one XML file per journal in one ZIP, named `kontir_<from>_<to>.zip`. The page checks first, and the **Generate file** button stays off while anything blocks.
+
+The files of the package, in loading order. A file is built only when it has items:
+
+| File | What it holds | Load it in this journal |
+|---|---|---|
+| `1-szallito.xml` | supplier invoices | Szállító (supplier) |
+| `2-vevo.xml` | customer invoices | Vevő (customer) |
+| `3-vegyes-afa.xml` | the output and input VAT of reverse-charge purchases | Vegyes (general) |
+| `4-bank-<GL number>.xml` | bank movements, one file per bank GL number | Bank |
+
+Two collapsed cards hold the settings:
+
+1. **Set up GL accounts**: domestic and foreign customer, domestic and foreign supplier, output VAT, input VAT and the clearing account of self-charged VAT, by default 311, 317, 4541, 4542, 467, 4661 and 4794. Enter a number Kontír.NET can book on, because the program refuses a summary account. The card also shows how many VAT codes carry a two-digit Kontír.NET VAT collection code (áfa gyűjtőkód). You enter it under **Master data → VAT codes**, in the VAT code's **Accounting code** field, following Kontír.NET's own list of collection codes.
+2. **Bank accounts**: for each bank account, its GL number in Kontír.NET, for example 384. Without a GL number the account's movements cannot be exported.
+
+On the **Generate export** card:
+
+- **Invoices / Bank / Both**: what goes in the package. Once a bank account has a GL number, **Both** is the default.
+- **New / Exported / All**: the package carries exactly the items of the chosen state, with their count beside each button. **New**, what you have not handed over yet, is selected at first.
+- The **Items** table shows, row by row, what goes in the package: **New**, or **Exported** with its date. **Blocked** marks a row that cannot go in yet.
+- The **What blocks the rest** list names the problems; **Fix it here** opens the invoice, the bank movement or the setting where it is fixed.
+- The **Good to know, not blocking** box counts what still needs your attention in Kontír.NET (see below).
+
+Kontír.NET does not filter out a repeat: what you load a second time is booked a second time. Hand an exported item over again only after deleting it in Kontír.NET. The page warns about this separately.
+
+This is how invoices go in the file:
+
+| The invoice | What goes in the file |
+|---|---|
+| Domestic invoice | For each line the category's **Code** is the expense or income account, the contra account is the supplier or the customer, and the VAT goes to the VAT account with the VAT code's collection code |
+| Foreign-currency invoice | Both the foreign and the HUF amount, at the rate stored on the invoice |
+| Reverse-charge purchase (EU purchase, domestic reverse charge, service bought from abroad) | The invoice without VAT in the supplier file, and the output and input VAT as a pair in the Vegyes file, fully deductible. If the VAT is not deductible, change the Vegyes entry in Kontír.NET |
+| Corrective or cancelling invoice | With its sign. Link it to the original invoice in Kontír.NET |
+| Cash-paid invoice | Stays open on the partner account. Book the settlement in the Kontír.NET cash journal |
+
+Bank movements go into one document per bank account and month, dated the last day of the month. The contra account:
+
+| The bank movement | Contra account |
+|---|---|
+| Matched to an invoice | Customer or supplier, referencing the invoice number, so Kontír.NET settles the invoice |
+| Matched to several invoices | One row per invoice, the remainder to the partner |
+| "No invoice needed" | The category's **Code** |
+| Unmatched | Customer or supplier by the money's direction, without an invoice reference. Match it to the invoice in Kontír.NET |
+
+When a foreign-currency invoice is paid in HUF, Kontír.NET books the exchange difference itself, so the export writes no separate row for it.
+
+In Kontír.NET: unzip the package and load each file in its own journal with **XML állomány betöltése**, in the order of the number in the file name. After loading run **Ellenőrzés** (check), then **Véglegesítés** (finalize). On the first load, review the VAT analytics and the partner balances before you finalize.
 
 ## Tips
 
