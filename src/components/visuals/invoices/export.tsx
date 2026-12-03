@@ -8,6 +8,8 @@
 //   header      src/app/(app)/workspaces/[workspaceId]/invoices/page.tsx (the
 //               PageTitleRow actions) + src/components/layout/PageTitleRow.tsx
 //               + src/components/upload-queue/UploadButton.tsx
+//               + ManualInvoiceLink in src/components/invoice/ManualInvoiceDialog.tsx
+//               (the hint line's link, manual-invoice-entry)
 //   bar         src/components/recategorize/recategorize-ui.tsx
 //               RecategorizeBulkBar with the extraActions of
 //               invoices/_components/InvoiceListShell.tsx (the plain
@@ -84,7 +86,14 @@ export function HeaderScreen({ locale, pin }: { locale: Locale; pin?: number }) 
                 </div>
               </div>
             </div>
-            <span className="text-xs text-zinc-400">{ui['upload.button.hint_inline']}</span>
+            <span className="text-xs text-zinc-400">
+              {ui['upload.button.hint_inline']}
+              {' · '}
+              {/* ManualInvoiceLink (ManualInvoiceDialog.tsx), shown to edit_invoices holders */}
+              <button type="button" className="text-xs text-blue-600 underline-offset-2 hover:underline dark:text-blue-400">
+                {ui['invoices.list.manual_entry_link']}
+              </button>
+            </span>
           </div>
         </div>
       </div>
