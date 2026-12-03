@@ -11,6 +11,7 @@ The way of an invoice through AI Finance Team, from arrival to paid. The pills a
 - **Upload**: on the **Invoices** page, click **Upload invoices** in the top-right corner, or drop files anywhere on the page: PDF, JPEG, PNG, WebP or HEIC (iPhone photos, converted to JPEG before upload), up to 50 MB each, or a `.zip` archive, which the browser unpacks and queues file by file. A progress panel in the bottom-right corner follows each file. Once a file has uploaded, its extraction keeps going even if you leave or reload the page; a file that is still uploading from your browser is lost on reload. See [Uploading Files](/uploading-files).
 - **Email**: forward invoices to the workspace's address. See [Forwarding Documents by Email](/email-forwarding).
 - **NAV Online Számla** (Hungary): invoices reported to NAV arrive by themselves, without a PDF. See [NAV Online Számla](/nav-online-szamla).
+- **Recorded by hand**: a received invoice that has neither NAV data nor a file can be typed in. See [Recording a received invoice by hand](#recording-a-received-invoice-by-hand).
 
 ### What happens next
 
@@ -30,6 +31,29 @@ The button opens a window that lists what will be created: the company and the d
 
 The bar and the button are shown to people who can edit invoices. In a workspace that processes purchase invoices only, no sales side can be created. To undo, **archive** the new invoice: the original then says so, the button does not come back, and **Restore** brings the archived invoice back.
 
+## Recording a received invoice by hand
+
+Sometimes an invoice you received has no file and no NAV data: the paper copy was lost, the supplier never sent it, or it sits on the supplier's portal only (a foreign supplier is not in NAV at all). You can record such an invoice by hand so it counts in your books, can be matched to its bank payment, and waits for its document.
+
+This is not invoicing. AI Finance Team does not issue invoices and sends nothing to NAV: you record an invoice someone else issued to your company. That is why the form asks for the supplier as **Partner (supplier)** and your company as **Company (buyer)**, and why only expense invoices can be recorded.
+
+**Where to find it.** On the **Invoices** page, the line under **Upload invoices** ends with **no file? record it by hand**. On a bank transaction that left your account, the panel's search for the invoice offers **No file? Record it by hand**, with the partner, the amount and the currency already filled in and the payment date shown under the dates; once recorded, the invoice is matched to that transaction.
+
+**What you enter.**
+
+- **Partner (supplier)**: a partner already in the workspace, or a new one. A Hungarian partner needs a tax number, otherwise NAV data arriving later could not find this invoice.
+- **Company (buyer)**: when the workspace has more than one company.
+- **Invoice number** as printed on the invoice, **Issue date**, **Fulfillment date** (the issue date unless you change it), **Due date**, **Currency** and **Payment method**.
+- **Line items**: a description, the net or the gross amount (the other is worked out from the VAT rate), the VAT rate and, if you know it, the category. A line without a category gets the AI's suggestion, as on any invoice; a category you choose stays.
+- **VAT deductible**: unticked by default, so the VAT on the lines is not deductible while there is no document. Tick it when the deduction is not in doubt, or change it per line later. When the document arrives and nobody has changed this by then, the setting is lifted.
+- **Why is there no document?**: **Lost**, **The supplier did not send it**, **Only on the supplier's portal** or **Other reason**, and an optional **Note** of up to 500 characters.
+
+**Duplicates are checked first.** If the same invoice is already in the workspace (from NAV, an upload or an earlier hand record), the form says **This invoice is already here** with a link to it, and nothing is recorded. If an invoice from the same partner with about the same amount is dated within a week, the form names it and the button becomes **Record anyway**: use it only when the two are really different invoices.
+
+**After recording**, the invoice is in the list with the **Manual** mark in the first slot of its source mark, and the **Source** filter has a **Manual** value. Its **Document** tab says it was recorded by hand, by whom, when and why, above the button to attach the PDF. The **History** tab shows **Recorded by hand**.
+
+**When the document or the NAV data arrives later**, it joins this invoice instead of making a second one: an uploaded or emailed file of the same invoice is attached to it, and NAV data fills in what NAV knows. The match goes by the supplier's tax number and the invoice number, or, for a file without a tax number, by invoice number, issue date, gross amount and currency. What you typed stays; if the document reads a different gross amount, issue date or invoice number, the **History** tab names both values so you can check which is right.
+
 ## The invoice list
 
 <InvoiceListFigure>
@@ -38,7 +62,7 @@ The invoice list with four invoices. The numbers match the list below. The compa
 
 1. **Date**, with AI Finance Team's own ID underneath when your workspace shows IDs. Click the ID to copy it.
 2. **Partner**, with the invoice number underneath. A long name wraps onto a second line. A click anywhere on the row opens the invoice.
-3. **Labels**: first the source mark, two fixed slots: **NAV** when the invoice has NAV data (also when NAV later confirmed an uploaded invoice) and **PDF** when a document file is attached. A missing source leaves its slot empty, so the two marks line up on every row. When there is no document and you may attach one, the empty slot is a dashed button: click it to attach the invoice's PDF. Then what the invoice needs. Up to three pills show, and **+N** stands for the rest: never a label that needs action, and pointing at it lists what it stands for.
+3. **Labels**: first the source mark, two fixed slots: **NAV** when the invoice has NAV data (also when NAV later confirmed an uploaded invoice) and **PDF** when a document file is attached. A missing source leaves its slot empty, so the two marks line up on every row. An invoice recorded by hand and still without a document shows **Manual** in the first slot. When there is no document and you may attach one, the empty slot is a dashed button: click it to attach the invoice's PDF. Then what the invoice needs. Up to three pills show, and **+N** stands for the rest: never a label that needs action, and pointing at it lists what it stands for.
 4. **Amount**: the gross total in the invoice currency, green with an up arrow for income, red with a down arrow for an expense. After it come a paperclip with the number of attachments, when the invoice has any (click it to open the **Attachments** tab), and, when you may upload, the **⋯** menu with **Add attachment** and, while the invoice has no document, attaching its PDF.
 
 Click **Invoices** in the sidebar. The list has these columns: **Date** (the issue date) with the **ID** under it (AI Finance Team's own number, when your workspace shows it; click to copy), **Partner**, **Labels**, **Company** (only when your workspace has more than one company: which of your companies the invoice belongs to, or a dash if AI Finance Team has not assigned it yet) and **Amount**. It shows 50 invoices per page, sorted by ID, highest first, until you choose otherwise. Click any column header except **Labels** to sort by it: date, ID (the second line of the date header), partner, invoice number (the second line of the partner header), company or amount. The first click puts the date, ID and amount in descending order and the partner, invoice number and company in alphabetical order; the second click reverses it. Sorting by amount uses the amount converted into the base currency, so a foreign-currency invoice sits among invoices of the same value. An invoice that lacks the value you sort by (for example one with no company yet) comes last either way. An amber left edge marks an invoice that needs action. The list uses the full width of the window. In a narrow window it scrolls sideways, and the **Amount** column stays in view on the right.
@@ -283,7 +307,7 @@ The **Review** label means the extraction scored below 80% for completeness: the
 
 Seeing the workspace's invoices needs the permission to view invoices and bank transactions. A member without it still sees the invoices they uploaded themselves, and any invoice routed to them for approval: six tabs instead of eight, no labels, no payment status and no to-dos, with a note on the list saying only their own invoices are shown.
 
-Editing, archiving and restoring, marking or unmarking a duplicate, and the bulk actions all need the permission to edit invoices, which accountants hold by default (archiving an invoice whose bookkeeping approval is already given also needs the permission to approve bookkeeping); client users can view invoices, open the document and upload. Everyone can download the invoices they see with **Download documents** in the page header; downloading ticked invoices, like any selection, needs the permission to edit invoices. See [Roles and Permissions](/roles-and-permissions).
+Recording an invoice by hand, editing, archiving and restoring, marking or unmarking a duplicate, and the bulk actions all need the permission to edit invoices, which accountants hold by default (archiving an invoice whose bookkeeping approval is already given also needs the permission to approve bookkeeping); client users can view invoices, open the document and upload. Everyone can download the invoices they see with **Download documents** in the page header; downloading ticked invoices, like any selection, needs the permission to edit invoices. See [Roles and Permissions](/roles-and-permissions).
 
 ## Tips
 

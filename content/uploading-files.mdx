@@ -96,6 +96,8 @@ An archived invoice does not count. If you upload the file of an invoice you arc
 
 It compares the file itself, not its content, so a second scan or a re-export of the same invoice is not caught here. Those are found later, on the invoice, as possible duplicates. Bank statements are not checked on upload at all.
 
+The file of an invoice someone recorded by hand, because it had no file and no NAV data, lands on that record: once read, it is attached to the hand-recorded invoice instead of becoming a second one. See [Recording a received invoice by hand](/invoices#recording-a-received-invoice-by-hand).
+
 If the same file is in one drop twice, the second copy is dropped silently.
 
 A file that held several invoices counts as one file here: uploading it again gives one **Already uploaded** row, and no second set of invoices.
