@@ -21,6 +21,7 @@
 // mirrors: src/app/(app)/workspaces/[workspaceId]/matching/_components/UnifiedMatchList.tsx
 // mirrors: src/app/(app)/workspaces/[workspaceId]/matching/page.tsx
 // mirrors: src/app/(app)/workspaces/[workspaceId]/transactions/[transactionId]/_components/TransactionDetailV2Client.tsx
+// mirrors: src/components/invoice/ManualInvoiceDialog.tsx
 // mirrors: src/components/transaction/MatchPanel.tsx
 // mirrors: src/components/transaction/NoInvoiceNeededControl.tsx
 // mirrors: src/lib/confidence-tier.ts
@@ -420,6 +421,10 @@ function MatchPaymentCard({ locale }: { locale: Locale }) {
                   defaultValue=""
                   className="w-full rounded border border-zinc-300 bg-white px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100"
                 />
+                {/* ManualInvoiceLink: a debit, seen by an accountant (manual-invoice-entry D5) */}
+                <button type="button" className="block text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400">
+                  {ui['transactions.slide_over.manual_entry_link']}
+                </button>
                 {c.tx.openInvoices.map((inv, i) => (
                   <button
                     key={inv.number}

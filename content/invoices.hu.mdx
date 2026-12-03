@@ -11,6 +11,7 @@ Egy számla útja az AI Finance Teamben, az érkezéstől a kifizetésig. A cím
 - **Feltöltés**: a **Számlák** oldalon kattintson a jobb felső sarokban a **Számlák feltöltése** gombra, vagy húzza a fájlokat bárhová az oldalon: PDF, JPEG, PNG, WebP vagy HEIC (iPhone-fotó, amelyet feltöltés előtt JPEG-be alakítunk), fájlonként legfeljebb 50 MB, vagy egy `.zip` archívum, amelyet a böngésző kicsomagol és fájlonként sorba állít. A jobb alsó sarokban egy folyamatpanel követi az egyes fájlokat. Egy feltöltött fájl kinyerése akkor is folytatódik, ha elhagyja vagy újratölti az oldalt; a böngészőből még feltöltés alatt álló fájl újratöltéskor elvész. Lásd: [Fájlok feltöltése](/uploading-files).
 - **E-mail**: továbbítsa a számlákat a munkaterület címére. Lásd: [Dokumentumok továbbítása e-mailben](/email-forwarding).
 - **NAV Online Számla**: a NAV-nak bejelentett számlák maguktól megérkeznek, PDF nélkül. Lásd: [NAV Online Számla (Magyarország)](/nav-online-szamla).
+- **Kézi rögzítés**: az a kapott számla, amelyhez se NAV-adat, se fájl nem tartozik, kézzel rögzíthető. Lásd: [Kapott számla rögzítése kézzel](#kapott-számla-rögzítése-kézzel).
 
 ### Mi történik ezután
 
@@ -30,6 +31,29 @@ A gomb egy ablakot nyit meg, amely felsorolja, mi jön létre: a cég és az ir�
 
 A sávot és a gombot az látja, aki szerkesztheti a számlákat. Ha a munkaterület csak a bejövő (szállítói) számlákat dolgozza fel, bevételi oldal nem hozható létre. Visszavonni az új számla **archiválásával** lehet: az eredeti számlán ekkor ez látszik, és a gomb nem jelenik meg újra, az archivált számlát a **Visszaállítás** hozza vissza.
 
+## Kapott számla rögzítése kézzel
+
+Előfordul, hogy egy kapott számlához se fájl, se NAV-adat nem tartozik: a papír példány elveszett, a szállító nem küldte el, vagy csak a szállító portálján érhető el (a külföldi szállító pedig a NAV-ban nem is szerepel). Az ilyen számlát kézzel rögzítheti, így szerepel a könyvekben, párosítható a banki kifizetésével, és várja a dokumentumát.
+
+Ez nem számlázás. Az AI Finance Team nem állít ki számlát, és semmit nem küld a NAV-nak: egy olyan számlát rögzít, amelyet valaki más állított ki az Ön cégének. Ezért kéri az űrlap a szállítót **Partner (kiállító)**, az Ön cégét pedig **Cég (vevő)** néven, és ezért csak költségszámla rögzíthető.
+
+**Hol találja.** A **Számlák** oldalon a **Számlák feltöltése** alatti sor végén: **nincs fájl? rögzítsd kézzel**. Egy, a számlájáról kimenő banki tételnél a panel számlakeresője alatt: **Nincs fájl? Rögzítsd kézzel**, a partnerrel, az összeggel és a pénznemmel előre kitöltve, a fizetés napját pedig a dátumok alatt mutatja; a rögzítés után a számla ehhez a tételhez párosul.
+
+**Mit kell megadni.**
+
+- **Partner (kiállító)**: a munkaterület egy meglévő partnere, vagy egy új. Magyar partnernél adószám kell, különben a később érkező NAV-adat nem találja meg ezt a számlát.
+- **Cég (vevő)**: ha a munkaterületen egynél több cég van.
+- A **Számlaszám** úgy, ahogy a számlán áll, a **Kiállítás dátuma**, a **Teljesítés dátuma** (a kiállítás dátuma, ha nem írja át), a **Fizetési határidő**, a **Pénznem** és a **Fizetési mód**.
+- **Számlatételek**: leírás, a nettó vagy a bruttó összeg (a másikat az ÁFA-kulcsból számolja ki), az ÁFA-kulcs és, ha tudja, a kategória. A kategória nélküli tételre az AI javasol, mint bármely számlánál; az Ön által választott kategória megmarad.
+- **Levonható áfa**: alapból nincs bejelölve, így amíg nincs dokumentum, a tételek áfája nem levonható. Jelölje be, ha a levonás nem kétséges, vagy később tételenként módosítsa. Ha megérkezik a dokumentum, és addig senki nem módosította, ez a beállítás megszűnik.
+- **Miért nincs dokumentum?**: **Elveszett**, **A szállító nem küldte el**, **Csak a szállító portálján érhető el** vagy **Egyéb ok**, és egy legfeljebb 500 karakteres **Megjegyzés**, ha szükséges.
+
+**Először a duplikációt ellenőrzi.** Ha ugyanez a számla már megvan a munkaterületen (a NAV-ból, feltöltésből vagy egy korábbi kézi rögzítésből), az űrlap ezt írja: **Ez a számla már megvan**, egy hivatkozással rá, és nem rögzít semmit. Ha ugyanattól a partnertől, nagyjából ugyanekkora összegű számla van egy héten belül, az űrlap megnevezi, és a gomb **Rögzítés mégis** lesz: csak akkor használja, ha a kettő valóban két külön számla.
+
+**A rögzítés után** a számla a listában a forrásjelölés első helyén **Kézi** jelölést kap, a **Forrás** szűrőben pedig van **Kézi** érték. A **Dokumentum** fül megmutatja, hogy kézzel rögzítették, ki, mikor és miért, a PDF csatolása gomb fölött. Az **Előzmények** fülön ez áll: **Kézzel rögzítve**.
+
+**Ha később megérkezik a dokumentum vagy a NAV-adat**, ehhez a számlához kapcsolódik, második számla nem jön létre: az ugyanerről a számláról feltöltött vagy e-mailben érkezett fájl erre kerül, a NAV-adat pedig kiegészíti azt, amit a NAV tud. A párosítás a szállító adószáma és a számlaszám alapján történik, adószám nélküli fájlnál pedig a számlaszám, a kiállítás dátuma, a bruttó összeg és a pénznem alapján. Amit Ön beírt, megmarad; ha a dokumentumon más a bruttó összeg, a kiállítás dátuma vagy a számlaszám, az **Előzmények** fül mindkét értéket megnevezi, hogy ellenőrizhesse, melyik a helyes.
+
 ## A számlalista
 
 <InvoiceListFigure>
@@ -38,7 +62,7 @@ A számlalista négy számlával. A számok az alábbi listának felelnek meg. A
 
 1. **Dátum**, alatta az AI Finance Team saját azonosítójával, ha a munkaterület mutatja az azonosítókat. Az azonosítóra kattintva kimásolhatja.
 2. **Partner**, alatta a számlaszámmal. A hosszú név második sorba törik. A sorra bárhol kattintva megnyílik a számla.
-3. **Címkék**: elöl a forrásjelölés, két rögzített hellyel: **NAV**, ha a számlához NAV adat tartozik (akkor is, ha feltöltött számlát a NAV később visszaigazolt), és **PDF**, ha dokumentumfájl van hozzá. Ami hiányzik, annak a helye üresen marad, így a két jelölés minden sorban egymás alatt áll. Ha nincs dokumentum, és Ön csatolhat, az üres hely szaggatott keretes gomb: erre kattintva csatolhatja a számla PDF-jét. Utána jön az, amire a számlának szüksége van. Legfeljebb három címke látszik, a többit a **+N** jelöli: teendőt jelző címke soha nem kerül mögé, és ha fölé viszi az egeret, megmutatja, mit takar.
+3. **Címkék**: elöl a forrásjelölés, két rögzített hellyel: **NAV**, ha a számlához NAV adat tartozik (akkor is, ha feltöltött számlát a NAV később visszaigazolt), és **PDF**, ha dokumentumfájl van hozzá. Ami hiányzik, annak a helye üresen marad, így a két jelölés minden sorban egymás alatt áll. A kézzel rögzített, még dokumentum nélküli számla első helyén **Kézi** áll. Ha nincs dokumentum, és Ön csatolhat, az üres hely szaggatott keretes gomb: erre kattintva csatolhatja a számla PDF-jét. Utána jön az, amire a számlának szüksége van. Legfeljebb három címke látszik, a többit a **+N** jelöli: teendőt jelző címke soha nem kerül mögé, és ha fölé viszi az egeret, megmutatja, mit takar.
 4. **Összeg**: a bruttó végösszeg a számla pénznemében, bevételnél zöld, felfelé mutató nyíllal, kiadásnál piros, lefelé mutató nyíllal. Mögötte egy gemkapocs mutatja a mellékletek számát, ha a számlához tartozik melléklet (rákattintva a **Mellékletek** fül nyílik meg), és ha Ön feltölthet, a **⋯** menü, benne a **Melléklet hozzáadása**, és amíg a számlának nincs dokumentuma, a PDF-je csatolása.
 
 Kattintson az oldalsávban a **Számlák** menüpontra. A lista oszlopai: **Dátum** (a kiállítás dátuma), alatta az **Azonosító** (az AI Finance Team saját sorszáma, ha a munkaterület mutatja; kattintásra másolható), **Partner**, **Címkék**, **Cég** (csak ha a munkaterületen egynél több cég van: melyik cégéhez tartozik a számla, vagy kötőjel, ha az AI Finance Team még nem rendelte céghez) és **Összeg**. Oldalanként 50 számlát mutat, alapból azonosító szerint csökkenő sorrendben. A **Címkék** kivételével bármelyik oszlop fejlécére kattintva rendezhető: dátum, azonosító (a dátum fejlécének második sora), partner, számlaszám (a partner fejlécének második sora), cég vagy összeg szerint. Az első kattintás a dátumot, az azonosítót és az összeget csökkenő sorrendbe, a partnert, a számlaszámot és a céget ábécérendbe teszi, a második megfordítja. Az összeg szerinti rendezés az alappénznemre átszámított összeget veszi, így a devizás számla az azonos értékű számlák közé kerül. Az a számla, amelyről hiányzik, ami szerint rendez (például még nincs cége), mindkét irányban a lista végére kerül. A bal oldali borostyánsárga szegély teendőt igénylő számlát jelöl. A lista az ablak teljes szélességét kitölti. Keskeny ablakban oldalra görgethető, és az **Összeg** oszlop jobb oldalt végig látható marad.
@@ -283,7 +307,7 @@ Az **Ellenőrzés** címke azt jelenti, hogy a kinyerés teljessége 80% alatt m
 
 A munkaterület számláinak megtekintéséhez a számlák és banki tranzakciók megtekintésére vonatkozó jogosultság kell. Az a tag, akinek ez nincs meg, továbbra is látja az általa feltöltött számlákat és minden olyan számlát, amelyet jóváhagyásra hozzá irányítottak: nyolc fül helyett hatot, címkék, fizetési állapot és teendők nélkül, a listán pedig egy megjegyzéssel, amely szerint csak a saját számlái látszanak.
 
-A szerkesztéshez, az archiváláshoz és a visszaállításhoz, a duplikáció megjelöléséhez és a megjelölés visszavonásához, valamint a csoportos műveletekhez a számlák szerkesztésére vonatkozó jogosultság kell, amely alapértelmezés szerint a könyvelőknél van (egy már könyvelésre jóváhagyott számla archiválásához a könyvelési jóváhagyás joga is kell); az ügyfél felhasználói megtekinthetik a számlákat, megnyithatják a dokumentumot és feltölthetnek. A fejléc **Dokumentumok letöltése** gombjával mindenki letöltheti azokat a számlákat, amelyeket lát; a kijelölt számlák letöltéséhez, mint minden kijelöléshez, a szerkesztési jogosultság kell. Lásd: [Szerepek és jogosultságok](/roles-and-permissions).
+A számla kézi rögzítéséhez, a szerkesztéshez, az archiváláshoz és a visszaállításhoz, a duplikáció megjelöléséhez és a megjelölés visszavonásához, valamint a csoportos műveletekhez a számlák szerkesztésére vonatkozó jogosultság kell, amely alapértelmezés szerint a könyvelőknél van (egy már könyvelésre jóváhagyott számla archiválásához a könyvelési jóváhagyás joga is kell); az ügyfél felhasználói megtekinthetik a számlákat, megnyithatják a dokumentumot és feltölthetnek. A fejléc **Dokumentumok letöltése** gombjával mindenki letöltheti azokat a számlákat, amelyeket lát; a kijelölt számlák letöltéséhez, mint minden kijelöléshez, a szerkesztési jogosultság kell. Lásd: [Szerepek és jogosultságok](/roles-and-permissions).
 
 ## Tippek
 
