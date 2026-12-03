@@ -14,6 +14,8 @@ Eines funktioniert nicht: **ein per E-Mail eingesandter Auszug wird nicht extrah
 
 Die Extraktion startet immer in dem Moment, in dem die Datei ankommt, und liest eine Seite nach der anderen. Ein langer Auszug braucht deshalb eher Minuten als Sekunden, eine Seitenbegrenzung gibt es nicht.
 
+Nur gebuchte Umsätze werden zu Transaktionen. Manche Banken schließen den Auszug mit Informationstabellen ab: vorgemerkte Posten, abgelehnte Kartenzahlungen und fällige Zinsen des Kontokorrentkredits. Diese Zeilen haben im Zeitraum kein Geld bewegt; sie werden gelesen, aber nicht importiert.
+
 Auf der ersten Seite liest AI Finance Team die Kontonummer und sucht sie im Arbeitsbereich. IBAN (`HU12 3456 7890 1234 5678 0000 0000`) und nationales Format (`34567890-12345678`) funktionieren beide, Leerzeichen und Bindestriche werden ignoriert. Ist das Konto noch nicht im Arbeitsbereich, aber unter einem Ihrer Unternehmen in **Stammdaten → Unternehmen** hinterlegt, wird es dort angelegt und verknüpft.
 
 Passt nichts, liest die Extraktion den Auszug trotzdem vollständig. Die Zeilen werden zurückgehalten, es entstehen keine Transaktionen, und der Auszug endet als **Fehlgeschlagen** mit der Angabe, welche Kontonummer nicht gefunden wurde. Nichts geht verloren: siehe [Wenn Ihr Eingreifen nötig ist](#wenn-ihr-eingreifen-nötig-ist).
