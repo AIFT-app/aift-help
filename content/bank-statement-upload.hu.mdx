@@ -78,6 +78,10 @@ A réteg fejlécében lévő **Szerkesztés** a kivonatot olyan táblázatként 
 
 Bármelyik mezőt javíthatja, felvehet olyan sort, amelyet a kinyerés kihagyott, törölheti azt, amelyet kitalált, vissza is állíthatja, átrendezheti a sorokat, és beállíthatja a partnert. A **nyitó és záró egyenleget** a rendszer a kivonat fejlécéből olvassa ki, ha van ilyen, és a szerkesztő figyelmeztet, ha a sorai nem adják ki őket. Ez figyelmeztetés, nem tiltás: ha jobban tudja, mentsen így is. A szerkesztő nem engedi elhagyni az oldalt mentetlen változtatásokkal.
 
+**Egy sor törlése a tranzakcióját is törli**, ha a tranzakció csak ebből a sorból származik, például egy elutasított kártyás terhelésnél, amelyet a bank a kivonaton is feltüntetett. A törlés mentéskor történik, és a táblázat feletti sáv jelzi, hány tranzakció törlődik. Az a tranzakció, amely a banki kapcsolatból vagy egy másik kivonatból is bekerült, megmarad; csak az ehhez a kivonathoz fűződő kapcsolata szűnik meg. Nem törölhető az a sor, amelynek tranzakciója számlához van párosítva, le van zárva, egy kiegyenlítés része, vagy már a Business Centralba került: a törlés gombja ilyenkor szürke, a mellette lévő lakat pedig megnyitja a tranzakciót, ahol előbb bonthatja a párosítást vagy újranyithatja.
+
+A törölt sorok a táblázat alatt, a **Törölt sorok** között jelennek meg. A **Visszaállítás** visszahozza a sort. Ha a tranzakciója vele együtt törlődött, a tranzakció újként jön létre, és ugyanúgy kategorizálódik és párosítódik, mint bármelyik másik, ezért a régin kézzel beállított kategóriát vagy megjegyzést újra be kell állítania. Visszaállítás előtt mentse vagy vesse el a többi változtatását.
+
 ## Kivonat törlése
 
 A szintén a réteg fejlécében lévő **Bankkivonat törlése** megerősítést kér. Eltávolítja azokat a tranzakciókat, amelyek kizárólag abból a fájlból származnak; ami más forrásból is bekerült, megmarad.
