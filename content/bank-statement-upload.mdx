@@ -76,6 +76,10 @@ The footer totals the transactions, the duplicates and the net amount.
 
 You can correct any field, add a line the extractor missed, delete one it invented, restore it again, reorder the lines, and set the partner. The **opening and closing balances** are read off the statement header when there is one, and the editor warns you when your lines do not add up to them. It is a warning, not a block: save anyway if you know better. The editor keeps you from leaving with unsaved changes.
 
+**Deleting a line also deletes its transaction** when the line is the only place that transaction came from, for example a rejected card charge the bank listed on the statement. It happens when you save, and the bar above the table says how many transactions will go. A transaction that also came from the bank connection or from another statement stays; only its link to this statement is removed. A line whose transaction is matched to an invoice, closed, part of a settlement or already sent to Business Central cannot be deleted: its delete button is greyed out, and the lock next to it opens the transaction, where you can remove the match or reopen it first.
+
+Deleted lines are listed under **Deleted rows**, below the table. **Restore** brings a line back. If its transaction was deleted with it, the transaction is created again as a new one and is categorized and matched like any other, so a category or note you had set by hand on the old one has to be set again. Save or cancel your other changes before you restore.
+
 ## Deleting a Statement
 
 **Delete statement**, also in the overlay header, needs a confirmation. It removes the transactions that came only from that file; anything that was also imported from another source stays.
