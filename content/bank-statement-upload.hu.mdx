@@ -14,6 +14,8 @@ Egyvalami nem működik: **az e-mailben beküldött kivonatot a rendszer nem nye
 
 A kinyerés mindig abban a pillanatban elindul, amint a fájl megérkezik, és egyszerre egy oldalt olvas be. Egy hosszú kivonat ezért inkább percekig tart, mint másodpercekig, oldalszámkorlát viszont nincs.
 
+Csak a könyvelt tételekből lesz tranzakció. Egyes bankok a kivonat végén tájékoztató táblázatokat közölnek: a várakozó tételeket, az elutasított kártyás fizetéseket és a folyószámlahitel esedékes kamatait. Ezek a sorok az időszakban nem mozgattak pénzt, ezért a rendszer beolvassa, de nem importálja őket.
+
 Az első oldalon az AI Finance Team beolvassa a számlaszámot, és megkeresi a munkaterületen. IBAN (`HU12 3456 7890 1234 5678 0000 0000`) és belföldi formátum (`34567890-12345678`) egyaránt működik, a szóközök és a kötőjelek pedig figyelmen kívül maradnak. Ha a számla még nem szerepel a munkaterületen, de fel van véve valamelyik cégénél a **Törzsadatok → Cégek** alatt, a rendszer létrehozza, és oda köti.
 
 Ha semmi nem illeszkedik, a kinyerés akkor is végigolvassa a teljes kivonatot. A sorok visszatartva maradnak, tranzakció nem jön létre, a kivonat pedig **Sikertelen** állapotban zárul, és megírja, melyik számlaszámot nem találta. Semmi nem vész el: lásd [Amikor Önre van szükség](#amikor-önre-van-szükség).
