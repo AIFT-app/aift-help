@@ -44,6 +44,8 @@ AI Finance Team uses AI to match your spreadsheet's headers to the right fields,
 
 If the AI can't reach a confident match, a built-in list of common header names (in several languages) is used as a fallback, so recognition still works.
 
+**Importing a chart of accounts.** You can upload the chart of accounts list of your accounting program as invoice categories. The account number column (`Számlaszám`, `Főkönyvi szám`, `Kontonummer`, `Account number`) is recognised as **Code**, and the account name as **Name**. Accounts that share a name are all offered, because the code tells them apart. A balance-type column (`Egyenleg`, `Saldo`, with values such as `T-K`) is never read as **Direction**: leave it on **Not used**. The list also contains the summary accounts (for example `51` and `511` above `5111`). On the **Review** step the rows are in the order of the chart, so untick the summary accounts you do not post to.
+
 ## What Gets Created vs Skipped
 
 The importer **only ever creates new records. It never overwrites or edits existing ones.** On the **Review** step every row gets one of four statuses:
@@ -58,7 +60,8 @@ Only **Create** rows can be ticked.
 How "already exists" is decided:
 
 - **Partners** with a tax number are matched by **tax number** (ignoring formatting differences such as spaces or hyphens). Partners without a tax number are matched by **name**.
-- **Invoice and cash categories** are matched by **name**, within the kind you're importing (invoice vs cash).
+- **Invoice and cash categories** that have a **Code** in the file are matched by the **code**, within the kind you're importing (invoice vs cash). Capital letters and spaces inside the code do not matter. The name plays no part, so `5111 Anyagköltség` and `5114 Anyagköltség` are two categories. A category without a code in the file is matched by **name**.
+- If the file gives a code to a name that the workspace already has **without a code**, the row is marked **Exists**, with the note "a category with this name exists, without a code". Enter the code on the existing category's edit form, then import again.
 
 Because existing records are skipped rather than changed, you can safely re-run the same file - the second run simply reports everything as **Exists**.
 
