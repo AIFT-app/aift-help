@@ -44,6 +44,8 @@ Az AI Finance Team AI-jal párosítja a táblázat fejléceit a megfelelő mező
 
 Ha az AI nem tud magabiztosan párosítani, egy beépített, több nyelvű, gyakori fejlécneveket tartalmazó lista a tartalék, így a felismerés akkor is működik.
 
+**Számlatükör importálása.** A könyvelőprogram számlatükör listáját feltöltheti számla kategóriaként. A főkönyvi szám oszlopát (`Számlaszám`, `Főkönyvi szám`, `Kontonummer`, `Account number`) **Kód**-ként, a megnevezést **Név**-ként ismeri fel. Az azonos nevű számlákat mind felkínálja, mert a kód különbözteti meg őket. Az egyenleg jellegét mutató oszlopot (`Egyenleg`, `Saldo`, például `T-K` értékekkel) soha nem olvassa **Irány**-ként: hagyja **Nem használom** állásban. A listában benne vannak a gyűjtőszámlák is (például az `51` és az `511` az `5111` fölött). Az **Áttekintés** lépésben a sorok a számlatükör sorrendjében állnak, így vegye ki a pipát azoknál a gyűjtőszámláknál, amelyekre nem könyvel.
+
 ## Mi jön létre és mi marad ki
 
 Az importáló **kizárólag új rekordokat hoz létre. Soha nem írja felül és nem módosítja a meglévőket.** Az **Áttekintés** lépésben minden sor a négy állapot egyikét kapja:
@@ -58,7 +60,8 @@ Csak a **Létrehozás** állapotú sorok pipálhatók be.
 Hogyan dől el, mi „létezik már”:
 
 - Az adószámmal rendelkező **partnereket** **adószám** alapján párosítja (a formázási eltéréseket, például szóközöket vagy kötőjeleket figyelmen kívül hagyva). Az adószám nélküli partnereket **név** alapján.
-- A **számla és pénzforgalmi kategóriákat** **név** alapján párosítja, az éppen importált típuson belül (számla vs. pénzforgalmi).
+- Azokat a **számla és pénzforgalmi kategóriákat**, amelyeknek a fájlban van **Kód** értékük, a **kód** alapján párosítja, az éppen importált típuson belül (számla vs. pénzforgalmi). A kis- és nagybetű, valamint a kódon belüli szóköz nem számít. A név ilyenkor nem játszik szerepet, így az `5111 Anyagköltség` és az `5114 Anyagköltség` két külön kategória. A fájlban kód nélkül szereplő kategóriát **név** alapján párosítja.
+- Ha a fájl kódot ad egy olyan névhez, amely a munkaterületen már megvan **kód nélkül**, a sor **Létezik** állapotot kap, „ilyen nevű kategória már van, kód nélkül” megjegyzéssel. Írja be a kódot a meglévő kategória szerkesztő űrlapján, majd importálja újra.
 
 Mivel a meglévő rekordok kimaradnak, nem pedig módosulnak, ugyanazt a fájlt nyugodtan újra lefuttathatja - a második futás egyszerűen mindent **Létezik**-ként jelez.
 

@@ -44,6 +44,8 @@ AI Finance Team nutzt KI, um die Überschriften Ihrer Tabelle den richtigen Feld
 
 Wenn die KI keine sichere Zuordnung findet, dient eine integrierte Liste gängiger Überschriftennamen (in mehreren Sprachen) als Rückfall, sodass die Erkennung trotzdem funktioniert.
 
+**Einen Kontenplan importieren.** Sie können die Kontenplanliste Ihres Buchhaltungsprogramms als Rechnungskategorien hochladen. Die Spalte mit der Kontonummer (`Számlaszám`, `Főkönyvi szám`, `Kontonummer`, `Account number`) wird als **Code** erkannt, die Kontobezeichnung als **Name**. Konten mit gleichem Namen werden alle angeboten, weil der Code sie unterscheidet. Eine Spalte zur Saldoart (`Egyenleg`, `Saldo`, mit Werten wie `T-K`) wird nie als **Richtung** gelesen: Lassen Sie sie auf **Nicht verwenden**. Die Liste enthält auch die Sammelkonten (zum Beispiel `51` und `511` über `5111`). Im Schritt **Prüfen** stehen die Zeilen in der Reihenfolge des Kontenplans, entfernen Sie daher den Haken bei den Sammelkonten, auf die Sie nicht buchen.
+
 ## Was erstellt und was übersprungen wird
 
 Der Import **erstellt ausschließlich neue Datensätze. Er überschreibt oder bearbeitet niemals vorhandene.** Im Schritt **Prüfen** erhält jede Zeile einen von vier Status:
@@ -58,7 +60,8 @@ Nur Zeilen mit **Erstellen** lassen sich anhaken.
 Wie „bereits vorhanden“ bestimmt wird:
 
 - **Partner** mit Steuernummer werden anhand der **Steuernummer** abgeglichen (Formatierungsunterschiede wie Leerzeichen oder Bindestriche werden ignoriert). Partner ohne Steuernummer werden anhand des **Namens** abgeglichen.
-- **Rechnungs- und Cashflow-Kategorien** werden anhand des **Namens** abgeglichen, innerhalb der gerade importierten Art (Rechnung vs. Cashflow).
+- **Rechnungs- und Cashflow-Kategorien**, die in der Datei einen **Code** haben, werden anhand des **Codes** abgeglichen, innerhalb der gerade importierten Art (Rechnung vs. Cashflow). Groß- und Kleinschreibung sowie Leerzeichen im Code spielen keine Rolle. Der Name wird dabei nicht verglichen, daher sind `5111 Anyagköltség` und `5114 Anyagköltség` zwei Kategorien. Eine Kategorie ohne Code in der Datei wird anhand des **Namens** abgeglichen.
+- Gibt die Datei einem Namen einen Code, den der Arbeitsbereich bereits **ohne Code** enthält, erhält die Zeile **Vorhanden**, mit dem Hinweis „eine Kategorie mit diesem Namen ist ohne Code vorhanden“. Tragen Sie den Code im Bearbeitungsformular der vorhandenen Kategorie ein und importieren Sie erneut.
 
 Da vorhandene Datensätze übersprungen und nicht geändert werden, können Sie dieselbe Datei gefahrlos erneut ausführen - der zweite Durchlauf meldet einfach alles als **Vorhanden**.
 
