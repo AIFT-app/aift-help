@@ -170,6 +170,20 @@ The page has eight tabs:
 
 Some things are corrected right on the page, such as the summary, the VAT and posting dates, the categories and the VAT codes.
 
+## Replacing an invoice's document
+
+To swap a wrong file for the right one, archive the wrong one first: **Archive document** sits in the file's own bar on the **Document** tab, for anyone with the permission "Upload documents". Choose **Also withdraw the data read from the document**, so the right file can fill those fields again, then put the right file on the invoice by attaching or uploading it.
+
+What else the archive window tells you, only when it applies:
+
+- **Lines.** Withdrawing the data also deletes the lines read from the file, unless someone worked on them, NAV supplied them, or the bookkeeping checkpoint is already approved. Then the lines stay.
+- **Filing approval.** An approved filing checkpoint goes back to awaiting, because the invoice's documents change. See [Filing and Bookkeeping Approval](/filing-and-bookkeeping-approval).
+- **The same file on another record.** When another record carries the same file, **Archive it there too** takes it off both.
+- **Business Central.** An invoice already sent keeps the earlier PDF there. The new one goes up with **Add the PDFs (N)** on the send screen. See [Connecting Business Central](/business-central).
+- **Asking the client again.** On a NAV invoice whose document the client is expected to send, **Ask the client for the document again** asks for it within a minute. Untick it and nobody is asked.
+
+Archiving changes no NAV data and no value someone typed in, and **Restore** under **Archived documents** undoes it while the invoice has no other document.
+
 ## Editing an invoice
 
 Click **Edit** on the invoice page, or press `E` when no field is focused. You need the permission to edit invoices. The editor opens full screen, with the document on the left (on wide screens) and the form on the right:

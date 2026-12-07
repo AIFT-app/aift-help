@@ -170,6 +170,20 @@ Az oldalnak nyolc füle van:
 
 Néhány dolog közvetlenül az oldalon javítható, például az összefoglaló, az ÁFA- és a könyvelési dátum, a kategóriák és az ÁFA-kódok.
 
+## Egy számla dokumentumának cseréje
+
+Ha egy rossz fájlt a jóra szeretne cserélni, előbb archiválja a rosszat: a **Dokumentum archiválása** a **Dokumentum** fülön, a fájl saját sávjában található, mindenkinek, akinek megvan a „Dokumentumok feltöltése” jogosultsága. Válassza **A dokumentumból kinyert adatokat is visszavonom** lehetőséget, hogy a jó fájl újra kitölthesse ezeket a mezőket, majd csatolja vagy töltse fel a jó fájlt a számlához.
+
+Amit az archiválás ablaka még jelez, csak ha az adott esetben számít:
+
+- **Tételek.** Az adatok visszavonása a fájlból kiolvasott tételeket is törli, kivéve, ha valaki dolgozott rajtuk, a NAV adta őket, vagy a könyvelési jóváhagyás már megtörtént. Ilyenkor a tételek maradnak.
+- **Iktatási jóváhagyás.** A megadott iktatási jóváhagyás visszakerül várakozóba, mert a számla dokumentumai változnak. Lásd [Iktatási és könyvelési jóváhagyás](/filing-and-bookkeeping-approval).
+- **Ugyanez a fájl egy másik rekordon.** Ha egy másik rekord is ugyanezt a fájlt hordozza, az **Onnan is archiváljuk** mindkettőről leveszi.
+- **Business Central.** A már átadott számlánál ott a korábbi PDF marad. Az újat az átadási képernyő **PDF-ek pótlása (N)** gombja küldi fel. Lásd [Business Central](/business-central).
+- **Újrakérés az ügyféltől.** Olyan NAV-számlánál, amelynek bizonylatát az ügyféltől várjuk, a **Kérjük újra az ügyféltől a bizonylatot** egy percen belül újra elkéri. Ha kikapcsolja, senkit nem kérünk.
+
+Az archiválás nem változtat NAV-adaton és kézzel beírt értéken, és az **Archivált dokumentumok** alatti **Visszaállítás** visszacsinálja, amíg a számlán nincs másik dokumentum.
+
 ## Egy számla szerkesztése
 
 Kattintson a számla oldalán a **Szerkesztés** gombra, vagy nyomja meg az `E` billentyűt, ha egyik mező sincs kijelölve. Ehhez a számlák szerkesztésére vonatkozó jogosultság kell. A szerkesztő teljes képernyőn nyílik meg, bal oldalon a dokumentummal (széles képernyőn), jobb oldalon az űrlappal:
