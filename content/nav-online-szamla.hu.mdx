@@ -33,7 +33,7 @@ A cikk további része olyan céget ír le, amely önállóan adózik. Ami egy c
 ## Csatlakozás az AI Finance Teamben
 
 1. Nyissa meg a **Törzsadatok → Cégek** oldalt, válassza ki a magyar céget, és lépjen a **Csatlakozások** fülére.
-2. Adja meg az adószámot, a technikai felhasználó nevét, a jelszavát és az aláírókulcsot.
+2. Kattintson a **NAV összekötése** gombra, és adja meg az adószámot, a technikai felhasználó nevét, a jelszavát és az aláírókulcsot.
 3. Kattintson a **Mentés és ellenőrzés** gombra. Ez összeveti a belépési adatokat a NAV-val, és **semmit nem tölt le**: számla még nem érkezik, és a számlázásba sem számít bele semmi. Később minden NAV-számla egyszer számít, a PDF-másolata pedig nem számít bele újra. Azonnal látja, hogy működik-e a kapcsolat, vagy pontosan mit utasított el a NAV.
 4. Válassza ki a **Kezdő dátum** értékét, vagyis azt, hogy meddig menjünk vissza. Az alapértelmezés három hónap, a legtávolabbi pedig **két év**. A záró dátum mindig a mai nap.
 5. Kattintson a **Számlaszám becslése** gombra, hogy nagyjából lássa, hány számlát tartalmaz az időszak. Amíg nem kéri, semmi nem kerül költségbe.
@@ -48,11 +48,12 @@ Amíg meg nem nyomja a **Szinkron indítása** gombot, semmi nem töltődik le. 
 ## Mi történik az importált adatokkal
 
 - **A NAV-számlából valódi tétel lesz**, még mielőtt bármilyen PDF létezne. Ha a munkaterület vár hozzá dokumentumot (lásd [Számladokumentumot várunk](/invoices#számladokumentumot-várunk)), a [Hiányzó bizonylatok](/documents-needed) oldalon is megjelenik, **NAV-ból** jelzéssel: az adat megvan, a dokumentum nem.
-- **A PDF későbbi feltöltése a kettőt egyetlen számlává vonja össze.** A PDF lesz a megtekinthető dokumentum, a NAV validált összegei pedig továbbra is mértékadóak. A PDF-et a számla **Dokumentum** fülén közvetlenül is csatolhatja a **Számla PDF csatolása** gombbal: nem indul kinyerés, és a NAV-adatok változatlanok maradnak. Ha a PDF rossz szkennek bizonyul, a **Dokumentum archiválása** leveszi a számláról, és a helyére jobb csatolható.
+- **A PDF későbbi feltöltése a kettőt egyetlen számlává vonja össze.** A PDF lesz a megtekinthető dokumentum, a NAV validált összegei pedig továbbra is mértékadóak. Ha egy már dokumentummal rendelkező számla újabb PDF-jét tölti fel, nem jön létre második számla: a meglévő alatt újrafeltöltésként jelenik meg, és a meglévő megtartja a dokumentumát. A PDF-et a számla **Dokumentum** fülén közvetlenül is csatolhatja a **Számla PDF csatolása** gombbal: nem indul kinyerés, és a NAV-adatok változatlanok maradnak. Ha a PDF rossz szkennek bizonyul, a **Dokumentum archiválása** leveszi a számláról, és a helyére jobb csatolható.
+- **A tételsorokat és összegeiket a NAV adja.** Ha PDF kerül a számlához, minden sor alatt a PDF saját megfogalmazása látszik, **A számlán:** után.
 - **A bevétel és a kiadás a NAV irányából adódik**: amit a NAV a cégénél kimenőként jelent, az bevétel, a bejövő pedig kiadás.
-- **Az eltéréseket megjelöljük, soha nem írjuk felül.** Ha a NAV számai több mint 10 HUF-tal (más pénznemben 0,05-tal) térnek el a feltöltött dokumentumtól, a számla a könyvelőjére vár.
-- **A magánszemélynek kiállított számlák vevő nélkül érkeznek.** A NAV nem jelenthet személyes adatot, ezért csak annyit közöl, hogy a vevő magánszemély. Jelöljön ki egy partnert, amelyre ezek könyvelődnek: lásd [Partnerek kezelése](/partners).
-- **A NAV saját nyilvántartását is megnézheti.** A számla **Dokumentum** fülén a PDF és a NAV adat egymás mellett áll, a dokumentum nélküli számláról pedig a NAV adataiból hasonmás jeleníthető meg. Ez az adóhatóság nyilvántartása, nem a beszállító eredeti példánya.
+- **Az eltéréseket megjelöljük, soha nem írjuk felül.** Ha a NAV számai több mint 10 HUF-tal (más pénznemben 0,05-tal) térnek el a feltöltött dokumentumtól, a kettőt nem vonjuk össze, és a számla a könyvelőjére vár.
+- **A magánszemélynek kiállított számlák vevő nélkül érkeznek.** A NAV nem jelenthet személyes adatot, ezért csak annyit közöl, hogy a vevő magánszemély. Jelöljön ki egy partnert, amelyre ezek könyvelődnek: lásd [Partnerek kezelése](/partners). Erre a partnerre soha nem párosítunk fizetést.
+- **A NAV saját nyilvántartását is megnézheti.** Ha egy számlához PDF és NAV-adat is tartozik, a **Dokumentum** fülön a **PDF** és a **NAV adat** gombbal válthat közöttük. A dokumentum nélküli számlánál a NAV adataiból készült nézet jelenik meg, a **Nyomtatás (NAV nézet)** pedig nyomtatásra készen nyitja meg. Ez az adóhatóság nyilvántartása, nem a beszállító eredeti példánya.
 
 ### Amikor a beszállító készpénzesként jelentette a számlát
 
@@ -66,10 +67,10 @@ Ha a kimenő (vevői) oldalt máshol vezeti, például táblázatban, a **Beáll
 
 - **A kimenő számlákat a NAV-ból továbbra is letöltjük és megőrizzük, de nem dolgozzuk fel.** Nem lesz belőlük számla, nem kategorizáljuk és nem párosítjuk őket, és nem számítanak bele a felhasználásba.
 - **A beállítás a mentés pillanatától érvényes.** A már bent lévő kimenő számlák változatlanok maradnak, a felhasználásban is, és ha egy ilyen számlát a NAV-ban stornóznak vagy módosítanak, azt továbbra is feldolgozzuk.
-- **A feltöltött vagy e-mailben érkezett számlák közül** azt, amelyen a cége adószámmal az eladó oldalán szerepel, a feltöltés után kizárjuk, és a számlalistában a **Kizárt kimenő számlák** szűrő alatt találja. Innen a **Feldolgozás mégis** gombbal visszaveheti. Ha a felismerés bizonytalan, a számlát feldolgozzuk, és a számla oldalán megkérdezzük, hogy kizárja-e.
+- **A feltöltött vagy e-mailben érkezett számlák közül** azt, amelyen a cége adószámmal az eladó oldalán szerepel, a feltöltés után kizárjuk, és a számlalistában a **Kizárt kimenő számlák** szűrő alatt találja. Innen a **Feldolgozás mégis** gombbal visszaveheti. Ha a felismerés bizonytalan, a számlát feldolgozzuk, és a számla oldalán a **Kizárás** és a **Bejövő számla** gombbal kérdezünk rá.
 - **A beérkező banki jóváírások** közül a kártyaterminálos, ételplatformos (Wolt, foodora), szállásfoglaló portálos (Booking.com, Expedia, Agoda, Airbnb), SZÉP-kártyás és online fizetési elszámolásokat, a készpénzbefizetéseket és az ismert vevőktől érkező összegeket **nincs szükség számlára** jelöléssel látjuk el. Ezekhez nem kérünk kiállított számlát, és nem számítanak bele a felhasználásba. Ha egy jóváírás olyan partnertől jön, akinek csak bejövő számlái vannak, az lehet visszatérítés: ehhez a jóváíró számlát kérjük.
 - **Két saját cég között** a kiállító cég kimenő számlája kimarad, a befogadó cég bejövő számlája feldolgozásra kerül.
-- **A kimenő oldalt mutató oldalak** (vevői kintlévőségek, HessynKettős export, főkönyvi és eredmény export) a váltás dátumától nem kapnak új adatot. Ezt minden ilyen oldalon egy dátumozott megjegyzés jelzi.
+- **A kimenő oldalt mutató oldalak** a váltás dátumától nem kapnak új adatot. A kintlévőségek és kiegyenlítések oldalai, a HessynKettős, a Kontír.NET, a Főkönyv és a Profit export, valamint a számla kategóriák egy megjegyzésben jelzik, hogy itt csak bejövő számlák kerülnek feldolgozásra, a bekapcsolás dátumával. A számlalistán és az irányítópulton **Csak bejövő számlák** jelzés látszik. Ha a munkaterületen nincs a váltás előtti kimenő számla, a megjegyzés dátum nélkül jelenik meg.
 - **Visszakapcsoláskor** választhat: a megőrzött kimenő számlák maradnak feldolgozatlanul (**Csak mostantól**), vagy egy választott dátumtól feldolgozzuk őket. Ez utóbbiak ekkor számítanak bele a felhasználásba.
 
 ## Hogyan kerül egy csoportos számla a megfelelő céghez
@@ -77,7 +78,7 @@ Ha a kimenő (vevői) oldalt máshol vezeti, például táblázatban, a **Beáll
 Áfacsoport esetén egyetlen kapcsolat hozza be minden tag számláit, és mindegyik számlát a megfelelő céghez kell besorolni. Az AI Finance Team ebben a sorrendben dönt:
 
 1. **Egy korábbi döntése**, ugyanarra a beszállítóra és ugyanarra a vevőnévre.
-2. **A számlán szereplő vevőnév**, ha pontosan egy párosított tag cégnevével vagy valamelyik alternatív nevével egyezik.
+2. **A számlán szereplő vevőnév**, ha pontosan egyezik egy párosított tag cégnevével, rövidített nevével vagy valamelyik alternatív nevével. Az archivált cégeket kihagyjuk.
 3. **A tag adószáma**, ha a NAV ad ilyet. Csoport esetén ez nem kötelező, és a beszállítók következetlenül töltik ki.
 4. **Semmi**: a számla cég nélkül jön létre, és a csoport **Besorolás** fülén várakozik.
 
@@ -95,7 +96,8 @@ A NAV nem tart nyilván taglistát egy csoportról, ezért a tagok a beérkező 
 ## Megjegyzések és korlátok
 
 - A NAV a vevőnek csak azokat a bejövő számlákat mutatja, amelyeket a beszállítók ténylegesen bejelentettek, és csak azokat a mezőket, amelyeket bejelentettek. A szabályos B2B számlák többsége 2020 közepe óta lefedett, de az, hogy „minden költségszámla automatikusan megjelenik”, nem ígéret. A NAV által csak részlegesen jelentett számla jelölést kap.
-- A módosító vagy érvénytelenítő (storno) számla saját tételként érkezik, az eredetihez kapcsolva. Mindkettő lezárt lesz, és kikerül a kötelezettségek közül és a párosítási körből, kivéve, ha az eredeti már párosítva van egy banki fizetéssel: ilyenkor összekapcsoljuk őket, és a könyvelőre hagyjuk.
+- Az érvénytelenítő (storno) számla saját tételként érkezik, az eredetihez kapcsolva. Mindkettő lezárt lesz, és kikerül a kötelezettségek közül és a párosítási körből, kivéve, ha az eredeti már párosítva van egy banki fizetéssel: ilyenkor összekapcsoljuk őket, és a könyvelőre hagyjuk. Ha az eredeti nincs az alkalmazásban, a storno önmagában lezárul. A módosító számla közönséges tételként érkezik, és nem kapcsolódik az eredetihez.
+- Ha a könyvelője kézzel állítja be egy számla fizetési állapotát, az a döntés megmarad, a NAV nem írja felül.
 - A **Cégek** lista cégenként mutatja, hogy a NAV-ot a cég saját kapcsolata vagy egy csoporté fedi-e le.
 - A zárási ellenőrzőlista tartalmaz NAV-szinkron ellenőrzést, a számlalista pedig szűrhető NAV forrásra.
 
