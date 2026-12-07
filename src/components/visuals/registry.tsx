@@ -67,6 +67,10 @@ import { RegistryPanelFigure } from './registry-panel'
 import { FoldedVatFigure } from './folded-vat'
 import { BillingDetailsDialogFigure, PlanPickerFigure } from './billing'
 import { MissionControlRulesFigure, MissionControlTopFigure } from './mission-control'
+import { BcSendPageFigure, BcSendRunFigure } from './bc-sending'
+import { DocumentsNeededFigure } from './documents-needed'
+import { InvoiceAttachmentsFigure } from './attachments'
+import { StageChainingFigure } from './stage-chaining'
 
 type WithLocale = { locale: Locale; children?: React.ReactNode }
 
@@ -148,6 +152,11 @@ const FIGURES: Record<string, (props: WithLocale) => React.ReactNode> = {
   BillingDetailsDialogFigure,
   MissionControlTopFigure,
   MissionControlRulesFigure,
+  BcSendPageFigure,
+  BcSendRunFigure,
+  DocumentsNeededFigure,
+  InvoiceAttachmentsFigure,
+  StageChainingFigure,
 }
 
 export function visualComponents(locale: Locale) {
