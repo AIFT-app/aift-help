@@ -1,0 +1,76 @@
+# Publish guard: help text goes live only with its app change.
+#
+# aift-help deploys help.aifinance.team from `main`. On every PR into `main`
+# this lists the PRD slugs of the PR's own commits (base..head, merges
+# excluded; a PR that will be squashed still carries each commit's
+# `[PRD: <slug>]` here) and checks each slug against AIFT-app/aift-web:
+#   no web commits / all on web main -> pass
+#   web commits on staging only       -> FAIL
+#   partially promoted                -> warning
+# Help #574 (2026-11-16) is the case this catches: a branch cut from help
+# staging, merged into main, published partner-second-role-notice's docs while
+# the aift-web change (f215bcda) was on web staging only.
+#
+# Override for an urgent fix: the label `publish-ahead` (every slug), or a line
+# `Publish-ahead: <slug> because <reason>` in the PR body (that slug). Both
+# downgrade the failure to a warning; the edited/labeled triggers re-run it.
+#
+# Logic lives in scripts/publish-guard.mjs, which also runs locally against an
+# aift-web checkout:
+#   node scripts/publish-guard.mjs --base origin/main --head origin/staging --web ../aift-web
+#
+# TOKEN. aift-web is private and THIS REPO IS PUBLIC. The job reads aift-web
+# commit metadata through the REST API with `secrets.AIFT_SIBLING_READ_TOKEN`,
+# the secret aift-ops uses to read siblings. When the secret is not set (or the
+# PR comes from a fork, which gets no secrets) the script warns and exits 0, so
+# the guard never blocks publishing on infrastructure. See catalyst-drift-check.yml
+# for why a private-repo credential on this repo is a deliberate decision, not
+# a default: anyone who can push a branch here can make a pull_request run
+# print it.
+#
+# No setup-node and no npm install: the script is dependency-free and the
+# runner's node has fetch. Checkout pinned to a full commit SHA, like the
+# other workflows here.
+#
+# PRD: help-drift-guards-v2
+
+name: publish-guard
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  publish-guard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout aift-help
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Help slugs vs aift-web main
+        env:
+          AIFT_WEB_TOKEN: ${{ secrets.AIFT_SIBLING_READ_TOKEN }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUBLISH_GUARD_PR_BODY: ${{ github.event.pull_request.body }}
+          PUBLISH_GUARD_PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        # Base is main as it is now (fetch-depth 0 fetched it), not the PR's
+        # base sha, so a head that merged a newer main lists only its own
+        # commits. Falls back to the event's base sha.
+        run: |
+          BASE="$(git rev-parse -q --verify origin/main || echo "$BASE_SHA")"
+          node scripts/publish-guard.mjs --base "$BASE" --head "$HEAD_SHA" --web api:AIFT-app/aift-web
