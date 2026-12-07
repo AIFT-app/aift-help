@@ -66,6 +66,12 @@ So codieren Sie sie:
 
 Legen Sie diese Gruppe und ihre Codes an, bevor die erste solche Rechnung eintrifft, damit die Position einen Platz hat.
 
+## Was die Rechnung zeigt
+
+Auf einer Einkaufsrechnung, deren USt-Datum die Einstellung abdeckt, beginnt der Tab **Positionen & USt.** mit einem Hinweis: *An diesem USt-Datum ist die Gesellschaft nicht vorsteuerabzugsberechtigt: Die Einkaufspositionen werden brutto gebucht, ohne abziehbare Vorsteuer.* Eine Position, die die Einstellung auf die reservierte Gruppe gelegt hat, trägt über ihren USt-Elementen das Kennzeichen **Nicht vorsteuerabzugsberechtigte Firma**.
+
+Eine Reverse-Charge-Position, die nicht voll abziehbar ist, zeigt, sobald sie wie oben codiert ist, unter ihrem Nettobetrag in Gelb die USt, die die Gesellschaft schuldet: **Geschuldete USt 27%: …**, darunter **nicht abziehbar** oder **N% nicht abziehbar**, wenn nur ein Teil nicht abziehbar ist. Die Rechnung selbst weist keine USt aus, daher wird dieser Betrag aus dem Satz der Position berechnet und dient nur der Anzeige. Sein Tooltip sagt, was das bedeutet: Business Central berechnet die USt aus der zugeordneten USt-Gruppe, und in den AIFT-Auswertungen und im RLB-Export ist sie noch nicht enthalten.
+
 ## Die Aufgabe, die die Einstellung absichert
 
 **Kein Vorsteuerabzug: abziehbare Position** erscheint an einer Rechnung, wenn eine Einkaufsposition einer solchen Gesellschaft noch abziehbar ist: weil die Einstellung gespeichert, aber noch nicht angewendet wurde, oder weil jemand die Position auf eine abziehbare Gruppe gelegt oder einen Prozentsatz unter 100 eingegeben hat. Sie blockiert nichts und verschwindet, sobald die Position wieder nicht abziehbar ist.

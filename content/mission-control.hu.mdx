@@ -63,12 +63,11 @@ A ma intézendő, számlákról, párosításról és zárásról szóló sorok 
 
 ## Számlaproblémák
 
-Egy számla egyszer számít, mégpedig az alábbi sorrendben az első problémájánál, így egy számla sosem jelenik meg két sorban. A duplikációk nem számítanak, egy elutasított számla pedig csak akkor jelenik meg, ha még párosítva van egy fizetéssel.
+Egy számla egyszer számít, mégpedig az alábbi sorrendben az első problémájánál, így egy számla sosem jelenik meg két sorban. A duplikációk, az archivált és a nem könyvelendőként félretett számlák nem számítanak.
 
 | Címke | Mit jelent | Prioritás |
 |---|---|---|
 | **Készpénzes ütközés** | Egy készpénzes számlához banki tétel párosult | Magas |
-| **Elutasított párosítással** | Egy elutasított számla még párosítva van egy fizetéssel | Magas |
 | **Feldolgozás** | A számla beolvasása elakadt vagy sikertelen | Magas |
 | **Cég megerősítése** | Nem ismert, hogy az ügyfél melyik cégéhez tartozik a számla | Magas |
 | **Kategorizálás hibás** | Legalább egy tétel kategorizálása sikertelen | Magas |
@@ -76,12 +75,13 @@ Egy számla egyszer számít, mégpedig az alábbi sorrendben az első problém�
 | **Áfakódok** | Legalább egy tételről hiányzik az áfakód | Közepes |
 | **Kinyert adatok** | A számláról beolvasott adatokat érdemes ellenőrizni | Közepes |
 | **Partnerek** | A számla partnere nincs ellenőrizve | Alacsony |
-| **Párosítatlan** | A számla fizetési párosításra vár | Alacsony |
-| **Bizonytalan párosítás** | Egy alacsony pontszámú párosítás megerősítésre vár | Alacsony |
 | **Tételösszegek** | A tételek összege nem egyezik a számla végösszegeivel | Alacsony |
 | **Egyéni kategóriák** | Egy tételről hiányzik egy kötelező egyéni kategória (lásd: [Egyéni kategóriák](/custom-categories)) | Közepes |
 | **Mentes: fizetendő ÁFA** | Egy alanyi mentes cégnek ÁFA-t kell fizetnie egy beszerzés után (lásd: [Alanyi adómentesség](/small-business-exemption)) | Közepes |
 | **Mentes: ÁFA-s eladás** | Egy alanyi mentes cég eladásán ÁFA szerepel | Közepes |
+| **Párosítási javaslat** | A számlához tartozó párosítási javaslat döntésre vár | Alacsony |
+| **Lejárt** | A számla fizetési határideje lejárt, és nincs kifizetve. Csak akkor látszik, ha a munkaterületnek van aktív bankszámlája | Alacsony |
+| **Nem jogosult levonásra: levonható sor** | Egy áfalevonásra nem jogosult cég beszerzésén levonható sor szerepel (lásd: [Áfalevonásra nem jogosult cég](/entity-no-vat-deduction)) | Közepes |
 
 Ügyfelenként legfeljebb **három** számlaprobléma-sor látszik: elöl a legmagasabb prioritású, azon belül a legtöbb számlát érintő.
 

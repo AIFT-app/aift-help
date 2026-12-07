@@ -27,17 +27,18 @@ export const UI_KEYS = [
   'invoices.labels.source_both',
   'invoices.labels.source_nav_only',
   'invoices.labels.source_document_only',
-  'invoices.labels.review',
-  'invoices.labels.entity_needed',
+  'invoices.labels.todo_extraction',
+  'invoices.labels.todo_extraction_review',
+  'invoices.labels.todo_entity',
   'invoices.labels.pick_direction',
-  'invoices.labels.fx_pending',
+  'invoices.labels.todo_fx',
   'invoices.labels.duplicate',
-  'invoices.labels.unverified',
-  'invoices.labels.vat_incomplete',
+  'invoices.labels.todo_partner',
+  'invoices.labels.todo_vat',
   'invoices.labels.storno_cancelled',
-  'invoices.labels.awaiting_approval',
+  'invoices.labels.todo_payment',
   'invoices.labels.approved',
-  'invoices.list.status_rejected',
+  'invoices.labels.archived',
   'invoices.matching.status_paid',
   'document_kind.invoice',
   'recategorize.selectRow',
@@ -51,29 +52,35 @@ export const UI_KEYS = [
 export type UiKey = (typeof UI_KEYS)[number]
 
 export type LabelKey =
-  | 'review'
-  | 'entity_needed'
+  | 'todo_extraction'
+  | 'todo_extraction_review'
+  | 'todo_entity'
   | 'pick_direction'
-  | 'fx_pending'
+  | 'todo_fx'
   | 'duplicate'
-  | 'unverified'
-  | 'vat_incomplete'
+  | 'todo_partner'
+  | 'todo_vat'
   | 'storno_cancelled'
-  | 'awaiting_approval'
+  | 'todo_payment'
   | 'approved'
+  | 'archived'
 
-// aift-web invoices/_components/invoice-row.ts resolveInvoiceLabels tones.
+// aift-web invoices/_components/invoice-row.ts resolveInvoiceLabels tones. The
+// to-dos are the catalogue's (todo_<family>, amber): the list page always
+// passes the workspace's workflow, so the fromCatalogue path draws them.
 export const LABEL_TONE: Record<LabelKey, Tone> = {
-  review: 'amber',
-  entity_needed: 'amber',
+  todo_extraction: 'amber',
+  todo_extraction_review: 'amber',
+  todo_entity: 'amber',
   pick_direction: 'blue',
-  fx_pending: 'amber',
+  todo_fx: 'amber',
   duplicate: 'amber',
-  unverified: 'zinc',
-  vat_incomplete: 'amber',
+  todo_partner: 'amber',
+  todo_vat: 'amber',
   storno_cancelled: 'zinc',
-  awaiting_approval: 'amber',
+  todo_payment: 'amber',
   approved: 'emerald',
+  archived: 'zinc',
 }
 
 /** One row of the invoice list (aift-web InvoiceRow, the parts shown). */
@@ -130,7 +137,7 @@ function rows(amounts: [number, number, number, number], currency: string, forei
       partner: 'Reamwell Office Supplies Ltd.',
       invoiceNumber: 'RW-2026-1204',
       sources: { nav: true, document: true },
-      labels: ['awaiting_approval'],
+      labels: ['todo_payment'],
       direction: 'expense',
       amount: amounts[0],
       currency,
@@ -141,7 +148,7 @@ function rows(amounts: [number, number, number, number], currency: string, forei
       partner: 'Slatebridge Roofing Ltd.',
       invoiceNumber: 'SBR/2026/0342',
       sources: { nav: true, document: false },
-      labels: ['unverified', 'vat_incomplete', 'approved'],
+      labels: ['todo_partner', 'todo_vat', 'approved'],
       direction: 'expense',
       amount: amounts[1],
       currency,
@@ -164,7 +171,7 @@ function rows(amounts: [number, number, number, number], currency: string, forei
       partner: 'Gearmont Fleet Services Ltd.',
       invoiceNumber: 'GFS-26-00931',
       sources: { nav: false, document: true },
-      labels: ['review', 'fx_pending'],
+      labels: ['todo_extraction_review', 'todo_fx'],
       direction: 'expense',
       amount: amounts[3],
       currency: foreign,
@@ -189,17 +196,18 @@ const en: Copy = {
     'invoices.labels.source_both': 'NAV data and PDF',
     'invoices.labels.source_nav_only': 'NAV data only',
     'invoices.labels.source_document_only': 'PDF only',
-    'invoices.labels.review': 'Review',
-    'invoices.labels.entity_needed': 'Company needed',
+    'invoices.labels.todo_extraction': 'Reading failed',
+    'invoices.labels.todo_extraction_review': 'Check the extracted data',
+    'invoices.labels.todo_entity': 'Company needed',
     'invoices.labels.pick_direction': 'Pick direction',
-    'invoices.labels.fx_pending': 'FX pending',
+    'invoices.labels.todo_fx': 'Exchange rate missing',
     'invoices.labels.duplicate': 'Duplicate',
-    'invoices.labels.unverified': 'Unverified',
-    'invoices.labels.vat_incomplete': 'VAT codes incomplete',
+    'invoices.labels.todo_partner': 'Unverified partner',
+    'invoices.labels.todo_vat': 'VAT codes incomplete',
     'invoices.labels.storno_cancelled': 'Cancelled',
-    'invoices.labels.awaiting_approval': 'Awaiting approval',
+    'invoices.labels.todo_payment': 'Awaiting payment approval',
     'invoices.labels.approved': 'Approved',
-    'invoices.list.status_rejected': 'Rejected',
+    'invoices.labels.archived': 'Archived',
     'invoices.matching.status_paid': 'Paid',
     'document_kind.invoice': 'Invoice',
     'recategorize.selectRow': 'Select row',
@@ -225,7 +233,7 @@ const en: Copy = {
       approvalDetail: 'Supplier invoices, where payment approvals are switched on.',
       paid: 'Matched to the bank',
       paidDetail: 'The bank transaction is matched to the invoice.',
-      footnote: 'At any step an invoice can be rejected, when it is not for any of your companies, or cancelled by a storno invoice.',
+      footnote: 'At any step an invoice can be archived, when it does not belong in the books, for example because it is not for any of your companies, or cancelled by a storno invoice.',
     },
     alt: {
       lifecycle:
@@ -253,17 +261,18 @@ const hu: Copy = {
     'invoices.labels.source_both': 'NAV adat és PDF',
     'invoices.labels.source_nav_only': 'Csak NAV adat',
     'invoices.labels.source_document_only': 'Csak PDF',
-    'invoices.labels.review': 'Ellenőrzés',
-    'invoices.labels.entity_needed': 'Cég szükséges',
+    'invoices.labels.todo_extraction': 'Sikertelen feldolgozás',
+    'invoices.labels.todo_extraction_review': 'Ellenőrizd a kinyert adatokat',
+    'invoices.labels.todo_entity': 'Cég szükséges',
     'invoices.labels.pick_direction': 'Válassz irányt',
-    'invoices.labels.fx_pending': 'Árfolyam függő',
+    'invoices.labels.todo_fx': 'Hiányzó árfolyam',
     'invoices.labels.duplicate': 'Duplikáció',
-    'invoices.labels.unverified': 'Nem ellenőrzött',
-    'invoices.labels.vat_incomplete': 'Hiányos ÁFA-kódok',
+    'invoices.labels.todo_partner': 'Ellenőrizetlen partner',
+    'invoices.labels.todo_vat': 'Hiányos ÁFA-kódok',
     'invoices.labels.storno_cancelled': 'Sztornózva',
-    'invoices.labels.awaiting_approval': 'Jóváhagyásra vár',
+    'invoices.labels.todo_payment': 'Kifizetési jóváhagyásra vár',
     'invoices.labels.approved': 'Jóváhagyva',
-    'invoices.list.status_rejected': 'Elutasítva',
+    'invoices.labels.archived': 'Archivált',
     'invoices.matching.status_paid': 'Fizetve',
     'document_kind.invoice': 'Számla',
     'recategorize.selectRow': 'Sor kijelölése',
@@ -289,7 +298,7 @@ const hu: Copy = {
       approvalDetail: 'Szállítói számláknál, ahol a kifizetési jóváhagyás be van kapcsolva.',
       paid: 'Párosítás a bankkal',
       paidDetail: 'A banki tranzakciót párosítjuk a számlához.',
-      footnote: 'Bármelyik lépésnél elutasítható a számla, ha egyik cégéhez sem tartozik, vagy sztornózhatja egy sztornószámla.',
+      footnote: 'Bármelyik lépésnél archiválható a számla, ha nem tartozik a könyvekbe, például mert egyik cégéhez sem tartozik, vagy sztornózhatja egy sztornószámla.',
     },
     alt: {
       lifecycle:
@@ -317,17 +326,18 @@ const de: Copy = {
     'invoices.labels.source_both': 'NAV-Daten und PDF',
     'invoices.labels.source_nav_only': 'Nur NAV-Daten',
     'invoices.labels.source_document_only': 'Nur PDF',
-    'invoices.labels.review': 'Prüfen',
-    'invoices.labels.entity_needed': 'Unternehmen benötigt',
+    'invoices.labels.todo_extraction': 'Auslesen fehlgeschlagen',
+    'invoices.labels.todo_extraction_review': 'Ausgelesene Daten prüfen',
+    'invoices.labels.todo_entity': 'Unternehmen benötigt',
     'invoices.labels.pick_direction': 'Richtung wählen',
-    'invoices.labels.fx_pending': 'FX ausstehend',
+    'invoices.labels.todo_fx': 'Wechselkurs fehlt',
     'invoices.labels.duplicate': 'Duplikat',
-    'invoices.labels.unverified': 'Nicht verifiziert',
-    'invoices.labels.vat_incomplete': 'USt-Codes unvollständig',
+    'invoices.labels.todo_partner': 'Partner nicht verifiziert',
+    'invoices.labels.todo_vat': 'USt-Codes unvollständig',
     'invoices.labels.storno_cancelled': 'Storniert',
-    'invoices.labels.awaiting_approval': 'Freigabe ausstehend',
+    'invoices.labels.todo_payment': 'Zahlungsfreigabe ausstehend',
     'invoices.labels.approved': 'Freigegeben',
-    'invoices.list.status_rejected': 'Abgelehnt',
+    'invoices.labels.archived': 'Archiviert',
     'invoices.matching.status_paid': 'Bezahlt',
     'document_kind.invoice': 'Rechnung',
     'recategorize.selectRow': 'Zeile auswählen',
@@ -353,7 +363,7 @@ const de: Copy = {
       approvalDetail: 'Lieferantenrechnungen, wo Zahlungsfreigaben eingeschaltet sind.',
       paid: 'Zuordnung zur Bank',
       paidDetail: 'Die Banktransaktion wird der Rechnung zugeordnet.',
-      footnote: 'In jedem Schritt kann eine Rechnung abgelehnt werden, wenn sie zu keinem Ihrer Unternehmen gehört, oder durch eine Stornorechnung storniert werden.',
+      footnote: 'In jedem Schritt kann eine Rechnung archiviert werden, wenn sie nicht in die Bücher gehört, etwa weil sie zu keinem Ihrer Unternehmen gehört, oder durch eine Stornorechnung storniert werden.',
     },
     alt: {
       lifecycle:

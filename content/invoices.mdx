@@ -19,7 +19,7 @@ Claude reads the invoice and extracts the header, the parties, the amounts and t
 
 ### Duplicates
 
-When you upload a file identical to one already in the workspace, AI Finance Team creates the invoice but marks it as a duplicate of the original and does not extract it again. The upload panel shows **Already exists**, and a click opens the original. After extraction, an invoice with the same invoice number, issue date, gross amount and currency as another one is marked a duplicate too.
+When you upload a file identical to one already in the workspace, AI Finance Team creates the invoice but marks it as a duplicate of the original and does not extract it again. The upload panel shows **Already uploaded: …**, naming the original, and a click opens the original. An archived invoice does not count: uploading its file again makes a new invoice that is read again (see [Uploading Files](/uploading-files#duplicates)). After extraction, an invoice with the same invoice number, issue date, gross amount and currency as another one is marked a duplicate too.
 
 Duplicates are hidden from the list: they appear as a **related** row you can expand under the original, and under **Record state: Duplicate**. If two invoices really are different (a supplier reused a PDF for two bills), open the duplicate and click **Mark as not a duplicate** on its banner. On an invoice page, **View duplicates** opens the list with only that invoice's duplicates; **Clear filter** widens it to every duplicate in the workspace.
 
@@ -301,7 +301,7 @@ The CSV is not in the DATEV package, because DATEV would not know what to do wit
 
 The upload panel shows each file as **Queued**, **Uploading…**, **Extracting…**, **Extracted** or **Failed**, with **Retry** for a failed one. While an invoice is still being read, its page shows the extraction state in the top card.
 
-The **Review** label means the extraction scored below 80% for completeness: the invoice number, a date, a tax number, an amount or the line items are missing, or the totals do not add up. The invoice page shows the score as **Completeness: N%**. A failed extraction is labelled **Review** too. Check such invoices against the document and correct them in the editor.
+The **Check the extracted data** label means the extraction scored below 80% for completeness: the invoice number, a date, a tax number, an amount or the line items are missing, or the totals do not add up. The invoice page shows the score as **Completeness: N%**. A failed extraction carries it too, beside **Reading failed**. Check such invoices against the document and correct them in the editor.
 
 ## Who can do what
 

@@ -63,12 +63,11 @@ Rows that need you today about invoices, matches and closing are amber, with an 
 
 ## Invoice problems
 
-An invoice is counted once, under the first problem it has in the order below, so one invoice never appears in two rows. Duplicates are not counted, and a rejected invoice only appears when it is still matched to a payment.
+An invoice is counted once, under the first problem it has in the order below, so one invoice never appears in two rows. Duplicates, archived invoices and invoices set aside as not to be booked are not counted.
 
 | Label | What it means | Priority |
 |---|---|---|
 | **Cash conflict** | A cash invoice has a matched bank transaction | High |
-| **Rejected with match** | A rejected invoice is still matched to a payment | High |
 | **Extraction** | The invoice is stuck in reading or reading failed | High |
 | **Company needed** | It is not known which of the client's companies the invoice belongs to | High |
 | **Categorization failed** | Categorizing at least one line failed | High |
@@ -76,12 +75,13 @@ An invoice is counted once, under the first problem it has in the order below, s
 | **VAT codes** | At least one line has no VAT code | Medium |
 | **Extracted data** | The data read from the invoice should be checked | Medium |
 | **Partners** | The invoice's partner is not verified | Low |
-| **Unmatched** | The invoice waits for a payment match | Low |
-| **Low-confidence match** | A match with a low score waits for confirmation | Low |
 | **Line totals** | The lines do not add up to the invoice's totals | Low |
 | **Custom categories** | A mandatory custom category is missing on a line (see [Custom Categories](/custom-categories)) | Medium |
 | **Exempt: self-assessed VAT** | An exempt company must self-assess VAT on a purchase (see [Small Business VAT Exemption](/small-business-exemption)) | Medium |
 | **Exempt: taxable sale** | An exempt company's sale carries VAT | Medium |
+| **Match suggestion** | A match suggestion for the invoice waits for a decision | Low |
+| **Overdue** | The invoice is past its due date and not paid. Only shown when the workspace has an active bank account | Low |
+| **No deduction: deductible line** | A purchase of a company not entitled to deduct VAT has a deductible line (see [A Company That Deducts No VAT](/entity-no-vat-deduction)) | Medium |
 
 Each client shows at most **three** invoice-problem rows: the highest priority first, then the one with the most invoices.
 

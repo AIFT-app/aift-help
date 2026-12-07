@@ -19,7 +19,7 @@ A Claude elolvassa a számlát, és kinyeri a fejlécet, a feleket, az összegek
 
 ### Duplikációk
 
-Ha egy olyan fájlt tölt fel, amely azonos egy, a munkaterületen már meglévővel, az AI Finance Team létrehozza a számlát, de az eredeti duplikációjaként jelöli meg, és nem nyeri ki újra. A feltöltési panel ezt mutatja: **Már létezik**, és egy kattintás megnyitja az eredetit. A kinyerés után az a számla is duplikációnak minősül, amelynek számlaszáma, kiállítási dátuma, bruttó összege és pénzneme egy másikéval megegyezik.
+Ha egy olyan fájlt tölt fel, amely azonos egy, a munkaterületen már meglévővel, az AI Finance Team létrehozza a számlát, de az eredeti duplikációjaként jelöli meg, és nem nyeri ki újra. A feltöltési panel ezt mutatja: **Már fent van: …**, az eredeti megnevezésével, és egy kattintás megnyitja az eredetit. Az archivált számla nem számít: ha a fájlját újra feltölti, új számla lesz belőle, és a rendszer újra beolvassa (lásd: [Fájlok feltöltése](/uploading-files#duplikátumok)). A kinyerés után az a számla is duplikációnak minősül, amelynek számlaszáma, kiállítási dátuma, bruttó összege és pénzneme egy másikéval megegyezik.
 
 A duplikációk rejtve vannak a listában: az eredeti alatt lenyitható **kapcsolódó** sorként, és a **Rekord állapota: Duplikátum** szűrővel jelennek meg. Ha két számla valóban különböző (egy szállító két számlához ugyanazt a PDF-et használta), nyissa meg a duplikációt, és kattintson a sávján a **Nem duplikátum** gombra. Egy számla oldalán a **Duplikációk megtekintése** csak az adott számla duplikációit nyitja meg a listában; a **Szűrő törlése** után a munkaterület összes duplikációját látja.
 
@@ -301,7 +301,7 @@ A CSV nincs a DATEV-csomagban, mert a DATEV nem tudna mit kezdeni vele. A letöl
 
 A feltöltési panel minden fájlt ezekkel az állapotokkal mutat: **Sorban**, **Feltöltés…**, **Kinyerés…**, **Kinyerve** vagy sikertelen, ez utóbbinál **Újra** gombbal. Amíg egy számla még olvasás alatt áll, az oldala a felső kártyában mutatja a kinyerés állapotát.
 
-Az **Ellenőrzés** címke azt jelenti, hogy a kinyerés teljessége 80% alatt maradt: hiányzik a számlaszám, egy dátum, egy adószám, egy összeg vagy a tételek, vagy az összegek nem egyeznek. A számla oldala a pontszámot így mutatja: **Teljesség: N%**. A sikertelen kinyerés is **Ellenőrzés** címkét kap. Az ilyen számlákat vesse össze a dokumentummal, és javítsa a szerkesztőben.
+Az **Ellenőrizd a kinyert adatokat** címke azt jelenti, hogy a kinyerés teljessége 80% alatt maradt: hiányzik a számlaszám, egy dátum, egy adószám, egy összeg vagy a tételek, vagy az összegek nem egyeznek. A számla oldala a pontszámot így mutatja: **Teljesség: N%**. A sikertelen kinyerés is megkapja, a **Sikertelen feldolgozás** mellett. Az ilyen számlákat vesse össze a dokumentummal, és javítsa a szerkesztőben.
 
 ## Ki mit tehet
 

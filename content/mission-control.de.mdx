@@ -63,12 +63,11 @@ Zeilen zu Rechnungen, Zuordnungen und Abschluss, die heute erledigt werden solle
 
 ## Rechnungsprobleme
 
-Eine Rechnung zählt einmal, und zwar beim ersten Problem, das sie in der folgenden Reihenfolge hat. Eine Rechnung erscheint also nie in zwei Zeilen. Duplikate zählen nicht, und eine abgelehnte Rechnung erscheint nur, wenn sie noch einer Zahlung zugeordnet ist.
+Eine Rechnung zählt einmal, und zwar beim ersten Problem, das sie in der folgenden Reihenfolge hat. Eine Rechnung erscheint also nie in zwei Zeilen. Duplikate, archivierte Rechnungen und Rechnungen, die als nicht zu buchen zurückgestellt sind, zählen nicht.
 
 | Etikett | Was es bedeutet | Priorität |
 |---|---|---|
 | **Barzahlungs-Konflikt** | Einer Barrechnung ist eine Banktransaktion zugeordnet | Hoch |
-| **Abgelehnt mit Zuordnung** | Eine abgelehnte Rechnung ist noch einer Zahlung zugeordnet | Hoch |
 | **Extraktion** | Das Auslesen der Rechnung hängt oder ist fehlgeschlagen | Hoch |
 | **Firma bestätigen** | Es ist nicht bekannt, zu welcher Firma des Mandanten die Rechnung gehört | Hoch |
 | **Kategorisierung fehlgeschlagen** | Die Kategorisierung mindestens einer Position ist fehlgeschlagen | Hoch |
@@ -76,12 +75,13 @@ Eine Rechnung zählt einmal, und zwar beim ersten Problem, das sie in der folgen
 | **USt-Codes** | Mindestens einer Position fehlt der USt-Code | Mittel |
 | **Ausgelesene Daten** | Die aus der Rechnung gelesenen Daten sollten geprüft werden | Mittel |
 | **Partner** | Der Partner der Rechnung ist nicht geprüft | Niedrig |
-| **Ohne Zahlung** | Die Rechnung wartet auf eine Zahlungszuordnung | Niedrig |
-| **Unsichere Zuordnung** | Eine Zuordnung mit niedrigem Score wartet auf Bestätigung | Niedrig |
 | **Positionssummen** | Die Positionen ergeben nicht die Summen der Rechnung | Niedrig |
 | **Eigene Kategorien** | Einer Position fehlt eine Pflichtkategorie aus einer eigenen Liste (siehe [Eigene Kategorien](/custom-categories)) | Mittel |
 | **Befreit: geschuldete USt** | Eine befreite Gesellschaft schuldet auf einen Einkauf USt (siehe [Kleinunternehmerbefreiung](/small-business-exemption)) | Mittel |
 | **Befreit: steuerpflichtiger Umsatz** | Auf dem Umsatz einer befreiten Gesellschaft ist USt ausgewiesen | Mittel |
+| **Zuordnungsvorschlag** | Ein Zuordnungsvorschlag zur Rechnung wartet auf eine Entscheidung | Niedrig |
+| **Überfällig** | Die Rechnung ist über ihrem Fälligkeitsdatum und nicht bezahlt. Nur sichtbar, wenn der Arbeitsbereich ein aktives Bankkonto hat | Niedrig |
+| **Kein Vorsteuerabzug: abziehbare Position** | Der Einkauf einer nicht vorsteuerabzugsberechtigten Gesellschaft hat eine abziehbare Position (siehe [Gesellschaft ohne Vorsteuerabzug](/entity-no-vat-deduction)) | Mittel |
 
 Pro Mandant werden höchstens **drei** Zeilen mit Rechnungsproblemen gezeigt: zuerst die höchste Priorität, darin die mit den meisten Rechnungen.
 

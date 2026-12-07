@@ -63,7 +63,7 @@ Each connection lists its accounts as rows: the full account number with its sta
 
 ### Sync now
 
-**Sync now** on the connection card fetches immediately, for example after a payment has just cleared. It is limited to **two manual syncs a day per account**. The button does not count them down: when the limit is reached, clicking it says so.
+**Sync now** on an account's row fetches immediately, for example after a payment has just cleared. It is limited to **two manual syncs a day per account**. The button does not count them down: when the limit is reached, clicking it says so.
 
 ## Consent Expiry and Reconnecting
 
@@ -79,7 +79,7 @@ A bank can also withdraw access before that date, for example when a newer appro
 
 **You are told by email too.** The company's finance lead gets an email on the morning the card turns amber, and a second one once the connection has expired or the bank has withdrawn access. Each names the bank and the date and links to this page. If the workspace has no finance lead, the accountants who manage the workspace's members get the email, because they can invite the finance lead or upload the bank statements.
 
-To carry on, connect the same bank again. AI Finance Team recognises it as a renewal, so it does not ask about history again and asks the bank for the longest period it allows. Your existing transactions and everything done with them are kept.
+To carry on, the finance lead clicks **Re-authorize** on the card. It opens the bank's approval page in one click, with no bank and no history length to pick. Connecting the same bank again with **Connect a bank** works too. Either way AI Finance Team recognises it as a renewal, so it does not ask about history again and asks the bank for the longest period it allows. Your existing transactions and everything done with them are kept.
 
 **Mind the gap.** If a consent lapsed before you renewed it, the days between the last sync and the earliest date the provider will now return cannot be recovered from the bank. The card names that period. Fill it from a statement: see [Uploading Bank Statements](/bank-statement-upload).
 
@@ -115,4 +115,4 @@ It takes the finance lead straight to the bank's approval page to renew the cons
 It is shown to the finance lead only. A finance admin, a team member and an accountant cannot connect a bank, by design. If the workspace has no finance lead yet, one has to be invited first (see [Roles and Permissions](/roles-and-permissions)).
 
 **The connection card shows Error.**
-Open the card: the status names the provider's reason. A connection in error can be disconnected and connected again by the finance lead.
+The card's status reads **Error: contact support**. The connection no longer syncs, so its account rows offer no **Sync now** and no **Disconnect**. The finance lead sees **Re-authorize** on the card, which renews the consent at the bank in one click, and **Remove**, which takes the card off the page. If the error comes back after renewing, contact support.

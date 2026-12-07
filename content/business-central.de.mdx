@@ -1,6 +1,6 @@
 # Business Central
 
-AI Finance Team verbindet sich mit Microsoft Dynamics 365 Business Central: Es ordnet Ihre Unternehmen den Firmen in Business Central zu, kopiert deren Stammdaten und kann Ihre Partner dort als Kreditorenstammsätze anlegen.
+AI Finance Team verbindet sich mit Microsoft Dynamics 365 Business Central: Es ordnet Ihre Unternehmen den Firmen in Business Central zu, kopiert deren Stammdaten und kann dort Datensätze anlegen: Ihre Partner als Kreditorenstammsätze, Ihre Rechnungen und Bankbuchungen als Entwürfe sowie Mengeneinheiten.
 
 **Zuallererst müssen wir Business Central für den Arbeitsbereich einschalten.** Es ist standardmäßig aus, und solange es aus ist, gibt es das Menü gar nicht. Sagen Sie uns Bescheid, dann schalten wir es ein.
 
@@ -8,17 +8,19 @@ AI Finance Team verbindet sich mit Microsoft Dynamics 365 Business Central: Es o
 
 AI Finance Team **liest** die Firmen in Ihrem Business Central und zu jeder zugeordneten Firma deren Sachkonten, MwSt.- und Buchungsgruppen, Mengeneinheiten, Währungen, Bankkonten, Zahlungsformen und Zahlungsbedingungen, Dimensionen und Dimensionswerte sowie Kreditoren und Debitoren. **Es werden keine Salden gelesen.** Belege und Sachposten werden nur gelesen, um eine bestimmte Frage zu beantworten: was aus einer von uns angelegten Rechnung oder Buch.-Blattzeile geworden ist (noch Entwurf, gebucht oder nicht mehr da); ob die Rechnung, die eine Bankzahlung begleicht, in Business Central gebucht und noch offen ist; und in den Prüfungen der Fehlersuche, welche Debitoren und Ausgangsrechnungen es gibt, welche Einkaufsgutschriften es gibt und wo Ihre Gutschriften stehen, wo ein Entwurf sein MwSt.-Datum führt und welche Felder Business Central bereitstellt.
 
-AI Finance Team **schreibt** drei Arten von Datensatz, alle hinter einem zweiten Schalter, den nur wir einschalten können:
+AI Finance Team **schreibt** diese Arten von Datensatz, alle hinter einem zweiten Schalter, den nur wir einschalten können:
 
 - einen **Kreditorenstammsatz**, angelegt aus einem Ihrer Partner;
 - eine **Einkaufsrechnung**, angelegt aus einer Ihrer Eingangsrechnungen;
-- eine **Fibu Buch.-Blattzeile**, angelegt aus einer Ihrer Bankbuchungen.
+- eine **Einkaufsgutschrift**, angelegt aus einer Ihrer Gutschriften, wenn diese Funktion für Ihren Arbeitsbereich eingeschaltet ist (siehe Rechnungen übergeben);
+- eine **Fibu Buch.-Blattzeile**, angelegt aus einer Ihrer Bankbuchungen;
+- eine **Mengeneinheit**, angelegt auf der Seite Mengeneinheiten (siehe Mengeneinheiten).
 
 Und selbst dann:
 
-- **Es wird nie etwas gebucht.** Die Einkaufsrechnung wird als **Entwurf** angelegt, die Bankbuchung als **ungebuchte Buch.-Blattzeile**, und beide bleiben es. Buchen wäre über die Schnittstelle möglich, und wir nutzen das bewusst nicht: Ein aus falschen Daten gebuchter Beleg muss storniert werden, was dauerhafte Spuren im Hauptbuch hinterlässt, während ein Entwurf mit einem Klick gelöscht ist. Das Buchen bleibt Sache der Buchhaltung, in Business Central.
+- **Es wird nie etwas gebucht.** Die Einkaufsrechnung und die Einkaufsgutschrift werden als **Entwurf** angelegt, die Bankbuchung als **ungebuchte Buch.-Blattzeile**, und alle bleiben es. Buchen wäre über die Schnittstelle möglich, und wir nutzen das bewusst nicht: Ein aus falschen Daten gebuchter Beleg muss storniert werden, was dauerhafte Spuren im Hauptbuch hinterlässt, während ein Entwurf mit einem Klick gelöscht ist. Das Buchen bleibt Sache der Buchhaltung, in Business Central.
 - **Ein vorhandener Datensatz wird nie überschrieben.** Ein Kreditorenstammsatz mit derselben Steuernummer wird stattdessen mit Ihrem Partner verknüpft, und ein vorhandener Beleg wird nie bearbeitet. Das erneute Senden einer Rechnung ersetzt einen von uns angelegten Entwurf, indem es ihn löscht, nie eine gebuchte Rechnung (siehe Eine Rechnung erneut senden).
-- **Wir löschen nur, was wir selbst angelegt haben.** Auf dem Übergabebildschirm löschen sieben Bedienelemente: Die Sonde entfernt den Wegwerf-Entwurf, den sie soeben erstellt hat, der Bankjournal-Test seine erfundenen Zeilen und den Buch.-Blattnamen AIFTSZONDA, den er dafür angelegt hat, der Nummerierungstest, die beiden MwSt.-Datum-Schreibtests und der Gutschrift-Schreibtest entfernen jeweils ihren erfundenen AIFT-TESZT-Entwurf (und jeden, den ein früherer Test zurückgelassen hat), und die Bereinigung entfernt Entwürfe, deren Übergabe AI Finance Team erfasst, aber nie verknüpft hat. Das erneute Senden einer Rechnung, von ihrer eigenen Seite aus, löscht den Entwurf, den es ersetzt. Darüber hinaus löscht der PDF-Upload eine leere Anhangzeile, die er selbst gerade angelegt hat (siehe Das PDF), und die Bankübergabe eine Buch.-Blattzeile, die sie gerade geschrieben hat, wenn Business Central sie anders erfasst hat als gesendet (siehe Bankbuchungen übergeben). Sonst wird nie etwas gelöscht, und nichts, was Business Central nicht als Entwurf führt.
+- **Wir löschen nur, was wir selbst angelegt haben.** Auf dem Übergabebildschirm löschen sieben Bedienelemente: Die Sonde entfernt den Wegwerf-Entwurf, den sie soeben erstellt hat, der Bankjournal-Test seine erfundenen Zeilen und den Buch.-Blattnamen AIFTSZONDA, den er dafür angelegt hat, der Nummerierungstest, die beiden MwSt.-Datum-Schreibtests und der Gutschrift-Schreibtest entfernen jeweils ihren erfundenen AIFT-TESZT-Entwurf (und jeden, den ein früherer Test zurückgelassen hat), und die Bereinigung entfernt Entwürfe, deren Übergabe AI Finance Team erfasst, aber nie verknüpft hat. Das erneute Senden einer Rechnung, von ihrer eigenen Seite aus, löscht den Entwurf, den es ersetzt. Darüber hinaus löscht der PDF-Upload eine leere Anhangzeile, die er selbst gerade angelegt hat (siehe Das PDF), die Bankübergabe eine Buch.-Blattzeile, die sie gerade geschrieben hat, wenn Business Central sie anders erfasst hat als gesendet (siehe Bankbuchungen übergeben), und die Gutschriftübergabe den Entwurf, den sie gerade angelegt hat, wenn Business Central ihn nicht fertigstellen lässt (siehe Rechnungen übergeben). Sonst wird nie etwas gelöscht, und nichts, was Business Central nicht als Entwurf führt.
 
 ## Die Verbindung einrichten
 
