@@ -33,7 +33,7 @@ Der Rest dieses Artikels beschreibt ein Unternehmen, das für sich allein meldet
 ## In AI Finance Team verbinden
 
 1. Öffnen Sie **Stammdaten → Unternehmen**, wählen Sie das ungarische Unternehmen aus und gehen Sie auf dessen Registerkarte **Verbindungen**.
-2. Geben Sie die Steuernummer, den Benutzernamen des Technikbenutzers, das Passwort und den Signaturschlüssel ein.
+2. Klicken Sie auf **NAV verbinden** und geben Sie die Steuernummer, den Benutzernamen des Technikbenutzers, das Passwort und den Signaturschlüssel ein.
 3. Klicken Sie auf **Speichern & prüfen**. Das prüft die Zugangsdaten bei der NAV und **lädt nichts herunter**: Es kommt noch keine Rechnung an, und noch nichts wird abgerechnet. Später zählt jede NAV-Rechnung einmal, und ihre PDF-Kopie zählt nicht noch einmal. Sie sehen sofort, ob die Verbindung funktioniert oder was die NAV genau abgelehnt hat.
 4. Wählen Sie das **Startdatum**, also wie weit zurückgegangen werden soll. Voreingestellt sind drei Monate, am weitesten zurück sind **zwei Jahre** möglich. Das Enddatum ist immer heute.
 5. Klicken Sie auf **Rechnungsanzahl schätzen**, um zu sehen, wie viele Rechnungen dieser Zeitraum ungefähr enthält. Kosten entstehen erst, wenn Sie es verlangen.
@@ -48,11 +48,12 @@ Vor dem Klick auf **Synchronisierung starten** wird nichts heruntergeladen. Ab d
 ## Was mit den importierten Daten geschieht
 
 - **Aus einer NAV-Rechnung wird ein echter Eintrag**, noch bevor ein PDF existiert. Wo der Arbeitsbereich dahinter ein Dokument erwartet (siehe [Wir erwarten ein Rechnungsdokument](/invoices#wir-erwarten-ein-rechnungsdokument)), erscheint sie auch unter [Fehlende Belege](/documents-needed) mit dem Kennzeichen **Aus NAV**: Die Daten sind da, der Beleg nicht.
-- **Wird das PDF später hochgeladen, verschmelzen beide** zu einer einzigen Rechnung. Das PDF wird zum anzeigbaren Beleg, und die validierten Beträge der NAV bleiben maßgeblich. Sie können das PDF auch direkt auf dem Reiter **Dokument** der Rechnung mit **Rechnungs-PDF anhängen** hinzufügen: Es läuft keine Extraktion, und die NAV-Daten bleiben unverändert. Erweist sich das PDF als schlechter Scan, nimmt **Dokument archivieren** es wieder von der Rechnung, und ein besseres lässt sich an seiner Stelle anhängen.
+- **Wird das PDF später hochgeladen, verschmelzen beide** zu einer einzigen Rechnung. Das PDF wird zum anzeigbaren Beleg, und die validierten Beträge der NAV bleiben maßgeblich. Laden Sie ein weiteres PDF einer Rechnung hoch, die schon ihren Beleg hat, entsteht keine zweite Rechnung: Es wird als erneuter Upload unter der bestehenden aufgeführt, die ihren Beleg behält. Sie können das PDF auch direkt auf dem Reiter **Dokument** der Rechnung mit **Rechnungs-PDF anhängen** hinzufügen: Es läuft keine Extraktion, und die NAV-Daten bleiben unverändert. Erweist sich das PDF als schlechter Scan, nimmt **Dokument archivieren** es wieder von der Rechnung, und ein besseres lässt sich an seiner Stelle anhängen.
+- **Die Positionen und ihre Beträge kommen von der NAV.** Wird ein PDF zusammengeführt, zeigt jede Zeile darunter den eigenen Wortlaut des PDFs nach **Auf der Rechnung:**.
 - **Einnahme oder Ausgabe ergibt sich aus der Richtung der NAV**: Was die NAV für Ihr Unternehmen als ausgehend meldet, ist Einnahme, eingehend ist Ausgabe.
-- **Abweichungen werden markiert, niemals überschrieben.** Weichen die Zahlen der NAV um mehr als 10 HUF (0,05 in einer anderen Währung) von einem hochgeladenen Beleg ab, wartet die Rechnung auf Ihre Buchhaltung.
-- **Rechnungen an Privatpersonen kommen ohne Käufer an.** Die NAV darf keine personenbezogenen Daten melden und teilt nur mit, dass der Käufer eine Privatperson ist. Benennen Sie einen Partner, auf den sie gebucht werden: siehe [Partner verwalten](/partners).
-- **Sie können den Datensatz der NAV selbst einsehen.** Auf der Registerkarte **Dokument** der Rechnung stehen das PDF und die NAV-Daten nebeneinander, und eine Rechnung ohne Beleg lässt sich aus den NAV-Daten als Faksimile darstellen. Das ist der Datensatz der Steuerbehörde, nicht das Original des Lieferanten.
+- **Abweichungen werden markiert, niemals überschrieben.** Weichen die Zahlen der NAV um mehr als 10 HUF (0,05 in einer anderen Währung) von einem hochgeladenen Beleg ab, werden die beiden nicht zusammengeführt, und die Rechnung wartet auf Ihre Buchhaltung.
+- **Rechnungen an Privatpersonen kommen ohne Käufer an.** Die NAV darf keine personenbezogenen Daten melden und teilt nur mit, dass der Käufer eine Privatperson ist. Benennen Sie einen Partner, auf den sie gebucht werden: siehe [Partner verwalten](/partners). Zahlungen werden diesem Partner nie zugeordnet.
+- **Sie können den Datensatz der NAV selbst einsehen.** Hat eine Rechnung sowohl ein PDF als auch NAV-Daten, wechselt die Registerkarte **Dokument** mit **PDF** und **NAV-Daten** zwischen beiden. Eine Rechnung ohne Beleg zeigt stattdessen eine Darstellung der NAV-Daten, und **Drucken (NAV-Ansicht)** öffnet sie druckfertig. Das ist der Datensatz der Steuerbehörde, nicht das Original des Lieferanten.
 
 ### Eine NAV-Rechnung, die der Lieferant als Barzahlung gemeldet hat
 
@@ -66,10 +67,10 @@ Wenn Sie die Verkaufsseite anderswo führen, etwa in einer Tabelle, wählen Sie 
 
 - **Ausgangsrechnungen werden weiterhin von NAV heruntergeladen und aufbewahrt, aber nicht verarbeitet.** Sie werden nicht zu Rechnungen, nicht kategorisiert oder zugeordnet und zählen nicht zur Nutzung.
 - **Die Einstellung gilt ab dem Speichern.** Ausgangsrechnungen, die bereits in der App sind, bleiben unverändert, auch in der Nutzung, und eine Stornierung oder Änderung einer solchen Rechnung in NAV wird weiterhin verarbeitet.
-- **Von hochgeladenen und per E-Mail eingegangenen Rechnungen** wird eine, auf der die Steuernummer Ihres Unternehmens auf der Verkäuferseite steht, nach dem Hochladen ausgeschlossen. Sie finden sie in der Rechnungsliste unter dem Filter **Ausgeschlossene Ausgangsrechnungen** und können sie mit **Trotzdem verarbeiten** zurückholen. Ist die Erkennung unsicher, wird die Rechnung verarbeitet, und ihre Seite fragt, ob sie ausgeschlossen werden soll.
+- **Von hochgeladenen und per E-Mail eingegangenen Rechnungen** wird eine, auf der die Steuernummer Ihres Unternehmens auf der Verkäuferseite steht, nach dem Hochladen ausgeschlossen. Sie finden sie in der Rechnungsliste unter dem Filter **Ausgeschlossene Ausgangsrechnungen** und können sie mit **Trotzdem verarbeiten** zurückholen. Ist die Erkennung unsicher, wird die Rechnung verarbeitet, und ihre Seite fragt nach, mit **Ausschließen** und **Eingangsrechnung**.
 - **Eingehende Bankzahlungen** von Kartenterminals, Essensplattformen (Wolt, foodora), Unterkunftsplattformen (Booking.com, Expedia, Agoda, Airbnb), SZÉP-Karten-Abrechnungen, Online-Zahlungsanbietern, Bareinzahlungen und bekannten Kunden werden als **keine Rechnung nötig** markiert. Für sie wird keine ausgestellte Rechnung angefordert, und sie zählen nicht zur Nutzung. Eine Zahlung von einem Partner, der Ihnen nur Eingangsrechnungen schickt, kann eine Erstattung sein: Dafür wird die Gutschrift angefordert.
 - **Zwischen zwei eigenen Unternehmen** bleibt die Ausgangsrechnung des ausstellenden Unternehmens außen vor, die Eingangsrechnung des empfangenden Unternehmens wird verarbeitet.
-- **Seiten, die die Verkaufsseite zeigen** (Kundenforderungen, der HessynKettős-Export, Hauptbuch- und Ergebnisexport), erhalten ab dem Umstellungsdatum keine neuen Daten. Ein datierter Hinweis auf jeder dieser Seiten zeigt das an.
+- **Seiten, die die Verkaufsseite zeigen**, erhalten ab dem Umstellungsdatum keine neuen Daten. Die Seiten zu Forderungen und Ausgleich, die Exporte HessynKettős, Kontír.NET, Hauptbuch und Profit sowie die Rechnungskategorien zeigen einen Hinweis, dass hier nur Eingangsrechnungen verarbeitet werden, mit dem Datum, an dem Sie es eingeschaltet haben. Die Rechnungsliste und das Dashboard zeigen das Kennzeichen **Nur Eingangsrechnungen**. Enthält der Arbeitsbereich keine Ausgangsrechnung aus der Zeit vor der Umstellung, lässt der Hinweis das Datum weg.
 - **Beim Zurückschalten** wählen Sie: Die aufbewahrten Ausgangsrechnungen bleiben unverarbeitet (**Nur ab jetzt**), oder sie werden ab einem gewählten Datum verarbeitet. Diese zählen dann zur Nutzung.
 
 ## Wie eine Gruppenrechnung zu ihrem Unternehmen findet
@@ -77,7 +78,7 @@ Wenn Sie die Verkaufsseite anderswo führen, etwa in einer Tabelle, wählen Sie 
 In einer USt-Gruppe holt eine einzige Verbindung die Rechnungen aller Mitglieder herein, und jede Rechnung muss dem richtigen Unternehmen zugeordnet werden. AI Finance Team entscheidet in dieser Reihenfolge:
 
 1. **Eine Entscheidung, die Sie früher getroffen haben**, für diesen Lieferanten und diesen Käufernamen.
-2. **Der auf der Rechnung gedruckte Käufername**, wenn er auf den Firmennamen oder einen der alternativen Namen genau eines zugeordneten Mitglieds passt.
+2. **Der auf der Rechnung gedruckte Käufername**, wenn er genau dem Firmennamen, dem Kurznamen oder einem der alternativen Namen eines zugeordneten Mitglieds entspricht. Archivierte Unternehmen werden übersprungen.
 3. **Die Steuernummer des Mitglieds**, sofern die NAV eine liefert. In einer Gruppe ist sie optional, und Lieferanten füllen sie uneinheitlich aus.
 4. **Nichts**: Die Rechnung entsteht ohne Unternehmen und wartet auf der Registerkarte **Zuordnung** der Gruppe.
 
@@ -95,7 +96,8 @@ Die NAV führt keine Liste der Mitglieder einer Gruppe, deshalb ergeben sich die
 ## Hinweise und Grenzen
 
 - Die NAV zeigt einem Käufer nur die Eingangsrechnungen, die Lieferanten tatsächlich gemeldet haben, und nur die Felder, die sie gemeldet haben. Die meisten konformen B2B-Rechnungen seit Mitte 2020 sind abgedeckt, aber „jede Eingangsrechnung erscheint automatisch“ ist kein Versprechen. Eine von der NAV nur teilweise gemeldete Rechnung trägt einen Marker.
-- Eine Korrektur- oder Stornorechnung kommt als eigener Eintrag an, verknüpft mit dem Original. Beide werden abgeschlossen und verlassen die Verbindlichkeiten und den Zuordnungspool, es sei denn, das Original ist bereits einer Bankzahlung zugeordnet: dann werden sie verknüpft und der Buchhaltung überlassen.
+- Eine Stornorechnung kommt als eigener Eintrag an, verknüpft mit dem Original. Beide werden abgeschlossen und verlassen die Verbindlichkeiten und den Zuordnungspool, es sei denn, das Original ist bereits einer Bankzahlung zugeordnet: dann werden sie verknüpft und der Buchhaltung überlassen. Ist das Original nicht in der App, wird die Stornorechnung allein abgeschlossen. Eine Korrekturrechnung kommt als gewöhnlicher Eintrag an und wird nicht mit dem Original verknüpft.
+- Setzt Ihre Buchhaltung den Zahlungsstatus einer Rechnung von Hand, bleibt diese Entscheidung bestehen, und die NAV setzt sie nicht zurück.
 - Die Liste **Unternehmen** zeigt je Unternehmen, ob die NAV über eine eigene Verbindung oder über die einer Gruppe abgedeckt ist.
 - Die Checkliste zum Periodenabschluss enthält eine Prüfung der NAV-Synchronisierung, und die Rechnungsliste lässt sich nach der Quelle NAV filtern.
 

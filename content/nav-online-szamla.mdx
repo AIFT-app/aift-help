@@ -33,7 +33,7 @@ The rest of this article describes a company that files on its own; [VAT group f
 ## Connecting in AI Finance Team
 
 1. Open **Master data → Companies**, select the Hungarian company, and go to its **Connections** tab.
-2. Enter the tax number, the technical-user login, the password and the signing key.
+2. Click **Connect NAV** and enter the tax number, the technical-user login, the password and the signing key.
 3. Click **Save & verify**. This checks the credentials against NAV and **downloads nothing**: no invoice arrives yet, and nothing is counted for billing yet. Later, each NAV invoice counts once, and its PDF copy does not count again. You see straight away whether the connection works, or exactly what NAV rejected.
 4. Choose the **start date**, which is how far back to go. The default is three months and the furthest is **two years**. The end date is always today.
 5. Click **Estimate invoice count** to see roughly how many invoices that period holds. Nothing is priced until you ask.
@@ -48,11 +48,12 @@ Nothing is downloaded until you press **Start sync**. From then on AI Finance Te
 ## What Happens to the Imported Data
 
 - **A NAV invoice becomes a real entry** before any PDF exists. Where the workspace expects a document behind it (see [We expect an invoice document](/invoices#we-expect-an-invoice-document)), it also appears under [Missing receipts](/documents-needed) with a **From NAV** badge: the data is there, the document is not.
-- **Uploading the PDF later merges the two** into one invoice. The PDF becomes the viewable document, and NAV's validated amounts stay authoritative. You can also attach the PDF directly on the invoice's Document tab with **Attach the invoice PDF**: no extraction runs and the NAV data stays as it is. A PDF that turns out to be a poor scan can be taken off again with **Archive document** and a better one attached in its place.
+- **Uploading the PDF later merges the two** into one invoice. The PDF becomes the viewable document, and NAV's validated amounts stay authoritative. Uploading another PDF of an invoice that already has its document does not create a second invoice: it is listed as a re-upload under the existing one, which keeps its document. You can also attach the PDF directly on the invoice's Document tab with **Attach the invoice PDF**: no extraction runs and the NAV data stays as it is. A PDF that turns out to be a poor scan can be taken off again with **Archive document** and a better one attached in its place.
+- **NAV keeps the line items and their amounts.** When a PDF is merged in, each line shows the PDF's own wording under it, after **On the invoice:**.
 - **Income or expense comes from NAV's direction**: what NAV reports as outbound for your company is income, inbound is expense.
-- **Disagreements are flagged, never overwritten.** If NAV's figures differ from an uploaded document by more than 10 HUF (0.05 in another currency), the invoice waits for your accountant.
-- **Invoices to private individuals arrive with no buyer.** NAV may not report personal data, so it states only that the buyer is a private individual. Nominate one partner to book them to: see [Managing Partners](/partners).
-- **You can see NAV's own record.** On the invoice's Document tab, the PDF and the NAV data sit side by side, and an invoice with no document can be rendered from NAV's data as a facsimile. It is the tax authority's record, not the supplier's original.
+- **Disagreements are flagged, never overwritten.** If NAV's figures differ from an uploaded document by more than 10 HUF (0.05 in another currency), the two are not merged and the invoice waits for your accountant.
+- **Invoices to private individuals arrive with no buyer.** NAV may not report personal data, so it states only that the buyer is a private individual. Nominate one partner to book them to: see [Managing Partners](/partners). Payments are never matched on that partner.
+- **You can see NAV's own record.** When an invoice has both a PDF and NAV data, the Document tab switches between them with **PDF** and **NAV data**. An invoice with no document shows a rendering of NAV's data instead, and **Print (NAV view)** opens it ready to print. It is the tax authority's record, not the supplier's original.
 
 ### A NAV invoice the supplier reported as cash
 
@@ -66,10 +67,10 @@ If you keep the sales side elsewhere, for example in a spreadsheet, choose **Pur
 
 - **Sales invoices are still downloaded from NAV and kept, but not processed.** They do not become invoices, are not categorized or matched, and do not count as usage.
 - **The setting applies from the moment it is saved.** Sales invoices already in the app stay as they are, in usage too, and a NAV cancellation or modification of one of them is still processed.
-- **Among uploaded and emailed invoices**, one that shows your company's tax number on the seller side is excluded after the upload; you find it in the invoice list under the **Excluded sales invoices** filter and can take it back with **Process anyway**. When the recognition is uncertain, the invoice is processed and its page asks whether to exclude it.
+- **Among uploaded and emailed invoices**, one that shows your company's tax number on the seller side is excluded after the upload; you find it in the invoice list under the **Excluded sales invoices** filter and can take it back with **Process anyway**. When the recognition is uncertain, the invoice is processed and its page asks, with **Exclude** and **Purchase invoice**.
 - **Incoming bank payments** from card terminals, food platforms (Wolt, foodora), accommodation platforms (Booking.com, Expedia, Agoda, Airbnb), SZÉP card settlements, online payment providers, cash deposits and known customers are marked **no invoice needed**. No issued invoice is requested for them, and they do not count as usage. A payment from a partner that only sends you purchase invoices may be a refund: for that, the credit note is requested.
 - **Between two of your own companies**, the issuing company's sales invoice is left out and the receiving company's purchase invoice is processed.
-- **Pages that show the sales side** (customer receivables, the HessynKettős export, the ledger and profit exports) receive no new data from the switch date. A dated note on each says so.
+- **Pages that show the sales side** receive no new data from the switch date. Receivables and settlement, the HessynKettős, Kontír.NET, Ledger and Profit exports and the invoice categories each show a note that only purchase invoices are processed here, with the date you switched it on. The invoice list and the dashboard show a **Purchases only** badge. If the workspace holds no sales invoice from before the switch, the note leaves out the date.
 - **When you switch back**, you choose: the kept sales invoices stay unprocessed (**From now on only**), or they are processed from a date you pick. Those then count as usage.
 
 ## How a Group Invoice Finds Its Company
@@ -77,7 +78,7 @@ If you keep the sales side elsewhere, for example in a spreadsheet, choose **Pur
 Under a VAT group, one connection brings in invoices for every member, and each invoice has to be filed to the right company. AI Finance Team decides in this order:
 
 1. **A decision you made before**, for that supplier and that buyer name.
-2. **The buyer name printed on the invoice**, when it matches the legal name or one of the alternative names of exactly one paired member.
+2. **The buyer name printed on the invoice**, when it matches exactly the legal name, the short name or one of the alternative names of one paired member. Archived companies are skipped.
 3. **The member tax number**, when NAV supplies one. Under a group it is optional, and suppliers fill it in inconsistently.
 4. **Nothing**: the invoice is created without a company and waits on the group's **Filing** tab.
 
@@ -95,7 +96,8 @@ NAV keeps no list of a group's members, so members are discovered from incoming 
 ## Notes and Limits
 
 - NAV shows a buyer only the inbound invoices that suppliers actually reported, and only the fields they reported. Most compliant B2B invoices since mid-2020 are covered, but "every cost invoice appears automatically" is not a promise. An invoice NAV reported only partially carries a marker.
-- A modification or cancellation (storno) invoice arrives as its own entry, linked to the original. Both become closed and leave the payables and the matching pool, unless the original is already matched to a bank payment, in which case they are linked and left for the accountant.
+- A cancellation (storno) invoice arrives as its own entry, linked to the original. Both are closed and leave the payables and the matching pool, unless the original is already matched to a bank payment, in which case they are linked and left for the accountant. If the original is not in the app, the storno is closed on its own. A modification invoice arrives as an ordinary entry and is not linked to the original.
+- If your accountant sets an invoice's payment status by hand, that choice stays and NAV does not reset it.
 - The Companies list shows, per company, whether NAV is covered by its own connection or by a group's.
 - The period-closing checklist includes a NAV sync check, and the invoice list can filter by source NAV.
 
