@@ -71,14 +71,17 @@ Amíg bármi fut, a fejléc lefelé mutató nyilával (**Feltöltési sor össze
 
 - **A már feltöltött fájl biztonságban van.** A beolvasás a szervereinken történik, és attól függetlenül fut tovább, hogy Ön az oldalon marad-e.
 - **A böngészőjéből még küldés alatt álló fájl elveszik**, ha frissíti vagy bezárja a lapot. Töltse fel újra. Egy szétbontott PDF részeinél a böngésző előbb rákérdez.
+- **Az a számlafájl, amely a lap bezárásakor már teljesen megérkezett hozzánk, nem vész el.** Körülbelül 20 percen belül magától számla lesz belőle. Ha közben újra feltölti, a rendszer a kettő közül csak az egyiket olvassa be.
 - **Maga a panel nem előzmény.** Frissítés után csak azt mutatja, ami még fut, vagy az elmúlt percben fejeződött be. A duplikátumok és a böngésző által visszautasított fájlok sorai eltűnnek. Ami feltöltődött, az a Számlák vagy a Banki tranzakciók oldalon van, és az a valódi nyilvántartás.
 - Munkaterület váltásakor a panel kiürül, majd az adott munkaterület futó feltöltéseivel telik meg. Egy második lap ugyanazokat a futó sorokat látja.
 
 ## Ha egy feltöltés sikertelen
 
-Kétféle hiba van, és másképp viselkednek.
+Háromféle hiba van, és másképp viselkednek.
 
 **A böngészője utasította vissza a fájlt.** Rossz típus, 50 MB feletti méret, sérült vagy titkosított ZIP, vagy próbaidőszakban az iroda kerete (400 számla; a banki tranzakciók nem számítanak bele). A sor piros, és **nincs rajta Újra gomb**, mert a fájl el sem hagyta a számítógépét. Javítsa a fájlt, és adja hozzá újra.
+
+**A fájl megérkezett, de nem sikerült rögzíteni.** A fájl eljutott hozzánk, de a szervereink nem tudták létrehozni belőle a számlát vagy a kivonatot, és ez körülbelül 20 másodpercnyi ismételt próbálkozás után sem sikerült. A sorban ez áll: **A fájl feltöltve, de a rögzítése nem sikerült. Próbáld újra.**, és a sor **Újra** gombot kínál. Az Újra nem küldi el még egyszer a fájlt. Ha a sorban ez áll: **Lejárt a bejelentkezésed. Jelentkezz be újra, majd próbáld újra.**, előbb jelentkezzen be egy másik lapon. Az így maradt számlafájl nem vész el: körülbelül 20 percen belül magától is számla lesz belőle.
 
 **A dokumentum beolvasása hiúsult meg.** A fájl ott van a munkaterületen, de az AI nem tudta elolvasni. Ezek a sorok **Sikertelen:** feliratot mutatnak az okkal együtt, és **Újra** gombot kínálnak.
 
