@@ -1,6 +1,6 @@
 # Business Central
 
-Az AI Finance Team összekapcsolható a Microsoft Dynamics 365 Business Centrallal: párosítja az Ön cégeit a Business Centralban lévőkkel, lemásolja a törzsadataikat, és létre tudja hozni ott a partnereit szállítókartonként.
+Az AI Finance Team összekapcsolható a Microsoft Dynamics 365 Business Centrallal: párosítja az Ön cégeit a Business Centralban lévőkkel, lemásolja a törzsadataikat, és rekordokat tud ott létrehozni: a partnereit szállítókartonként, a számláit és banki tételeit piszkozatként, valamint mértékegységeket.
 
 **Mindenekelőtt be kell kapcsolnunk a Business Centralt a munkaterületen.** Alapértelmezés szerint ki van kapcsolva, és amíg ki van kapcsolva, a menü egyáltalán nincs ott. Szóljon nekünk, és bekapcsoljuk.
 
@@ -8,17 +8,19 @@ Az AI Finance Team összekapcsolható a Microsoft Dynamics 365 Business Centrall
 
 Az AI Finance Team **kiolvassa** a Business Centralban lévő cégeket, és minden párosított cégnél a főkönyvi számait, áfa- és könyvelési csoportjait, mennyiségi egységeit, pénznemeit, bankszámláit, fizetési módjait és fizetési feltételeit, dimenzióit és dimenzióértékeit, valamint a szállítóit és a vevőit. **Egyenleget nem olvasunk.** Bizonylatot és főkönyvi tételt csak egy-egy konkrét kérdés megválaszolásához olvasunk: mi lett egy általunk létrehozott számlával vagy naplósorral (piszkozat maradt, lekönyvelték, vagy már nincs ott); egy banki kifizetés számlája le van-e már könyvelve, és nyitott-e még a Business Centralban; a hibakereső ellenőrzéseknél pedig azt, milyen vevők és kimenő számlák vannak, milyen beszerzési jóváírások vannak és hol tartanak az Ön jóváíró számlái, hol tartja a piszkozat az áfa dátumát, és milyen mezőket ad a Business Central.
 
-Az AI Finance Team háromféle rekordot **ír be**, és mindhárom egy második kapcsoló mögött van, amelyet csak mi tudunk bekapcsolni:
+Az AI Finance Team az alábbi rekordokat **írja be**, és mindegyik egy második kapcsoló mögött van, amelyet csak mi tudunk bekapcsolni:
 
 - egy **szállítókarton**, az Ön egyik partneréből;
 - egy **bejövő számla**, az Ön egyik itteni bejövő számlájából;
-- egy **banki naplósor**, az Ön egyik banki tételéből, a főkönyvi naplóba.
+- egy **beszerzési jóváírás**, az Ön egyik jóváíró számlájából, ha ez a funkció be van kapcsolva az Ön munkaterületén (lásd: Számlák feladása);
+- egy **banki naplósor**, az Ön egyik banki tételéből, a főkönyvi naplóba;
+- egy **mértékegység**, a Mértékegységek oldalról (lásd: Mértékegységek).
 
 De még akkor is:
 
-- **Semmit nem könyvelünk le.** A bejövő számla **piszkozatként** jön létre, a banki tétel **lekönyveletlen naplósorként**, és ott is maradnak. A könyvelés elérhető a felületen, és szándékosan nem élünk vele: a rossz adatból lekönyvelt bizonylatot sztornózni kell, ami végleges nyomot hagy a főkönyvben, a piszkozat viszont egyetlen kattintással törölhető. A könyvelés a könyvelő dolga marad, a Business Centralon belül.
+- **Semmit nem könyvelünk le.** A bejövő számla és a beszerzési jóváírás **piszkozatként** jön létre, a banki tétel **lekönyveletlen naplósorként**, és ott is maradnak. A könyvelés elérhető a felületen, és szándékosan nem élünk vele: a rossz adatból lekönyvelt bizonylatot sztornózni kell, ami végleges nyomot hagy a főkönyvben, a piszkozat viszont egyetlen kattintással törölhető. A könyvelés a könyvelő dolga marad, a Business Centralon belül.
 - **Meglévő rekordot soha nem írunk felül.** Az azonos adószámú szállítókartont inkább összekötjük az Ön partnerével, meglévő bizonylatot pedig soha nem szerkesztünk. A számla újraküldése egy általunk létrehozott piszkozatot cserél le úgy, hogy törli, lekönyvelt számlát soha (lásd: Számla újraküldése).
-- **Csak azt töröljük, amit mi hoztunk létre.** A feladási képernyőn hét funkció töröl: a szonda eltávolítja az éppen létrehozott, eldobható piszkozatot, a banki napló szonda a kitalált sorait és az ezekhez létrehozott AIFTSZONDA naplóköteget, a számozási próba, a két áfa dátum írópróba és a jóváírás írópróba a saját kitalált, AIFT-TESZT kezdetű piszkozatát (és a korábbi próbák bent maradt piszkozatait), a takarítás pedig azokat a piszkozatokat, amelyek feladását az AI Finance Team feljegyezte, de összekötni soha nem sikerült. A számla újraküldése, a számla saját oldaláról, törli azt a piszkozatot, amelyet lecserél. Ezeken kívül a PDF feltöltése törli azt az üres mellékletsort, amelyet ő maga hozott létre az imént (lásd: A PDF), a banki feladás pedig azt a naplósort, amelyet az imént írt be, ha a Business Central nem úgy rögzítette, ahogy küldtük (lásd: Banki tételek feladása). Semmi mást nem törlünk, és semmi olyat, amit a Business Central nem piszkozatnak tart.
+- **Csak azt töröljük, amit mi hoztunk létre.** A feladási képernyőn hét funkció töröl: a szonda eltávolítja az éppen létrehozott, eldobható piszkozatot, a banki napló szonda a kitalált sorait és az ezekhez létrehozott AIFTSZONDA naplóköteget, a számozási próba, a két áfa dátum írópróba és a jóváírás írópróba a saját kitalált, AIFT-TESZT kezdetű piszkozatát (és a korábbi próbák bent maradt piszkozatait), a takarítás pedig azokat a piszkozatokat, amelyek feladását az AI Finance Team feljegyezte, de összekötni soha nem sikerült. A számla újraküldése, a számla saját oldaláról, törli azt a piszkozatot, amelyet lecserél. Ezeken kívül a PDF feltöltése törli azt az üres mellékletsort, amelyet ő maga hozott létre az imént (lásd: A PDF), a banki feladás azt a naplósort, amelyet az imént írt be, ha a Business Central nem úgy rögzítette, ahogy küldtük (lásd: Banki tételek feladása), a jóváírás feladása pedig azt a piszkozatot, amelyet az imént hozott létre, ha a Business Central nem fogadja el a befejezését (lásd: Számlák feladása). Semmi mást nem törlünk, és semmi olyat, amit a Business Central nem piszkozatnak tart.
 
 ## A kapcsolat beállítása
 

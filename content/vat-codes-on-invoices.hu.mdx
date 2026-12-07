@@ -26,7 +26,7 @@ Irányonként egy alapértelmezett ÁFA-kódot állíthat be. Az a sor, amelynek
 
 Ez szűkebb, mint egy találgatás. Azt az alapértelmezést, amely ellentmond egy olyan elemnek, amelyet a rendszer azonosított, elutasítja, a teljesen azonosított sor pedig egyáltalán nem kapja meg, egy azonosított partnercsoport pedig, amely nem egyezik az alapértelmezéssel, az egész számlát kizárja a tartalékkódolásból.
 
-**Az alapértelmezéssel kódolt sor kódoltnak számít.** A számla exportálható, és nem mutat „hiányos” figyelmeztetést; helyette **Áfa: alapértelmezéssel kódolt** jelölést kap a számlalistán. Az ellenőrzés szándékosan csak javaslat. Ha átnézte őket, az eszköztár **Áfakódolás rendben** gombja egyszerre törli mindegyikről a jelölést.
+**Az alapértelmezéssel kódolt sor kódoltnak számít.** A számla exportálható, és nem mutat „hiányos” figyelmeztetést; helyette **Alapértelmezéssel kódolt ÁFA** jelölést kap a számlalistán. Az ellenőrzés szándékosan csak javaslat. Ha átnézte őket, az eszköztár **Áfakódolás rendben** gombja egyszerre törli mindegyikről a jelölést.
 
 ## Az ÁFA-kód cella olvasása
 
@@ -36,6 +36,14 @@ Négy dolgot fog látni:
 - **Egy kód Alapért. jelvénnyel.** A munkaterület alapértelmezése, ellenőrzés ajánlott.
 - **`- hiányzik -`.** Semmi nem oldódott fel.
 - **Egy kód figyelmeztető háromszöggel.** A kód továbbra is hozzá van rendelve, de a sor jelenlegi elemei már nem oldódnak fel rá. Ez nem annak a nyoma, hogy valaki felülírta a sort: kulcsváltozás, a partner ÁFA-csoportjának módosítása vagy az ÁFA-dátum módosítása egyaránt kiváltja. A hozzárendelt kód akkor is érvényesül.
+
+A kód melletti elemcellában egy szürke jelvény is állhat, amely megmondja, honnan származnak a sor elemei:
+
+- **Partnerszabály**: a Termék / Szolgáltatás csoportot a szállító **Mindig ezt értékesíti** szabálya adta. Rákattintva módosíthatja a szabályt (lásd: [ÁFA-törzsadatok](/vat-master-data#megtanítani-az-ai-nak-azt-amit-nem-tud-kiolvasni)).
+- **Áfalevonásra nem jogosult cég**: a cég beállítása tette a sort erre a csoportra (lásd: [Áfalevonásra nem jogosult cég](/entity-no-vat-deduction)).
+- **Alanyi mentes cég**: a csoportot a cég alanyi adómentessége adta (lásd: [Alanyi adómentesség](/small-business-exemption)).
+- **Kézi**: a csoportot valaki kézzel állította be.
+- **Következtetett**: a NAV-adatokból nem derült ki egyértelműen a kulcs, ezért a rendszer következtetett rá. Ellenőrizze.
 
 <VatLinesGridFigure>
 Négy tétel, mindegyik a négy állapot egyikében. A táblázat a jobb széléig van görgetve, így a sorszámok és a leírások eleje balra kívül esik a képen. A számok az alábbi lista pontjainak felelnek meg. A számla és az összegei példák.

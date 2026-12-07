@@ -66,6 +66,12 @@ To code it:
 
 Create that group and its codes before the first such invoice arrives, so the line has somewhere to go.
 
+## What the Invoice Shows
+
+On a purchase invoice whose VAT date the setting covers, the **Lines & VAT** tab opens with a note: *On this VAT date the company is not entitled to deduct VAT: the purchase lines are booked gross, with no deductible VAT.* A line the setting put on the reserved group shows the **Company not entitled to deduct VAT** badge above its VAT elements.
+
+A reverse-charge line that is not fully deductible, once coded as above, shows the VAT the company owes under its net amount, in amber: **VAT payable 27%: …**, and under it **not deductible**, or **N% not deductible** when only part of it is. The invoice itself carries no VAT, so this figure is computed from the line's rate and is for display only. Its tooltip says what that means: Business Central computes the VAT from the mapped VAT group, and the figure is not yet in AIFT reports or in the RLB export.
+
 ## The To-Do That Guards the Setting
 
 **Not entitled to deduct: deductible line** appears on an invoice when a purchase line of such a company is still deductible: because the setting was saved and not applied yet, or because someone put the line on a deductible group or typed a percentage below 100. It blocks nothing and clears when the line is non-deductible again.
