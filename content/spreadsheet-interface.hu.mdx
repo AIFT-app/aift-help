@@ -8,7 +8,7 @@ Macen a **Cmd** (⌘) billentyűt használja ott, ahol a cikk **Ctrl**-t ír, az
 
 | Képernyő | Hogyan nyitja meg | A bepipált sor | Megnyitáskor bepipálva | A végrehajtó gomb |
 |---|---|---|---|---|
-| Az importálás áttekintő lépése | **Importálás** a Törzsadatok → **Partnerek** oldalon, a **Könyvelési kategóriák** **Számla** vagy **Pénzforgalmi** fülén, vagy egy egyéni kategórialistán. Új munkaterület beállításakor a **Kategóriák** lépésben is, a **Feltöltöm a saját listánkat** választása után. | létrejön | minden sor, amelyet az importálás létre tud hozni | **Létrehozom** |
+| Az importálás áttekintő lépése | **Importálás** a Törzsadatok → **Partnerek** oldalon, a **Könyvelési kategóriák** **Számla** vagy **Pénzforgalmi** fülén, vagy egy egyéni kategórialistán. Új munkaterület beállításakor a **Kategóriák** lépésben is, a **Feltöltöm a saját listánkat** választása után. | létrejön | minden sor, amelyet az importálás létre tud hozni, kivéve a számlatükör gyűjtőszámláit | **Létrehozom** |
 | Partnerek hitelesítése | Törzsadatok → **Partnerek** → **Összes partner ellenőrzése** | hitelesítve lesz: új partner lesz belőle, vagy egy meglévőhöz kötődik | minden sor, kivéve azt, amelyből olvasható adószám nélkül jönne létre teljesen új partner | **Hitelesítem** |
 | Kategóriák archiválása | Törzsadatok → **Könyvelési kategóriák** → **Tömeges archiválás**, a **Számla** vagy a **Pénzforgalmi** fülön | archiválva lesz | minden kategória, amelyet semmi nem használ | **Archiválom** |
 | Egy jelentéssor kategóriái | **Jelentések** → **Jelentés szerkesztése** → egy sor **Kategóriák kiválasztása** gombja | ehhez a jelentéssorhoz tartozik | a sor jelenlegi kategóriái | **Mentés** |
@@ -59,7 +59,7 @@ Egy sorra kattintva is odaléphet.
 
 A számla- és pénzforgalmi kategóriák importálása és a jelentéssor kategóriaválasztója kód szerinti rendezésnél számlacsoportonként csoportosítja a sorokat, például minden 52-vel kezdődő kódot egy csoportsor alá. A többi képernyő egyetlen sima listát mutat.
 
-Csak a legalább három számjegyből álló kód kerül csoportba. A rövidebb, az üres vagy a betűt is tartalmazó kód minden csoporton kívül marad, és **a kódszűrő nem tudja elrejteni**: ha minden számlacsoportról leveszi a pipát, ezek a sorok a képernyőn maradnak.
+Csak a legalább három számjegyből álló kód kerül csoportba. A rövidebb, az üres vagy a betűt is tartalmazó kód minden csoporton kívül marad, és **a kódszűrő nem tudja elrejteni**: ha minden számlacsoportról leveszi a pipát, ezek a sorok a képernyőn maradnak. Egy kivétel van, a kategóriák importálásánál: a kétjegyű kód is a számlacsoportjába kerül, ha a fájlban van alatta hosszabb kód, így az `51` az 51-es csoport tetején áll, az `511` és az `5111` fölött.
 
 ## Több sor kijelölése
 

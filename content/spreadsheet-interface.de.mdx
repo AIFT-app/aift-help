@@ -8,7 +8,7 @@ Auf einem Mac drücken Sie **Cmd** (⌘) überall dort, wo dieser Artikel **Strg
 
 | Bildschirm | So öffnen Sie ihn | Eine angehakte Zeile wird | Beim Öffnen angehakt | Die ausführende Schaltfläche |
 |---|---|---|---|---|
-| Der Prüfschritt eines Imports | **Importieren** unter Stammdaten → **Partner**, auf dem Reiter **Rechnung** oder **Cashflow** der **Buchhaltungskategorien** oder auf einer eigenen Kategorieliste. Außerdem im Schritt **Kategorien** beim Einrichten eines neuen Arbeitsbereichs, nach **Eigene Liste hochladen**. | angelegt | jede Zeile, die der Import anlegen kann | **Anlegen** |
+| Der Prüfschritt eines Imports | **Importieren** unter Stammdaten → **Partner**, auf dem Reiter **Rechnung** oder **Cashflow** der **Buchhaltungskategorien** oder auf einer eigenen Kategorieliste. Außerdem im Schritt **Kategorien** beim Einrichten eines neuen Arbeitsbereichs, nach **Eigene Liste hochladen**. | angelegt | jede Zeile, die der Import anlegen kann, ausgenommen die Sammelkonten eines Kontenplans | **Anlegen** |
 | Partner verifizieren | Stammdaten → **Partner** → **Alle Partner verifizieren** | verifiziert: ein neuer Partner oder mit einem vorhandenen verknüpft | jede Zeile außer einer, die einen ganz neuen Partner ohne lesbare Steuernummer anlegen würde | **Verifizieren** |
 | Kategorien archivieren | Stammdaten → **Buchhaltungskategorien** → **Sammelarchivierung**, auf dem Reiter **Rechnung** oder **Cashflow** | archiviert | jede Kategorie, die nichts verwendet | **Archivieren** |
 | Die Kategorien einer Berichtszeile | **Berichte** → **Bericht bearbeiten** → **Kategorien auswählen** einer Zeile | gehört zu dieser Berichtszeile | die Kategorien, die die Zeile jetzt enthält | **Speichern** |
@@ -59,7 +59,7 @@ Ein Klick auf eine Zeile führt ebenfalls dorthin.
 
 Der Import von Rechnungs- und Cashflow-Kategorien und die Kategorieauswahl einer Berichtszeile gruppieren die Zeilen nach Kontengruppen, solange nach Code sortiert ist, zum Beispiel jeden Code, der mit 52 beginnt, unter einer Gruppenzeile. Die anderen Bildschirme zeigen eine einfache Liste.
 
-Gruppiert wird nur ein Code mit drei oder mehr Ziffern. Ein kürzerer Code, ein leerer oder einer mit Buchstaben darin steht außerhalb jeder Gruppe, und **der Code-Filter kann ihn nicht ausblenden**: Entfernen Sie den Haken bei jeder Kontengruppe, und diese Zeilen bleiben trotzdem auf dem Bildschirm.
+Gruppiert wird nur ein Code mit drei oder mehr Ziffern. Ein kürzerer Code, ein leerer oder einer mit Buchstaben darin steht außerhalb jeder Gruppe, und **der Code-Filter kann ihn nicht ausblenden**: Entfernen Sie den Haken bei jeder Kontengruppe, und diese Zeilen bleiben trotzdem auf dem Bildschirm. Eine Ausnahme gibt es beim Import von Kategorien: Ein zweistelliger Code gehört zu seiner Kontengruppe, wenn die Datei längere Codes darunter enthält, so steht `51` oben in der Gruppe 51, über `511` und `5111`.
 
 Der Name einer Kontengruppe oder einer Kontenklasse erscheint nur in Arbeitsbereichen mit dem Land Ungarn. Sonst stehen auf der Gruppenzeile und im Code-Filter nur die Ziffern, ohne Namen.
 

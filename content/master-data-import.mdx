@@ -30,7 +30,7 @@ When you set up a new workspace, its **Categories** step offers **Upload our own
 1. Open the relevant page (Master data → **Partners**, or Master data → **Accounting categories** and then the **Invoice** or **Cash** tab) and click **Import**.
 2. **Upload**: click **Choose a spreadsheet file** and select your file, or drop the file on the box. AI Finance Team reads it and recognises the columns.
 3. **Map the columns**: each field (Name, Tax number, Country, Address, …) is matched to a column from your file. Review the suggestions and fix any that are wrong. Required fields are marked with an asterisk (`*`) and must be mapped before you continue. Click **Next**.
-4. **Review**: every row of the file is listed in a table, with its **Status** (**Create**, **Exists**, **Ambiguous** or **Error**) and, where there is one, a **Note** that says why. The rows the import can create start ticked; the other rows are grey and cannot be ticked. Untick the rows you do not want, and correct a name with **F2** before it is created. When you import categories, check the direction of each row as well. Only the ticked rows are created. This is the spreadsheet interface, with search, column filters and keyboard shortcuts; see [Working in the Spreadsheet Interface](/spreadsheet-interface).
+4. **Review**: every row of the file is listed in a table, with its **Status** (**Create**, **Exists**, **Ambiguous** or **Error**) and, where there is one, a **Note** that says why. The rows the import can create start ticked, except the summary accounts of a chart of accounts; the other rows are grey and cannot be ticked. Untick the rows you do not want, and correct a name with **F2** before it is created. When you import categories, check the direction of each row as well. Only the ticked rows are created. This is the spreadsheet interface, with search, column filters and keyboard shortcuts; see [Working in the Spreadsheet Interface](/spreadsheet-interface).
 5. Click **Create** to create the ticked rows. When it finishes you'll see, for example, "Created 42 records." If a row turns out to exist already at that moment (for example because its changed name matches an existing record), it is left out, and a line says how many rows were left out. Click **Close**.
 
 On the review step, **Back** returns to the column mapping. On the first two steps, **Cancel** discards the whole import. Once a file is loaded, Esc or a click outside the dialog does not close it, so the file is not lost by accident.
@@ -44,11 +44,13 @@ AI Finance Team uses AI to match your spreadsheet's headers to the right fields,
 
 If the AI can't reach a confident match, a built-in list of common header names (in several languages) is used as a fallback, so recognition still works.
 
+**Importing a chart of accounts.** You can upload the chart of accounts list of your accounting program as invoice categories. The account number column (`Számlaszám`, `Főkönyvi szám`, `Kontonummer`, `Account number`) is recognised as **Code**, and the account name as **Name**. Accounts that share a name are all offered, because the code tells them apart. A balance-type column (`Egyenleg`, `Saldo`, with values such as `T-K`) is never read as **Direction**: leave it on **Not used**. The list also contains the summary accounts (for example `51` and `511` above `5111`). An account counts as one when the number of another account in the file starts with its number. These rows start unticked, and a line above the table says how many there are: tick the ones you post to. On the **Review** step the rows are in the order of the chart.
+
 ## What Gets Created vs Skipped
 
 The importer **only ever creates new records. It never overwrites or edits existing ones.** On the **Review** step every row gets one of four statuses:
 
-- **Create**: a genuinely new record. The row starts ticked, and it is added if it is still ticked when you click **Create**.
+- **Create**: a genuinely new record. The row starts ticked, and it is added if it is still ticked when you click **Create**. A summary account of a chart of accounts is the exception: it starts unticked, with the note "summary account, starts unticked".
 - **Exists**: a matching record is already in the workspace, so the row is **skipped** (the existing record is left exactly as it is). A row that repeats an earlier row of the same file is also marked **Exists**, with the note "duplicate in file".
 - **Ambiguous**: the row matches more than one existing record, so it is skipped for safety. Resolve those by hand afterwards.
 - **Error**: the row can't be imported (for example a missing name, or a country that isn't a 2-letter code). Fix it in the file and import again.
@@ -58,7 +60,8 @@ Only **Create** rows can be ticked.
 How "already exists" is decided:
 
 - **Partners** with a tax number are matched by **tax number** (ignoring formatting differences such as spaces or hyphens). Partners without a tax number are matched by **name**.
-- **Invoice and cash categories** are matched by **name**, within the kind you're importing (invoice vs cash).
+- **Invoice and cash categories** that have a **Code** in the file are matched by the **code**, within the kind you're importing (invoice vs cash). Capital letters and spaces inside the code do not matter. The name plays no part, so `5111 Anyagköltség` and `5114 Anyagköltség` are two categories. A category without a code in the file is matched by **name**.
+- If the file gives a code to a name that the workspace already has **without a code**, the row is marked **Exists**, with the note "a category with this name exists, without a code". Enter the code on the existing category's edit form, then import again.
 
 Because existing records are skipped rather than changed, you can safely re-run the same file - the second run simply reports everything as **Exists**.
 
