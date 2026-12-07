@@ -71,14 +71,17 @@ While anything is still running, the down arrow in the header (**Collapse upload
 
 - **A file that has finished uploading is safe.** Reading it happens on our servers and carries on whether or not you stay.
 - **A file still being sent from your browser is lost** if you reload or close the tab. Upload it again. For the parts of a split PDF, your browser asks first.
+- **An invoice file that had fully arrived before you closed the tab is not lost.** It becomes an invoice on its own within about 20 minutes. If you upload it again in the meantime, only one of the two is read.
 - **The panel itself is not a history.** After a reload it shows only what is still running, or finished in the last minute. Rows for duplicates and for files rejected by your browser are gone. What was uploaded is on the Invoices or Bank transactions page, which is the real record.
 - Switching workspace clears the panel, then fills it with that workspace's running uploads. A second tab sees the same running rows.
 
 ## When an Upload Fails
 
-There are two kinds of failure, and they behave differently.
+There are three kinds of failure, and they behave differently.
 
 **Your browser refused the file.** Wrong type, over 50 MB, a broken or encrypted ZIP, or your office's trial limit (400 invoices; bank transactions do not count). The row is red and has **no Retry button**, because the file never left your computer. Fix the file and add it again.
+
+**The file arrived, but could not be recorded.** The file reached us, but our servers could not create its invoice or statement, even after trying again for about 20 seconds. The row says **The file is uploaded, but it couldn't be recorded. Try again.** and offers **Retry**. Retry does not send the file a second time. If the row says **Your sign-in has expired. Sign in again, then retry.**, sign in on another tab first. An invoice file left in this state is not lost: it becomes an invoice on its own within about 20 minutes.
 
 **Reading the document failed.** The file is in the workspace but the AI could not read it. These rows say **Failed:** with the reason, and offer **Retry**.
 
