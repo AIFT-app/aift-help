@@ -66,6 +66,12 @@ A kódolása:
 
 Ezt a csoportot és a kódjait még az első ilyen számla érkezése előtt hozza létre, hogy legyen hová tenni a sort.
 
+## Mit mutat a számla
+
+Az olyan beszerzési számlán, amelynek ÁFA-dátumára a beállítás vonatkozik, a **Tételek & ÁFA** fül egy megjegyzéssel kezdődik: *A cég ezen az ÁFA-dátumon áfalevonásra nem jogosult: a beszerzés sorai bruttó összeggel, levonható ÁFA nélkül könyvelődnek.* A beállítás által a fenntartott csoportra tett sor ÁFA-elemei fölött az **Áfalevonásra nem jogosult cég** jelölés áll.
+
+A nem teljesen levonható, fordított adózású sor, miután a fentiek szerint kódolta, a nettó összege alatt sárgával mutatja a cég által fizetendő ÁFA-t: **Fizetendő ÁFA 27%: …**, alatta pedig **nem levonható**, vagy **N% nem levonható**, ha csak egy része az. Magán a számlán nincs ÁFA, ezért ezt az összeget a sor kulcsából számoljuk, és csak tájékoztató. Az elemleírása megmondja, mit jelent ez: a Business Central a megfeleltetett áfacsoportból számolja ki az ÁFA-t, az AIFT kimutatásaiban és az RLB-exportban pedig még nem szerepel.
+
 ## A beállítást őrző teendő
 
 A **Nem jogosult levonásra: levonható sor** teendő akkor jelenik meg egy számlán, ha egy ilyen cég beszerzési sora még levonható: mert a beállítást elmentették, de még nem alkalmazták, vagy mert valaki a sort levonható csoportra tette, illetve 100-nál kisebb százalékot írt be. Semmit nem akadályoz, és eltűnik, amint a sor ismét le nem vonható.

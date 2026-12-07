@@ -26,7 +26,7 @@ Sie können je Richtung einen Standard-USt-Code festlegen. Eine Position, deren 
 
 Das ist enger als eine Vermutung. Ein Standard, der einem Element widerspricht, das das System erkannt hat, wird abgelehnt, eine vollständig erkannte Position erhält ihn überhaupt nicht, und eine erkannte Partnergruppe, die dem Standard widerspricht, schließt die ganze Rechnung von der Ersatzcodierung aus.
 
-**Eine standard-codierte Position gilt als codiert.** Die Rechnung ist exportfähig und zeigt keine Warnung „unvollständig“; stattdessen trägt sie in der Rechnungsliste die Markierung **USt: standard-codiert**. Die Prüfung ist bewusst nur ein Hinweis. Wenn Sie sie sich angesehen haben, entfernt die Schaltfläche **USt-Codierung OK** in der Symbolleiste das Kennzeichen bei allen auf einmal.
+**Eine standard-codierte Position gilt als codiert.** Die Rechnung ist exportfähig und zeigt keine Warnung „unvollständig“; stattdessen trägt sie in der Rechnungsliste die Markierung **USt: Standard-codiert**. Die Prüfung ist bewusst nur ein Hinweis. Wenn Sie sie sich angesehen haben, entfernt die Schaltfläche **USt-Codierung OK** in der Symbolleiste das Kennzeichen bei allen auf einmal.
 
 ## Die USt-Code-Zelle lesen
 
@@ -36,6 +36,14 @@ Vier Dinge, die Sie sehen werden:
 - **Ein Code mit dem Kennzeichen Standard.** Der Standard des Arbeitsbereichs, Prüfung empfohlen.
 - **`- fehlt -`.** Nichts hat sich aufgelöst.
 - **Ein Code mit einem Warndreieck.** Der Code bleibt zugewiesen, aber die aktuellen Elemente der Position lösen sich nicht mehr zu ihm auf. Das ist kein Nachweis dafür, dass jemand die Position übersteuert hat: Eine Satzänderung, eine Änderung der Partner-USt-Gruppe und eine Änderung des USt-Datums lösen es alle aus. Der zugewiesene Code gilt weiterhin.
+
+Die Element-Zelle neben dem Code kann außerdem ein graues Kennzeichen tragen, das sagt, woher die Elemente der Position stammen:
+
+- **Partnerregel**: Die Gruppe Produkt / Leistung stammt aus der Regel **Verkauft immer** des Lieferanten. Ein Klick darauf führt zur Regel (siehe [USt-Stammdaten](/vat-master-data#der-ki-beibringen-was-sie-nicht-lesen-kann)).
+- **Nicht vorsteuerabzugsberechtigte Firma**: Die Einstellung der Gesellschaft hat die Position auf diese Gruppe gelegt (siehe [Gesellschaft ohne Vorsteuerabzug](/entity-no-vat-deduction)).
+- **Befreite Gesellschaft**: Die Kleinunternehmerbefreiung der Gesellschaft hat die Gruppe gesetzt (siehe [Kleinunternehmerbefreiung](/small-business-exemption)).
+- **Manuell**: Jemand hat die Gruppe von Hand gesetzt.
+- **Abgeleitet**: Die NAV-Daten nannten keinen eindeutigen Satz, daher wurde der Satz abgeleitet. Prüfen Sie ihn.
 
 <VatLinesGridFigure>
 Vier Positionen, jede in einem der vier Zustände. Die Tabelle ist ganz nach rechts gescrollt, sodass die Positionsnummern und der Anfang der Beschreibungen links außerhalb des Bildes liegen. Die Nummern entsprechen der Liste darunter. Die Rechnung und ihre Beträge sind Beispiele.
