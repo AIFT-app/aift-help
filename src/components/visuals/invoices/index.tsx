@@ -35,11 +35,14 @@
 // mirrors: src/app/(app)/workspaces/[workspaceId]/invoices/_components/AttachmentCount.tsx
 // mirrors: src/app/(app)/workspaces/[workspaceId]/invoices/_components/InvoiceListShell.tsx
 // mirrors: src/app/(app)/workspaces/[workspaceId]/invoices/_components/RowAttachControls.tsx
+// mirrors: src/app/(app)/workspaces/[workspaceId]/invoices/_components/invoice-row.ts
 // mirrors: src/app/(app)/workspaces/[workspaceId]/invoices/page.tsx
 // mirrors: src/components/date-range/date-range-filter.tsx
 // mirrors: src/components/document-export/DocumentExportButton.tsx
 // mirrors: src/components/document-export/runner.ts
 // mirrors: src/components/layout/PageTitleRow.tsx
+// mirrors: src/components/list-view/label-pills.tsx
+// mirrors: src/components/list-view/label-tones.ts
 // mirrors: src/components/list-view/sortable-table.tsx
 // mirrors: src/components/list-view/source-mark.tsx
 // mirrors: src/components/recategorize/recategorize-ui.tsx
@@ -504,11 +507,11 @@ export function InvoiceLifecycleFigure({ locale, children }: FigureProps) {
               { kind: 'source', label: ui['invoices.labels.source_nav'] },
               { kind: 'source', label: ui['invoices.labels.source_document'] },
             ] },
-            { title: l.extraction, detail: l.extractionDetail, outcomes: [label('review')] },
+            { title: l.extraction, detail: l.extractionDetail, outcomes: [label('todo_extraction'), label('todo_extraction_review')] },
             { title: l.duplicates, detail: l.duplicatesDetail, outcomes: [label('duplicate')] },
-            { title: l.company, detail: l.companyDetail, outcomes: [label('entity_needed'), label('pick_direction')] },
-            { title: l.coding, detail: l.codingDetail, outcomes: [label('unverified'), label('vat_incomplete')] },
-            { title: l.approval, detail: l.approvalDetail, outcomes: [label('awaiting_approval'), label('approved')] },
+            { title: l.company, detail: l.companyDetail, outcomes: [label('todo_entity'), label('pick_direction')] },
+            { title: l.coding, detail: l.codingDetail, outcomes: [label('todo_partner'), label('todo_vat')] },
+            { title: l.approval, detail: l.approvalDetail, outcomes: [label('todo_payment'), label('approved')] },
             {
               title: l.paid,
               detail: l.paidDetail,
@@ -517,7 +520,9 @@ export function InvoiceLifecycleFigure({ locale, children }: FigureProps) {
           ]}
           footnote={{
             text: l.footnote,
-            outcomes: [{ kind: 'text', label: ui['invoices.list.status_rejected'] }, label('storno_cancelled')],
+            // record-archiving: Rejected is retired; an invoice outside the books is
+            // archived (invoice-row.ts, the grey 'archived' pill).
+            outcomes: [label('archived'), label('storno_cancelled')],
           }}
         />
       }
