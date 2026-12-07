@@ -24,7 +24,7 @@ Resolution keys on the **VAT date**. With no VAT date on the invoice it silently
 
 You can set one default VAT code per direction. A line whose elements cannot be fully determined takes it, and the cell then reads the code with a **Default** badge beside it.
 
-It is narrower than a guess. A default that contradicts an element the system did identify is refused, a fully identified line never takes it at all, and an identified partner group that disagrees with the default disqualifies the whole invoice from the fallback.
+It is narrower than a guess. A default that contradicts an element the system did identify is refused, a fully identified line never takes it at all, and an identified partner group that disagrees with the default disqualifies the whole invoice from the fallback. The VAT rate printed on the document counts too: a line whose printed rate differs from the default code's rate does not take the default and stays without a code, for you to choose one. A reverse-charge default is the exception, because such a document does not print the code's rate.
 
 **A default-coded line counts as coded.** The invoice is export-eligible and shows no "incomplete" warning; what it carries instead is a **VAT coded by default** marker on the invoice list. Review is advisory by design. When you have looked at them, the toolbar's **VAT coding OK** button clears the flag on all of them at once.
 
