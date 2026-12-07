@@ -71,6 +71,7 @@ import { BcSendPageFigure, BcSendRunFigure } from './bc-sending'
 import { DocumentsNeededFigure } from './documents-needed'
 import { InvoiceAttachmentsFigure } from './attachments'
 import { StageChainingFigure } from './stage-chaining'
+import { VatCompositionFigure } from './vat-composition'
 
 type WithLocale = { locale: Locale; children?: React.ReactNode }
 
@@ -157,6 +158,7 @@ const FIGURES: Record<string, (props: WithLocale) => React.ReactNode> = {
   DocumentsNeededFigure,
   InvoiceAttachmentsFigure,
   StageChainingFigure,
+  VatCompositionFigure,
 }
 
 export function visualComponents(locale: Locale) {
