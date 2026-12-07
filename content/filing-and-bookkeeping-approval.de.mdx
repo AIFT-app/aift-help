@@ -77,6 +77,10 @@ Beide Freigaben lassen sich auch von Hand zurückziehen. Öffnen Sie die Rechnun
 
 Zwei weitere Schalter erscheinen: der erste, sobald die Erfassung eingeschaltet ist, der zweite, wenn Erfassung und Buchung beide eingeschaltet sind.
 
+<StageChainingFigure>
+Die drei Schalter zwischen den Prüfschritten, jeder in seiner Standardstellung, mit dem Hinweis, den eine zurückgehaltene Karte anstelle der Freigabeschaltfläche zeigt. Eine gestrichelte Linie ist ein Schalter, der standardmäßig aus ist.
+</StageChainingFigure>
+
 - **Erfassung vor Zahlung**: Eine Rechnung ohne Erfassungsfreigabe erreicht keinen Zahlungsfreigeber.
 - **Erfassung vor Buchung**: Die Buchungsfreigabe wartet auf die Erfassungsfreigabe.
 
@@ -88,7 +92,7 @@ Sobald die Buchung eingeschaltet ist, erscheint ein dritter Schalter:
 
 - **Buchung vor Zahlung**: Eine Rechnung ohne Buchungsfreigabe erreicht keinen Zahlungsfreigeber.
 
-Dieser ist standardmäßig aus. Zahlen und Buchen beantworten verschiedene Fragen, und die meisten Kanzleien zahlen zum Fälligkeitstermin und buchen später, daher kann das Warten auf die Buchung Zahlungen verzögern. Schalten Sie ihn dort ein, wo die Buchhaltung die Kontierung sehen muss, bevor Geld abfließt. Ist **Erfassung vor Buchung** ebenfalls an, wartet die Zahlung dann auch auf die Erfassung, selbst wenn **Erfassung vor Zahlung** aus ist.
+Dieser ist standardmäßig aus. Zahlen und Buchen beantworten verschiedene Fragen, und die meisten Kanzleien zahlen zum Fälligkeitstermin und buchen später, daher kann das Warten auf die Buchung Zahlungen verzögern. Schalten Sie ihn dort ein, wo die Buchhaltung die Kontierung sehen muss, bevor Geld abfließt. Ist **Erfassung vor Buchung** ebenfalls an, wartet die Zahlung dann auch auf die Erfassung, selbst wenn **Erfassung vor Zahlung** aus ist. Die Zahlungskarte zeigt dann **Wartet auf Buchung**, weil das Warten auf die Erfassung über die Buchung läuft.
 
 Die Schalter gelten im Moment der Freigabe, nicht nur beim Eintritt in eine Liste. Eine Rechnung, die bereits in der Zahlungsliste wartet, zeigt statt **Freigeben** den Hinweis **Wartet auf Erfassung** (oder **Wartet auf Buchung**), bis diese Freigabe erteilt ist; ablehnen lässt sie sich trotzdem. **Erfassung vor Buchung** wirkt in der Buchungsliste genauso. Rechnungen, die vor dem Startdatum eines Prüfschritts erstellt wurden, fallen nicht unter ihn und werden von ihm nie zurückgehalten. Freigaben, die vor dem Einschalten eines Schalters erteilt wurden, bleiben bestehen.
 
