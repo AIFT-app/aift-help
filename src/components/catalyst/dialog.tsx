@@ -99,6 +99,13 @@ export function DialogActions({
     <div
       className={clsx(
         'mt-6 shrink-0 flex flex-col-reverse items-center justify-end gap-3 sm:flex-row',
+        // Buttons are `whitespace-nowrap` and never shrink, so a row wider than
+        // the panel's content box used to overflow. With `justify-end` the
+        // overflow goes LEFT: the first button (Cancel) left the panel (three
+        // HU buttons = 440px in a 400px `md` dialog). Wrapping is a no-op for a
+        // row that fits. `-reverse` puts the last (primary) button on the top
+        // line, the same order as the stacked phone layout above.
+        'sm:flex-wrap-reverse',
         className
       )}
     >
