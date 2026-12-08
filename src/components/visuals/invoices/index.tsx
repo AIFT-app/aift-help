@@ -196,9 +196,11 @@ function Labels({ labels, sources, invoiceLabel, locale }: { labels: LabelKey[];
   if (labels.length === 0) return <div className="flex items-center">{leading}</div>
   const { visible, hidden } = orderLabels(labels)
   const hiddenNames = hidden.map((k) => ui[`invoices.labels.${k}`]).join(', ')
+  // label-pills-wrap-beside-mark: the mark is a column; the pills wrap beside it.
   return (
-    <div className="flex flex-wrap items-center gap-1">
-      <span className="inline-flex min-h-6 shrink-0 items-center">{leading}</span>
+    <div className="flex items-start gap-1">
+      <span className="flex min-h-5 shrink-0 items-center">{leading}</span>
+      <div className="flex min-w-0 flex-wrap items-center gap-1">
       {visible.map((k) => (
         <span
           key={k}
@@ -219,6 +221,7 @@ function Labels({ labels, sources, invoiceLabel, locale }: { labels: LabelKey[];
           {fill(ui['invoices.labels.overflow_more'], { count: hidden.length })}
         </span>
       )}
+      </div>
     </div>
   )
 }
