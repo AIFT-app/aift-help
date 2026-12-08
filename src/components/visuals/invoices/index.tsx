@@ -12,14 +12,14 @@
 //                    label-tones.ts (orderLabelsForDisplay), amount-cell.tsx,
 //                    amount-width.ts and column-sizes.ts
 //   SourceMark       src/components/list-view/source-mark.tsx (sm), with
-//                    invoices/_components/AttachPdfRowAction.tsx in the empty
-//                    PDF slot (re-copied 2026-11-25, invoice-source-mark)
+//                    invoices/_components/AttachPdfRowAction.tsx in the PDF
+//                    place (re-copied 2026-12-08, source-mark-no-empty-slots)
 //   RowControls      invoices/_components/RowAttachControls.tsx (canAttach) and
 //                    AttachmentCount.tsx, at the end of the Amount cell, whose
 //                    column is the amount width + 5rem (InvoiceListShell.tsx)
 // It is the list of someone who can view and upload but not edit invoices
 // (upload_documents without edit_invoices, a client member's default role), so
-// it has no selection column but has the attach button in an empty PDF slot
+// it has no selection column but has the attach button where the PDF mark would be
 // and the ⋯ menu on every row; in a single-company workspace (no Company
 // column) that shows internal IDs. ./export.tsx reuses InvoiceTable with the
 // selection column an editor sees (recategorize-ui.tsx RowSelectCheckbox,
@@ -151,7 +151,7 @@ function SortButton({ active, align = 'left', pin, children }: { active: boolean
   )
 }
 
-/** source-mark.tsx SourceMark (sm), with AttachPdfRowAction in the empty PDF slot. */
+/** source-mark.tsx SourceMark (sm, emptySlots false: the list), with AttachPdfRowAction in the PDF place. */
 function SourceMark({ nav, document, invoiceLabel, locale }: { nav: boolean; document: boolean; invoiceLabel: string; locale: Locale }) {
   const ui = invoicesCopy[locale].ui
   const title = nav && document
@@ -162,11 +162,10 @@ function SourceMark({ nav, document, invoiceLabel, locale }: { nav: boolean; doc
       {text}
     </span>
   )
-  const empty = <span className="h-4 w-7 rounded text-[9.5px]" aria-hidden="true" />
   return (
-    <span className="inline-grid shrink-0 items-center grid-cols-[1.75rem_1.75rem] gap-[3px]" title={title}>
+    <span className="inline-flex shrink-0 items-center gap-[3px]" title={title}>
       {title && <span className="sr-only">{title}</span>}
-      <span aria-hidden="true" className="inline-flex">{nav ? tag(ui['invoices.labels.source_nav']) : empty}</span>
+      {nav && <span aria-hidden="true" className="inline-flex">{tag(ui['invoices.labels.source_nav'])}</span>}
       {document ? (
         <span aria-hidden="true" className="inline-flex">{tag(ui['invoices.labels.source_document'])}</span>
       ) : (
