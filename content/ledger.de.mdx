@@ -253,10 +253,11 @@ Die Dateien des Pakets in der Reihenfolge des Ladens. Eine Datei entsteht nur, w
 | `3-vegyes-afa.xml` | die geschuldete und die abziehbare USt. der Erwerbe mit Steuerschuldumkehr | Vegyes (Sonstiges) |
 | `4-bank-<Sachkontonummer>.xml` | die Bankbewegungen, je Sachkontonummer des Bankkontos eine eigene Datei | Bank |
 
-Zwei eingeklappte Karten halten die Einstellungen:
+Drei eingeklappte Karten halten die Einstellungen:
 
 1. **Sachkonten einrichten**: Kunde Inland und Ausland, Lieferant Inland und Ausland, Umsatzsteuer, Vorsteuer und das Verrechnungskonto der selbst berechneten USt., anfangs 311, 317, 4541, 4542, 467, 4661 und 4794. Geben Sie eine Nummer an, auf die Kontír.NET buchen kann, denn ein Sammelkonto lehnt das Programm ab. Die Karte zeigt außerdem, wie viele USt.-Codes einen zweistelligen Kontír.NET-USt.-Sammelcode (áfa gyűjtőkód) tragen. Sie tragen ihn unter **Stammdaten → USt.-Codes** im Feld **Buchhaltungscode** des USt.-Codes ein, nach der Sammelcode-Liste von Kontír.NET.
-2. **Bankkonten**: pro Bankkonto die Sachkontonummer des Kontos in Kontír.NET, zum Beispiel 384. Ohne Sachkontonummer können die Bewegungen des Kontos nicht exportiert werden.
+2. **USt.-Aufteilung und Kostenstelle**: Hier geben Sie den **USt.-Sammelcode der nicht abzugsfähigen USt.** an (zwei Ziffern, nach der Sammelcode-Liste von Kontír.NET) und, wenn nötig, ihr **Sachkonto**. Mit dem Code kommt eine Einkaufszeile mit teilweise abzugsfähiger USt. als zwei Kontierungen in die Datei (siehe unten). Ohne Sachkonto geht die nicht abzugsfähige USt. auf das Sachkonto der Zeile. Ohne Code teilt der Export nichts auf. Auf derselben Karte wählen Sie, welche **Liste eigener Kategorien** die Aufteilung nach **Kostenstelle** (költséghely), **Kostenträger** (költségviselő) und **Arbeitsnummer** (munkaszám) in Kontír.NET füllt. Die Kennung ist der **Code** der Kategorie, ohne Code ihr Name, höchstens 20 Zeichen.
+3. **Bankkonten**: pro Bankkonto die Sachkontonummer des Kontos in Kontír.NET, zum Beispiel 384. Ohne Sachkontonummer können die Bewegungen des Kontos nicht exportiert werden.
 
 Auf der Karte **Export erstellen**:
 
@@ -274,7 +275,10 @@ So kommen die Rechnungen in die Datei:
 |---|---|
 | Inlandsrechnung | Pro Position ist der **Code** der Kategorie das Aufwands- oder Ertragskonto, das Gegenkonto ist der Lieferant oder der Kunde, und die USt. geht mit dem Sammelcode des USt.-Codes auf das USt.-Konto |
 | Fremdwährungsrechnung | Der Fremdwährungs- und der HUF-Betrag, mit dem auf der Rechnung gespeicherten Kurs |
-| Erwerb mit Steuerschuldumkehr (innergemeinschaftlicher Erwerb, inländische Steuerschuldumkehr, Dienstleistung aus dem Ausland) | Die Rechnung ohne USt. in der Lieferantendatei, die geschuldete und die abziehbare USt. als Paar in der Vegyes-Datei, voll abzugsfähig. Ist die USt. nicht abzugsfähig, ändern Sie den Vegyes-Posten in Kontír.NET |
+| Erwerb mit Steuerschuldumkehr (innergemeinschaftlicher Erwerb, inländische Steuerschuldumkehr, Dienstleistung aus dem Ausland) | Die Rechnung ohne USt. in der Lieferantendatei, die geschuldete und die abziehbare USt. als Paar in der Vegyes-Datei. Mit dem Sammelcode der nicht abzugsfähigen USt. enthält die Vorsteuerzeile nur den abzugsfähigen Teil, und der nicht abzugsfähige Teil geht in einer dritten Zeile auf das angegebene Sachkonto. Ohne Code geht die gesamte USt. als abzugsfähig hinüber, dann ändern Sie den Vegyes-Posten in Kontír.NET |
+| Einkauf mit teilweise oder ganz nicht abzugsfähiger USt. | Mit dem Sammelcode der nicht abzugsfähigen USt.: Netto und USt. der Zeile werden nach dem nicht abzugsfähigen Prozentsatz in zwei Kontierungen aufgeteilt. Der abzugsfähige Teil geht mit dem Sammelcode der Zeile auf das Vorsteuerkonto, der nicht abzugsfähige Teil mit dem angegebenen Code auf das angegebene Sachkonto. Ohne Code teilt der Export nichts auf, und der Kasten **Hinweise, kein Hindernis** zählt die betroffenen Rechnungen |
+| Kostenstelle, Kostenträger, Arbeitsnummer | Hat die Zeile oder eine Bankbewegung ohne Rechnung einen Wert aus der gewählten Liste eigener Kategorien, erhält ihre Kontierung eine Aufteilung über den gesamten Nettobetrag. Zeilen mit demselben Sachkonto und verschiedenen Kostenstellen gehen als getrennte Kontierungen hinüber |
+| Adresse des Partners | Bei einem inländischen Partner Ort, Postleitzahl sowie Straßenname, Straßenart und Hausnummer. Lässt sich die Adresse nicht eindeutig zerlegen, kommt die ganze Straßenzeile in den Straßennamen. Bei einem ausländischen Partner nur das Land |
 | Korrektur- oder Stornorechnung | Mit Vorzeichen. Verknüpfen Sie sie in Kontír.NET mit der ursprünglichen Rechnung |
 | Bar bezahlte Rechnung | Bleibt auf dem Partnerkonto offen. Buchen Sie den Ausgleich im Kassenjournal von Kontír.NET |
 
