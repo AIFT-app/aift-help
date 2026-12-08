@@ -216,10 +216,20 @@ Click a pending row to open the suggestion. The page shows:
 
 - **Back to Matches**, which returns to the tab as you left it, the title **Pending suggestion** (or **Pending suggestion (2 pairs)** for a group), and the score of each transaction.
 - **Invoice**: number, partner, issue and due date, amount, payment status and direction (Income or Expense), with **Open invoice →**.
-- **Transactions**: each transaction with its score, reference, partner, booking date, **Credit** or **Debit**, amount, description, category and the **AI reasoning**, with **Open transaction →**. In a group they are labelled *Transaction 1 of 2*, and **Remove from match** releases one transaction for re-matching without touching the others.
+- **Transactions**: each transaction with its score, reference, partner, booking date, **Credit** or **Debit**, amount, description, category and the reasoning (see below), with **Open transaction →**. In a group they are labelled *Transaction 1 of 2*, and **Remove from match** releases one transaction for re-matching without touching the others.
 - For a combination, a box such as **Combination: 1 payment(s) → 3 invoices**.
 - **Approve** and **Reject**, which act on the whole suggestion.
 - **Related activity**, when other matches or suggestions involve the same invoice or transaction.
+
+### The reasoning
+
+Every suggestion and match carries a short reasoning in the language you use the app in. On the suggestion page it is headed **AI reasoning** when the AI wrote it, and **Reasoning** when the system paired the two by a fixed rule, such as an exact amount or a payment file.
+
+- If a pair scored high enough to match automatically but became a suggestion, the first line is amber and says why, for example: "Not matched automatically: the invoice belongs to a different company than the paying bank account." The decision is yours.
+- The AI writes in the workspace's language, which follows the workspace's country: Hungarian for Hungary, German for Germany and Austria, English everywhere else.
+- When an AI note is in English and you use the app in Hungarian or German (older notes are in English), it is folded under **Original AI note (English)**. Click it to read the note.
+
+The same reasoning appears on the transaction's **Matching & payment** card, on the invoice's **Suggested matches** cards and on the page of a finished match.
 
 ### Match ID
 
@@ -231,7 +241,7 @@ Click an approved row to open the match. The page shows:
 
 - the title **Match HPK-MAT-2026-0047**, the confidence, **Matched** with the date, and **Back to Matches**;
 - the **Invoice** card on the left and the **Bank Transaction** card on the right, each with **Open →**; when the payment was in a foreign currency, the original amount appears in brackets after the booked amount;
-- **Match Analysis**: the confidence with the score and a table of the signals that added to it. A payment-file match says **Matched from payment file #N** instead, and a match made before scores were recorded says **Score not available for this match.**;
+- **Match Analysis**: the confidence with the score and a table of the signals that added to it. A payment-file match says **Matched from payment file #N** instead, and a match made before scores were recorded says **Score not available for this match.** The reasoning follows below it;
 - **Unmatch** at the top right, for users with **Manage matching**;
 - comments, and **Related activity** when other records compete for the same invoice or transaction.
 
