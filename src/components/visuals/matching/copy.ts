@@ -6,8 +6,9 @@
 // ../approvals/copy.ts (web-checked). The bank texts are deliberately not the
 // partner's name without its suffix: that would make both sides the same
 // partner, and the pair would be matched automatically, not suggested. The AI
-// reasoning is English in every locale because the app's matching prompt
-// writes it in English.
+// reasoning is in each locale's language because the app's matching prompt
+// writes it in the workspace's language (PRD match-reasoning-localized), in
+// plain sentences.
 // `help`: the help centre's own words (diagram, alt texts), formal register.
 
 import type { Locale } from '@/lib/i18n'
@@ -155,7 +156,7 @@ const HUF_TX: MatchingCopy['tx'] = {
     amount: 58420,
     currency: 'HUF',
     reason:
-      'Amount 58,420 HUF equals the invoice balance; 4 days after the invoice date; card text REAMWELL OFFICE 0231 resembles the partner name but is not linked to it',
+      'The amount, 58,420 HUF, equals the invoice balance, and the payment came 4 days after the invoice date. The card text REAMWELL OFFICE 0231 resembles the partner name but is not linked to it.',
   },
   openInvoices: [
     { number: 'HPK-INV-2026-0433', partner: 'Reamwell Office Supplies Ltd.', total: 58420, currency: 'HUF', issueDate: '2026-09-10' },
@@ -270,7 +271,15 @@ export const matchingCopy: Record<Locale, MatchingCopy> = {
       'labels.score_percent': '{score}%',
     },
     queue: { groups: HUF_QUEUE, approvedTotal: 128 },
-    tx: { ...HUF_TX, types: ['Banki díj', 'Bér'] },
+    tx: {
+      ...HUF_TX,
+      suggestion: {
+        ...HUF_TX.suggestion,
+        reason:
+          'Az összeg (58 420 Ft) megegyezik a számla egyenlegével, és a fizetés 4 nappal a számla kelte után érkezett. A kártyás szöveg (REAMWELL OFFICE 0231) hasonlít a partner nevére, de nincs hozzá kapcsolva.',
+      },
+      types: ['Banki díj', 'Bér'],
+    },
     help: {
       alt: {
         outcomes:
@@ -377,7 +386,7 @@ export const matchingCopy: Record<Locale, MatchingCopy> = {
         amount: 412.8,
         currency: 'EUR',
         reason:
-          'Amount 412.80 EUR equals the invoice balance; 4 days after the invoice date; card text REAMWELL OFFICE 0231 resembles the partner name but is not linked to it',
+          'Der Betrag von 412,80 EUR entspricht dem offenen Rechnungsbetrag, und die Zahlung kam 4 Tage nach dem Rechnungsdatum. Der Kartentext REAMWELL OFFICE 0231 ähnelt dem Partnernamen, ist aber nicht mit ihm verknüpft.',
       },
       openInvoices: [
         { number: 'BWG-INV-2026-0433', partner: 'Reamwell Office Supplies Ltd.', total: 412.8, currency: 'EUR', issueDate: '2026-09-10' },

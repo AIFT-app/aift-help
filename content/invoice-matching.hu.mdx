@@ -216,10 +216,20 @@ Kattintson egy függőben lévő sorra a javaslat megnyitásához. Az oldalon ez
 
 - a **Vissza a Párosításokhoz** hivatkozás, amely oda tér vissza, ahol a fület hagyta, a **Függőben lévő javaslat** cím (csoportnál **Függőben lévő javaslat (2 pár)**), és tranzakciónként a pontszám;
 - **Számla**: szám, partner, kiállítás és fizetési határidő, összeg, fizetési állapot és irány (**Bevétel** vagy **Kiadás**), a **Számla megnyitása →** hivatkozással;
-- **Tranzakciók**: minden tranzakció a pontszámával, hivatkozással, partnerrel, könyvelési dátummal, iránnyal, összeggel, leírással, kategóriával és az **AI indoklás** szövegével, a **Tranzakció megnyitása →** hivatkozással. Csoportnál a jelölésük *1. tranzakció / 2*, és az **Eltávolítás a párosításból** egyetlen tranzakciót szabadít fel újrapárosításra, a többit érintetlenül hagyva;
+- **Tranzakciók**: minden tranzakció a pontszámával, hivatkozással, partnerrel, könyvelési dátummal, iránnyal, összeggel, leírással, kategóriával és az indoklással (lásd alább), a **Tranzakció megnyitása →** hivatkozással. Csoportnál a jelölésük *1. tranzakció / 2*, és az **Eltávolítás a párosításból** egyetlen tranzakciót szabadít fel újrapárosításra, a többit érintetlenül hagyva;
 - kombinációnál egy doboz, például **Kombináció: 1 fizetés → 3 számla**;
 - a **Megerősítés** és **Elutasítás** gomb, amely az egész javaslatra vonatkozik;
 - **Kapcsolódó tételek**, ha más párosítás vagy javaslat is érinti ugyanazt a számlát vagy tranzakciót.
+
+### Az indoklás
+
+Minden javaslat és párosítás alatt rövid indoklás áll, azon a nyelven, amelyen Ön az alkalmazást használja. A javaslat oldalán a címe **AI indoklás**, ha az AI írta, és **Indoklás**, ha a rendszer rögzített szabály alapján kapcsolta össze a kettőt, például pontosan egyező összeg vagy utalási fájl alapján.
+
+- Ha egy pár pontszáma elég magas lett volna az automatikus párosításhoz, mégis javaslat lett belőle, az első sor borostyánszínű, és megmondja, miért. Például: „Nem párosítottuk automatikusan: a számla másik céghez tartozik, mint a fizető bankszámla.” A döntés az Öné.
+- Az AI a munkaterület nyelvén ír, amelyet a munkaterület országa határoz meg: magyar munkaterületen magyarul, német és osztrák munkaterületen németül, máshol angolul.
+- Ha egy AI-megjegyzés angol, Ön pedig magyarul vagy németül használja az alkalmazást (a korábbi megjegyzések angolok), a megjegyzés összecsukva jelenik meg, **Eredeti AI megjegyzés (angol nyelvű)** címmel. Kattintson rá a megjegyzés elolvasásához.
+
+Ugyanez az indoklás látszik a tranzakció **Párosítás & fizetés** kártyáján, a számla **Javasolt párosítások** kártyáin és egy kész párosítás oldalán.
 
 ### Párosítás-azonosító
 
@@ -231,7 +241,7 @@ Kattintson egy megerősített sorra a párosítás megnyitásához. Az oldalon e
 
 - a **HPK-MAT-2026-0047 párosítás** cím, a bizonyosság, a **Párosítva** felirat a dátummal, és a **Vissza a Párosításokhoz** hivatkozás;
 - balra a **Számla**, jobbra a **Banki tranzakció** kártya, mindkettőn **Megnyitás →**; devizás fizetésnél a könyvelt összeg után zárójelben az eredeti összeg is látszik;
-- **Párosítás elemzése**: a bizonyosság a pontszámmal, és egy táblázat a pontszámhoz hozzájáruló jelzésekről. Utalási fájlos párosításnál helyette ez áll: **Párosítva a(z) #N utalási fájl alapján**, a pontszámok rögzítése előtti párosításoknál pedig: **Pontszám nem elérhető ehhez a párosításhoz.**;
+- **Párosítás elemzése**: a bizonyosság a pontszámmal, és egy táblázat a pontszámhoz hozzájáruló jelzésekről. Utalási fájlos párosításnál helyette ez áll: **Párosítva a(z) #N utalási fájl alapján**, a pontszámok rögzítése előtti párosításoknál pedig: **Pontszám nem elérhető ehhez a párosításhoz.** Alatta az indoklás áll;
 - jobbra fent a **Párosítás megszüntetése** gomb, a **Párosítás kezelése** jogosultsággal rendelkezőknek;
 - megjegyzések, és **Kapcsolódó tételek**, ha más tételek is ugyanarra a számlára vagy tranzakcióra pályáznak.
 
