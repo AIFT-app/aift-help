@@ -57,7 +57,7 @@ What archiving does:
 
 Both taxonomies work the same way, and differ only in where the bar sits.
 
-1. **A learned correction that matches exactly** books the line straight away, without asking the AI at all.
+1. **A learned correction that matches exactly** books the line straight away, without asking the AI at all, when it was learned on the same partner's line.
 2. Otherwise the AI proposes a category with a confidence.
 
 <CategorizationBandsFigure>
@@ -89,9 +89,9 @@ Only categories whose direction fits are offered, plus any category with no dire
 
 Every correction is recorded for **that workspace only**. Nothing you fix for one client ever affects another.
 
-The corrections the workspace makes most often are given to the AI as examples on the next run, so the same supplier and the same wording land in the right place without being asked again. The number of examples is a workspace setting, 30 by default; setting it to zero turns this learning off.
+The corrections the workspace makes most often are given to the AI as examples on the next run, so the same supplier and the same wording land in the right place without being asked again. The number of examples is a workspace setting, 30 by default; setting it to zero turns this learning off. Alongside them, each invoice gets up to 10 examples that fit that invoice: first the earlier corrections for the invoice's partner, newest first (the invoice's company before the others), then similar lines from other partners. Where two sources disagree, the newer correction decides.
 
-Two details worth knowing: a correction is also recorded when you fill in a category the AI left empty, not only when you overrule it. And a learned correction only books a line by itself when the amount is in the range it was learned at, never across currencies.
+Two details worth knowing: a correction is also recorded when you fill in a category the AI left empty, not only when you overrule it. And a learned correction only books a line by itself when it is the same partner's line and the amount is in the range it was learned at, never across currencies. On a similar line of another partner it only goes to the AI as an example.
 
 Accountants can see, edit and pre-load what the AI has learned on the **Examples** tab. See [How AIFT Learns Your Categories](/categorization-examples).
 
@@ -101,10 +101,30 @@ A suggestion the AI was not sure enough to book shows on the invoice's lines wit
 
 Accepting teaches exactly as correcting does: each accepted line is recorded as an example for that workspace, so the next invoice with the same line is categorised by itself. While an invoice's bookkeeping approval stands, the accept buttons are absent, because changing a category would withdraw that approval; the pencil still works.
 
+### When a correction contradicts an earlier one
+
+If you change a line's category, and the workspace had learned a different category from an earlier line with similar text of the same partner in the same company, the new correction decides: the old example is no longer given to the AI and no longer books anything by itself. The partner's lines with different text, such as another site's bill, are not affected.
+
+On the invoices of the last 12 months, the similar lines still on the old category are marked, never changed:
+
+1. **After you save**, an amber line appears under the line, for example: "**12 earlier lines** from this partner are still on **Utilities**." **Review** opens the **Review earlier lines** panel. A save that marks nothing shows nothing new.
+2. **The panel** lists each marked line: date, line text, invoice number and net amount. Lines of invoices already handed over are listed too, with a **Handed over** badge, but not ticked: "Already handed over: changing it here does not change the books." You can tick them if you want.
+3. **Change to**: the ticked lines get the new category, exactly as if you had set each one yourself. This teaches like any correction.
+4. **Keep selected as they are**: the ticked lines stay on the old category and their mark goes. It writes no category and teaches nothing, so it does not overturn the new correction.
+
+Lines you leave unticked stay marked. You find them again here:
+
+- **On the line**: an amber **To review** badge, under it "Later corrected to: …" with the date, and **Review**, which opens the same panel with this line first.
+- **In the invoice's to-dos**: **Category review · 3 lines**, which takes you to the **Lines & VAT** tab.
+- **On the invoice list**: the **Category to review** value of the **Coding** filter, and the same label on the row.
+
+Setting the category of a marked line by hand also removes the mark. Only people who can change a category see any of this; client users do not. It does not hold approval or export, and no email is sent about it.
+
 ## Where the Work Shows Up
 
 - **On an invoice line**: a status badge while the AI is working (**Pending**, **Processing**, **Failed**), an amber **Suggestion** pill with its **Accept** button where nothing was booked, **Verified** once a person decided, and otherwise the confidence.
 - **On the invoice**: a **Review** label when the invoice needs attention, whether that came from categorisation, extraction or VAT.
+- **After a later correction**: a **To review** badge on a line still on the overturned category, and the **Category review** to-do on the invoice (see above).
 - **On a transaction**: the category in the detail panel: **Suggestion** with **Accept** while only the AI's proposal exists, **Verified** when a person set it (**Edited** too when it differs from the AI's pick), otherwise the confidence.
 - **In Mission Control**: a rung for invoices with uncategorised lines, and one for categorisation that failed, with a retry.
 

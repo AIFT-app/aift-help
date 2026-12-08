@@ -57,7 +57,7 @@ Mit tesz az archiválás:
 
 Mindkét készlet ugyanúgy működik, és csak abban tér el, hol van a küszöb.
 
-1. **A pontosan illeszkedő tanult javítás** azonnal könyveli a tételt, az AI megkérdezése nélkül.
+1. **A pontosan illeszkedő tanult javítás** azonnal könyveli a tételt, az AI megkérdezése nélkül, ha ugyanannak a partnernek a tételéből tanulta.
 2. Egyébként az AI kategóriát javasol, megbízhatósági értékkel.
 
 <CategorizationBandsFigure>
@@ -89,9 +89,9 @@ Csak az olyan kategóriákat kínálja fel, amelyek iránya illik, valamint az i
 
 Minden javítás **kizárólag az adott munkaterületre** rögzül. Amit az egyik ügyfélnél kijavít, az soha nem hat a másikra.
 
-A munkaterületen leggyakrabban előforduló javításokat a rendszer példaként adja át az AI-nak a következő futtatáskor, így ugyanaz a szállító és ugyanaz a szövegezés újabb kérdés nélkül a helyére kerül. A példák száma munkaterületi beállítás, alapértelmezés szerint 30; nullára állítva ez a tanulás kikapcsol.
+A munkaterületen leggyakrabban előforduló javításokat a rendszer példaként adja át az AI-nak a következő futtatáskor, így ugyanaz a szállító és ugyanaz a szövegezés újabb kérdés nélkül a helyére kerül. A példák száma munkaterületi beállítás, alapértelmezés szerint 30; nullára állítva ez a tanulás kikapcsol. Ezek mellé minden számlához legfeljebb 10 olyan példát is kap, amely éppen arra a számlára illik: először a számla partneréhez tartozó korábbi javításokat, a legújabbat elöl (a számla cégéét a többi cégé előtt), utána más partnerek hasonló szövegű tételeit. Ha két forrás ellentmond, a frissebb javítás a döntő.
 
-Két részlet, amit érdemes tudni: javítás akkor is rögzül, ha olyan kategóriát tölt ki, amelyet az AI üresen hagyott, nem csak akkor, ha felülírja. És a tanult javítás csak akkor könyvel magától egy tételt, ha az összeg abban a tartományban van, amelyben tanulta, pénznemek között pedig soha.
+Két részlet, amit érdemes tudni: javítás akkor is rögzül, ha olyan kategóriát tölt ki, amelyet az AI üresen hagyott, nem csak akkor, ha felülírja. És a tanult javítás csak akkor könyvel magától egy tételt, ha ugyanannak a partnernek a tétele, és az összeg abban a tartományban van, amelyben tanulta, pénznemek között pedig soha. Más partner hasonló tételénél csak példaként kerül az AI elé.
 
 A könyvelők a **Példák** fülön megnézhetik, szerkeszthetik és előre feltölthetik, amit az AI megtanult. Lásd: [Hogyan tanulja meg az AIFT a kategóriáit](/categorization-examples).
 
@@ -101,10 +101,30 @@ Azt a javaslatot, amelyet az AI nem mert magától lekönyvelni, a számla téte
 
 Az elfogadás ugyanúgy tanít, mint a javítás: minden elfogadott tétel példaként rögzül az adott munkaterületen, így a következő, ugyanilyen tételt tartalmazó számla már magától kategorizálódik. Amíg a számla könyvelési jóváhagyása érvényes, az elfogadó gombok nem jelennek meg, mert egy kategóriaváltás visszavonná a jóváhagyást; a ceruza ilyenkor is működik.
 
+### Ha egy javítás ellentmond egy korábbinak
+
+Ha egy tétel kategóriáját átállítja, és ugyanennél a partnernél, ugyanabban a cégben egy korábbi, hasonló szövegű tételből más kategóriát tanult a rendszer, az új javítás a döntő: a régi példát az AI többé nem kapja meg, és magától sem könyvel vele. A partner más szövegű tételeit, például egy másik telephely számláját, ez nem érinti.
+
+Az elmúlt 12 hónap számláin azokat a hasonló tételeket, amelyek még a régi kategórián vannak, a rendszer megjelöli, de nem írja át:
+
+1. **Mentés után** a tétel alatt borostyánsárga sor jelenik meg, például: „**12 korábbi sor** ennél a partnernél még **Rezsi** kategórián van.” Az **Átnézem** megnyitja a **Korábbi sorok átnézése** panelt. Ha a mentés nem jelölt meg semmit, nem jelenik meg semmi új.
+2. **A panelen** minden megjelölt tétel egy sor: dátum, a tétel szövege, számlaszám és nettó összeg. A már átadott számlák tételei is ott vannak **Átadva** jelvénnyel, de nincsenek bejelölve: „Már átadva: itt módosítva a könyvelésben nem változik.” Ha akarja, ezeket is bejelölheti.
+3. **Átírás**: a bejelölt tételek az új kategóriát kapják, pontosan úgy, mintha egyenként Ön állította volna be őket. Ez ugyanúgy tanít, mint egy javítás.
+4. **Kijelöltek maradnak**: a bejelölt tételek a régi kategórián maradnak, és a jelölésük eltűnik. Ez nem ír kategóriát és nem tanít semmit, így az új javítást sem írja felül.
+
+Amit nem jelölt be, az megjelölve marad. Később így találja meg:
+
+- **A tételen**: borostyánsárga **Felülvizsgálandó** jelvény, alatta „Később erre javították: …” a dátummal, és az **Átnézem**, amely ugyanazt a panelt nyitja meg, ezzel a tétellel az elején.
+- **A számla Teendők sorában**: **Kategória felülvizsgálata · 3 sor**, a **Tételek & ÁFA** fülre visz.
+- **A számlák listáján**: a **Kódolás** szűrő **Felülvizsgálandó kategória** értéke, és ugyanez a címke a sorban.
+
+Ha egy megjelölt tétel kategóriáját kézzel állítja be, a jelölés eltűnik. A jelölést csak az látja, aki kategóriát módosíthat; az ügyféloldali felhasználók nem. Nem akadályozza a jóváhagyást és az exportot, és nem megy róla e-mail.
+
 ## Hol látszik a munka
 
 - **A számla tételén**: állapotjelvény, amíg az AI dolgozik (**Függőben**, **Feldolgozás**, **Sikertelen**), borostyánsárga **Javaslat** jelvény az **Elfogadom** gombbal ott, ahol semmi nem könyvelődött, **Ellenőrzött**, ha már ember döntött, egyébként a megbízhatóság.
 - **A számlán**: **Ellenőrzés** címke, ha a számla figyelmet igényel, akár a kategorizálásból, akár a kinyerésből, akár az áfából ered.
+- **Egy későbbi javítás után**: **Felülvizsgálandó** jelvény azon a tételen, amely még a felülírt kategórián van, és a **Kategória felülvizsgálata** teendő a számlán (lásd fent).
 - **A tranzakción**: a kategória a részletező panelen: **Javaslat** és **Elfogadom**, amíg csak az AI javaslata van, **Ellenőrzött**, ha ember állította be (és **Szerkesztve**, ha az eltér az AI javaslatától), egyébként a megbízhatóság.
 - **A Teendők oldalon**: egy fok a kategorizálatlan tételsorokat tartalmazó számláknak, és egy a sikertelen kategorizálásnak, újrapróbálkozással.
 

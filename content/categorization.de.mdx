@@ -57,7 +57,7 @@ Was das Archivieren bewirkt:
 
 Beide Sätze arbeiten gleich und unterscheiden sich nur darin, wo die Schwelle liegt.
 
-1. **Eine exakt passende gelernte Korrektur** bucht die Position sofort, ganz ohne die KI zu fragen.
+1. **Eine exakt passende gelernte Korrektur** bucht die Position sofort, ganz ohne die KI zu fragen, wenn sie an einer Position desselben Partners gelernt wurde.
 2. Andernfalls schlägt die KI eine Kategorie mit einer Konfidenz vor.
 
 <CategorizationBandsFigure>
@@ -89,9 +89,9 @@ Angeboten werden nur Kategorien, deren Richtung passt, sowie jede Kategorie ohne
 
 Jede Korrektur wird **nur für diesen Arbeitsbereich** festgehalten. Was Sie für einen Mandanten korrigieren, wirkt sich nie auf einen anderen aus.
 
-Die Korrekturen, die der Arbeitsbereich am häufigsten vornimmt, bekommt die KI beim nächsten Lauf als Beispiele, sodass derselbe Lieferant und derselbe Wortlaut ohne erneutes Nachfragen richtig landen. Die Anzahl der Beispiele ist eine Einstellung des Arbeitsbereichs, standardmäßig 30; auf null gesetzt schaltet sie dieses Lernen ab.
+Die Korrekturen, die der Arbeitsbereich am häufigsten vornimmt, bekommt die KI beim nächsten Lauf als Beispiele, sodass derselbe Lieferant und derselbe Wortlaut ohne erneutes Nachfragen richtig landen. Die Anzahl der Beispiele ist eine Einstellung des Arbeitsbereichs, standardmäßig 30; auf null gesetzt schaltet sie dieses Lernen ab. Dazu bekommt jede Rechnung bis zu 10 Beispiele, die zu genau dieser Rechnung passen: zuerst die früheren Korrekturen für den Partner der Rechnung, die neueste zuerst (die des Unternehmens der Rechnung vor den anderen), dann ähnliche Positionen anderer Partner. Widersprechen sich zwei Quellen, entscheidet die neuere Korrektur.
 
-Zwei Details lohnen sich zu wissen: Eine Korrektur wird auch dann festgehalten, wenn Sie eine Kategorie ausfüllen, die die KI leer gelassen hat, nicht nur, wenn Sie sie überstimmen. Und eine gelernte Korrektur bucht eine Position nur dann von selbst, wenn der Betrag in dem Bereich liegt, in dem sie gelernt wurde, und nie über Währungen hinweg.
+Zwei Details lohnen sich zu wissen: Eine Korrektur wird auch dann festgehalten, wenn Sie eine Kategorie ausfüllen, die die KI leer gelassen hat, nicht nur, wenn Sie sie überstimmen. Und eine gelernte Korrektur bucht eine Position nur dann von selbst, wenn es eine Position desselben Partners ist und der Betrag in dem Bereich liegt, in dem sie gelernt wurde, und nie über Währungen hinweg. Bei einer ähnlichen Position eines anderen Partners geht sie nur als Beispiel an die KI.
 
 Buchhalter können auf dem Reiter **Beispiele** einsehen, bearbeiten und vorab hinterlegen, was die KI gelernt hat. Siehe [Wie AIFT Ihre Kategorien lernt](/categorization-examples).
 
@@ -101,10 +101,30 @@ Einen Vorschlag, den die KI nicht sicher genug für eine Buchung fand, zeigen di
 
 Übernehmen lehrt genauso wie Korrigieren: Jede übernommene Position wird als Beispiel für diesen Arbeitsbereich festgehalten, sodass die nächste Rechnung mit derselben Position von selbst kategorisiert wird. Solange die Buchungsfreigabe einer Rechnung besteht, fehlen die Übernehmen-Schaltflächen, weil ein Kategoriewechsel die Freigabe zurückziehen würde; der Stift funktioniert weiterhin.
 
+### Wenn eine Korrektur einer früheren widerspricht
+
+Wenn Sie die Kategorie einer Position ändern und der Arbeitsbereich aus einer früheren Position mit ähnlichem Text desselben Partners im selben Unternehmen eine andere Kategorie gelernt hatte, entscheidet die neue Korrektur: Das alte Beispiel bekommt die KI nicht mehr, und es bucht auch nichts mehr von selbst. Positionen des Partners mit anderem Text, etwa die Rechnung eines anderen Standorts, sind nicht betroffen.
+
+Auf den Rechnungen der letzten 12 Monate werden die ähnlichen Positionen, die noch auf der alten Kategorie stehen, markiert, aber nie geändert:
+
+1. **Nach dem Speichern** erscheint unter der Position eine bernsteinfarbene Zeile, zum Beispiel: „**12 frühere Zeilen** dieses Partners stehen noch auf **Nebenkosten**.“ **Prüfen** öffnet das Fenster **Frühere Zeilen prüfen**. Ein Speichern, das nichts markiert, zeigt nichts Neues.
+2. **Das Fenster** listet jede markierte Position: Datum, Text der Position, Rechnungsnummer und Nettobetrag. Positionen bereits übergebener Rechnungen stehen ebenfalls dort, mit dem Abzeichen **Übergeben**, aber nicht angehakt: „Bereits übergeben: Eine Änderung hier ändert die Buchhaltung nicht.“ Sie können sie trotzdem anhaken.
+3. **Ändern auf**: Die angehakten Positionen bekommen die neue Kategorie, genau so, als hätten Sie jede einzeln gesetzt. Das lehrt wie jede Korrektur.
+4. **Ausgewählte beibehalten**: Die angehakten Positionen bleiben auf der alten Kategorie, und ihre Markierung verschwindet. Es wird keine Kategorie geschrieben und nichts gelernt, die neue Korrektur bleibt also bestehen.
+
+Was Sie nicht anhaken, bleibt markiert. Sie finden es hier wieder:
+
+- **An der Position**: ein bernsteinfarbenes Abzeichen **Zu prüfen**, darunter „Später korrigiert auf: …“ mit dem Datum, und **Prüfen**, das dasselbe Fenster mit dieser Position zuerst öffnet.
+- **In den Aufgaben der Rechnung**: **Kategorie prüfen · 3 Zeilen**, das zum Reiter **Positionen & USt.** führt.
+- **In der Rechnungsliste**: der Wert **Kategorie zu prüfen** des Filters **Kontierung** und dieselbe Kennzeichnung an der Zeile.
+
+Setzen Sie die Kategorie einer markierten Position von Hand, verschwindet die Markierung ebenfalls. Das alles sieht nur, wer Kategorien ändern darf; Benutzer auf Mandantenseite sehen es nicht. Es hält weder Freigabe noch Export auf, und es geht keine E-Mail dazu raus.
+
 ## Wo die Arbeit sichtbar wird
 
 - **Auf einer Rechnungsposition**: ein Status-Abzeichen, während die KI arbeitet (**Ausstehend**, **Wird verarbeitet**, **Fehlgeschlagen**), ein bernsteinfarbenes **Vorschlag**-Abzeichen mit **Übernehmen** dort, wo nichts gebucht wurde, **Geprüft**, sobald eine Person entschieden hat, sonst die Konfidenz.
 - **Auf der Rechnung**: ein **Prüfen**-Label, wenn die Rechnung Aufmerksamkeit braucht, ob das nun aus der Kategorisierung, der Extraktion oder der USt kommt.
+- **Nach einer späteren Korrektur**: das Abzeichen **Zu prüfen** an einer Position, die noch auf der überholten Kategorie steht, und die Aufgabe **Kategorie prüfen** auf der Rechnung (siehe oben).
 - **Auf einer Transaktion**: die Kategorie im Detailbereich: **Vorschlag** mit **Übernehmen**, solange nur der Vorschlag der KI vorliegt, **Geprüft**, wenn ein Mensch sie gesetzt hat (und **Bearbeitet**, wenn sie vom Vorschlag der KI abweicht), sonst die Konfidenz.
 - **Im Cockpit**: eine Stufe für Rechnungen mit nicht kategorisierten Positionen und eine für fehlgeschlagene Kategorisierung, mit Wiederholung.
 
