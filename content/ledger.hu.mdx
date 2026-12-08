@@ -253,10 +253,11 @@ A csomag fájljai, a betöltés sorrendjében. Csak az a fájl készül el, amel
 | `3-vegyes-afa.xml` | a fordított adózású beszerzések fizetendő és levonható áfája | Vegyes |
 | `4-bank-<főkönyvi szám>.xml` | a banki tételek, főkönyvi számonként külön fájlban | Bank |
 
-Két csukott kártya tartja a beállításokat:
+Három csukott kártya tartja a beállításokat:
 
 1. **Főkönyvi számok beállítása**: belföldi és külföldi vevő, belföldi és külföldi szállító, fizetendő áfa, előzetes áfa és a fordított áfa elszámolási számlája, kezdetben 311, 317, 4541, 4542, 467, 4661 és 4794. Olyan számot adjon meg, amelyre a Kontír.NET-ben könyvelni lehet, mert gyűjtőszámlát a program nem fogad el. A kártya azt is megmutatja, hány ÁFA-kódnak van kétjegyű Kontír.NET áfa gyűjtőkódja. Ezt a **Törzsadatok → ÁFA-kódok** oldalon, az ÁFA-kód **Könyvelési kód** mezőjében adja meg, a Kontír.NET áfa gyűjtőkód törzse szerint.
-2. **Bankszámlák**: bankszámlánként a bankszámla főkönyvi száma a Kontír.NET-ben, például 384. Főkönyvi szám nélkül a bankszámla tételei nem exportálhatók.
+2. **Áfabontás és költséghely**: itt adja meg a **nem levonható áfa gyűjtőkódját** (két számjegy, a Kontír.NET áfa gyűjtőkód törzse szerint) és, ha kell, a **főkönyvi számát**. Ha megadja a kódot, a részben levonható áfájú beszerzési sor két kontírozásként kerül a fájlba (lásd lent). Főkönyvi szám nélkül a nem levonható áfa a sor saját főkönyvi számára kerül. Üres kóddal az export nem bont. Ugyanitt választja ki, melyik **egyéni kategórialista** adja a Kontír.NET **költséghely**, **költségviselő** és **munkaszám** bontását. Az azonosító a kategória **Kódja**, kód nélkül a neve, legfeljebb 20 karakter.
+3. **Bankszámlák**: bankszámlánként a bankszámla főkönyvi száma a Kontír.NET-ben, például 384. Főkönyvi szám nélkül a bankszámla tételei nem exportálhatók.
 
 Az **Export készítése** kártyán:
 
@@ -274,7 +275,10 @@ A számlák így kerülnek a fájlba:
 |---|---|
 | Belföldi számla | Tételsoronként a kategória **Kódja** a költség- vagy bevételszámla, az ellenszámla a szállító vagy a vevő, az áfa az áfaszámlára megy az ÁFA-kód gyűjtőkódjával |
 | Devizás számla | A deviza- és a forintösszeg is, a számlán tárolt árfolyammal |
-| Fordított adózású beszerzés (közösségi beszerzés, belföldi fordított adózás, külföldről vett szolgáltatás) | A számla áfa nélkül a Szállító fájlba, a fizetendő és a levonható áfa pedig párban a Vegyes fájlba, teljes levonással. Ha az áfa nem vonható le, a Vegyes tételt a Kontír.NET-ben módosítsa |
+| Fordított adózású beszerzés (közösségi beszerzés, belföldi fordított adózás, külföldről vett szolgáltatás) | A számla áfa nélkül a Szállító fájlba, a fizetendő és a levonható áfa pedig párban a Vegyes fájlba. Ha megadta a nem levonható áfa gyűjtőkódját, a levonható sor csak a levonható részt tartalmazza, a nem levonható rész pedig egy harmadik sorban a megadott főkönyvi számra kerül. Kód nélkül a teljes áfa levonhatóként megy át, ilyenkor a Vegyes tételt a Kontír.NET-ben módosítsa |
+| Részben vagy egészben le nem vonható áfájú beszerzés | Ha megadta a nem levonható áfa gyűjtőkódját: a sor nettója és áfája a le nem vonható százalék arányában két kontírozásra bomlik. A levonható rész a sor saját gyűjtőkódjával az előzetes áfa számlájára megy, a nem levonható rész a megadott kóddal a megadott főkönyvi számra. Kód nélkül az export nem bont, és a **Tudnivalók, nem akadály** doboz megszámolja az érintett számlákat |
+| Költséghely, költségviselő, munkaszám | Ha a soron vagy a számla nélküli banki tételen van érték a kiválasztott egyéni kategórialistából, a kontírozás egy bontást kap a teljes nettó összegére. Azonos főkönyvi számú, de eltérő költséghelyű sorok külön kontírozásként mennek át |
+| A partner címe | Belföldi partnernél a település, az irányítószám, valamint a közterület neve, jellege és a házszám. Ha a cím nem bontható fel egyértelműen, a teljes utcasor a közterület nevébe kerül. Külföldi partnernél csak az ország |
 | Helyesbítő vagy sztornó számla | Előjelesen. Az eredeti számlához a Kontír.NET-ben kapcsolja |
 | Készpénzes számla | Nyitott marad a partner számláján. A kiegyenlítést a Kontír.NET pénztárában könyvelje |
 

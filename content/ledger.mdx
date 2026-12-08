@@ -253,10 +253,11 @@ The files of the package, in loading order. A file is built only when it has ite
 | `3-vegyes-afa.xml` | the output and input VAT of reverse-charge purchases | Vegyes (general) |
 | `4-bank-<GL number>.xml` | bank movements, one file per bank GL number | Bank |
 
-Two collapsed cards hold the settings:
+Three collapsed cards hold the settings:
 
 1. **Set up GL accounts**: domestic and foreign customer, domestic and foreign supplier, output VAT, input VAT and the clearing account of self-charged VAT, by default 311, 317, 4541, 4542, 467, 4661 and 4794. Enter a number Kontír.NET can book on, because the program refuses a summary account. The card also shows how many VAT codes carry a two-digit Kontír.NET VAT collection code (áfa gyűjtőkód). You enter it under **Master data → VAT codes**, in the VAT code's **Accounting code** field, following Kontír.NET's own list of collection codes.
-2. **Bank accounts**: for each bank account, its GL number in Kontír.NET, for example 384. Without a GL number the account's movements cannot be exported.
+2. **VAT split and cost centre**: enter the **VAT collection code of non-deductible VAT** (two digits, from Kontír.NET's own list of collection codes) and, if you need one, its **GL number**. With the code set, a purchase line whose VAT is partly deductible goes in the file as two postings (see below). Without a GL number the non-deductible VAT goes to the line's own GL number. With no code the export does not split. The same card is where you choose which **custom category list** fills Kontír.NET's **cost centre** (költséghely), **cost bearer** (költségviselő) and **work number** (munkaszám) split. The identifier is the category's **Code**, or its name when it has none, at most 20 characters.
+3. **Bank accounts**: for each bank account, its GL number in Kontír.NET, for example 384. Without a GL number the account's movements cannot be exported.
 
 On the **Generate export** card:
 
@@ -274,7 +275,10 @@ This is how invoices go in the file:
 |---|---|
 | Domestic invoice | For each line the category's **Code** is the expense or income account, the contra account is the supplier or the customer, and the VAT goes to the VAT account with the VAT code's collection code |
 | Foreign-currency invoice | Both the foreign and the HUF amount, at the rate stored on the invoice |
-| Reverse-charge purchase (EU purchase, domestic reverse charge, service bought from abroad) | The invoice without VAT in the supplier file, and the output and input VAT as a pair in the Vegyes file, fully deductible. If the VAT is not deductible, change the Vegyes entry in Kontír.NET |
+| Reverse-charge purchase (EU purchase, domestic reverse charge, service bought from abroad) | The invoice without VAT in the supplier file, and the output and input VAT as a pair in the Vegyes file. With the collection code of non-deductible VAT set, the input line holds the deductible part only, and the non-deductible part goes on a third line to the GL number you entered. Without the code the whole VAT goes over as deductible, and you change the Vegyes entry in Kontír.NET |
+| Purchase with partly or fully non-deductible VAT | With the collection code of non-deductible VAT set: the line's net and VAT are split into two postings by the non-deductible percentage. The deductible part goes to the input VAT account with the line's own collection code, the non-deductible part to the GL number you entered with the code you entered. Without the code the export does not split, and the **Good to know, not blocking** box counts the invoices concerned |
+| Cost centre, cost bearer, work number | When the line, or a bank movement that needs no invoice, has a value from the chosen custom category list, its posting gets one split over the whole net amount. Lines with the same GL number and different cost centres go over as separate postings |
+| The partner's address | For a domestic partner the town, the postcode, and the street name, street type and house number. When the address cannot be split with certainty, the whole street line goes in the street name. For a foreign partner the country only |
 | Corrective or cancelling invoice | With its sign. Link it to the original invoice in Kontír.NET |
 | Cash-paid invoice | Stays open on the partner account. Book the settlement in the Kontír.NET cash journal |
 
