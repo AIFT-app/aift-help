@@ -2,7 +2,7 @@
 
 Ein **individueller Claude-Skill** ist eine Arbeitsanweisung mit einem kleinen Programm, die AI Finance Team für eines Ihrer Mandantenunternehmen erstellt und die in Ihrem eigenen Claude läuft. Er übernimmt eine wiederkehrende, regelgebundene Buchhaltungsaufgabe dieses Unternehmens: Er liest die Unterlagen des Monats, erstellt die Zeilen, die Sie sonst von Hand erfassen würden, gleicht sie gegeneinander ab und benennt die Ausnahmen, über die Sie entscheiden müssen.
 
-Er bucht nichts und ändert die Daten Ihres Mandanten in AI Finance Team nicht. Sie prüfen das Ergebnis und buchen es.
+Er bucht nichts und ändert die Daten Ihres Mandanten in AI Finance Team nicht. Sie prüfen das Ergebnis und buchen es. Der SMARTBooks-Assistent tut mehr: Er schreibt auch in SMARTBooks, siehe unten.
 
 ## Wofür er sich eignet
 
@@ -36,6 +36,8 @@ Der Abschnitt mit einem Skill: die neueste Version, als **Neue Version** markier
 
 ## Installation in Claude
 
+Diese Schritte gelten für Skills, die in claude.ai laufen. Der SMARTBooks-Assistent, der in der Claude Desktop-App läuft, folgt weiter unten.
+
 1. Laden Sie den Skill mit **Herunterladen** herunter. Entpacken Sie die ZIP-Datei nicht.
 2. Öffnen Sie in claude.ai **Settings → Capabilities** und aktivieren Sie **Run code in the cloud**.
 3. Öffnen Sie **Plugins → Add → Upload plugin**, wählen Sie die ZIP-Datei aus und klicken Sie auf **Upload**.
@@ -44,6 +46,18 @@ Der Abschnitt mit einem Skill: die neueste Version, als **Neue Version** markier
 claude.ai ordnet seine Menüs gelegentlich neu. Wenn Sie diese Punkte nicht finden, suchen Sie auf der Plugins- oder Skills-Seite nach einer **Upload**-Schaltfläche.
 
 Verwenden Sie keinen Inkognito-Chat: Dort läuft kein Code, also auch der Skill nicht. Um die Arbeit von Ihren anderen Chats zu trennen, verwenden Sie ein leeres Projekt.
+
+## Ein Skill in der Claude Desktop-App: der SMARTBooks-Assistent
+
+Manche Skills arbeiten nicht mit hochgeladenen Dateien, sondern in einem anderen Programm, in Ihrem Browser. Der **SMARTBooks-Assistent** ist einer davon. Für die auf der SMARTBooks-Seite übergebenen Rechnungen trägt er in SMARTBooks auf jeder Zeile das Sachkonto und den Steuerschlüssel ein, speichert die Rechnung mit **Mentés** und meldet AI Finance Team, was er getan hat. Die Rechnung bleibt **Új**; das Buchen übernehmen Sie. Der Assistent drückt nie **Könyvelés**, **Lezárás** oder **Törlés**, legt keine Rechnung und keinen Partner an und arbeitet nur in dem Unternehmen, dessen Schlüssel er gespeichert hat. Erkennt er einen Bildschirm nicht, hält er an.
+
+Dieser Skill läuft im **Code**-Tab der Claude Desktop-App, mit der Erweiterung **Claude in Chrome**: Er klickt in Chrome und erreicht AI Finance Team von Ihrem Rechner aus. Einrichtung, einmal pro Unternehmen:
+
+1. Installieren Sie die Claude Desktop-App und die Erweiterung Claude in Chrome, und melden Sie sich in Chrome bei SMARTBooks an.
+2. Laden Sie den Skill unter **Einstellungen → KI & Daten** herunter und bitten Sie dann im Code-Tab: *„Installiere das heruntergeladene Zip als Skill.“*
+3. Drücken Sie im Arbeitsbereich des Mandanten unter **Exporte → SMARTBooks** neben dem Schlüssel des Assistenten auf **Kopieren** und bitten Sie im Code-Tab: *„Speichere den SMARTBooks-Schlüssel für dieses Unternehmen.“* Der Assistent fragt nach der SMARTBooks-Adresse des Unternehmens (zum Beispiel `firma.smartbooks.hu`) und speichert den Schlüssel aus der Zwischenablage auf Ihrem Rechner. Geben Sie den Schlüssel nicht in die Unterhaltung ein. Ist das passiert, holen Sie sich mit **Neuer Schlüssel für den Assistenten** einen neuen.
+
+Bitten Sie nach der Übergabe: *„Fülle die wartenden Rechnungen in SMARTBooks aus.“* Der Assistent arbeitet Rechnung für Rechnung und fasst am Ende zusammen, wie viele er ausgefüllt und welche er abgelehnt hat und warum. In AI Finance Team zeigen nach **Aktualisieren** die ausgefüllten Rechnungen **In SMARTBooks, nicht gebucht** und die abgelehnten **Abgelehnt**, mit der Begründung des Assistenten. Wie die Übergabe an SMARTBooks funktioniert, beschreibt der Artikel [Hauptbuch](/ledger).
 
 ## Versionen
 
@@ -56,7 +70,7 @@ Wenn wir einen Skill ändern (eine neue Regel, eine Korrektur, eine neue Belegar
 ## Was er sieht und schreibt
 
 - Er läuft in Ihrem Claude und liest nur, was Sie hochladen, oder was die Verbindung zu AI Finance Team zeigt, wenn Sie diese nutzen (siehe [KI-Assistenten (MCP)](/mcp)).
-- Er schreibt von sich aus nichts in AI Finance Team. Wo ein Schritt in der App zu erledigen wäre (zum Beispiel das Schließen von Provisionsrechnungen, die aus einer Auszahlung verrechnet wurden), gibt er Ihnen eine Liste zur Prüfung.
+- Er schreibt von sich aus nichts in AI Finance Team. Ausnahme ist der SMARTBooks-Assistent: Er meldet für jede übergebene Rechnung zurück, ob er sie ausgefüllt oder abgelehnt hat, und schreibt in SMARTBooks Sachkonto und Steuerschlüssel der Zeilen. Wo ein Schritt in der App zu erledigen wäre (zum Beispiel das Schließen von Provisionsrechnungen, die aus einer Auszahlung verrechnet wurden), gibt er Ihnen eine Liste zur Prüfung.
 - Passwörter geschützter Dateien werden nur für diesen Lauf verwendet und weder wiederholt noch gespeichert.
 
 ## Häufige Fragen

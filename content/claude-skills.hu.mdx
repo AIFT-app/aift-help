@@ -2,7 +2,7 @@
 
 Az **egyedi Claude-skill** olyan munkautasítás és kis program, amelyet az AI Finance Team az Ön egyik ügyfélcégére készít, és amely az Ön saját Claude-jában fut. Átveszi az adott cég egy ismétlődő, szabálykövető könyvelési feladatát: beolvassa a hónap dokumentumait, elkészíti azokat a sorokat, amelyeket egyébként kézzel rögzítene, összeveti őket egymással, és megnevezi azokat a kivételeket, amelyekről Önnek kell döntenie.
 
-Nem könyvel le semmit, és nem módosítja az ügyfél adatait az AI Finance Teamben. Az eredményt Ön nézi át és könyveli le.
+Nem könyvel le semmit, és nem módosítja az ügyfél adatait az AI Finance Teamben. Az eredményt Ön nézi át és könyveli le. A SMARTBooks segéd ennél többet tesz: a SMARTBooksba is ír, lásd lent.
 
 ## Mire jó
 
@@ -36,6 +36,8 @@ A rész egy skillel: a legfrissebb verzió **Új verzió** jelzéssel, mert még
 
 ## Telepítés a Claude-ban
 
+Ezek a lépések a claude.ai-ban futó skillekre vonatkoznak. A Claude asztali alkalmazásban futó SMARTBooks segédé lent található.
+
 1. Töltse le a skillt a **Letöltés** gombbal. A zipet ne csomagolja ki.
 2. A claude.ai-ban nyissa meg a **Settings → Capabilities** oldalt, és kapcsolja be a **Run code in the cloud** opciót.
 3. Nyissa meg a **Plugins → Add → Upload plugin** menüt, válassza ki a zipet, és kattintson az **Upload** gombra.
@@ -44,6 +46,18 @@ A rész egy skillel: a legfrissebb verzió **Új verzió** jelzéssel, mert még
 A claude.ai időnként átrendezi a menüit. Ha nem találja ezeket a pontokat, keressen **Upload** gombot a Plugins vagy a Skills oldalon.
 
 Ne használjon inkognitó beszélgetést: abban nem fut kód, így a skill sem. Ha el szeretné különíteni a munkát a többi beszélgetésétől, használjon egy üres projektet.
+
+## Skill a Claude asztali alkalmazásban: a SMARTBooks segéd
+
+Néhány skill nem feltöltött fájlokból dolgozik, hanem egy másik programban, az Ön böngészőjében. Ilyen a **SMARTBooks segéd**. A SMARTBooks oldalon feladott számlák minden tételsorához beírja a SMARTBooksban a főkönyvi számot és az áfakódot, **Mentés**sel elmenti a számlát, és jelzi az AI Finance Teamnek, mit végzett. A számla **Új** állapotban marad, a könyvelés az Öné. A segéd soha nem nyom **Könyvelés**, **Lezárás** vagy **Törlés** gombot, nem hoz létre számlát vagy partnert, és csak abban a cégben dolgozik, amelynek a kulcsát elmentette. Ha egy képernyőt nem ismer fel, megáll.
+
+Ez a skill a Claude asztali alkalmazás **Code** fülén fut, a **Claude in Chrome** bővítménnyel: a Chrome-ban kattint, és az Ön gépéről éri el az AI Finance Teamet. A beállítás cégenként egyszer:
+
+1. Telepítse a Claude asztali alkalmazást és a Claude in Chrome bővítményt, és a Chrome-ban jelentkezzen be a SMARTBooksba.
+2. Töltse le a skillt a **Beállítások → AI és adatok** oldalról, majd a Code fülön kérje: *„Telepítsd a letöltött zipet skillként.”*
+3. Az ügyfél munkaterületén, az **Exportok → SMARTBooks** oldalon nyomja meg a **Másolás** gombot a segéd kulcsa mellett, és kérje a Code fülön: *„Mentsd el a SMARTBooks kulcsot ehhez a céghez.”* A segéd megkérdezi a cég SMARTBooks-címét (például `ceg.smartbooks.hu`), és a kulcsot a vágólapról menti el a gépén. A kulcsot ne írja be a beszélgetésbe. Ha mégis megtörtént, kérjen újat az **Új kulcs a segédnek** gombbal.
+
+Feladás után kérje: *„Töltsd ki a SMARTBooksban a várakozó számlákat.”* A segéd egyesével dolgozik, és a végén összefoglalja, hány számlát töltött ki, melyiket utasította el és miért. Az AI Finance Teamben a **Frissítés** után a kitöltött számlák **Bekerült, könyvelésre vár**, az elutasítottak **Elutasítva** állapotúak, a segéd indoklásával. A SMARTBooks feladás menetét a [Főkönyv](/ledger) cikk írja le.
 
 ## Verziók
 
@@ -56,7 +70,7 @@ Ha módosítunk egy skillt (új szabály, javítás, új dokumentumtípus), az o
 ## Mit lát és mit ír
 
 - Az Ön Claude-jában fut, és csak azt olvassa, amit Ön feltölt, illetve amit az AI Finance Team kapcsolat mutat, ha azt is használja (lásd: [AI-asszisztensek (MCP)](/mcp)).
-- Magától semmit nem ír az AI Finance Teambe. Ahol egy lépést az alkalmazásban kellene elvégezni (például a kifizetésből levont jutalékszámlák lezárását), arról átnézhető listát ad.
+- Magától semmit nem ír az AI Finance Teambe. Kivétel a SMARTBooks segéd: az a feladott számlákról visszajelzi, hogy kitöltötte vagy elutasította őket, és a SMARTBooksban a tételsorok főkönyvi számát és áfakódját írja. Ahol egy lépést az alkalmazásban kellene elvégezni (például a kifizetésből levont jutalékszámlák lezárását), arról átnézhető listát ad.
 - A jelszavas fájlok jelszavát csak az adott futáshoz használja, nem írja vissza és nem menti el.
 
 ## Gyakori kérdések
