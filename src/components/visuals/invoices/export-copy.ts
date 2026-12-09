@@ -498,7 +498,7 @@ const en: Copy = {
       zip:
         'Two file trees of the same download, one without folders and one with a folder per month, each with the CSV at the root. Below, three rows of the CSV: one invoice with its file name and Included, a NAV-only invoice marked No document, and one marked Download failed, both without a file name.',
       toasts:
-        'Two notifications in the bottom-right corner of the app: Downloading invoices: 123 / 233 with a spinner and a Cancel button, and the green Done: 231 documents in the ZIP, 2 failed to download (the CSV marks them).',
+        'Two notifications at the bottom centre of the app: Downloading invoices: 123 / 233 with a spinner and a Cancel button, and the green Done: 231 documents in the ZIP, 2 failed to download (the CSV marks them).',
       datev:
         'The Download invoices dialog with the DATEV (Belegtransfer) format selected, the file name preview without spaces and accents, and the open Advanced section with the two fields DATEV folder: incoming invoices (Eingangsrechnungen) and DATEV folder: outgoing invoices (Ausgangsrechnungen). Below it, the DATEV ZIP without folders, document.xml and, per invoice, a PDF and an XML file of the same name, and the green finish notification Done: 104 documents in the DATEV package, with Download CSV and a close button.',
     },
@@ -562,7 +562,7 @@ const hu: Copy = {
       zip:
         'Ugyanannak a letöltésnek két fájlfája, egy mappák nélkül és egy havi mappákkal, mindkettőben a gyökérben a CSV. Alatta a CSV három sora: egy számla a fájlnevével és a „Benne van” jelzéssel, egy csak NAV-adatos számla „Nincs dokumentum”, egy pedig „Letöltés sikertelen” jelzéssel, ez utóbbi kettő fájlnév nélkül.',
       toasts:
-        'Két értesítés az alkalmazás jobb alsó sarkában: „Számlák letöltése: 123 / 233” forgó jellel és Mégse gombbal, és a zöld „Kész: 231 dokumentum a ZIP-ben, 2 letöltése sikertelen (a CSV jelzi).”',
+        'Két értesítés az alkalmazás képernyőjének alján, középen: „Számlák letöltése: 123 / 233” forgó jellel és Mégse gombbal, és a zöld „Kész: 231 dokumentum a ZIP-ben, 2 letöltése sikertelen (a CSV jelzi).”',
       datev:
         'A Számlák letöltése ablak kiválasztott DATEV (Belegtransfer) formátummal, a szóközök és ékezetek nélküli fájlnév előnézettel, és a kinyitott Speciális részben a két mezővel: DATEV mappa: bejövő számlák (Eingangsrechnungen) és DATEV mappa: kimenő számlák (Ausgangsrechnungen). Alatta a DATEV ZIP mappák nélkül, document.xml és számlánként egy azonos nevű PDF és XML fájl, végül a zöld befejező értesítés „Kész: 104 dokumentum a DATEV-csomagban.” CSV letöltése gombbal és bezáró gombbal.',
     },
@@ -626,7 +626,7 @@ const de: Copy = {
       zip:
         'Zwei Dateibäume desselben Downloads, einer ohne Ordner und einer mit einem Ordner pro Monat, jeweils mit der CSV im Stammverzeichnis. Darunter drei Zeilen der CSV: eine Rechnung mit ihrem Dateinamen und Enthalten, eine Rechnung nur mit NAV-Daten mit Kein Beleg und eine mit Download fehlgeschlagen, beide ohne Dateinamen.',
       toasts:
-        'Zwei Benachrichtigungen in der rechten unteren Ecke der App: „Rechnungen herunterladen: 123 / 233“ mit Ladesymbol und der Schaltfläche Abbrechen, und das grüne „Fertig: 231 Belege in der ZIP, 2 konnten nicht heruntergeladen werden (die CSV markiert sie).“',
+        'Zwei Benachrichtigungen unten in der Mitte der App: „Rechnungen herunterladen: 123 / 233“ mit Ladesymbol und der Schaltfläche Abbrechen, und das grüne „Fertig: 231 Belege in der ZIP, 2 konnten nicht heruntergeladen werden (die CSV markiert sie).“',
       datev:
         'Der Dialog Rechnungen herunterladen mit dem gewählten Format DATEV (Belegtransfer), der Dateinamen-Vorschau ohne Leerzeichen und Umlaute und dem geöffneten Bereich Erweitert mit den Feldern DATEV-Ordner: Eingangsrechnungen und DATEV-Ordner: Ausgangsrechnungen. Darunter die DATEV-ZIP ohne Ordner, document.xml und je Rechnung eine PDF- und eine XML-Datei mit gleichem Namen, und die grüne Abschlussmeldung „Fertig: 104 Belege im DATEV-Paket.“ mit CSV herunterladen und einer Schließen-Schaltfläche.',
     },
