@@ -161,17 +161,18 @@ Auf den Buchungsreitern weist ein gelber Hinweis darauf hin, wenn der Zeitraum E
 
 #### Was RLB nicht einlesen kann
 
-Über der Suchleiste zeigt die Seite entweder grün **Bereit zum Export** oder gelb, wie viele Einträge zu beheben sind, mit **Prüfen & beheben**. Die Zahl fasst vier Arten von Problemen zusammen:
+Über der Suchleiste zeigt die Seite entweder grün **Bereit zum Export** oder gelb, wie viele Einträge zu beheben sind, mit **Prüfen & beheben**. Die Zahl fasst fünf Arten von Problemen zusammen:
 
 - eine Rechnungsposition ohne Sachkonto: Die Rechnung hat keine Positionen, die Position hat keine Kategorie, oder ihre Kategorie hat keinen **Code**;
 - eine als **Keine Rechnung nötig** markierte Banktransaktion, deren Kategorie fehlt oder keinen **Code** hat;
 - eine Fremdwährungsrechnung noch ohne HUF-Kurs;
-- eine Rechnung, deren Positions-USt. nicht ihre USt.-Summe ergibt.
+- eine Rechnung, deren Positions-USt. nicht ihre USt.-Summe ergibt;
+- eine Rechnung, deren Partner nicht verifiziert ist.
 
 **Prüfen & beheben** öffnet ein Fenster, das sie auflistet, und die meisten lassen sich dort direkt beheben.
 
 <RlbFixPanelFigure>
-Das Fenster **Vor dem Export beheben** mit je einem Problem jeder Art. Die Nummern entsprechen der Liste darunter. Die Unternehmen und Beträge sind Beispiele.
+Das Fenster **Vor dem Export beheben** mit je einem der vier Probleme, die sich dort direkt beheben lassen. Die Nummern entsprechen der Liste darunter. Die Unternehmen und Beträge sind Beispiele.
 </RlbFixPanelFigure>
 
 1. Wie viele schon behoben sind und wie viele noch übrig sind.
@@ -181,7 +182,9 @@ Das Fenster **Vor dem Export beheben** mit je einem Problem jeder Art. Die Numme
 5. Eine Rechnung, deren Positions-USt. nicht zur Summe passt: **USt. aus Satz neu berechnen** setzt die USt. jeder Position aus ihrem Satz.
 6. **Jetzt exportieren** funktioniert, sobald nichts mehr übrig ist. Bis dahin exportieren Sie über das Menü **Exportieren**.
 
-Eine behobene Zeile verschwindet sofort aus der Liste. Jeder Abschnitt zeigt bis zu 100 Zeilen und sagt es, wenn es mehr gibt; der Rest folgt, während Sie diese beheben. Das Fenster hält einen Export nie auf: Sind noch Einträge übrig, warnt **Exportieren**, dass sie nicht sauber importiert werden, und fragt nach, bevor es weitermacht.
+Die fünfte Art, der Abschnitt **Rechnungen · nicht verifizierter Partner**, erscheint nur, wenn es eine solche Rechnung gibt. Die RLB-Datei übernimmt Partnername und Steuernummer nur von verifizierten Partnern, deshalb kämen diese Rechnungen mit leerem Partnernamen und ohne Steuernummer in die Datei. Das beheben Sie nicht im Fenster: **Partner öffnen** führt zur Seite Partner, wo **Alle Partner verifizieren** sie gemeinsam verifiziert, und **Rechnung öffnen** zur Rechnung, wo **Partner verifizieren** einen verifiziert. Siehe [Partner verwalten](/partners). Nach dem Verifizieren verschwindet die Rechnung aus dem Abschnitt.
+
+Eine behobene Zeile verschwindet sofort aus der Liste. Jeder Abschnitt zeigt bis zu 100 Zeilen und sagt es, wenn es mehr gibt; der Rest folgt, während Sie diese beheben. Das Fenster hält einen Export nie auf: Sind noch Einträge übrig, warnt **Exportieren**, dass sie nicht sauber importiert werden, und fragt nach, bevor es weitermacht. Nach Rechnungen mit nicht verifiziertem Partner fragt es gesondert.
 
 #### Die Gegenkonten
 
