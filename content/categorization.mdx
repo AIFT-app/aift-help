@@ -32,6 +32,7 @@ Once the list is in place, select records on the **Invoices** or **Bank transact
 - **Description**, optional, and worth writing: the AI reads it when a case is ambiguous.
 - **Active**.
 - On a cash category only, **Books without invoice**: transactions in this category book straight to their GL account and are marked as needing no invoice.
+- On a cash category only, **Transfers between own accounts**: both legs of a transfer between two of the company's own bank accounts (for example a currency conversion) are booked to this category, without the AI. One category per workspace can be marked, and the list shows it with an **Own transfers** label. If none is marked and exactly one active category has **Code** 389, that one is used. Details: [Transaction types and "no invoice needed"](/transaction-types).
 
 The drawer also shows where the category is used: the report lines that sum it and the partners whose fixed category it is.
 
@@ -72,7 +73,7 @@ Where a confidence lands. The bars are the app's own thresholds.
 
 **On a bank transaction:**
 
-- **0.70 and above**: the category is applied. A transfer the AI recognises between your own accounts is applied whatever the score.
+- **0.70 and above**: the category is applied. A transfer the AI recognises between your own accounts is applied whatever the score. When both legs of the transfer are in the workspace, the category does not come from the AI but from the category marked **Transfers between own accounts** (see above).
 - **Below 0.70**: the proposal is kept as a suggestion.
 - **Below 0.60**: the transaction is marked for review.
 

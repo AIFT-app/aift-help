@@ -118,6 +118,20 @@ AI Finance Team recognises these by the account number, not by the wording. When
 
 Keep each company's bank accounts up to date under **Master data → Companies** so transfers are caught reliably. A transaction whose description only mentions a transfer word (e.g. "átvezetés") can still get the Internal transfer type from a pattern, but it is not linked to one of your companies.
 
+### The category of a transfer
+
+When both legs of the transfer are in the workspace (the two bank accounts belong to the same company and the two amounts correspond), AI Finance Team books both transactions to the same cash category, without the AI:
+
+- the category marked **Transfers between own accounts** (**Master data → Accounting categories → Cash**, shown in the list with an **Own transfers** label);
+- if no category is marked, the only active category whose **Code** is 389;
+- if there is none, the AI still proposes the category, for each leg on its own.
+
+If you chose a category on one leg yourself, it stays, and the other leg follows it. If the partner has a fixed transaction category, that one applies.
+
+For a currency conversion this means the full amount of both legs passes through the transfer account. AI Finance Team does not calculate or book the difference between the HUF values of the two legs (the exchange difference): you settle it in your accounting software.
+
+The rule applies to newly arriving and re-categorized transactions. It does not rewrite transfers categorized earlier; the [RLB export](/ledger) page shows a notice when the two legs of a transfer are on different categories.
+
 ## Teaching AI Finance Team which transactions need an invoice
 
 Patterns are not the only way to teach. When you mark a transaction **No invoice needed** with a type, or undo such a mark, AI Finance Team remembers the decision as an **example** and shows it to the AI the next time something similar arrives. A mark with **No specific type** teaches nothing, because it says nothing about which type applies.
