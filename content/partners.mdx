@@ -16,6 +16,8 @@ An unverified partner is a prompt to review, not an error: the document is fully
 - a grey **Unverified** label in the invoice list;
 - an amber **Unverified** pill in the partner picker.
 
+In one place verification also decides what a file contains: the RLB export takes the partner name and tax number from verified partners only. Until an invoice's partner is verified, the invoice goes into the RLB file with an empty partner name and no tax number. The RLB export page says so, see [Fixing what RLB cannot import](/ledger#rlb).
+
 ## How a name finds its partner
 
 Each time an invoice or a bank transaction is processed, AI Finance Team tries to recognise the other party:
