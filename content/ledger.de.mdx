@@ -94,7 +94,7 @@ Die Datei ist nach dem exportierten Zeitraum benannt.
 
 ## Weitere Exporte
 
-Unter **Exporte** liegen neben dem Hauptbuch fünf weitere Seiten. Jede ist für ein bestimmtes Buchhaltungsprogramm:
+Unter **Exporte** liegen neben dem Hauptbuch sechs weitere Seiten. Jede ist für ein bestimmtes Buchhaltungsprogramm:
 
 | Seite | Was sie sendet | Wohin |
 |---|---|---|
@@ -103,21 +103,22 @@ Unter **Exporte** liegen neben dem Hauptbuch fünf weitere Seiten. Jede ist für
 | **Business Central** | Eingangsrechnungen als Entwürfe und Bankzeilen als ungebuchte Erfassungszeilen, direkt geschrieben | in das Business Central des Mandanten |
 | **Profit** | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als DBF-Dateien in einer ZIP-Datei | in das Eurosoft PROFIT der Kanzlei, über den EDI-Empfang |
 | **Kontír.NET** | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als XML-Dateien in einer ZIP-Datei | in das Infotéka Kontír.NET der Kanzlei, über das Laden der XML-Datei |
+| **SMARTBooks** | Eingangsrechnungen, und eingeschaltet auch Ausgangsrechnungen, einzeln | in das SMARTBooks der Kanzlei, wo der SMARTBooks-Assistent auf Ihrem Rechner sie erfasst |
 
-Alle fünf brauchen dieselbe Berechtigung **„Buchhaltungsexporte ausführen“** wie das Hauptbuch, und Benutzer auf Mandantenseite sehen sie nicht. Die Dateien sind unabhängig von Ihrer Oberflächensprache ungarisch, weil die Programme, die sie einlesen, das erwarten. Business Central erscheint erst, wenn es verbunden ist, und hat einen eigenen Artikel: [Business Central](/business-central).
+Alle sechs brauchen dieselbe Berechtigung **„Buchhaltungsexporte ausführen“** wie das Hauptbuch, und Benutzer auf Mandantenseite sehen sie nicht. Die Dateien sind unabhängig von Ihrer Oberflächensprache ungarisch, weil die Programme, die sie einlesen, das erwarten. Business Central erscheint erst, wenn es verbunden ist, und hat einen eigenen Artikel: [Business Central](/business-central). SMARTBooks erscheint nur in einem Arbeitsbereich, dessen Buchhaltungssoftware SMARTBooks ist.
 
 ### Die Buchhaltungssoftware und die Übergabe
 
-Unter **Einstellungen → Buchungs-Standardwerte → Buchhaltungssoftware** legen Sie fest, an welches Programm dieser Arbeitsbereich seine Rechnungen übergibt: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős** oder **Business Central**. Eines pro Arbeitsbereich, denn ein Arbeitsbereich ist ein Mandant. Das Feld kann leer bleiben; dann erscheint nichts von dem Folgenden, und die Exporte funktionieren wie bisher. Wenn Sie zum ersten Mal ein Programm wählen, sagt der Dialog vor dem Speichern, wie viele Rechnungen als **Zu übergeben** erscheinen werden.
+Unter **Einstellungen → Buchungs-Standardwerte → Buchhaltungssoftware** legen Sie fest, an welches Programm dieser Arbeitsbereich seine Rechnungen übergibt: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central** oder **SMARTBooks**. Eines pro Arbeitsbereich, denn ein Arbeitsbereich ist ein Mandant. Das Feld kann leer bleiben; dann erscheint nichts von dem Folgenden, und die Exporte funktionieren wie bisher. Wenn Sie zum ersten Mal ein Programm wählen, sagt der Dialog vor dem Speichern, wie viele Rechnungen als **Zu übergeben** erscheinen werden.
 
-Mit festgelegtem Programm merkt sich die Rechnung jede Übergabe: jeden RLB-, Profit- und Kontír.NET-Export (auch den erneuten Export eines Zeitraums), jede HessynKettős-Datei und jede Übergabe an Business Central. Die Rechnungsliste hat dann die Aufgabe **An die Buchhaltungssoftware zu übergeben** und im Filter **Workflow** die Gruppe **Übergabe**:
+Mit festgelegtem Programm merkt sich die Rechnung jede Übergabe: jeden RLB-, Profit- und Kontír.NET-Export (auch den erneuten Export eines Zeitraums), jede HessynKettős-Datei, jede Übergabe an Business Central und jede SMARTBooks-Rechnung, sobald SMARTBooks meldet, dass sie erfasst ist. Die Rechnungsliste hat dann die Aufgabe **An die Buchhaltungssoftware zu übergeben** und im Filter **Workflow** die Gruppe **Übergabe**:
 
 | Wert | Bedeutung |
 |---|---|
 | **Zu übergeben** | Mit eingeschalteter Buchungsfreigabe: zur Buchung freigegeben und seit der Freigabe nicht übergeben. Ohne sie: jede Position kontiert und noch nie übergeben oder seitdem geändert |
 | **Übergeben** | Übergeben und seitdem unverändert |
 | **Nach der Übergabe geändert** | Nach der letzten Übergabe haben sich der Betrag, ein Datum, der Partner oder die Kategorie oder der USt-Code einer Position geändert, daher ist sie erneut zu übergeben |
-| **Vom Programm bestätigt** | Das Programm hat die Buchung zurückgemeldet: RLB, wenn sein OSA-Register die Rechnung verknüpft und ihr eine Journalnummer gibt, Business Central, wenn ein erneutes Senden den Beleg gebucht vorfindet. HessynKettős, Profit und Kontír.NET bestätigen nie |
+| **Vom Programm bestätigt** | Das Programm hat die Buchung zurückgemeldet: RLB, wenn sein OSA-Register die Rechnung verknüpft und ihr eine Journalnummer gibt, Business Central, wenn ein erneutes Senden den Beleg gebucht vorfindet. HessynKettős, Profit, Kontír.NET und SMARTBooks bestätigen nie |
 
 AI Finance Team weiß, was es übergeben hat, nie, was gebucht ist, daher heißt keine Rechnung „gebucht“. Business Central erhält von AI Finance Team nur Eingangsrechnungen, und die HessynKettős-Datei enthält nur Ausgangsrechnungen. Eine Rechnung in die andere Richtung ist dort ebenfalls zu übergeben, bis Sie sie als manuell übergeben markieren oder mit Nicht zu buchen beiseitelegen (siehe unten). Die Karte **Freigaben** der Rechnung zeigt die letzte Übergabe, ob sich die Rechnung seitdem geändert hat, und die Bestätigung mit ihrem Nachweis.
 
@@ -299,6 +300,36 @@ Die Bankbewegungen kommen pro Bankkonto und Monat in einen Beleg, datiert auf de
 Wird eine Fremdwährungsrechnung in HUF bezahlt, bucht Kontír.NET die Kursdifferenz selbst; der Export schreibt dafür keine eigene Zeile.
 
 In Kontír.NET: entpacken Sie das Paket und laden Sie jede Datei in ihrem eigenen Journal mit **XML állomány betöltése**, in der Reihenfolge der Nummer im Dateinamen. Führen Sie nach dem Laden **Ellenőrzés** (Prüfung) und dann **Véglegesítés** (Abschluss) aus. Sehen Sie beim ersten Laden vor dem Abschluss die USt.-Analytik und die Partnersalden durch.
+
+### SMARTBooks
+
+SMARTBooks kann keine Datei laden, und kein anderes Programm kann ihm Daten senden. Deshalb erzeugt die Seite **SMARTBooks** keine Datei: Sie stellt die Rechnungen in eine Warteschlange, und der SMARTBooks-Assistent auf Ihrem Rechner erfasst sie in SMARTBooks, wo sie im Status **Új** (neu) darauf warten, dass Sie sie buchen. Weder AI Finance Team noch der Assistent bucht oder schließt etwas in SMARTBooks ab.
+
+1. **Verbindung**: **Verbindung anlegen** zeigt den Schlüssel des Assistenten einmal an. Kopieren Sie ihn in die Schlüsseldatei des Assistenten auf Ihrem Rechner. Geht er verloren, ersetzt **Neuer Schlüssel für den Assistenten** ihn, und der alte wird ungültig. **Verbindung trennen** macht den Schlüssel sofort ungültig. Bereits übergebene Rechnungen bleiben in SMARTBooks. Mit **Auch Ausgangsrechnungen übergeben** lassen sich auch Ausgangsrechnungen übergeben, getrennt von den Eingangsrechnungen. Standardmäßig ist es ausgeschaltet. Für Verbindung und Übergabe brauchen Sie die Berechtigung **„Übergabe an das Buchhaltungsprogramm“**.
+2. **Übergabe**: Wählen Sie den Zeitraum und seine Datumsbasis, bei eingeschalteten Ausgangsrechnungen auch die Richtung. Die Seite listet jede Rechnung des Zeitraums mit ihrem Status. **Übergeben** übergibt die markierten Rechnungen, ohne Markierung alle übergabebereiten, höchstens 100 auf einmal. AI Finance Team schaltet die SMARTBooks-Übergabe je Unternehmen ein. Bis dahin sagt die Seite das, und **Übergeben** ist gesperrt.
+3. **Aktualisieren** liest, was SMARTBooks seit der letzten Aktualisierung gemeldet hat. Wartet eine Rechnung länger als einen Tag auf den Assistenten, nennt die Seite, wie viele warten und seit wann: Prüfen Sie, ob der Assistent auf Ihrem Rechner läuft.
+
+Was eine Rechnung aufhält:
+
+| Grund in der Zeile | Was zu tun ist |
+|---|---|
+| Position ohne Sachkonto | Geben Sie der Kategorie der Position einen **Code**: Der Code ist das Sachkonto in SMARTBooks |
+| Position ohne SMARTBooks-Steuercode | Tragen Sie unter **Stammdaten → Steuercodes** den Code im Feld **Buchungscode** des Steuercodes genau so ein, wie SMARTBooks ihn zeigt, zum Beispiel 27% |
+| Kein HUF-Wechselkurs | Tragen Sie den Kurs auf der Fremdwährungsrechnung ein |
+| Keine Rechnungsnummer, kein Partner, kein Rechnungsdatum, kein Leistungsdatum, keine Summen oder keine Positionen | Vervollständigen Sie die Rechnung |
+| Reine Steuerposition auf einer Ausgangsrechnung | Eine SMARTBooks-Ausgangsrechnung hat keine solche Zeile. Erfassen Sie sie von Hand |
+
+Die Status auf der Seite:
+
+| Status | Bedeutung |
+|---|---|
+| **Übergabebereit** | Kann übergeben werden |
+| **Unvollständig** | Etwas aus der Tabelle oben fehlt |
+| **Wartet auf den Assistenten** | In der Warteschlange. Der Assistent hat sie noch nicht erfasst |
+| **In SMARTBooks, nicht gebucht** | Der Assistent hat sie erfasst, sie wartet in SMARTBooks im Status Új. Ab jetzt gilt die Rechnung als übergeben |
+| **Gebucht**, **Abgeschlossen**, **Storniert**, **In SMARTBooks gelöscht** | Was SMARTBooks seitdem über die Rechnung gemeldet hat |
+| **Abgelehnt** | SMARTBooks oder der Assistent hat sie nicht angenommen. Der Grund steht in der Zeile. Beheben Sie ihn und übergeben Sie erneut |
+| **Unklar, ob angekommen** | Die Übergabe bekam keine Antwort. Übergeben Sie erneut: was schon da ist, kommt nicht doppelt an |
 
 ## Tipps
 
