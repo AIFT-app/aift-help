@@ -161,17 +161,18 @@ A könyvelési füleken sárga jelzés figyelmeztet, ha az időszakban van még 
 
 #### Amit az RLB nem tud beolvasni
 
-A keresősáv felett az oldal vagy zölden azt írja, **Exportálásra kész**, vagy sárgán azt, hány tételt kell javítani, **Áttekintés és javítás** hivatkozással. A szám négyféle hibát ad össze:
+A keresősáv felett az oldal vagy zölden azt írja, **Exportálásra kész**, vagy sárgán azt, hány tételt kell javítani, **Áttekintés és javítás** hivatkozással. A szám ötféle hibát ad össze:
 
 - főkönyvi szám nélküli tételsor: a számlának nincs tételsora, a tételsornak nincs kategóriája, vagy a kategóriájának nincs **Kódja**;
 - **Nincs szükség számlára** jelölésű banki tranzakció, amelynek nincs kategóriája, vagy a kategóriájának nincs **Kódja**;
 - devizás számla, amelynek még nincs HUF árfolyama;
-- számla, amelynek tételsoraiban az áfa nem adja ki a számla áfaösszegét.
+- számla, amelynek tételsoraiban az áfa nem adja ki a számla áfaösszegét;
+- számla, amelynek a partnere nincs hitelesítve.
 
 Az **Áttekintés és javítás** egy panelt nyit, amely felsorolja őket, és a legtöbbjük ott helyben javítható.
 
 <RlbFixPanelFigure>
-A **Javítás exportálás előtt** panel mindegyik hibafajtából eggyel. A számok az alábbi listának felelnek meg. A cégek és az összegek példák.
+A **Javítás exportálás előtt** panel a helyben javítható négy hibafajtából eggyel. A számok az alábbi listának felelnek meg. A cégek és az összegek példák.
 </RlbFixPanelFigure>
 
 1. Hány tétel van már javítva, és hány van hátra.
@@ -181,7 +182,9 @@ A **Javítás exportálás előtt** panel mindegyik hibafajtából eggyel. A sz�
 5. Számla, amelynek tételsor-áfája nem egyezik az összesítővel: az **Áfa újraszámítása a kulcsból** minden tételsor áfáját a kulcsából számolja újra.
 6. Az **Exportálás most** akkor működik, ha már nem maradt semmi. Addig az **Exportálás** menüből exportáljon.
 
-A javított sor azonnal eltűnik a listából. Minden szakasz legfeljebb 100 sort mutat, és jelzi, ha több van; a többi a javítások után jön. A panel soha nem állítja meg az exportot: ha maradt javítandó, az **Exportálás** figyelmeztet, hogy ezek nem importálódnak hibátlanul, és rákérdez, mielőtt folytatja.
+Az ötödik hibafajta, a **Számlák · nem hitelesített partner** szakasz csak akkor jelenik meg, ha van ilyen számla. Az RLB-fájl a partner nevét és adószámát csak hitelesített partnerből veszi, ezért ezek a számlák üres partnernévvel és adószám nélkül kerülnének a fájlba. Ezt nem a panelben javítja: a **Partnerek megnyitása** a Partnerek oldalra visz, ahol az **Összes partner ellenőrzése** egyszerre hitelesíti őket, a **Számla megnyitása** pedig a számlára, ahol a **Partner hitelesítése** egyet. Részletek: [Partnerek kezelése](/partners). Hitelesítés után a számla eltűnik a szakaszból.
+
+A javított sor azonnal eltűnik a listából. Minden szakasz legfeljebb 100 sort mutat, és jelzi, ha több van; a többi a javítások után jön. A panel soha nem állítja meg az exportot: ha maradt javítandó, az **Exportálás** figyelmeztet, hogy ezek nem importálódnak hibátlanul, és rákérdez, mielőtt folytatja. A nem hitelesített partnerű számlákra külön kérdez rá.
 
 #### Az ellenszámlák
 
