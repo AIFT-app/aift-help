@@ -294,7 +294,7 @@ One download holds at most **2,000 invoices** and **500 MB** of documents. Above
 The download's notification while it runs, and at the end when two files failed.
 </DocumentExportToastsFigure>
 
-After you click the button the dialog closes and a notification in the bottom-right corner shows the progress: **Downloading invoices: 123 / 233**. You can keep working anywhere in the workspace; if you close or reload the browser tab, the browser asks first, because the ZIP is being built in that tab. **Cancel** stops the download and saves nothing. One download runs at a time.
+After you click the button the dialog closes and a notification at the bottom centre of the screen shows the progress: **Downloading invoices: 123 / 233**. You can keep working anywhere in the workspace; if you close or reload the browser tab, the browser asks first, because the ZIP is being built in that tab. **Cancel** stops the download and saves nothing. One download runs at a time.
 
 At the end the browser saves the ZIP and the notification says how many documents are in it. Each file is tried three times; if it still fails, the notification says how many failed and the CSV marks them **Download failed**. Download those again, for example by ticking them.
 
@@ -311,7 +311,7 @@ The dialog with the DATEV format and the **Advanced** section open, what the DAT
 
 The package holds `document.xml` and, per invoice, a PDF and an XML file of the same name, from which DATEV makes the document's entry. No account numbers are sent: the account assignment happens in DATEV. **Downloading a month again never creates duplicates**: every invoice goes into the package under its own ID, and DATEV skips a document it already has, so a PDF that arrived late can be sent by downloading the month again. NAV-only invoices without a document stay out here too, and so does an invoice with a zero amount (**DATEV: zero amount**).
 
-The CSV is not in the DATEV package, because DATEV would not know what to do with it. At the end of the download, the notification's **Download CSV** button gives you the CSV of the same invoices as a separate file; the notification stays in the corner until you close it with the **×** at its top-left corner.
+The CSV is not in the DATEV package, because DATEV would not know what to do with it. At the end of the download, the notification's **Download CSV** button gives you the CSV of the same invoices as a separate file; the notification stays at the bottom of the screen until you close it with the **×** at its top-left corner.
 
 ## Extraction and review
 
