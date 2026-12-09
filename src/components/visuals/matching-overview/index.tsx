@@ -295,7 +295,7 @@ function MatchingOverviewScreen({ locale }: { locale: Locale }) {
                     {i === 0 && <Pin n={2} at="right" cancel="" />}
                     {i === 3 && <Pin n={3} at="right" cancel="" />}
                   </p>
-                  <p className="mt-1 min-h-4 text-xs text-zinc-500">{t.sub}</p>
+                  <p className="mt-1 min-h-4 text-xs text-zinc-500 dark:text-zinc-400">{t.sub}</p>
                 </div>
               </a>
             ))}
