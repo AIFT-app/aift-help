@@ -216,10 +216,20 @@ Klicken Sie auf eine ausstehende Zeile, um den Vorschlag zu öffnen. Die Seite z
 
 - **Zurück zu Zuordnungen**, das zum Tab so zurückführt, wie Sie ihn verlassen haben, den Titel **Ausstehender Vorschlag** (bei einer Gruppe **Ausstehender Vorschlag (2 Paare)**) und den Score jeder Transaktion;
 - **Rechnung**: Nummer, Partner, Rechnungs- und Fälligkeitsdatum, Betrag, Zahlungsstatus und Richtung (**Einnahme** oder **Ausgabe**), mit **Rechnung öffnen →**;
-- **Transaktionen**: jede Transaktion mit Score, Verwendungszweck, Partner, Buchungsdatum, **Eingang** oder **Ausgang**, Betrag, Beschreibung, Kategorie und der **KI-Begründung**, mit **Transaktion öffnen →**. In einer Gruppe heißen sie *Transaktion 1 von 2*, und **Aus Zuordnung entfernen** gibt eine einzelne Transaktion für einen neuen Abgleich frei, ohne die anderen zu berühren;
+- **Transaktionen**: jede Transaktion mit Score, Verwendungszweck, Partner, Buchungsdatum, **Eingang** oder **Ausgang**, Betrag, Beschreibung, Kategorie und der Begründung (siehe unten), mit **Transaktion öffnen →**. In einer Gruppe heißen sie *Transaktion 1 von 2*, und **Aus Zuordnung entfernen** gibt eine einzelne Transaktion für einen neuen Abgleich frei, ohne die anderen zu berühren;
 - bei einer Kombination ein Kasten wie **Kombination: 1 Zahlung(en) → 3 Rechnungen**;
 - **Bestätigen** und **Ablehnen**, die für den ganzen Vorschlag gelten;
 - **Zugehörige Vorgänge**, wenn andere Zuordnungen oder Vorschläge dieselbe Rechnung oder Transaktion betreffen.
+
+### Die Begründung
+
+Jeder Vorschlag und jede Zuordnung trägt eine kurze Begründung in der Sprache, in der Sie die App verwenden. Auf der Vorschlagsseite heißt sie **KI-Begründung**, wenn die KI sie geschrieben hat, und **Begründung**, wenn das System die beiden nach einer festen Regel verbunden hat, etwa über einen exakt gleichen Betrag oder eine Zahlungsdatei.
+
+- Hätte ein Paar einen Score für die automatische Zuordnung erreicht und ist trotzdem ein Vorschlag geworden, ist die erste Zeile bernsteinfarben und nennt den Grund, zum Beispiel: „Nicht automatisch zugeordnet: Die Rechnung gehört zu einem anderen Unternehmen als das zahlende Bankkonto.“ Die Entscheidung liegt bei Ihnen.
+- Der KI-Hinweis erscheint in der Sprache des Arbeitsbereichs, die sich nach seinem Land richtet: Ungarisch für Ungarn, Deutsch für Deutschland und Österreich, sonst Englisch. Die KI bewertet auf Englisch, der Hinweis wird danach übersetzt, daher ändert die Sprache keinen Score.
+- Ist ein KI-Hinweis englisch und verwenden Sie die App auf Ungarisch oder Deutsch (ältere Hinweise sind englisch, ebenso ein Hinweis, dessen Übersetzung nicht jeden Betrag, jedes Datum und jede Rechnungsnummer unverändert enthielt), erscheint er zugeklappt unter **Ursprünglicher KI-Hinweis (Englisch)**. Klicken Sie darauf, um ihn zu lesen.
+
+Dieselbe Begründung steht auf der Karte **Zuordnung & Zahlung** der Transaktion, auf den Karten unter **Vorgeschlagene Zuordnungen** der Rechnung und auf der Seite einer abgeschlossenen Zuordnung.
 
 ### Zuordnungsnummer
 
@@ -231,7 +241,7 @@ Klicken Sie auf eine bestätigte Zeile, um die Zuordnung zu öffnen. Die Seite z
 
 - den Titel **Zuordnung BWG-MAT-2026-0047**, die Konfidenz, **Zugeordnet am** mit dem Datum und **Zurück zu Zuordnungen**;
 - links die Karte **Rechnung** und rechts die Karte **Banktransaktion**, jeweils mit **Öffnen →**; bei einer Zahlung in Fremdwährung steht der Originalbetrag in Klammern hinter dem gebuchten Betrag;
-- **Zuordnungsanalyse**: die Konfidenz mit dem Score und eine Tabelle der Signale, die dazu beigetragen haben. Bei einer Zuordnung aus einer Zahlungsdatei steht stattdessen **Zugeordnet aus Zahlungsdatei #N**, bei Zuordnungen aus der Zeit vor der Score-Erfassung **Score für diese Zuordnung nicht verfügbar.**;
+- **Zuordnungsanalyse**: die Konfidenz mit dem Score und eine Tabelle der Signale, die dazu beigetragen haben. Bei einer Zuordnung aus einer Zahlungsdatei steht stattdessen **Zugeordnet aus Zahlungsdatei #N**, bei Zuordnungen aus der Zeit vor der Score-Erfassung **Score für diese Zuordnung nicht verfügbar.** Darunter steht die Begründung;
 - oben rechts **Zuordnung aufheben**, für Benutzer mit **Zuordnung verwalten**;
 - Kommentare, und **Zugehörige Vorgänge**, wenn andere Datensätze dieselbe Rechnung oder Transaktion beanspruchen.
 

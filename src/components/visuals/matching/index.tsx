@@ -23,6 +23,7 @@
 // mirrors: src/app/(app)/workspaces/[workspaceId]/transactions/[transactionId]/_components/TransactionDetailV2Client.tsx
 // mirrors: src/components/invoice/ManualInvoiceDialog.tsx
 // mirrors: src/components/transaction/MatchPanel.tsx
+// mirrors: src/components/matching/MatchReasoning.tsx
 // mirrors: src/components/transaction/NoInvoiceNeededControl.tsx
 // mirrors: src/lib/confidence-tier.ts
 
@@ -384,7 +385,9 @@ function MatchPaymentCard({ locale }: { locale: Locale }) {
                       <span>{fill(ui['transactions.slide_over.counterparty_separator'], { name: s.partner })}</span>
                       {formatAmount(s.amount, s.currency, locale)}
                     </div>
-                    <p className="mt-1 text-xs italic text-zinc-500 dark:text-zinc-400">{s.reason}</p>
+                    <div className="mt-1 space-y-1">
+                      <p className="text-xs text-zinc-600 dark:text-zinc-300">{s.reason}</p>
+                    </div>
                   </div>
                 </div>
                 <div className="mt-2 flex gap-2">
