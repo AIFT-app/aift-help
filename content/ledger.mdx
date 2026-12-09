@@ -161,17 +161,18 @@ On the posting tabs, an amber notice says when the period has producers not yet 
 
 #### Fixing what RLB cannot import
 
-Above the search bar the page says either **Ready to export** in green, or, in amber, how many items need fixing, with **Review & fix**. The count adds up four kinds of problem:
+Above the search bar the page says either **Ready to export** in green, or, in amber, how many items need fixing, with **Review & fix**. The count adds up five kinds of problem:
 
 - an invoice line with no GL account: the invoice has no line items, the line has no category, or its category has no **Code**;
 - a bank transaction marked **No invoice needed** whose category is missing or has no **Code**;
 - a foreign-currency invoice with no HUF rate yet;
-- an invoice whose line VAT does not add up to its VAT total.
+- an invoice whose line VAT does not add up to its VAT total;
+- an invoice whose partner is not verified.
 
 **Review & fix** opens a panel listing them, where most can be fixed on the spot.
 
 <RlbFixPanelFigure>
-The **Fix before export** panel with one problem of each kind. The numbers match the list below. The companies and amounts are examples.
+The **Fix before export** panel with one of each of the four kinds fixed on the spot. The numbers match the list below. The companies and amounts are examples.
 </RlbFixPanelFigure>
 
 1. How many are fixed so far, and how many remain.
@@ -181,7 +182,9 @@ The **Fix before export** panel with one problem of each kind. The numbers match
 5. An invoice whose line VAT does not match its total: **Recompute VAT from rate** sets each line's VAT from its rate.
 6. **Export now** works once nothing is left. Until then, export from the **Export** menu instead.
 
-A fixed row leaves the list at once. Each section shows up to 100 rows and says so when there are more; the rest come in as you fix these. The panel never stops an export: with items left, **Export** warns that they will not import cleanly and asks before it goes ahead.
+The fifth kind, the **Invoices · unverified partner** section, appears only when there is such an invoice. The RLB file takes the partner name and tax number from verified partners only, so these invoices would go into the file with an empty partner name and no tax number. You do not fix this in the panel: **Open Partners** takes you to the Partners page, where **Verify all partners** verifies them together, and **Open invoice** to the invoice, where **Verify partner** does one. See [Managing partners](/partners). Once verified, the invoice leaves the section.
+
+A fixed row leaves the list at once. Each section shows up to 100 rows and says so when there are more; the rest come in as you fix these. The panel never stops an export: with items left, **Export** warns that they will not import cleanly and asks before it goes ahead. It asks separately about invoices whose partner is not verified.
 
 #### The counter accounts
 
