@@ -727,7 +727,7 @@ export function DocumentExportToastsFigure({ locale, children }: FigureProps) {
             <div key={s.title} className="min-w-0">
               <p className="mb-2 text-xs font-semibold text-zinc-500">{s.title}</p>
               <AppScreen minWidth={TOAST_MIN_WIDTH}>
-                <div className="flex justify-end bg-white p-6">
+                <div className="flex justify-center bg-white p-6">
                   <ol className={ts.toaster} dir="ltr" data-sonner-toaster="true" data-sonner-theme="light">
                     {s.toast}
                   </ol>
@@ -766,7 +766,7 @@ export function DocumentExportDatevFigure({ locale, children }: FigureProps) {
           <div className="min-w-0">
             <p className="mb-2 text-xs font-semibold text-zinc-500">{c.help.datevToast}</p>
             <AppScreen minWidth={TOAST_MIN_WIDTH}>
-              <div className="flex justify-end bg-white p-6">
+              <div className="flex justify-center bg-white p-6">
                 <ol className={ts.toaster} dir="ltr" data-sonner-toaster="true" data-sonner-theme="light">
                   <DatevDoneToast locale={locale} pin={4} />
                 </ol>
