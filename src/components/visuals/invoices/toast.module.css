@@ -1,10 +1,11 @@
 /*
- * The app's notifications (sonner 2.0.7, <Toaster position="bottom-right"
- * richColors /> in aift-web src/app/layout.tsx), copied from
+ * The app's notifications (sonner 2.0.7, <Toaster position="bottom-center"
+ * theme="system" richColors /> in aift-web src/components/app-toaster.tsx,
+ * mounted by src/app/layout.tsx), copied from
  * node_modules/sonner/dist/styles.css: the light theme, a styled toast, its
  * icon, title, action button, the success colours and the loading spinner.
  * Only the static parts. Deliberately different: the app's toaster is
- * `position: fixed` in the window's corner and stacks its toasts absolutely
+ * `position: fixed` at the bottom centre of the window and stacks its toasts absolutely
  * with transforms; here each toast stands in normal flow, one under the
  * other, so a figure can show two at once. The spinner does not turn.
  */
