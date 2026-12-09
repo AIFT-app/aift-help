@@ -94,7 +94,7 @@ The file is named for the period you exported.
 
 ## Other exports
 
-**Exports** holds five more pages beside the Ledger. Each one is for a single accounting program:
+**Exports** holds six more pages beside the Ledger. Each one is for a single accounting program:
 
 | Page | What it sends | To |
 |---|---|---|
@@ -103,21 +103,22 @@ The file is named for the period you exported.
 | **Business Central** | expense invoices as drafts and bank lines as unposted journal lines, written straight in | the client's Business Central |
 | **Profit** | customer and supplier invoices and bank movements, as DBF files in one ZIP | the office's Eurosoft PROFIT, through EDI receive |
 | **Kontír.NET** | customer and supplier invoices and bank movements, as XML files in one ZIP | the office's Infotéka Kontír.NET, through its XML file load |
+| **SMARTBooks** | purchase invoices, and sales invoices if you switch them on, one by one | the office's SMARTBooks, filled in by the SMARTBooks helper on your computer |
 
-All five need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. Business Central appears only once it is connected, and has its own article: [Business Central](/business-central).
+All six need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. Business Central appears only once it is connected, and has its own article: [Business Central](/business-central). SMARTBooks appears only in a workspace whose accounting software is SMARTBooks.
 
 ### The accounting software and the handover
 
-Under **Settings → Ledger defaults → Accounting software**, name the program this workspace hands its invoices over to: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős** or **Business Central**. One per workspace, because a workspace is one client. It can stay empty, and then nothing below appears and the exports work as before. The first time you choose a program, the dialog says how many invoices will show as **To hand over** before you save.
+Under **Settings → Ledger defaults → Accounting software**, name the program this workspace hands its invoices over to: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central** or **SMARTBooks**. One per workspace, because a workspace is one client. It can stay empty, and then nothing below appears and the exports work as before. The first time you choose a program, the dialog says how many invoices will show as **To hand over** before you save.
 
-With a program set, every handover is recorded on the invoice: each RLB, Profit and Kontír.NET export (a period exported again included), each HessynKettős file, and each Business Central send. The invoice list then has the **To hand over to the accounting software** to-do and a **Handover** group in the **Workflow** filter:
+With a program set, every handover is recorded on the invoice: each RLB, Profit and Kontír.NET export (a period exported again included), each HessynKettős file, each Business Central send, and each SMARTBooks invoice once SMARTBooks reports it filled in. The invoice list then has the **To hand over to the accounting software** to-do and a **Handover** group in the **Workflow** filter:
 
 | Value | Meaning |
 |---|---|
 | **To hand over** | With bookkeeping approval on: approved for bookkeeping, and not handed over since the approval. With it off: every line coded, and never handed over, or changed since |
 | **Handed over** | Handed over, and nothing changed since |
 | **Changed after the handover** | The amounts, the dates, the partner or a line's category or VAT code changed after the last handover, so it is due again |
-| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted. HessynKettős, Profit and Kontír.NET never confirm |
+| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted. HessynKettős, Profit, Kontír.NET and SMARTBooks never confirm |
 
 AI Finance Team knows what it handed over, never what is booked, so no invoice reads "booked". Business Central receives only expense invoices from AI Finance Team and the HessynKettős file carries only sales invoices. An invoice going the other way is still To hand over there, until you mark it handed over manually or set it aside as Not to be booked (see below). The invoice's **Approvals** card shows the last handover, whether the invoice changed since, and the confirmation with its evidence.
 
@@ -297,6 +298,36 @@ Bank movements go into one document per bank account and month, dated the last d
 When a foreign-currency invoice is paid in HUF, Kontír.NET books the exchange difference itself, so the export writes no separate row for it.
 
 In Kontír.NET: unzip the package and load each file in its own journal with **XML állomány betöltése**, in the order of the number in the file name. After loading run **Ellenőrzés** (check), then **Véglegesítés** (finalize). On the first load, review the VAT analytics and the partner balances before you finalize.
+
+### SMARTBooks
+
+SMARTBooks cannot load a file and has no way for another program to send it data. So the **SMARTBooks** page does not make a file: it puts the invoices in a queue, and the SMARTBooks helper on your computer fills them in SMARTBooks, where they wait as **Új** (new) for you to book. Neither AI Finance Team nor the helper ever books or closes anything in SMARTBooks.
+
+1. **Connection**: **Create connection** shows the helper's key once. Copy it into the helper's key file on your computer. If it is lost, **New key for the helper** replaces it and the old key stops working. **Disconnect** stops the key at once; the invoices already sent stay in SMARTBooks. **Send sales invoices too** lets you send customer invoices as well, separately from purchase invoices. It is off by default. Connecting and sending need the **"Push to the accounting software"** permission.
+2. **Send**: choose the period and its date basis, and, with sales invoices on, the direction. The page lists every invoice of the period with its state. **Send** sends the ticked invoices, or all ready ones when none is ticked, at most 100 at a time. AI Finance Team switches SMARTBooks sending on for each company. Until then the page says so and **Send** stays off.
+3. **Refresh** reads what SMARTBooks reported since the last refresh. When an invoice has waited for the helper for more than a day, the page says how many wait and for how long: check that the helper runs on your computer.
+
+What stops an invoice:
+
+| Reason on the row | What to do |
+|---|---|
+| Line without a GL number | Give the line's category a **Code**: the Code is the GL number in SMARTBooks |
+| Line without a SMARTBooks VAT code | Under **Master data → VAT codes**, enter the code in the VAT code's **Accounting code** field exactly as SMARTBooks shows it, for example 27% |
+| No HUF exchange rate | Set the rate on the foreign-currency invoice |
+| No invoice number, partner, issue date, delivery date, totals or line items | Complete the invoice |
+| VAT-only line on a sales invoice | A SMARTBooks sales invoice has no such line. Record it by hand |
+
+The states on the page:
+
+| State | Meaning |
+|---|---|
+| **Ready** | Can be sent |
+| **Incomplete** | Something in the table above is missing |
+| **Waiting for the helper** | In the queue. The helper has not filled it in yet |
+| **In SMARTBooks, not booked** | The helper filled it in, and it waits in SMARTBooks as Új. From here the invoice counts as handed over |
+| **Booked**, **Closed**, **Voided**, **Deleted in SMARTBooks** | What SMARTBooks reported about the invoice since |
+| **Rejected** | SMARTBooks or the helper refused it. The reason is on the row. Fix it and send it again |
+| **Unknown whether it went in** | The send got no answer. Send it again: an invoice already in does not go in twice |
 
 ## Tips
 
