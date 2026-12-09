@@ -32,6 +32,7 @@ Steht die Liste, markieren Sie Datensätze auf der Seite **Rechnungen** oder **B
 - **Beschreibung**, optional und die Mühe wert: Die KI liest sie, wenn ein Fall mehrdeutig ist.
 - **Aktiv**.
 - Nur bei einer Cashflow-Kategorie **Bucht ohne Rechnung**: Transaktionen in dieser Kategorie werden direkt auf ihr Sachkonto gebucht und als ohne Rechnung markiert.
+- Nur bei einer Cashflow-Kategorie **Umbuchungen zwischen eigenen Konten**: Beide Seiten einer Umbuchung zwischen zwei eigenen Bankkonten des Unternehmens (zum Beispiel ein Währungstausch) werden auf diese Kategorie gebucht, ohne KI. Pro Arbeitsbereich kann eine Kategorie markiert sein, die Liste zeigt sie mit dem Label **Eigene Umbuchungen**. Ist keine markiert und hat genau eine aktive Kategorie den **Code** 389, gilt diese. Details: [Transaktionstypen und „keine Rechnung nötig“](/transaction-types).
 
 Das Panel zeigt außerdem, wo die Kategorie verwendet wird: die Berichtszeilen, die sie summieren, und die Partner, deren feste Kategorie sie ist.
 
@@ -72,7 +73,7 @@ Wo eine Konfidenz landet. Die Balken sind die Schwellen der App selbst.
 
 **Auf einer Banktransaktion:**
 
-- **0,70 und darüber**: Die Kategorie wird gesetzt. Eine Umbuchung zwischen Ihren eigenen Konten, die die KI erkennt, wird unabhängig vom Wert gesetzt.
+- **0,70 und darüber**: Die Kategorie wird gesetzt. Eine Umbuchung zwischen Ihren eigenen Konten, die die KI erkennt, wird unabhängig vom Wert gesetzt. Sind beide Seiten der Umbuchung im Arbeitsbereich vorhanden, kommt die Kategorie nicht von der KI, sondern von der Kategorie mit der Markierung **Umbuchungen zwischen eigenen Konten** (siehe oben).
 - **Unter 0,70**: Der Vorschlag bleibt als Vorschlag erhalten.
 - **Unter 0,60**: Die Transaktion wird zur Prüfung markiert.
 

@@ -118,6 +118,20 @@ AI Finance Team erkennt diese Bewegungen an der Kontonummer, nicht am Wortlaut. 
 
 Halten Sie die Bankkonten jedes Unternehmens unter **Stammdaten → Unternehmen** aktuell, damit Umbuchungen zuverlässig erkannt werden. Eine Transaktion, deren Beschreibung nur ein Wort für eine Umbuchung erwähnt (z. B. „átvezetés“), kann über ein Muster trotzdem den Typ Umbuchung erhalten, wird aber mit keinem Ihrer Unternehmen verknüpft.
 
+### Die Kategorie einer Umbuchung
+
+Sind beide Seiten der Umbuchung im Arbeitsbereich vorhanden (die beiden Bankkonten gehören demselben Unternehmen, und die beiden Beträge entsprechen einander), bucht AI Finance Team beide Transaktionen ohne KI auf dieselbe Cashflow-Kategorie:
+
+- auf die Kategorie mit der Markierung **Umbuchungen zwischen eigenen Konten** (**Stammdaten → Buchhaltungskategorien → Cashflow**, in der Liste mit dem Label **Eigene Umbuchungen**);
+- ist keine Kategorie markiert, auf die einzige aktive Kategorie, deren **Code** 389 ist;
+- gibt es auch diese nicht, schlägt weiterhin die KI die Kategorie vor, für jede Seite einzeln.
+
+Haben Sie auf einer Seite selbst eine Kategorie gewählt, bleibt sie bestehen, und die andere Seite folgt ihr. Hat der Partner eine feste Transaktionskategorie, gilt diese.
+
+Bei einem Währungstausch läuft so der volle Betrag beider Seiten über das Umbuchungskonto. Die Differenz zwischen den HUF-Werten der beiden Seiten (die Kursdifferenz) berechnet und bucht AI Finance Team nicht: Sie klären sie in Ihrer Buchhaltungssoftware.
+
+Die Regel gilt für neu eintreffende und für neu kategorisierte Transaktionen. Früher kategorisierte Umbuchungen schreibt sie nicht um; die Seite [RLB-Export](/ledger) zeigt einen Hinweis, wenn die beiden Seiten einer Umbuchung auf unterschiedlichen Kategorien liegen.
+
 ## AI Finance Team beibringen, welche Transaktionen eine Rechnung brauchen
 
 Muster sind nicht der einzige Weg, etwas beizubringen. Wenn Sie eine Transaktion mit einem Typ als **Keine Rechnung erforderlich** markieren oder eine solche Markierung zurücknehmen, merkt sich AI Finance Team die Entscheidung als **Beispiel** und zeigt sie der KI, wenn das nächste Mal etwas Ähnliches eintrifft. Eine Markierung mit **Kein bestimmter Typ** bringt nichts bei, weil sie nichts darüber aussagt, welcher Typ zutrifft.

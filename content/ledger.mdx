@@ -186,6 +186,8 @@ The fifth kind, the **Invoices · unverified partner** section, appears only whe
 
 A fixed row leaves the list at once. Each section shows up to 100 rows and says so when there are more; the rest come in as you fix these. The panel never stops an export: with items left, **Export** warns that they will not import cleanly and asks before it goes ahead. It asks separately about invoices whose partner is not verified.
 
+A separate yellow notice can stand next to it: how many rows of transfers between own accounts in the period are on a category other than the expected one. **View** opens a list of the rows with the current and the expected category; you set the category by opening the row. The RLB file uses the category **Code** as the counter account, so a transfer nets to zero only when both of its legs are on the same category. This number is not part of the items to fix and does not stop the export. For the rule, see [Transaction types and "no invoice needed"](/transaction-types).
+
 #### The counter accounts
 
 **Set up GL accounts**, a closed panel above the tabs, holds six account numbers: **Customer (receivable)**, **Supplier (payable)**, **Bank account**, **Cash**, **Sales VAT (output)** and **Purchase VAT (input)**. They start at 311, 4541, 3841, 3811, 467 and 466; change them to the office's chart and press **Save accounts**. **Cash** is saved but the export does not use it today.

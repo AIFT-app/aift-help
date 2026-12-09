@@ -32,6 +32,7 @@ Ha a lista megvan, jelölje ki a tételeket a **Számlák** vagy a **Banki tranz
 - **Leírás**, választható, és érdemes megírni: az AI elolvassa, ha egy eset kétes.
 - **Aktív**.
 - Csak pénzforgalmi kategóriánál a **Nem kell hozzá számla**: az ebbe a kategóriába sorolt tranzakciók közvetlenül a főkönyvi számukra könyvelődnek, és megkapják a „nem kell hozzá számla” jelölést.
+- Csak pénzforgalmi kategóriánál a **Saját számlák közötti átvezetés**: a cég két saját bankszámlája közötti átvezetés (például devizaváltás) mindkét oldala erre a kategóriára kerül, AI nélkül. Munkaterületenként egy kategória lehet megjelölve, a listában **Saját átvezetés** címke mutatja. Ha egyik sincs megjelölve, és pontosan egy aktív kategória **Kódja** 389, az számít. Részletek: [Tranzakciótípusok és „nem kell számla”](/transaction-types).
 
 A panel azt is megmutatja, hol használják a kategóriát: mely jelentés-sorok összegzik, és mely partnereknek ez a rögzített kategóriája.
 
@@ -72,7 +73,7 @@ Hová esik egy megbízhatósági érték. A sávok az alkalmazás saját küszö
 
 **Banki tranzakción:**
 
-- **0,70 és fölötte**: a kategória rákerül. A saját számlák közötti, az AI által felismert átvezetés a pontszámtól függetlenül megkapja.
+- **0,70 és fölötte**: a kategória rákerül. A saját számlák közötti, az AI által felismert átvezetés a pontszámtól függetlenül megkapja. Ha az átvezetés mindkét oldala megvan a munkaterületen, a kategóriát nem az AI adja, hanem a **Saját számlák közötti átvezetés** jelölésű kategória (lásd fent).
 - **0,70 alatt**: a javaslat javaslatként marad meg.
 - **0,60 alatt**: a tranzakció ellenőrzésre kerül megjelölésre.
 

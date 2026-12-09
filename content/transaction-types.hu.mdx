@@ -118,6 +118,20 @@ Az AI Finance Team ezeket a számlaszám alapján ismeri fel, nem a megfogalmaz�
 
 Tartsa naprakészen az egyes cégek bankszámláit a **Törzsadatok → Cégek** alatt, hogy az átvezetések megbízhatóan felismerhetők legyenek. Az a tranzakció, amelynek leírása csak egy átvezetésre utaló szót említ (pl. „átvezetés”), egy minta alapján ettől még megkaphatja az Átvezetés típust, de nem kapcsolódik egyik cégéhez sem.
 
+### Az átvezetés kategóriája
+
+Ha az átvezetés mindkét oldala megvan a munkaterületen (a két bankszámla ugyanannak a cégnek a számlája, és a két összeg megfelel egymásnak), az AI Finance Team a két tranzakciót AI nélkül ugyanarra a pénzforgalmi kategóriára könyveli:
+
+- arra a kategóriára, amelyen a **Saját számlák közötti átvezetés** jelölés áll (**Törzsadatok → Könyvelési kategóriák → Pénzforgalmi**, a listában **Saját átvezetés** címkével);
+- ha egyik kategória sincs megjelölve, arra az egyetlen aktív kategóriára, amelynek a **Kódja** 389;
+- ha ilyen sincs, a kategóriát továbbra is az AI javasolja, oldalanként külön.
+
+Ha valamelyik oldalon Ön választott kategóriát, az megmarad, és a másik oldal azt követi. Ha a partnernek rögzített tranzakciókategóriája van, az érvényes.
+
+Devizaváltásnál így mindkét oldal teljes összege az átvezetési számlán megy át. A két oldal forintértéke közötti különbözetet (az árfolyam-különbözetet) az AI Finance Team nem számolja ki és nem könyveli: azt Ön rendezi a könyvelőprogramban.
+
+A szabály az újonnan érkező és az újrakategorizált tranzakciókra vonatkozik. A korábban kategorizált átvezetéseket nem írja át; az [RLB export](/ledger) oldala jelzi, ha egy átvezetés két oldala eltérő kategórián van.
+
 ## Hogyan tanítsa meg az AI Finance Teamnek, mely tranzakciókhoz kell számla
 
 Nem a minták az egyetlen módja a tanításnak. Amikor egy tranzakciót egy típussal együtt **Nem kell számla** jelöléssel lát el, vagy visszavon egy ilyen jelölést, az AI Finance Team **példaként** megjegyzi a döntést, és megmutatja az AI-nak, amikor legközelebb hasonló tétel érkezik. A **Nincs konkrét típus** választással tett jelölés semmit nem tanít, mert nem mond semmit arról, melyik típus illik rá.
