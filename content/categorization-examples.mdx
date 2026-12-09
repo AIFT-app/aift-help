@@ -23,14 +23,18 @@ This is the part worth understanding, because there are two very different outco
 
 **Or it can simply ride along as a strong hint.** On the other surfaces, and whenever the direct match does not apply, the example is put in front of the AI as an example and the AI still decides.
 
-Two conditions govern the direct route, and only for captured examples:
+These conditions govern the direct route:
+
+- **On an invoice, it has to be the same partner.** The invoice's partner is the example's, or, where the example has no recorded partner, the partner's name is the same (ignoring case, accents and spaces). On an invoice without a partner the direct route is refused, and on a similar line of another partner the example only goes to the AI. Bank transactions do not have this condition.
+
+The other two apply to captured examples only:
 
 - **The amount has to be in the neighbourhood.** A captured example remembers the range of amounts it was learned at, and only books by itself within roughly four times that range.
 - **Never across currencies.** If both currencies are known and differ, the direct route is refused.
 
 Outside those bounds the example is **demoted, not discarded**: it still rides the prompt as a hint.
 
-> **A hand-added example has no amount range at all, so it books unconditionally, at any amount and in any currency.** That is the sharp edge of pre-loading examples for a new client. It is often what you want, but it is stronger than what a captured example does.
+> **A hand-added example has no amount range at all, so within its partner it books unconditionally, at any amount and in any currency.** That is the sharp edge of pre-loading examples for a new client. It is often what you want, but it is stronger than what a captured example does.
 
 ## When One Workspace Books Several Companies
 
@@ -76,14 +80,16 @@ Custom category lists are **not** a fifth surface. Corrections there are recorde
 | **Category** | What to apply. Reads **Transaction type** or **Product / service group** on those surfaces. A badge such as **100% non-deductible** is a setting of the VAT group, not of the example: it links to the **Product / Service VAT Groups** tab, where it is changed |
 | **Resolved code** | VAT examples only: the small code under the group, read-only, showing what the group resolved to |
 | **Verdict** | Transaction-type examples only: whether an invoice is needed |
-| **Source** | **Learned** if the system picked it up from a correction, or **Manual** if someone added it. The number next to it, for example **12×**, is the learned corrections behind the line, added up over its companies; hovering it says so. No number means none yet. See below |
+| **Source** | **Learned** if the system picked it up from a correction, or **Manual** if someone added it. The number next to it, for example **12×**, is the learned corrections behind the line, added up over its companies; hovering it says so. No number means none yet. Under it, on invoice category examples only, **Applied directly 3×** and **last** with a date: how many lines the example booked by itself through a direct match, and when last. Being shown to the AI as an example is not counted, and an example that never booked a line by itself shows nothing there. See below |
 | **Last updated** | When the example last changed |
 
 That number does not mean the same thing everywhere. On transaction-type and VAT examples it counts how often the pattern recurred. On category examples it counts how often **that same record** was corrected again, so a pattern recurring across different invoices produces several separate examples sitting at one rather than one example with a high count.
 
 A hand-added example starts with a weight of three, deliberately above the noise floor of a single organic correction. The weight decides its place in the list and for the AI, but it is not a correction, so it is not shown as a number. A line is **Manual** as soon as a person added or changed any of its examples.
 
-You can search by partner or description, filter by category, and filter by source. When the workspace has two or more companies you can also pick a company: the list then shows what the AI uses for it, its own examples first, then the **Every company** ones. The list is ordered by how often an example has been seen.
+You can search by partner or description, filter by category, and filter by source. **Filter by partner** narrows to one partner's examples, and **Superseded only** shows the examples a newer correction replaced. When the workspace has two or more companies you can also pick a company: the list then shows what the AI uses for it, its own examples first, then the **Every company** ones. The list is ordered by how often an example has been seen, except that examples superseded in the last 30 days come first.
+
+**Superseded.** When a person corrects a line and the correction contradicts an earlier example of the same partner, the same company and similar text, the earlier example is marked **Superseded**, with "Newer example: …" naming the category and date. A superseded example is no longer given to the AI and never books by itself. The lines it had booked are marked for review; see [When a correction contradicts an earlier one](/categorization).
 
 ## Adding, Editing And Removing By Hand
 
@@ -96,7 +102,7 @@ Two behaviours to know:
 
 **Company** appears only when the workspace has two or more companies. Tick none for an example that applies to every company, or tick each company it is for. The system keeps one example per ticked company, and the list shows them as one line with their companies (a line for all of the workspace's companies reads **Every company**, but a company added later is not included); editing or deleting that line acts on all of them. When a later correction changes the example of one company, that company leaves the shared line, because only it was corrected. On the transaction-type and VAT lists one company holds one example per partner or text, so adding a company that already has one is refused, with the company named next to the **Company** field.
 
-**Delete**, in the row's **⋯** menu next to **Edit**, removes an example for good. The AI stops using it on the next run, and if the same thing is corrected again later a fresh example appears by itself.
+**Delete**, in the row's **⋯** menu next to **Edit**, removes an example for good. The AI stops using it on the next run, and if the same thing is corrected again later a fresh example appears by itself. Older examples this one had superseded come back into use.
 
 **Nothing here re-processes what you already have.** Adding, editing or deleting affects future runs only. To revisit existing records, use **Re-categorize** on the Invoices or Bank transactions list, which leaves anything a person set alone.
 

@@ -23,14 +23,18 @@ Diesen Teil sollten Sie verstehen, denn es gibt zwei sehr unterschiedliche Ergeb
 
 **Oder es geht lediglich als starker Hinweis mit.** Auf den anderen Flächen, und immer dann, wenn die direkte Anwendung nicht greift, wird das Beispiel der KI vorgelegt, und die KI entscheidet.
 
-Zwei Bedingungen steuern den direkten Weg, und nur bei erfassten Beispielen:
+Diese Bedingungen steuern den direkten Weg:
+
+- **Auf einer Rechnung muss es derselbe Partner sein.** Der Partner der Rechnung ist der des Beispiels, oder, wo das Beispiel keinen erfassten Partner hat, der Name des Partners stimmt überein (unabhängig von Groß- und Kleinschreibung, Akzenten und Leerzeichen). Auf einer Rechnung ohne Partner entfällt der direkte Weg, und bei einer ähnlichen Position eines anderen Partners geht das Beispiel nur an die KI. Für Banktransaktionen gilt diese Bedingung nicht.
+
+Die anderen beiden gelten nur für erfasste Beispiele:
 
 - **Der Betrag muss in der Nähe liegen.** Ein erfasstes Beispiel merkt sich, bei welchen Beträgen es gelernt wurde, und bucht von sich aus nur innerhalb von etwa dem Vierfachen dieses Bereichs.
 - **Niemals über Währungen hinweg.** Sind beide Währungen bekannt und unterschiedlich, entfällt der direkte Weg.
 
 Außerhalb dieser Grenzen wird das Beispiel **herabgestuft, nicht verworfen**: Es geht weiterhin als Hinweis mit.
 
-> **Ein von Hand angelegtes Beispiel hat überhaupt keinen Betragsbereich und bucht daher bedingungslos, bei jedem Betrag und in jeder Währung.** Das ist die scharfe Kante daran, für einen neuen Mandanten Beispiele vorzubereiten. Oft ist es genau das, was Sie wollen, aber es wirkt stärker als ein erfasstes Beispiel.
+> **Ein von Hand angelegtes Beispiel hat überhaupt keinen Betragsbereich und bucht daher innerhalb seines Partners bedingungslos, bei jedem Betrag und in jeder Währung.** Das ist die scharfe Kante daran, für einen neuen Mandanten Beispiele vorzubereiten. Oft ist es genau das, was Sie wollen, aber es wirkt stärker als ein erfasstes Beispiel.
 
 ## Wenn ein Arbeitsbereich mehrere Unternehmen bucht
 
@@ -76,14 +80,16 @@ Eigene Kategorielisten sind **keine** fünfte Fläche. Korrekturen dort werden f
 | **Kategorie** | Was angewendet werden soll. Heißt auf den jeweiligen Flächen **Transaktionstyp** oder **Produkt- / Leistungsgruppe**. Ein Hinweis wie **100% nicht abzugsfähig** ist eine Einstellung der USt-Gruppe, nicht des Beispiels: Er führt zum Tab **Produkt-/Leistungs-USt-Gruppen**, wo sie geändert wird |
 | **Aufgelöster Code** | Nur bei USt-Beispielen: der kleine Code unter der Gruppe, schreibgeschützt, zeigt, worauf die Gruppe aufgelöst wurde |
 | **Entscheidung** | Nur bei Transaktionstyp-Beispielen: ob eine Rechnung nötig ist |
-| **Quelle** | **Gelernt**, wenn das System es aus einer Korrektur übernommen hat, oder **Manuell**, wenn jemand es angelegt hat. Die Zahl daneben, zum Beispiel **12×**, sind die gelernten Korrekturen hinter der Zeile, über ihre Unternehmen addiert; beim Darüberfahren mit der Maus steht das auch dort. Keine Zahl heißt: noch keine. Siehe unten |
+| **Quelle** | **Gelernt**, wenn das System es aus einer Korrektur übernommen hat, oder **Manuell**, wenn jemand es angelegt hat. Die Zahl daneben, zum Beispiel **12×**, sind die gelernten Korrekturen hinter der Zeile, über ihre Unternehmen addiert; beim Darüberfahren mit der Maus steht das auch dort. Keine Zahl heißt: noch keine. Darunter, nur bei Rechnungskategorie-Beispielen, **Direkt angewendet 3×** und **zuletzt** mit einem Datum: wie viele Positionen das Beispiel über einen direkten Treffer von selbst gebucht hat, und wann zuletzt. Die Verwendung als Beispiel für die KI wird nicht gezählt, und bei einem Beispiel, das noch keine Position von selbst gebucht hat, steht dort nichts. Siehe unten |
 | **Aktualisiert** | Wann sich das Beispiel zuletzt geändert hat |
 
 Diese Zahl bedeutet nicht überall dasselbe. Bei Transaktionstyp- und USt-Beispielen zählt es, wie oft das Muster wieder aufgetreten ist. Bei Kategoriebeispielen zählt es, wie oft **derselbe Datensatz** erneut korrigiert wurde. Ein Muster, das über mehrere Rechnungen hinweg wiederkehrt, erzeugt daher mehrere getrennte Beispiele mit dem Wert eins, nicht ein Beispiel mit einem hohen Wert.
 
 Ein von Hand angelegtes Beispiel startet mit dem Gewicht drei, bewusst über dem Rauschen einer einzelnen organischen Korrektur. Das Gewicht bestimmt seinen Platz in der Liste und für die KI, ist aber keine Korrektur und wird daher nicht als Zahl angezeigt. Eine Zeile ist **Manuell**, sobald eine Person eines ihrer Beispiele angelegt oder geändert hat.
 
-Sie können nach Partner oder Beschreibung suchen und nach Kategorie und Quelle filtern. Hat der Arbeitsbereich zwei oder mehr Unternehmen, können Sie auch ein Unternehmen wählen: Die Liste zeigt dann, was die KI für dieses Unternehmen verwendet, zuerst seine eigenen Beispiele, danach die für **Alle Unternehmen**. Die Liste ist danach sortiert, wie oft ein Beispiel vorgekommen ist.
+Sie können nach Partner oder Beschreibung suchen und nach Kategorie und Quelle filtern. **Nach Partner filtern** beschränkt die Liste auf die Beispiele eines Partners, und **Nur ersetzte** zeigt die Beispiele, die eine neuere Korrektur ersetzt hat. Hat der Arbeitsbereich zwei oder mehr Unternehmen, können Sie auch ein Unternehmen wählen: Die Liste zeigt dann, was die KI für dieses Unternehmen verwendet, zuerst seine eigenen Beispiele, danach die für **Alle Unternehmen**. Die Liste ist danach sortiert, wie oft ein Beispiel vorgekommen ist; Beispiele, die in den letzten 30 Tagen ersetzt wurden, stehen jedoch oben.
+
+**Ersetzt.** Korrigiert eine Person eine Position und widerspricht die Korrektur einem früheren Beispiel desselben Partners, desselben Unternehmens und mit ähnlichem Text, wird das frühere Beispiel als **Ersetzt** markiert, mit „Neueres Beispiel: …“, das Kategorie und Datum nennt. Ein ersetztes Beispiel bekommt die KI nicht mehr, und es bucht nie von selbst. Die Positionen, die es gebucht hatte, werden zur Prüfung markiert; siehe [Wenn eine Korrektur einer früheren widerspricht](/categorization).
 
 ## Von Hand anlegen, bearbeiten und löschen
 
@@ -96,7 +102,7 @@ Zwei Verhaltensweisen sollten Sie kennen:
 
 Das Feld **Unternehmen** erscheint nur, wenn der Arbeitsbereich zwei oder mehr Unternehmen hat. Kreuzen Sie keines an, wenn das Beispiel für alle Unternehmen gilt, oder kreuzen Sie jedes Unternehmen an, für das es gilt. Das System speichert pro angekreuztem Unternehmen ein Beispiel, und die Liste zeigt sie als eine Zeile mit ihren Unternehmen (eine Zeile für alle Unternehmen des Arbeitsbereichs heißt **Alle Unternehmen**, gilt aber nicht für ein später angelegtes Unternehmen); Bearbeiten oder Löschen dieser Zeile wirkt auf alle. Ändert eine spätere Korrektur das Beispiel eines Unternehmens, verlässt dieses Unternehmen die gemeinsame Zeile, weil nur dort korrigiert wurde. Bei Transaktionstyp- und USt-Beispielen hat ein Unternehmen pro Partner oder Text ein Beispiel. Fügen Sie ein Unternehmen hinzu, das schon eines hat, wird das abgelehnt, und das Unternehmen wird neben dem Feld **Unternehmen** genannt.
 
-**Löschen**, im Menü **⋯** der Zeile neben **Bearbeiten**, entfernt ein Beispiel endgültig. Die KI verwendet es beim nächsten Lauf nicht mehr, und wird dasselbe später erneut korrigiert, entsteht von selbst ein neues Beispiel.
+**Löschen**, im Menü **⋯** der Zeile neben **Bearbeiten**, entfernt ein Beispiel endgültig. Die KI verwendet es beim nächsten Lauf nicht mehr, und wird dasselbe später erneut korrigiert, entsteht von selbst ein neues Beispiel. Ältere Beispiele, die dieses ersetzt hatte, gelten wieder.
 
 **Hier verarbeitet nichts neu, was Sie schon haben.** Anlegen, Bearbeiten und Löschen wirken nur auf künftige Läufe. Für bestehende Datensätze verwenden Sie **Neu kategorisieren** in der Rechnungs- oder Banktransaktionsliste, das alles unberührt lässt, was ein Mensch gesetzt hat.
 

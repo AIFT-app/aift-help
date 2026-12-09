@@ -23,14 +23,18 @@ Ezt érdemes megérteni, mert két nagyon különböző kimenet van.
 
 **Vagy csak erős jelzésként kerül az AI elé.** A többi felületen, és minden olyan esetben, amikor a közvetlen alkalmazás nem áll fenn, a példát a rendszer példaként az AI elé teszi, és az AI dönt.
 
-A közvetlen útvonalat két feltétel szabályozza, és csak a rögzített példákra:
+A közvetlen útvonalat ezek a feltételek szabályozzák:
+
+- **Számlán ugyanannak a partnernek kell lennie.** A számla partnere egyezik a példáéval, vagy ha a példánál nincs rögzített partner, a partner neve egyezik (kis- és nagybetűtől, ékezettől és szóközöktől függetlenül). Partner nélküli számlán a közvetlen útvonal elmarad, más partner hasonló tételénél a példa csak az AI elé kerül. A banki tranzakciókra ez a feltétel nem vonatkozik.
+
+A másik kettő csak a rögzített példákra vonatkozik:
 
 - **Az összegnek a közelben kell lennie.** A rögzített példa megjegyzi, milyen összegek mellett tanulta meg, és magától csak ennek a nagyjából négyszeres sávján belül könyvel.
 - **Pénznemek között soha.** Ha mindkét pénznem ismert és eltér, a közvetlen útvonal elmarad.
 
 Ezeken a határokon kívül a példát a rendszer **lefokozza, nem dobja el**: jelzésként továbbra is az AI elé kerül.
 
-> **A kézzel felvett példának egyáltalán nincs összegsávja, ezért feltétel nélkül könyvel, bármilyen összegnél és bármilyen pénznemben.** Ez az éles széle annak, amikor egy új ügyfélhez előre felvesz példákat. Gyakran éppen ezt szeretné, de erősebb annál, amit egy rögzített példa tesz.
+> **A kézzel felvett példának egyáltalán nincs összegsávja, ezért a partnerén belül feltétel nélkül könyvel, bármilyen összegnél és bármilyen pénznemben.** Ez az éles széle annak, amikor egy új ügyfélhez előre felvesz példákat. Gyakran éppen ezt szeretné, de erősebb annál, amit egy rögzített példa tesz.
 
 ## Ha egy munkaterületen több cég van
 
@@ -76,14 +80,16 @@ Az egyéni kategórialisták **nem** ötödik felületet jelentenek. Az ottani j
 | **Kategória** | Amit alkalmazni kell. Az adott felületen **Tranzakciótípus** vagy **Termék / szolgáltatás csoport** néven jelenik meg. Az olyan jelvény, mint a **100%-ban nem levonható**, az ÁFA-csoport beállítása, nem a példáé: a **Termék / Szolgáltatás ÁFA-csoportok** fülre visz, ahol módosítható |
 | **Feloldott kód** | Csak az ÁFA-példáknál: a csoport alatti kis kód, csak olvasható, azt mutatja, mire oldódott fel a csoport |
 | **Döntés** | Csak a tranzakciótípus-példáknál: kell-e hozzá számla |
-| **Forrás** | **Tanult**, ha a rendszer egy javításból vette fel, vagy **Kézi**, ha valaki felvette. A mellette lévő szám, például **12×**, a sor mögött álló tanult javítások száma, a cégeire összeadva; ha az egérmutatót fölé viszi, ezt ki is írja. Ha nincs szám, még nincs ilyen. Lásd alább |
+| **Forrás** | **Tanult**, ha a rendszer egy javításból vette fel, vagy **Kézi**, ha valaki felvette. A mellette lévő szám, például **12×**, a sor mögött álló tanult javítások száma, a cégeire összeadva; ha az egérmutatót fölé viszi, ezt ki is írja. Ha nincs szám, még nincs ilyen. Alatta, csak a számlakategória-példáknál, a **Közvetlenül alkalmazva 3×** és az **utoljára** egy dátummal: hány tételt könyvelt magától a példa közvetlen egyezéssel, és mikor utoljára. Azt nem számolja, ha a példa az AI elé kerül, és ahol a példa még egy tételt sem könyvelt magától, ott ez a sor nem jelenik meg. Lásd alább |
 | **Módosítva** | Mikor változott utoljára a példa |
 
 Ez a szám nem mindenhol ugyanazt jelenti. A tranzakciótípus- és az ÁFA-példáknál azt számolja, milyen gyakran fordult elő újra a minta. A kategóriapéldáknál azt, hányszor javították újra **ugyanazt a rekordot**, így egy több számlán visszatérő minta több külön, egyes értéken álló példát hoz létre, nem egy magas értékű példát.
 
 A kézzel felvett példa hármas súllyal indul, szándékosan az egyetlen szerves javítás zajszintje fölött. A súly a listában és az AI számára elfoglalt helyét dönti el, de nem javítás, ezért számként nem jelenik meg. Egy sor **Kézi**, amint valaki felvette vagy módosította bármelyik példáját.
 
-Kereshet partner vagy leírás szerint, szűrhet kategóriára és forrásra. Ha a munkaterületen két vagy több cég van, cégre is szűrhet: a lista ilyenkor azt mutatja, amit az AI annál a cégnél használ, előbb a cég saját példáit, utána a **Minden cég** példákat. A lista aszerint van sorrendben, milyen gyakran fordult elő egy példa.
+Kereshet partner vagy leírás szerint, szűrhet kategóriára és forrásra. A **Szűrés partnerre** egy partner példáira szűkít, a **Csak felülírtak** pedig azokat a példákat mutatja, amelyeket egy újabb javítás felülírt. Ha a munkaterületen két vagy több cég van, cégre is szűrhet: a lista ilyenkor azt mutatja, amit az AI annál a cégnél használ, előbb a cég saját példáit, utána a **Minden cég** példákat. A lista aszerint van sorrendben, milyen gyakran fordult elő egy példa, de az elmúlt 30 napban felülírt példák elöl állnak.
+
+**Felülírva.** Ha valaki javít egy tételt, és a javítás ellentmond ugyanannak a partnernek, ugyanannak a cégnek egy korábbi, hasonló szövegű példájának, a korábbi példa **Felülírva** jelölést kap, és mellette „Újabb példa: …” mutatja a kategóriát és a dátumot. A felülírt példát az AI többé nem kapja meg, és magától sem könyvel vele. Azokat a tételeket, amelyeket ezzel könyvelt, a rendszer felülvizsgálatra jelöli; lásd [Ha egy javítás ellentmond egy korábbinak](/categorization).
 
 ## Felvétel, szerkesztés és törlés kézzel
 
@@ -96,7 +102,7 @@ Két viselkedést érdemes tudni:
 
 A **Cég** mező csak akkor jelenik meg, ha a munkaterületen két vagy több cég van. Ne jelöljön be egyet sem, ha a példa minden cégre vonatkozik, vagy jelölje be mindazokat a cégeket, amelyekre szól. A rendszer minden bejelölt céghez külön példát tárol, a lista pedig ezeket egy sorban, a cégeikkel együtt mutatja (ha a sor a munkaterület összes cégére szól, **Minden cég** áll rajta, de egy később felvett cégre nem vonatkozik); a sor szerkesztése vagy törlése mindegyikre hat. Ha egy későbbi javítás az egyik cég példáját megváltoztatja, az a cég kikerül a közös sorból, mert csak nála történt javítás. A tranzakciótípus- és az ÁFA-példáknál egy cégnek partnerenként vagy szövegenként egy példája van, ezért ha olyan céget adna hozzá, amelynek már van ilyen, a rendszer ezt elutasítja, és a céget a **Cég** mező mellett megnevezi.
 
-A **Törlés**, a sor **⋯** menüjében a **Szerkesztés** mellett, véglegesen eltávolítja a példát. Az AI a következő futásnál már nem használja, és ha ugyanazt később újra javítják, magától új példa keletkezik.
+A **Törlés**, a sor **⋯** menüjében a **Szerkesztés** mellett, véglegesen eltávolítja a példát. Az AI a következő futásnál már nem használja, és ha ugyanazt később újra javítják, magától új példa keletkezik. Azok a régebbi példák, amelyeket ez a példa felülírt, újra érvényesek lesznek.
 
 **Itt semmi nem dolgozza fel újra azt, ami már megvan.** A felvétel, a szerkesztés és a törlés csak a jövőbeli futásokra hat. A meglévő rekordokhoz használja az **Újrakategorizálás** műveletet a Számlák vagy a Banki tranzakciók listán, amely érintetlenül hagyja azt, amit ember állított be.
 
