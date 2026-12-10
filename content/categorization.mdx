@@ -119,13 +119,15 @@ Lines you leave unticked stay marked. You find them again here:
 - **In the invoice's to-dos**: **Category review · 3 lines**, which takes you to the **Lines & VAT** tab.
 - **On the invoice list**: the **Category to review** value of the **Coding** filter, and the same label on the row.
 
+If the invoice is already handed over (**Handed over**, **Changed after the handover** or **Confirmed by the program** in the **Handover** filter), the mark is information only, because a posted invoice is corrected in the accounting program. The line has no badge and no **Review**, only this line: "Later corrected to: … Already handed over: correct it in the accounting program if needed." The invoice gets no to-do and the **Coding** filter does not list it. When you hand over a marked invoice, its to-do goes the same way.
+
 Setting the category of a marked line by hand also removes the mark. Only people who can change a category see any of this; client users do not. It does not hold approval or export, and no email is sent about it.
 
 ## Where the Work Shows Up
 
 - **On an invoice line**: a status badge while the AI is working (**Pending**, **Processing**, **Failed**), an amber **Suggestion** pill with its **Accept** button where nothing was booked, **Verified** once a person decided, and otherwise the confidence.
 - **On the invoice**: a **Review** label when the invoice needs attention, whether that came from categorisation, extraction or VAT.
-- **After a later correction**: a **To review** badge on a line still on the overturned category, and the **Category review** to-do on the invoice (see above).
+- **After a later correction**: a **To review** badge on a line still on the overturned category, and the **Category review** to-do on the invoice; on a handed-over invoice only an information line (see above).
 - **On a transaction**: the category in the detail panel: **Suggestion** with **Accept** while only the AI's proposal exists, **Verified** when a person set it (**Edited** too when it differs from the AI's pick), otherwise the confidence.
 - **In Mission Control**: a rung for invoices with uncategorised lines, and one for categorisation that failed, with a retry.
 
