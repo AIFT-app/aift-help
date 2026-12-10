@@ -58,7 +58,7 @@ const en: Copy = {
     changeNote: 'Delivery payouts matched to commission invoices',
     earlierNote: 'First version',
   },
-  help: { alt: 'The Claude skill for this company section: a card with the skill Quillmoor sales side, its version 2026-11-17, a New version badge and the Download button, then the three install steps for claude.ai, the link to this guide and a collapsed Earlier versions (1) line.' },
+  help: { alt: 'The Claude skill for this company section: a card with the skill Quillmoor sales side, its version 2026-11-17, a New version badge and the Download button, then the collapsed Install in claude.ai line and a collapsed Earlier versions (1) line.' },
 }
 
 const hu: Copy = {
@@ -85,7 +85,7 @@ const hu: Copy = {
     changeNote: 'Kiszállítási kifizetések párosítása a jutalékszámlákkal',
     earlierNote: 'Első verzió',
   },
-  help: { alt: 'A Claude-skill ehhez a céghez szakasz: egy kártya a Quillmoor értékesítési oldal skillel, a 2026-11-17-es verzióval, az Új verzió jelzéssel és a Letöltés gombbal, alatta a claude.ai-os telepítés három lépése, a hivatkozás erre az útmutatóra és az összecsukott Korábbi verziók (1) sor.' },
+  help: { alt: 'A Claude-skill ehhez a céghez szakasz: egy kártya a Quillmoor értékesítési oldal skillel, a 2026-11-17-es verzióval, az Új verzió jelzéssel és a Letöltés gombbal, alatta az összecsukott Telepítés a claude.ai-ban sor és az összecsukott Korábbi verziók (1) sor.' },
 }
 
 const de: Copy = {
@@ -112,7 +112,7 @@ const de: Copy = {
     changeNote: 'Lieferdienst-Auszahlungen mit Provisionsrechnungen abgeglichen',
     earlierNote: 'Erste Version',
   },
-  help: { alt: 'Der Abschnitt Claude-Skill für dieses Unternehmen: eine Karte mit dem Skill Quillmoor Verkaufsseite, der Version 2026-11-17, dem Hinweis Neue Version und der Schaltfläche Herunterladen, darunter die drei Installationsschritte für claude.ai, der Link zu dieser Anleitung und die zugeklappte Zeile Frühere Versionen (1).' },
+  help: { alt: 'Der Abschnitt Claude-Skill für dieses Unternehmen: eine Karte mit dem Skill Quillmoor Verkaufsseite, der Version 2026-11-17, dem Hinweis Neue Version und der Schaltfläche Herunterladen, darunter die zugeklappte Zeile Installation in claude.ai und die zugeklappte Zeile Frühere Versionen (1).' },
 }
 
 export const claudeSkillsCopy: Record<Locale, Copy> = { en, hu, de }
