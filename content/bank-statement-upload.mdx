@@ -24,7 +24,7 @@ When the rows are written, the same pipeline that handles open-banking transacti
 
 ### What "merged" means
 
-A statement line that exactly matches **one** transaction you already have in that account, same booking date and same amount, is **merged into it** rather than added. You end up with one transaction carrying both sources, which is what you want when open banking already brought the movement in.
+A statement line that exactly matches **one** transaction you already have in that account, same booking date and same amount, is **merged into it** rather than added. You end up with one transaction carrying both sources, which is what you want when open banking already brought the movement in. If the statement's description or reference says more than the bank feed's, the transaction keeps the fuller text, with the words only the statement has added to it. The category the transaction already has stays as it is.
 
 That is why the **Transactions** column reads as a ratio, for example `24 / 26`: twenty-six lines were extracted, twenty-four became new transactions, and two folded into transactions that were already there.
 
