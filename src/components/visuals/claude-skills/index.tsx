@@ -67,22 +67,10 @@ export function ClaudeSkillsSectionFigure({ locale, children }: FigureProps) {
                       </div>
                     </div>
 
-                    <div className="space-y-2 text-sm/6 text-zinc-700 dark:text-zinc-300">
-                      <p className="font-medium">{ui['settings.ai_data.skills_install_title']}</p>
-                      <ol className="list-decimal space-y-1 pl-5">
-                        <li>{ui['settings.ai_data.skills_install_step1']}</li>
-                        <li>{ui['settings.ai_data.skills_install_step2']}</li>
-                        <li>{ui['settings.ai_data.skills_install_step3']}</li>
-                      </ol>
-                      <p>
-                        <a
-                          href="#"
-                          className="underline decoration-zinc-950/30 hover:decoration-zinc-950 dark:decoration-white/30 dark:hover:decoration-white"
-                        >
-                          {ui['settings.ai_data.skills_help_link']}
-                        </a>
-                      </p>
-                    </div>
+                    {/* Collapsed, as the page first shows it (ux-review-low-fixes-dec L13). */}
+                    <details className="text-sm/6 text-zinc-700 dark:text-zinc-300">
+                      <summary className="cursor-pointer font-medium">{ui['settings.ai_data.skills_install_title']}</summary>
+                    </details>
 
                     {/* Collapsed, as the page first shows it. */}
                     <details className="text-sm/6">
