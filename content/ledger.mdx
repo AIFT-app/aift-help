@@ -118,7 +118,7 @@ With a program set, every handover is recorded on the invoice: each RLB, Profit 
 | **To hand over** | With bookkeeping approval on: approved for bookkeeping, and not handed over since the approval. With it off: every line coded, and never handed over, or changed since |
 | **Handed over** | Handed over, and nothing changed since |
 | **Changed after the handover** | The amounts, the dates, the partner or a line's category or VAT code changed after the last handover, so it is due again |
-| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted. HessynKettős, Profit, Kontír.NET and SMARTBooks never confirm |
+| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted, SMARTBooks when the adatexport the helper reads shows the invoice booked (Könyvelt). HessynKettős, Profit and Kontír.NET never confirm |
 
 AI Finance Team knows what it handed over, never what is booked, so no invoice reads "booked". Business Central receives only expense invoices from AI Finance Team and the HessynKettős file carries only sales invoices. An invoice going the other way is still To hand over there, until you mark it handed over manually or set it aside as Not to be booked (see below). The invoice's **Approvals** card shows the last handover, whether the invoice changed since, and the confirmation with its evidence.
 
@@ -327,7 +327,7 @@ The states on the page:
 | **Incomplete** | Something in the table above is missing |
 | **Waiting for the helper** | In the queue. The helper has not filled it in yet |
 | **In SMARTBooks, not booked** | The helper filled it in, and it waits in SMARTBooks as Új. From here the invoice counts as handed over |
-| **Booked**, **Closed**, **Voided**, **Deleted in SMARTBooks** | What SMARTBooks reported about the invoice since |
+| **Booked**, **Closed**, **Voided**, **Deleted in SMARTBooks** | What SMARTBooks reported about the invoice since. The helper reads SMARTBooks's adatexport at the end of every run, once you set it up (see [Custom Claude skills](/claude-skills)). Closed and Booked also show the registration number (iktatószám). A Booked invoice is **Confirmed by the program** in the **Handover** filter |
 | **Rejected** | SMARTBooks or the helper refused it. The reason is on the row. Fix it and send it again |
 | **Unknown whether it went in** | The send got no answer. Send it again: an invoice already in does not go in twice |
 

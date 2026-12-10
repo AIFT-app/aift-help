@@ -56,8 +56,9 @@ This skill runs in the **Code** tab of the Claude desktop app, with the **Claude
 1. Install the Claude desktop app and the Claude in Chrome extension, and sign in to SMARTBooks in Chrome.
 2. Download the skill from **Settings → AI & data**, then ask in the Code tab: *"Install the downloaded zip as a skill."*
 3. In the client's workspace, on **Exports → SMARTBooks**, press **Copy** next to the helper's key and ask in the Code tab: *"Save the SMARTBooks key for this company."* The helper asks for the company's SMARTBooks address (for example `company.smartbooks.hu`) and saves the key from the clipboard on your computer. Do not type the key into the conversation. If that happened, get a new one with **New key for the helper**.
+4. To see in AI Finance Team what you booked, set up SMARTBooks's adatexport. In SMARTBooks, under **Adminisztráció → Cég → Adatexport felhasználó**, create an adatexport user, copy its password and ask: *"Save the adatexport login, my SMARTBooks e-mail is …"*. Then, on the **Pénzügy → Szállító számla** list, save the filter with the type **Adatexport** while the Státusz, Könyvelt, Iktatószám, Bizonylatszám and Szállító columns are visible, and give the helper the address it shows. The helper saves the password from the clipboard too: do not type it into the conversation.
 
-After sending, ask: *"Fill in the waiting invoices in SMARTBooks."* The helper works one invoice at a time and ends with a summary: how many it filled in, which it rejected and why. In AI Finance Team, after **Refresh**, filled invoices show **In SMARTBooks, not booked** and rejected ones **Rejected**, with the helper's reason. How sending to SMARTBooks works is in the [Ledger](/ledger) article.
+After sending, ask: *"Fill in the waiting invoices in SMARTBooks."* The helper works one invoice at a time and ends with a summary: how many it filled in, which it rejected and why. In AI Finance Team, after **Refresh**, filled invoices show **In SMARTBooks, not booked** and rejected ones **Rejected**, with the helper's reason. With the adatexport set up, the helper sends the Szállító számla list to AI Finance Team at the end of every run, so after Refresh closed and booked invoices show **Closed** or **Booked**, with the registration number (iktatószám). How sending to SMARTBooks works is in the [Ledger](/ledger) article.
 
 ## Versions
 
@@ -70,7 +71,7 @@ When we change a skill (a new rule, a fix, a new kind of document), a new versio
 ## What It Sees and Writes
 
 - It runs in your Claude and reads only what you upload, or what the AI Finance Team connection shows if you use one (see [AI assistants (MCP)](/mcp)).
-- It writes nothing into AI Finance Team on its own. The exception is the SMARTBooks helper: it reports back whether it filled in or rejected each sent invoice, and in SMARTBooks it writes the lines' ledger account and VAT code. Where a step could be done in the app (for example closing commission invoices settled from a payout), it gives you a list to review.
+- It writes nothing into AI Finance Team on its own. The exception is the SMARTBooks helper: it reports back whether it filled in or rejected each sent invoice and, with the adatexport set up, whether it was closed or booked, and in SMARTBooks it writes the lines' ledger account and VAT code. Where a step could be done in the app (for example closing commission invoices settled from a payout), it gives you a list to review.
 - Passwords of protected files are used for that run only and are never repeated or saved.
 
 ## Frequently Asked Questions
