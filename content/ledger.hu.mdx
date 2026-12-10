@@ -118,7 +118,7 @@ Beállított programnál a számla minden átadást megjegyez: minden RLB, Profi
 | **Átadandó** | Bekapcsolt könyvelési jóváhagyásnál: könyvelésre jóváhagyva, és a jóváhagyás óta nem adták át. Kikapcsoltnál: minden tételsora kódolt, és még nem adták át, vagy azóta módosult |
 | **Átadva** | Átadták, és azóta nem módosult |
 | **Átadás után módosult** | Az utolsó átadás után megváltozott az összeg, egy dátum, a partner vagy egy tételsor kategóriája vagy ÁFA-kódja, ezért újra át kell adni |
-| **Visszaigazolva** | A program visszajelezte a könyvelést: az RLB, amikor az OSA-nyilvántartása összeköti a számlát és naplósorszámot ad neki, a Business Central, amikor egy újraküldés lekönyvelve találja a bizonylatot. A HessynKettős, a Profit, a Kontír.NET és a SMARTBooks soha nem igazol vissza |
+| **Visszaigazolva** | A program visszajelezte a könyvelést: az RLB, amikor az OSA-nyilvántartása összeköti a számlát és naplósorszámot ad neki, a Business Central, amikor egy újraküldés lekönyvelve találja a bizonylatot, a SMARTBooks, amikor a segéd által beolvasott adatexportban a számla Könyvelt. A HessynKettős, a Profit és a Kontír.NET soha nem igazol vissza |
 
 Az AI Finance Team azt tudja, mit adott át, azt nem, mi van lekönyvelve, ezért egyetlen számla sem „Könyvelve”. A Business Central az AI Finance Teamtől csak bejövő számlát kap, a HessynKettős fájlba pedig csak kimenő kerül. A másik irányú számla ott is Átadandó, amíg kézzel átadottnak nem jelöli, vagy Nem könyvelendőként félre nem teszi (lásd lent). A számla **Jóváhagyások** kártyája mutatja az utolsó átadást, azt, hogy módosult-e azóta, és a visszaigazolást a bizonyítékával.
 
@@ -325,7 +325,7 @@ Az állapotok az oldalon:
 | **Hiányos** | A fenti táblázatból valami hiányzik |
 | **Vár a segédre** | Sorban áll. A segéd még nem töltötte ki |
 | **Bekerült, könyvelésre vár** | A segéd kitöltötte, és Új állapotban vár a SMARTBooksban. Innentől a számla átadottnak számít |
-| **Könyvelve**, **Lezárva**, **Érvénytelenítve**, **Törölve a SMARTBooksban** | Amit azóta a SMARTBooks jelzett a számláról |
+| **Könyvelve**, **Lezárva**, **Érvénytelenítve**, **Törölve a SMARTBooksban** | Amit azóta a SMARTBooks jelzett a számláról. A segéd minden futás végén beolvassa a SMARTBooks adatexportját, ha beállította (lásd [Egyedi Claude-skill](/claude-skills)). A Lezárva és a Könyvelve mellett az iktatószám is látszik. A Könyvelve számla az **Átadás** szűrőben **Visszaigazolva** |
 | **Elutasítva** | A SMARTBooks vagy a segéd nem fogadta el. Az ok a sorban látszik. Javítsa, és adja fel újra |
 | **Nem tudjuk, bekerült-e** | A feladásra nem jött válasz. Adja fel újra: ami már bekerült, nem kerül be kétszer |
 
