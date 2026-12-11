@@ -90,13 +90,26 @@ The **Bank accounts** tab of the same partner. The numbers continue the list abo
 
 ### Rules tab
 
-**VAT group** (the partner's VAT classification, used to resolve the VAT codes on its invoices) and **Always sells** (the product or service VAT group this supplier always invoices) set its VAT defaults; see [VAT Master Data](/vat-master-data). Below them are four rules that take a decision away from the AI for a partner whose bookings never vary.
+**VAT group** (the partner's VAT classification, used to resolve the VAT codes on its invoices) and **Always sells** (the product or service VAT group this supplier always invoices) set its VAT defaults; see [VAT Master Data](/vat-master-data). Below them are five rules that take a decision away from the AI for a partner whose bookings never vary.
 
 #### Fixed invoice category
 
 Every line of an invoice from this partner is set to this category, **overriding the AI's suggestion**. The AI still runs and its opinion is kept on record, but the effective category is yours.
 
 The category must be an active invoice category whose direction fits the invoice: a revenue category is applied to income invoices, a cost category to expenses. If a partner is both customer and supplier and the category only fits one direction, the rule does nothing on the other. Archive the category and the rule goes inactive, with an amber warning on the section until you pick another.
+
+#### Rules on invoice details
+
+Useful when a partner's invoices are booked differently depending on what they show: a utility invoice, say, on the livestock or the game management category by its consumption place, with a different VAT code. The rule reads: **When the invoice shows** a detail (consumption place, meter number, licence plate or any other detail the invoice names) **with the value** you give, its lines get the **Invoice category**, **VAT code** and custom category values you set. Case, spaces, dots, hyphens and slashes do not count in the comparison.
+
+Add a rule with **Add rule**, or from an invoice's **References and other details** card with **Make a rule** next to the detail, which fills in the partner, the detail and the value. **Also apply to existing invoices** applies the rule to the partner's existing invoices that have not been exported yet, and shows how many it affects before you save.
+
+- It is stronger than the fixed invoice category and the AI: when the invoice shows the detail, the rule decides, and the line gets a purple **Data rule** badge.
+- A detail that belongs to one line (a meter number under a line, for example) affects only that line; otherwise every line of the invoice.
+- When two rules match the same line and disagree, neither applies: the line stays as it was.
+- It never overwrites a line a person set. A **Suggestion** appears under the line with **Accept** and **Dismiss**, and the invoice gets the **Data suggestion waiting** to-do. Accepting counts the same as a correction by hand.
+
+Adding and editing these rules needs the **Edit master data** permission.
 
 #### Fixed transaction category
 
@@ -116,7 +129,7 @@ For partners whose invoices state the wrong payment method, most often a card pa
 
 #### Your own edits always win
 
-None of the category rules overwrites a value a person set by hand, neither automatically nor in the run on existing records below.
+None of the category rules overwrites a value a person set by hand, neither automatically nor in the run on existing records below. A rule on invoice details makes a suggestion instead, which you decide.
 
 #### When a customer also becomes a supplier
 
