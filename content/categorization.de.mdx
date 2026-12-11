@@ -28,7 +28,7 @@ Steht die Liste, markieren Sie Datensätze auf der Seite **Rechnungen** oder **B
 
 - **Code**, optional: Ihr eigener Bezeichner, typischerweise die Sachkontonummer. Die KI liest ihn zusammen mit dem Namen. Wenn zwei Kategorien denselben Namen tragen, unterscheiden Code und Beschreibung sie für die KI.
 - **Name**.
-- **Richtung**: Einnahme, Ausgabe oder keines von beiden. Das entscheidet, was die KI für eine Position oder eine Transaktion wählen darf und was die Auswahl anbietet. Eine Kategorie ohne Richtung wird immer angeboten.
+- **Richtung**: Einnahme, Ausgabe oder keines von beiden. Das entscheidet, was die KI für eine Position oder eine Transaktion wählen darf und was die Auswahl anbietet. Eine Kategorie ohne Richtung wird für beide Richtungen angeboten.
 - **Beschreibung**, optional und die Mühe wert: Die KI liest sie, wenn ein Fall mehrdeutig ist.
 - **Aktiv**.
 - Nur bei einer Cashflow-Kategorie **Bucht ohne Rechnung**: Transaktionen in dieser Kategorie werden direkt auf ihr Sachkonto gebucht und als ohne Rechnung markiert.
@@ -37,6 +37,21 @@ Steht die Liste, markieren Sie Datensätze auf der Seite **Rechnungen** oder **B
 Das Panel zeigt außerdem, wo die Kategorie verwendet wird: die Berichtszeilen, die sie summieren, und die Partner, deren feste Kategorie sie ist.
 
 In den Reitern **Rechnung** und **Cashflow** filtert ein Suchfeld über der Liste nach Name oder Code, mit oder ohne Akzente. Nach Code sortiert, sind die Zeilen nach Kontenklasse gruppiert (der ersten Ziffer des Codes, etwa **Kontenklasse 5**). Ein Code, der nicht mit einer Ziffer beginnt, steht unter **Sonstiger Code**, eine Kategorie ohne Code unter **Ohne Code**, inaktive Kategorien stehen am Ende.
+
+### Kategorien nur für einige Unternehmen
+
+Hat der Arbeitsbereich zwei oder mehr aktive Unternehmen, zeigen beide Reiter eine Spalte **Unternehmen**, einen Unternehmensfilter und im Panel ein Feld **Unternehmen**. Eine Kategorie gilt standardmäßig für **Alle Unternehmen**, auch für später hinzugefügte.
+
+Markieren Sie im Feld **Unternehmen** nur einige Unternehmen, wird die Kategorie nur auf den Rechnungen und Banktransaktionen dieser Unternehmen angeboten: von der KI, von der Kategorieauswahl und von der festen Kategorie eines Partners. Auf dem Datensatz eines anderen Unternehmens wird eine solche feste Kategorie übergangen, dort entscheidet die KI.
+
+- **Bereits Gebuchtes ändert sich nicht.** Datensätze anderer Unternehmen behalten die Kategorie, und dort wird sie auch nie abgelehnt.
+- **Markieren Sie alle oder keines,** gilt die Kategorie für jedes Unternehmen.
+- **Ein später hinzugefügtes Unternehmen** bekommt nur die Kategorien für **Alle Unternehmen**. Fügen Sie es den eingeschränkten hinzu, die es braucht.
+- **Ein Datensatz ohne Unternehmen** bekommt jede Kategorie.
+
+Die Spalte nennt zwei Unternehmen, dann **+N weitere**. **Alle aktuellen Unternehmen (N)** heißt, dass die Kategorie für alle heutigen Unternehmen gilt; ein später hinzugefügtes Unternehmen erhält sie nicht. **Kein aktives Unternehmen** heißt, dass jedes Unternehmen, auf das die Kategorie eingeschränkt wurde, archiviert ist. Wählen Sie im Filter ein Unternehmen, zeigt die Liste, was dieses Unternehmen angeboten bekommt. Um viele Kategorien auf einmal zu ändern, nutzen Sie **Unternehmen festlegen** in der Werkzeugleiste, mit drei Möglichkeiten: **Genau diese Unternehmen**, **Diese Unternehmen hinzufügen** oder **Diese Unternehmen entfernen**.
+
+Mit nur einem Unternehmen erscheint nichts davon, und jede Kategorie wird überall angeboten.
 
 ## Eine Kategorie archivieren
 
@@ -56,7 +71,7 @@ Was das Archivieren bewirkt:
 
 ## Wie die KI eine Kategorie wählt
 
-Beide Sätze arbeiten gleich und unterscheiden sich nur darin, wo die Schwelle liegt.
+Beide Sätze arbeiten gleich und unterscheiden sich nur darin, wo die Schwelle liegt. In einem Arbeitsbereich mit mehreren Unternehmen wählt die KI nur aus den Kategorien, die das Unternehmen des Datensatzes angeboten bekommt (siehe [Kategorien nur für einige Unternehmen](#kategorien-nur-für-einige-unternehmen)).
 
 1. **Eine exakt passende gelernte Korrektur** bucht die Position sofort, ganz ohne die KI zu fragen, wenn sie an einer Position desselben Partners gelernt wurde.
 2. Andernfalls schlägt die KI eine Kategorie mit einer Konfidenz vor.
@@ -84,7 +99,7 @@ Die Konfidenz erscheint als Wort, nicht als Prozentsatz: **Hoch** ab 0,85, **Mit
 - **Auf einer Rechnung**: Öffnen Sie die Rechnung und klicken Sie in einer Position auf den Stift neben der Kategorie, um eine andere zu wählen. Dafür wird "Rechnungen bearbeiten" benötigt.
 - **Auf einer Banktransaktion**: Öffnen Sie die Transaktion und wählen Sie im Feld **Kategorie**. Dafür wird "Banktransaktionen bearbeiten" benötigt, und eine archivierte Kategorie wird abgelehnt.
 
-Angeboten werden nur Kategorien, deren Richtung passt, sowie jede Kategorie ohne Richtung.
+Angeboten werden nur Kategorien, deren Richtung passt, sowie jede Kategorie ohne Richtung, und bei mehreren Unternehmen nur die, die das Unternehmen des Datensatzes angeboten bekommt. Eine bereits gesetzte Kategorie bleibt, auch wenn sie nicht darunter ist.
 
 ### Was eine Korrektur lehrt
 

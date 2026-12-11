@@ -44,10 +44,11 @@ When the workspace has two or more companies, every example says which company i
 - **Each company reads its own examples first**, then the ones marked **Every company**.
 - **A company nobody has corrected yet** reads only the **Every company** examples.
 - **A record without a company** reads only the **Every company** examples, and a correction on it teaches every company.
+- **An example for a category or transaction type the company is not offered** is not shown to the AI for that company and books nothing there. The example is kept. See [Categories for some companies only](/categorization#categories-for-some-companies-only).
 
 Examples learned before this was introduced are marked **Every company**. The first correction in a company after that creates the company's own example, and from then on that one wins for the company.
 
-Partner rules, such as a partner's fixed category or its **Always sells** group, still apply to every company.
+Partner rules, such as a partner's fixed category or its **Always sells** group, still apply to every company, except a fixed category or type that is limited to other companies.
 
 With one company in the workspace nothing changes: examples carry no company, and the list has no **Company** column.
 

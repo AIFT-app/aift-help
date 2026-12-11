@@ -13,6 +13,8 @@ Wie eine Banktransaktion ihren Typ erhält: zuerst Ihre Muster, dann der Partner
 3. **Die KI.** Für alles, was noch nicht markiert ist, liest die KI die Transaktion, Ihre Typbeschreibungen und die Beispiele, die Sie ihr beigebracht haben. Ist sie zu mindestens 60 % sicher, markiert sie die Transaktion selbst. Sie prüft jede Transaktion einmal; unterhalb dieser Konfidenz lässt sie die Transaktion in Ruhe.
 4. **Eine Person** kann jederzeit auf der Seite der Transaktion markieren oder die Markierung zurücknehmen.
 
+Bei mehreren Unternehmen nutzt jeder Schritt nur die Typen für das Unternehmen der Transaktion (siehe [Typen nur für einige Unternehmen](#typen-nur-für-einige-unternehmen)).
+
 Die Seite der Transaktion zeigt, wer sie markiert hat: **Per Musterregel zugeordnet** (auch bei einem an einen Partner gebundenen Typ und bei einer Umbuchung zwischen eigenen Konten), **Per KI zugeordnet** mit der Konfidenz oder **Manuell markiert**.
 
 ## Transaktionstypen einrichten
@@ -55,9 +57,20 @@ Die Standardtypen bringen Muster für typische Formulierungen der Banken mit, et
 4. Lassen Sie das Kästchen **Aktiv** aktiviert.
 5. Legen Sie einen Partner fest, wenn der Typ einen hat (siehe unten).
 6. Fügen Sie mit **+ Muster hinzufügen** ein oder mehrere Muster hinzu.
-7. Klicken Sie auf **Typ erstellen** bzw. bei einem bestehenden Typ auf **Änderungen speichern**. Das Speichern ersetzt alle Muster des Typs.
+7. Bei zwei oder mehr aktiven Unternehmen markieren Sie unter **Unternehmen**, für welche Unternehmen der Typ gilt (siehe unten).
+8. Klicken Sie auf **Typ erstellen** bzw. bei einem bestehenden Typ auf **Änderungen speichern**. Das Speichern ersetzt alle Muster des Typs.
 
 **Deaktivieren** in einer Zeile schaltet einen Typ ab, ohne ihn zu verlieren: Ein inaktiver Typ wird abgeblendet angezeigt, seine Muster werden nicht angewendet, die KI nutzt ihn nicht, und er wird beim Markieren einer Transaktion nicht angeboten. **Aktivieren** schaltet ihn wieder ein.
+
+### Typen nur für einige Unternehmen
+
+Hat der Arbeitsbereich zwei oder mehr aktive Unternehmen, zeigt die Liste eine Spalte **Unternehmen** und der Editor ein Feld **Unternehmen**. Ein Typ gilt standardmäßig für **Alle Unternehmen**, auch für später hinzugefügte. Markieren Sie nur einige Unternehmen, wird der Typ nur bei den Transaktionen dieser Unternehmen verwendet:
+
+- seine Muster markieren nur deren Transaktionen;
+- ein Typ mit **Bestimmter Partner** markiert nur deren Transaktionen, bei der Transaktion eines anderen Unternehmens entscheidet die KI;
+- die KI und das Menü **Markieren als: keine Rechnung erforderlich…** bieten ihn nur bei deren Transaktionen an.
+
+Bereits Markiertes ändert sich nicht. Markieren Sie alle oder keines, gilt der Typ für jedes Unternehmen. Ein später hinzugefügtes Unternehmen bekommt nur die Typen für **Alle Unternehmen**. Mit nur einem Unternehmen erscheint nichts davon.
 
 ## Muster
 
