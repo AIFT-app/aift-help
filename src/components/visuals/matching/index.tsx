@@ -372,9 +372,12 @@ function MatchPaymentCard({ locale }: { locale: Locale }) {
                       <Pin n={1} at="left" cancel="-mr-2" />
                       <span
                         className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                          s.score >= 80
+                          // CONFIDENCE_PILL_CLASSES on the shared 85 / 60 scale (confidence-tier.ts)
+                          s.score >= 85
                             ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
-                            : 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300'
+                            : s.score >= 60
+                              ? 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200'
+                              : 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300'
                         }`}
                       >
                         {fill(ui['labels.score_percent'], { score: s.score })}
