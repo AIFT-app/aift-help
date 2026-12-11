@@ -53,6 +53,8 @@ The connection sits on the same data and the same permissions you already have. 
 
 > "Set the cost centre on line 2 of AH-INV-2026-0314 to Central."
 
+> "Offer the roofing material categories only to the company Slatebridge Roofing."
+
 Categorising and editing invoices are **accountant-only**, whichever scope you granted.
 
 ## What It Cannot Do
@@ -133,13 +135,15 @@ The consent screen has two tick boxes.
 | Scope | What it allows |
 |---|---|
 | **Read your books** | Every read tool: your workspaces, the workspace search (the same as the app's ⌘K / Ctrl+K search), the ledger, invoices and transactions, master data, reports, missing invoices, the NAV list, problem invoices, comments, the workspace's and the firm's member list, and your own MCP activity. |
-| **Make changes** | Mark and unmark "no invoice needed", categorise invoices and transactions, confirm and undo matches, edit an invoice's direction, partner or company, link or verify a partner, close an invoice's payment with a reason or reopen it, and set custom category values. |
+| **Make changes** | Mark and unmark "no invoice needed", categorise invoices and transactions, confirm and undo matches, edit an invoice's direction, partner or company, link or verify a partner, close an invoice's payment with a reason or reopen it, set custom category values, and set which companies a category or transaction type is for. |
 
 **Always tick Read**, even when you want the assistant to make changes: a write-only connection is possible and useless, because every question fails.
 
 Two details about reading that are easy to miss: the member lists include colleagues' **names and email addresses**, and an invoice comes back with its payment-approval decision, the payee's bank account and its confirmation state, and the payment file it went into.
 
-"Master data" is one tool covering ten kinds: companies, partners, bank accounts, categories, transaction types, custom category lists and their values, counterparties the workspace has not verified yet, the NAV connection status and the Business Central pairings.
+"Master data" is one tool covering ten kinds: companies, partners, bank accounts, categories, transaction types, custom category lists and their values, counterparties the workspace has not verified yet, the NAV connection status and the Business Central pairings. Categories and transaction types come back with the companies they are for; none listed means every company.
+
+When the assistant limits categories or types to some companies, it gets each one's companies before and after, so it can undo the change. A workspace with one company refuses it. Setting a limited category or type on another company's record still works, with a warning to the assistant. See [Categories for some companies only](/categorization#categories-for-some-companies-only).
 
 Disconnect and connect again to change what you granted.
 
