@@ -102,6 +102,8 @@ The category must be an active invoice category whose direction fits the invoice
 
 Every bank transaction from this partner is booked to this category **when it has none**. Unlike the invoice rule, it does not overrule a category that is already there. It only sets the category; whether a transaction needs an invoice is decided by [Transaction types](/transaction-types), which the tab links to.
 
+Both fixed categories follow the category's companies: when a category is limited to some companies, the rule applies only on their records, and on another company's record the AI decides. See [Categories for some companies only](/categorization#categories-for-some-companies-only).
+
 #### Fixed custom categories
 
 Shown once the workspace has an active [custom category list](/custom-categories), with one picker per list. Every line of this partner's invoices, and every bank transaction from it, gets the picked value **before the AI is asked**, and the record shows it with a purple **Partner rule** badge. A list that applies to invoices only, or to bank transactions only, says so under its name and does nothing on the other side.

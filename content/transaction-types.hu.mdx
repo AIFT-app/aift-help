@@ -13,6 +13,8 @@ Hogyan kap típust egy banki tranzakció: először az Ön mintái, aztán a par
 3. **Az AI.** A még jelöletlen tranzakcióknál az AI elolvassa a tranzakciót, a típusleírásokat és az Ön által tanított példákat. Ha legalább 60%-ban biztos a dolgában, maga jelöli meg a tranzakciót. Minden tranzakciót egyszer vizsgál meg; ennél kisebb bizonyosság esetén nem nyúl hozzá.
 4. **Egy személy** bármikor megjelölheti a tranzakciót, vagy visszavonhatja a jelölést a tranzakció oldalán.
 
+Ha a munkaterületen több cég van, minden lépés csak a tranzakció cégére érvényes típusokkal dolgozik (lásd [Csak néhány cégre érvényes típusok](#csak-néhány-cégre-érvényes-típusok)).
+
 A tranzakció oldala mutatja, melyikük jelölte meg: **Minta szerint párosítva** (partnerhez kötött típusnál és a saját számlái közötti átvezetésnél is ez jelenik meg), **AI által párosítva** a bizonyosság értékével, vagy **Manuálisan megjelölve**.
 
 ## Tranzakciótípusok beállítása
@@ -55,9 +57,20 @@ Az alapértelmezett típusok a jellemző banki megfogalmazásokra szóló mintá
 4. Hagyja bejelölve az **Aktív** négyzetet.
 5. Ha a típusnak van partnere, állítsa be (lásd lentebb).
 6. Adjon hozzá egy vagy több mintát a **+ Minta hozzáadása** gombbal.
-7. Kattintson a **Típus létrehozása** gombra, meglévő típusnál pedig a **Módosítások mentése** gombra. A mentés a típus összes mintáját lecseréli.
+7. Ha a munkaterületen két vagy több aktív cég van, a **Cég** mezőben jelölje be, mely cégekre érvényes a típus (lásd lentebb).
+8. Kattintson a **Típus létrehozása** gombra, meglévő típusnál pedig a **Módosítások mentése** gombra. A mentés a típus összes mintáját lecseréli.
 
 A sor **Deaktiválás** gombja úgy kapcsolja ki a típust, hogy az nem vész el: az inaktív típus halványan jelenik meg, a mintái nem érvényesülnek, az AI nem használja, és tranzakció megjelölésekor sem jelenik meg a választható típusok között. Az **Aktiválás** gomb visszakapcsolja.
+
+### Csak néhány cégre érvényes típusok
+
+Ha a munkaterületen két vagy több aktív cég van, a listában megjelenik a **Cég** oszlop, a szerkesztőben pedig a **Cég** mező. Egy típus alapértelmezés szerint **Minden cég** típusa, a később felvett cégeké is. Ha csak néhány céget jelöl be, a típust csak ezeknek a cégeknek a tranzakcióinál használja a rendszer:
+
+- a mintái csak az ő tranzakcióikat jelölik meg;
+- a **Konkrét partner** módú típus csak az ő tranzakcióikat jelöli meg, egy másik cég tranzakciójánál az AI dönt;
+- az AI és a **Megjelölés mint: nem kell számla…** menü csak az ő tranzakcióiknál kínálja fel.
+
+A már megjelölt tranzakciók nem változnak. Ha mindet bejelöli, vagy egyet sem, a típus minden cégé. A később felvett cég csak a **Minden cég** típusokat kapja meg. Ha a munkaterületen egy cég van, ebből semmi nem jelenik meg.
 
 ## Minták
 
