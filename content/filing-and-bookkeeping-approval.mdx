@@ -14,7 +14,7 @@ The third one, payment approval, means something else entirely: that the invoice
 
 Open the workspace, go to **Settings**, then **Approval rules**. The **Checkpoints** section is at the top. Only people holding "Manage approvals" see this page.
 
-The switch does not turn on straight away. A dialog asks for a start date and tells you how many invoices will go into the queue and how many older ones stay out. That is deliberate: a larger workspace can hold close to twenty thousand older invoices, and letting them all in at once would create a queue nobody would ever work through.
+The switch does not turn on straight away. A dialog asks for a start date and tells you how many invoices will go into the queue and how many older ones stay out. That is deliberate: a larger workspace can hold close to twenty thousand older invoices, and letting them all in at once would create a queue nobody would ever work through. **Switch on** waits for that count; if the count fails, the dialog says so and offers **Retry**.
 
 **The start date is final.** Invoices before it never enter the queue, not even later. If you want them, switch the checkpoint off and on again with an earlier date.
 
@@ -33,7 +33,7 @@ An invoice is always in exactly one of the two, so the two numbers add up to the
 
 ## Approving and returning
 
-A card shows **Approve** only when nothing is blocking. A blocked card says how many items are still open instead. Approving stamps the card with a green **Approved** and it leaves the list. You can approve many at once: filter to **Ready**, select them all, and confirm once. You can also approve several from the **Invoices** list: tick them and pick **Filing** or **Bookkeeping** in the blue bar's **Approve** menu. There you can work from any filter, for example the **Workflow** filter set to **Awaiting filing**. See [Invoices](/invoices).
+A card shows **Approve** only when nothing is blocking. A blocked card says how many items are still open instead. Approving stamps the card with a green **Approved** and it leaves the list. You can approve many at once: filter to **Ready**, select them all, and confirm once. If some could not be approved, a line above the list names them, for example "3 approved, 2 could not be approved: Reamwell Ltd., Slatebridge Ltd.". You can also approve several from the **Invoices** list: tick them and pick **Filing** or **Bookkeeping** in the blue bar's **Approve** menu. There you can work from any filter, for example the **Workflow** filter set to **Awaiting filing**. See [Invoices](/invoices).
 
 Two open items do not block filing approval: extracted data to check, and a line total that differs from the header. Approving accepts them, and on the invoice the **Approvals** card names them before you approve. Bookkeeping approval likewise confirms lines coded with the default VAT code. The invoice keeps who accepted them and when.
 
