@@ -28,7 +28,7 @@ Ha a lista megvan, jelölje ki a tételeket a **Számlák** vagy a **Banki tranz
 
 - **Kód**, választható: a saját azonosítója, jellemzően a főkönyvi szám. Az AI a névvel együtt olvassa. Ha két kategóriának ugyanaz a neve, az AI számára a kód és a leírás különbözteti meg őket.
 - **Név**.
-- **Irány**: bevétel, kiadás vagy egyik sem. Ez dönti el, mit választhat az AI egy tételhez vagy egy tranzakcióhoz, és mit kínál fel a kategóriaválasztó. Az irány nélküli kategóriát mindig felkínálja.
+- **Irány**: bevétel, kiadás vagy egyik sem. Ez dönti el, mit választhat az AI egy tételhez vagy egy tranzakcióhoz, és mit kínál fel a kategóriaválasztó. Az irány nélküli kategóriát mindkét irányban felkínálja.
 - **Leírás**, választható, és érdemes megírni: az AI elolvassa, ha egy eset kétes.
 - **Aktív**.
 - Csak pénzforgalmi kategóriánál a **Nem kell hozzá számla**: az ebbe a kategóriába sorolt tranzakciók közvetlenül a főkönyvi számukra könyvelődnek, és megkapják a „nem kell hozzá számla” jelölést.
@@ -36,6 +36,21 @@ Ha a lista megvan, jelölje ki a tételeket a **Számlák** vagy a **Banki tranz
 A panel azt is megmutatja, hol használják a kategóriát: mely jelentés-sorok összegzik, és mely partnereknek ez a rögzített kategóriája.
 
 A **Számla** és a **Pénzforgalmi** fülön a lista fölötti kereső névre vagy kódra szűr, ékezettel vagy anélkül. Kód szerinti rendezésnél a sorok számlaosztályonként csoportosulnak (a kód első számjegye szerint, például **5. számlaosztály**). A nem számjeggyel kezdődő kód az **Egyéb kód**, a kód nélküli kategória a **Kód nélkül** csoportba kerül, az inaktív kategóriák a lista végén állnak.
+
+### Csak néhány cégre érvényes kategóriák
+
+Ha a munkaterületen két vagy több aktív cég van, mindkét fülön megjelenik egy **Cég** oszlop, egy cégszűrő, a panelen pedig egy **Cég** mező. Egy kategória alapértelmezés szerint **Minden cég** kategóriája, a később felvett cégeké is.
+
+Ha a **Cég** mezőben csak néhány céget jelöl be, a kategóriát kizárólag ezeknek a cégeknek a számláin és banki tranzakcióin kínálja fel a rendszer: az AI, a kategóriaválasztó és a partner rögzített kategóriája is. Egy másik cég tételén az ilyen rögzített kategória nem érvényesül, ott az AI dönt.
+
+- **A már lekönyvelt tételek nem változnak.** A többi cég tételein a kategória megmarad, és a rendszer ott sem utasítja vissza, ha beállítják.
+- **Ha mindet bejelöli, vagy egyet sem,** a kategória minden cégé.
+- **A később felvett cég** csak a **Minden cég** kategóriákat kapja meg. A szűkített kategóriákhoz, amelyekre szüksége van, adja hozzá.
+- **A céghez nem rendelt tétel** minden kategóriát megkap.
+
+Az oszlop két céget nevez meg, utána **+N további** áll. A **Minden mostani cég (N)** azt jelenti, hogy a kategória a mostani összes cégére szól, egy később felvett cég nem kapja meg. A **Nincs aktív cég** azt jelenti, hogy minden cég, amelyre a kategóriát szűkítették, archivált. Ha a szűrőben kiválaszt egy céget, a lista azt mutatja, amit az a cég megkap. Ha sok kategóriát módosítana egyszerre, használja az eszköztár **Cégek beállítása** gombját, három lehetőséggel: **Pontosan ezeknél a cégeknél**, **Add hozzá ezeket a cégeket** vagy **Vedd el ezeket a cégeket**.
+
+Ha a munkaterületen egy cég van, ebből semmi nem jelenik meg, és minden kategória mindenhol választható.
 
 ## Kategória archiválása
 
@@ -55,7 +70,7 @@ Mit tesz az archiválás:
 
 ## Hogyan választ kategóriát az AI
 
-Mindkét készlet ugyanúgy működik, és csak abban tér el, hol van a küszöb.
+Mindkét készlet ugyanúgy működik, és csak abban tér el, hol van a küszöb. Ha a munkaterületen több cég van, az AI csak azok közül a kategóriák közül választ, amelyeket a tétel cége megkap (lásd [Csak néhány cégre érvényes kategóriák](#csak-néhány-cégre-érvényes-kategóriák)).
 
 1. **A pontosan illeszkedő tanult javítás** azonnal könyveli a tételt, az AI megkérdezése nélkül, ha ugyanannak a partnernek a tételéből tanulta.
 2. Egyébként az AI kategóriát javasol, megbízhatósági értékkel.
@@ -83,7 +98,7 @@ A megbízhatóság szóban jelenik meg, nem százalékban: **Magas** 0,85-től, 
 - **Számlán**: nyissa meg a számlát, és egy tételnél a kategória melletti ceruzára kattintva válasszon másikat. Ehhez a "Számlák szerkesztése" jog kell.
 - **Banki tranzakción**: nyissa meg a tranzakciót, és válasszon a **Kategória** mezőben. Ehhez a "Banki tranzakciók szerkesztése" jog kell, archivált kategóriát pedig nem fogad el.
 
-Csak az olyan kategóriákat kínálja fel, amelyek iránya illik, valamint az irány nélkülieket.
+Csak az olyan kategóriákat kínálja fel, amelyek iránya illik, valamint az irány nélkülieket, több cég esetén pedig csak azokat, amelyeket a tétel cége megkap. A már beállított kategória akkor is megmarad, ha nincs ezek között.
 
 ### Mit tanít egy javítás
 

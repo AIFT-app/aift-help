@@ -13,6 +13,8 @@ How a bank transaction gets its type: your patterns first, then the partner, the
 3. **The AI.** For what is still unmarked, the AI reads the transaction, your type descriptions and the examples you taught it. When it is at least 60% sure, it marks the transaction itself. It looks at each transaction once; below that confidence it leaves the transaction alone.
 4. **A person** can mark or undo any time on the transaction's page.
 
+With several companies, each step uses only the types for the transaction's company (see [Types for some companies only](#types-for-some-companies-only)).
+
 The transaction's page says which of these marked it: **Matched by pattern rule** (also shown for a partner-bound type or a transfer between your own accounts), **Matched by AI** with the confidence, or **Marked manually**.
 
 ## Setting up transaction types
@@ -55,9 +57,20 @@ The default types come with patterns for typical bank wording, such as `BANK FEE
 4. Leave **Active** ticked.
 5. Set a partner if the type has one (see below).
 6. Add one or more patterns with **+ Add pattern**.
-7. Click **Create type**, or **Save changes** for an existing type. Saving replaces all the patterns of the type.
+7. With two or more active companies, tick in **Company** the companies the type is for (see below).
+8. Click **Create type**, or **Save changes** for an existing type. Saving replaces all the patterns of the type.
 
 **Deactivate** on a row switches a type off without losing it: an inactive type is shown dimmed, its patterns are not applied, the AI does not use it, and it is not offered when you mark a transaction. **Activate** switches it back on.
+
+### Types for some companies only
+
+When the workspace has two or more active companies, the list shows a **Company** column and the editor a **Company** field. A type is for **Every company** by default, including companies added later. Tick some companies and the type is used only on those companies' transactions:
+
+- its patterns mark only their transactions;
+- a **Specific partner** type marks only their transactions, and on another company's transaction the AI decides;
+- the AI and the **Mark as: no invoice needed…** menu offer it only on their transactions.
+
+Nothing already marked changes. Tick all, or none, and the type is for every company. A company added later gets only the **Every company** types. With one company none of this is shown.
 
 ## Patterns
 

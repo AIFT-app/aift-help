@@ -28,7 +28,7 @@ Once the list is in place, select records on the **Invoices** or **Bank transact
 
 - **Code**, optional: your own identifier, typically the GL account number. The AI reads it together with the name. When two categories share a name, the code and the description are what set them apart for the AI.
 - **Name**.
-- **Direction**: income, expense, or neither. This decides what the AI may choose for a line or a transaction, and what the picker offers. A category with no direction is always offered.
+- **Direction**: income, expense, or neither. This decides what the AI may choose for a line or a transaction, and what the picker offers. A category with no direction is offered for both directions.
 - **Description**, optional, and worth writing: the AI reads it when a case is ambiguous.
 - **Active**.
 - On a cash category only, **Books without invoice**: transactions in this category book straight to their GL account and are marked as needing no invoice.
@@ -36,6 +36,21 @@ Once the list is in place, select records on the **Invoices** or **Bank transact
 The drawer also shows where the category is used: the report lines that sum it and the partners whose fixed category it is.
 
 On the **Invoice** and the **Cash** tab a search box above the list filters by name or code, with or without accents. Sorted by code, the rows are grouped by account class (the first digit of the code, for example **Account class 5**). A code that does not start with a digit goes under **Other code**, a category without a code under **No code**, and inactive categories come at the end.
+
+### Categories for some companies only
+
+When the workspace has two or more active companies, both tabs show a **Company** column, a company filter and a **Company** field in the drawer. A category is for **Every company** by default, including companies added later.
+
+Tick some companies in the **Company** field and the category is offered only on those companies' invoices and bank transactions: by the AI, by the category picker and by a partner's fixed category. On another company's record a partner's fixed category of this kind is skipped, and the AI decides.
+
+- **Nothing already booked changes.** Other companies' records keep the category, and setting it on them is never refused.
+- **Tick all, or none,** and the category is for every company.
+- **A company added later** is offered only the **Every company** categories. Add it to the limited ones it needs.
+- **A record without a company** is offered every category.
+
+The column names two companies, then **+N more**. **Every current company (N)** means it is limited to every company you have today, so a company added later does not get it. **No active company** means every company the category was limited to is archived. Picking a company in the filter shows what that company is offered. To change many categories at once, use **Set companies** in the toolbar, with three choices: **Exactly these companies**, **Add these companies** or **Remove these companies**.
+
+With one company none of this is shown, and every category is offered everywhere.
 
 ## Archiving a Category
 
@@ -55,7 +70,7 @@ What archiving does:
 
 ## How the AI Picks a Category
 
-Both taxonomies work the same way, and differ only in where the bar sits.
+Both taxonomies work the same way, and differ only in where the bar sits. In a workspace with several companies the AI chooses only from the categories offered to the record's company (see [Categories for some companies only](#categories-for-some-companies-only)).
 
 1. **A learned correction that matches exactly** books the line straight away, without asking the AI at all, when it was learned on the same partner's line.
 2. Otherwise the AI proposes a category with a confidence.
@@ -83,7 +98,7 @@ Confidence is shown as a word, not a percentage: **High** from 0.85, **Medium** 
 - **On an invoice**: open the invoice, and on a line click the pencil next to the category to pick another. This needs "Edit invoices".
 - **On a bank transaction**: open the transaction and choose in the **Category** field. This needs "Edit bank transactions", and an archived category is refused.
 
-Only categories whose direction fits are offered, plus any category with no direction.
+Only categories whose direction fits are offered, plus any category with no direction, and in a workspace with several companies only those offered to the record's company. A category already set stays, even if it is not on that list.
 
 ### What a correction teaches
 
