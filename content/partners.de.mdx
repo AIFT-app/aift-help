@@ -90,13 +90,26 @@ Der Reiter **Bankkonten** desselben Partners. Die Nummern setzen die Liste oben 
 
 ### Reiter Regeln
 
-**USt-Gruppe** (die USt-Einstufung des Partners, mit der die USt-Codes auf seinen Rechnungen ermittelt werden) und **Verkauft immer** (die Produkt- oder Leistungs-USt-Gruppe, die dieser Lieferant immer in Rechnung stellt) legen seine USt-Standardwerte fest; siehe [USt-Stammdaten](/vat-master-data). Darunter stehen vier Regeln, die der KI bei einem Partner, dessen Buchungen sich nie ändern, eine Entscheidung abnehmen.
+**USt-Gruppe** (die USt-Einstufung des Partners, mit der die USt-Codes auf seinen Rechnungen ermittelt werden) und **Verkauft immer** (die Produkt- oder Leistungs-USt-Gruppe, die dieser Lieferant immer in Rechnung stellt) legen seine USt-Standardwerte fest; siehe [USt-Stammdaten](/vat-master-data). Darunter stehen fünf Regeln, die der KI bei einem Partner, dessen Buchungen sich nie ändern, eine Entscheidung abnehmen.
 
 #### Feste Rechnungskategorie
 
 Jede Position einer Rechnung dieses Partners wird dieser Kategorie zugeordnet und **überschreibt den Vorschlag der KI**. Die KI läuft weiterhin und ihre Einschätzung bleibt dokumentiert, aber die wirksame Kategorie ist Ihre.
 
 Die Kategorie muss eine aktive Rechnungskategorie sein, deren Richtung zur Rechnung passt: Eine Erlöskategorie wird auf Ausgangsrechnungen angewendet, eine Aufwandskategorie auf Eingangsrechnungen. Ist ein Partner zugleich Kunde und Lieferant und passt die Kategorie nur zu einer Richtung, bewirkt die Regel in der anderen nichts. Archivieren Sie die Kategorie, wird die Regel inaktiv, und auf dem Abschnitt erscheint eine gelbe Warnung, bis Sie eine andere wählen.
+
+#### Regeln nach Rechnungsangaben
+
+Nützlich, wenn die Rechnungen eines Partners je nach dem, was auf ihnen steht, anders gebucht werden: etwa eine Versorgerrechnung nach der Verbrauchsstelle auf die Kategorie Tierhaltung oder Wildbewirtschaftung, mit einem anderen USt-Code. Die Regel lautet: **Wenn auf der Rechnung** eine Angabe (Verbrauchsstelle, Zählernummer, Kennzeichen oder jede andere benannte Angabe) **den Wert hat**, den Sie angeben, erhalten ihre Positionen die eingestellte **Rechnungskategorie**, den **USt-Code** und die Werte der eigenen Kategorien. Groß- und Kleinschreibung, Leerzeichen, Punkte, Bindestriche und Schrägstriche zählen beim Vergleich nicht.
+
+Eine Regel legen Sie mit **Regel hinzufügen** an oder auf einer Rechnung in der Karte **Referenzen und weitere Angaben** mit **Regel erstellen** neben der Angabe; dann sind Partner, Angabe und Wert schon ausgefüllt. **Auch auf bestehende Rechnungen anwenden** wendet die Regel auch auf die bestehenden, noch nicht exportierten Rechnungen des Partners an und zeigt vor dem Speichern, wie viele es betrifft.
+
+- Sie hat Vorrang vor der festen Rechnungskategorie und der KI: Steht die Angabe auf der Rechnung, entscheidet die Regel, und die Position erhält das violette Abzeichen **Datenregel**.
+- Gehört die Angabe zu einer Position (etwa eine Zählernummer unter einer Position), wirkt die Regel nur auf diese Position, sonst auf alle Positionen der Rechnung.
+- Passen zwei Regeln auf dieselbe Position und widersprechen sich, gilt keine: Die Position bleibt, wie sie war.
+- Eine von Hand gesetzte Position überschreibt sie nie. Unter der Position erscheint ein **Vorschlag** mit **Übernehmen** und **Verwerfen**, und die Rechnung erhält die Aufgabe **Datenvorschlag offen**. Übernehmen zählt wie eine Korrektur von Hand.
+
+Regeln anlegen und ändern darf, wer das Recht **Stammdaten bearbeiten** hat.
 
 #### Feste Transaktionskategorie
 
@@ -116,7 +129,7 @@ Für Partner, deren Rechnungen die falsche Zahlungsart nennen, meist eine als Ba
 
 #### Ihre eigenen Änderungen haben immer Vorrang
 
-Keine der Kategorieregeln überschreibt einen von Hand gesetzten Wert, weder automatisch noch beim Lauf auf vorhandene Datensätze unten.
+Keine der Kategorieregeln überschreibt einen von Hand gesetzten Wert, weder automatisch noch beim Lauf auf vorhandene Datensätze unten. Eine Regel nach Rechnungsangaben macht stattdessen einen Vorschlag, über den Sie entscheiden.
 
 #### Wenn ein Kunde auch Lieferant wird
 

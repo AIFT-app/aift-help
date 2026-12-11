@@ -90,13 +90,26 @@ A **Bankszámlák** azok a bankszámlák, amelyekre a partnernek utalnak. A szá
 
 ### Szabályok fül
 
-Az **ÁFA-csoport** (a partner ÁFA-besorolása, amely alapján a rendszer meghatározza a számláin szereplő ÁFA-kódokat) és a **Mindig ezt értékesíti** (az a termék- vagy szolgáltatás-ÁFA-csoport, amelyet ez a szállító mindig számláz) adja meg a partner ÁFA-alapértelmezéseit; lásd: [ÁFA-törzsadatok](/vat-master-data). Alattuk négy szabály található, amelyek egy döntést levesznek az AI válláról olyan partnernél, amelynek könyvelése soha nem változik.
+Az **ÁFA-csoport** (a partner ÁFA-besorolása, amely alapján a rendszer meghatározza a számláin szereplő ÁFA-kódokat) és a **Mindig ezt értékesíti** (az a termék- vagy szolgáltatás-ÁFA-csoport, amelyet ez a szállító mindig számláz) adja meg a partner ÁFA-alapértelmezéseit; lásd: [ÁFA-törzsadatok](/vat-master-data). Alattuk öt szabály található, amelyek egy döntést levesznek az AI válláról olyan partnernél, amelynek könyvelése soha nem változik.
 
 #### Rögzített számlakategória
 
 A partner számláinak minden sora ebbe a kategóriába kerül, **felülírva az AI javaslatát**. Az AI továbbra is lefut, és a véleménye megmarad a nyilvántartásban, de az érvényes kategória az Öné.
 
 A kategóriának aktív számlakategóriának kell lennie, amelynek iránya illik a számlához: bevételi kategória a bevételi számlákra, költségkategória a kiadásokra kerül. Ha egy partner vevő és szállító is, és a kategória csak az egyik irányhoz illik, a másik irányban a szabály nem tesz semmit. Ha archiválja a kategóriát, a szabály inaktívvá válik, és a szakaszon borostyánsárga figyelmeztetés jelenik meg, amíg másikat nem választ.
+
+#### Szabályok a számlán szereplő adat szerint
+
+Akkor hasznos, ha egy partner számláit aszerint kell másképp könyvelni, hogy mi áll rajtuk: például egy közműszámlát a felhasználási hely szerint az állattenyésztés vagy a vadgazdálkodás kategóriájára, más ÁFA-kóddal. A szabály így szól: **Ha a számlán** egy adat (felhasználási hely, mérőóra száma, rendszám vagy bármely más, a számlán megnevezett adat) **értéke** egy adott érték, a sorok a megadott **Számlakategória**, **ÁFA-kód** és egyéni kategória értékét kapják. Az összevetésben a kis- és nagybetű, a szóköz, a pont, a kötőjel és a perjel nem számít.
+
+Új szabályt a **Szabály hozzáadása** gombbal vehet fel, vagy egy számla **Hivatkozások és egyéb adatok** kártyáján az adat melletti **Szabály ebből** linkkel, amely a partnert, az adatot és az értéket előre kitölti. Az **Alkalmazás a meglévő számlákon is** a partner meglévő, még nem exportált számláira is alkalmazza a szabályt, és mentés előtt megmutatja, hány számlát érint.
+
+- Erősebb a rögzített számlakategóriánál és az AI-nál: ha a számlán ott az adat, a szabály dönt, és a sor lila **Adatszabály** jelvényt kap.
+- Ha az adat egy tételhez tartozik (például a mérőóra száma egy sor alatt), a szabály csak arra a sorra hat, egyébként a számla minden sorára.
+- Ha két szabály illik ugyanarra a sorra, és mást mondanak, egyik sem érvényesül: a sor marad, ahogy volt.
+- Kézzel beállított sort nem ír felül. A sor alatt **Javaslat** jelenik meg az **Elfogadás** és az **Elvetés** gombbal, a számla pedig **Adatjavaslat vár** teendőt kap. Az elfogadás ugyanúgy számít, mint a kézi javítás.
+
+Szabályt az vehet fel és módosíthat, akinek **Törzsadatok szerkesztése** joga van.
 
 #### Rögzített tranzakciókategória
 
@@ -116,7 +129,7 @@ Azokra a partnerekre való, amelyek számlái rossz fizetési módot tüntetnek 
 
 #### A saját szerkesztései mindig elsőbbséget élveznek
 
-Egyik kategóriaszabály sem írja felül a kézzel beállított értéket, sem automatikusan, sem az alábbi, meglévő tételeken végzett futtatásban.
+Egyik kategóriaszabály sem írja felül a kézzel beállított értéket, sem automatikusan, sem az alábbi, meglévő tételeken végzett futtatásban. A számlán szereplő adat szerinti szabály ilyenkor javaslatot tesz, amelyről Ön dönt.
 
 #### Ha egy vevő szállítóként is megjelenik
 
