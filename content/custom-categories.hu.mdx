@@ -79,6 +79,26 @@ Miután egy számla vagy tranzakció végzett a normál kategorizálással, egy 
 
 A kézzel választott kategória mindig erősebb, és az AI soha nem ír felül meglévő értéket.
 
+## Könyvelés az érték alapján
+
+Egy érték azt is eldöntheti, hova könyvelődik a sor. Egy „Tevékenység” lista „Vadgazdálkodás” értéke például a vadgazdálkodás közüzemi díj kategóriájára és az arányosított ÁFA-kódra könyveli a sort. Így egy szolgáltató számláit a felhasználási hely, a mérőóra vagy egy kézzel írt megjegyzés szerint könyveli a rendszer, anélkül, hogy pontos szöveget kellene bárhol megadnia.
+
+1. A lista oldalán kattintson az érték melletti **Szerkesztés** gombra.
+2. A **Leírás** mezőbe írja le, mi áll ilyenkor a számlán: telephely, azonosító, megjegyzés. Az AI ebből ismeri fel az értéket.
+3. A **Könyvelés, ha egy számlasor ezt kapja** részben válassza ki a **Számlakategóriát** és az **ÁFA-kódot**. Ha a **Partnerek** mezőt üresen hagyja, minden partnerre érvényes.
+4. Az **Alkalmazás a meglévő számlákon is** a meglévő, még nem exportált számlák sorait is átkönyveli, és mentés előtt megmutatja, hány számlát érint.
+
+A lista oldalán a **Könyvelés** oszlop mutatja minden érték szabályát.
+
+- A szabály könyvel, ha az értéket ember, a partner rögzített értéke vagy **Magas** biztonsággal az AI állította be. A sor kategóriája lila **Szabály: (érték)** jelvényt kap, amely a listára visz.
+- Csak javasol, ha az AI **Közepes** biztonsággal adta az értéket, ha a sor kategóriáját ember állította be, vagy ha a számlát már exportálták. A sor alatt **Javaslat** jelenik meg az **Elfogadás** és az **Elvetés** gombbal, a számla pedig **Adatjavaslat vár** teendőt kap. Az elvetett javaslat nem tér vissza.
+- Ha egy sor két listából kap értéket, és a két szabály mást mond, egyik sem érvényesül.
+- Erősebb a partner rögzített számlakategóriájánál. Csak számlákra hat, banki tételekre nem.
+
+A számla **Áttekintés** fülén az AI által adott érték alatt egy sor jelzi, mi alapján döntött, például „AI: felhasználási hely Fácánkert, FH-40017”.
+
+A szabály beállításához a **Törzsadatok szerkesztése** jogosultság kell.
+
 ## Érték beállítása kézzel
 
 **Több sorból álló számlán** nyissa meg a **Tételek & ÁFA** fület. Minden sor alatt ott van a sor értéke mindegyik listához, a listák neve pedig a fejléc második sorában áll:
@@ -86,7 +106,6 @@ A kézzel választott kategória mindig erősebb, és az AI soha nem ír felül 
 - Az érték melletti ceruzával módosíthatja az értéket azon a soron. A törléshez válassza a **Nincs megadva** lehetőséget.
 - A lista neve melletti kis nyíl **a még üres sorokra** állít be egy kategóriát. Meglévő értéket soha nem cserél le, és eltűnik, amint nincs több üres sor.
 - A lila **Partnerszabály** jelvény azt jelzi, hogy az érték a partner rögzített egyéni kategóriájából származik.
-- A lila **Adatszabály** jelvény azt jelzi, hogy az értéket egy [a számlán szereplő adatra, például a felhasználási helyre vonatkozó szabály](/partners#szabályok-a-számlán-szereplő-adat-szerint) állította be.
 - A jelvény nélküli értéket ember állította be.
 
 Az **Áttekintés** fül összefoglalja a számlát: azt az egy értéket mutatja, amely minden soron közös, vagy a megoszlást, kategóriánként a sorok számával és a nettó összeggel. Választó itt nincs. Ha egy partner számláinak minden sorára ugyanazt az értéket szeretné, azt a partnernél rögzítse.
