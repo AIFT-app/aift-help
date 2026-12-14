@@ -79,13 +79,35 @@ After an invoice or transaction has finished its normal categorisation, a separa
 
 A category you pick by hand always wins, and the AI never overwrites an existing value.
 
+## Booking a Line by Its Value
+
+A value can also decide where a line is booked. The value "Game management" of an "Activity" list, say, books the line to the game management utilities category with the pro-rata VAT code. A supplier's invoices are then booked by the consumption place, the meter or a handwritten note, without your typing the exact text anywhere.
+
+1. On the list's page, click **Edit** beside the value.
+2. In **Description**, write what the invoice shows in this case: the site, an identifier, a note. The AI recognises the value from it.
+3. Under **Booking when a line gets this value**, pick the **Invoice category** and the **VAT code**. Leave **Partners** empty for every partner.
+4. **Also apply to existing invoices** rebooks the lines of invoices you already have that were not exported, and tells you how many it reaches before you save. On invoices approved for bookkeeping it only suggests, so the approval stays.
+
+The list's page shows each value's rule in the **Booking** column.
+
+- The rule books the line when a person, the partner's fixed value or the AI with **High** confidence set the value. The line's category gets a purple **Rule: (value)** badge that opens the list.
+- It only suggests when the AI was **Medium** sure, when a person set the line's category, or when the invoice was approved for bookkeeping or exported. A **Suggestion** appears under the line with **Accept** and **Dismiss**, and the invoice gets the **Data suggestion waiting** to-do. A dismissed suggestion does not come back. When you change or remove the rule, its earlier suggestions are updated or go away.
+- It writes the VAT code only when the code fits the line: the invoice's direction (purchase or sale), the partner's VAT group, the VAT rate printed on the invoice and the company's VAT status all match. When it does not fit, the line's VAT code is worked out as usual. A VAT code set or confirmed by hand is never replaced.
+- When a line has values from two lists whose rules disagree, neither applies.
+- It is stronger than the partner's fixed invoice category: neither the partner's rule nor running it again later overwrites it. It works on invoices only, not on bank transactions.
+
+On the invoice's **Overview** tab, a value the AI set shows one line under it saying what the AI went by, for example "AI: consumption place Fácánkert, FH-40017".
+
+Setting a rule needs the **Edit master data** permission.
+
 ## Setting a Value by Hand
 
 **On an invoice with several lines**, open the **Lines & VAT** tab. Under each line sits its value for every list, with the list names in a second header row:
 
 - Click the pencil beside a value to change it for that line. Pick **Not set** to clear it.
 - The small arrow beside a list name sets one category on **the lines that are still empty**. It never replaces a value that is already there, and it disappears once no line is empty.
-- A purple **Partner rule** badge marks a value that came from the partner's fixed custom category. A value with no badge was set by a person.
+- A purple **Partner rule** badge marks a value that came from the partner's fixed custom category.
+- A value with no badge was set by a person.
 
 The **Overview** tab summarises the invoice: the one value every line shares, or the split, with the number of lines and the net amount per category. There is no picker on it. To give every line of a partner's invoices the same value, fix it on the partner instead.
 

@@ -79,13 +79,35 @@ Sobald eine Rechnung oder Transaktion ihre normale Kategorisierung abgeschlossen
 
 Eine von Hand gewählte Kategorie gewinnt immer, und die KI überschreibt nie einen bestehenden Wert.
 
+## Nach dem Wert buchen
+
+Ein Wert kann auch entscheiden, wohin eine Position gebucht wird. Der Wert „Wildbewirtschaftung“ einer Liste „Tätigkeit“ bucht die Position zum Beispiel auf die Kategorie für Versorgungskosten der Wildbewirtschaftung mit dem anteiligen USt-Code. So werden die Rechnungen eines Versorgers nach der Verbrauchsstelle, dem Zähler oder einer handschriftlichen Notiz gebucht, ohne dass Sie irgendwo einen genauen Text eingeben.
+
+1. Klicken Sie auf der Seite der Liste neben dem Wert auf **Bearbeiten**.
+2. Schreiben Sie in **Beschreibung**, was in diesem Fall auf der Rechnung steht: der Standort, eine Kennung, eine Notiz. Daran erkennt die KI den Wert.
+3. Wählen Sie unter **Buchung, wenn eine Position diesen Wert erhält** die **Rechnungskategorie** und den **USt-Code**. Lassen Sie **Partner** leer, gilt die Regel für alle Partner.
+4. **Auch auf bestehende Rechnungen anwenden** bucht auch die Positionen vorhandener, nicht exportierter Rechnungen um und zeigt vor dem Speichern, wie viele es betrifft. Auf für die Buchhaltung freigegebenen Rechnungen schlägt sie nur vor, damit die Freigabe bestehen bleibt.
+
+Die Seite der Liste zeigt die Regel jedes Werts in der Spalte **Buchung**.
+
+- Die Regel bucht die Position, wenn eine Person, der feste Wert des Partners oder die KI mit **Hoch** den Wert gesetzt hat. Die Kategorie der Position erhält das violette Abzeichen **Regel: (Wert)**, das die Liste öffnet.
+- Sie schlägt nur vor, wenn die KI **Mittel** sicher war, wenn eine Person die Kategorie der Position gesetzt hat oder wenn die Rechnung für die Buchhaltung freigegeben oder exportiert wurde. Unter der Position erscheint ein **Vorschlag** mit **Übernehmen** und **Verwerfen**, und die Rechnung erhält die Aufgabe **Datenvorschlag offen**. Ein verworfener Vorschlag kommt nicht wieder. Wenn Sie die Regel ändern oder entfernen, werden ihre früheren Vorschläge aktualisiert oder entfallen.
+- Den USt-Code schreibt sie nur, wenn er zur Position passt: Richtung der Rechnung (Einkauf oder Verkauf), USt-Gruppe des Partners, der auf der Rechnung gedruckte Steuersatz und der USt-Status des Unternehmens stimmen überein. Passt er nicht, wird der USt-Code der Position wie gewohnt ermittelt. Einen von Hand gesetzten oder bestätigten USt-Code ersetzt sie nie.
+- Hat eine Position Werte aus zwei Listen, deren Regeln sich widersprechen, gilt keine.
+- Sie hat Vorrang vor der festen Rechnungskategorie des Partners: Weder die Partnerregel noch ihre spätere erneute Ausführung überschreibt sie. Sie wirkt nur auf Rechnungen, nicht auf Banktransaktionen.
+
+Im Reiter **Übersicht** der Rechnung steht unter einem Wert, den die KI gesetzt hat, eine Zeile, woran sie sich gehalten hat, zum Beispiel „KI: Verbrauchsstelle Fácánkert, FH-40017“.
+
+Für eine Regel brauchen Sie die Berechtigung **Stammdaten bearbeiten**.
+
 ## Einen Wert von Hand setzen
 
 **Bei einer Rechnung mit mehreren Positionen** öffnen Sie den Reiter **Positionen & USt.** Unter jeder Position steht ihr Wert für jede Liste, die Listennamen stehen in einer zweiten Kopfzeile:
 
 - Klicken Sie auf den Stift neben einem Wert, um ihn für diese Position zu ändern. Mit **Nicht gesetzt** löschen Sie ihn.
 - Der kleine Pfeil neben einem Listennamen setzt eine Kategorie auf **die Positionen, die noch leer sind**. Er ersetzt nie einen vorhandenen Wert und verschwindet, sobald keine Position mehr leer ist.
-- Ein violettes Abzeichen **Partnerregel** kennzeichnet einen Wert, der aus der festen eigenen Kategorie des Partners stammt. Ein Wert ohne Abzeichen wurde von einer Person gesetzt.
+- Ein violettes Abzeichen **Partnerregel** kennzeichnet einen Wert, der aus der festen eigenen Kategorie des Partners stammt.
+- Ein Wert ohne Abzeichen wurde von einer Person gesetzt.
 
 Der Reiter **Übersicht** fasst die Rechnung zusammen: den einen Wert, den alle Positionen teilen, oder die Aufteilung mit der Anzahl der Positionen und dem Nettobetrag je Kategorie. Ein Auswahlfeld gibt es dort nicht. Soll jede Position der Rechnungen eines Partners denselben Wert erhalten, legen Sie ihn stattdessen beim Partner fest.
 
