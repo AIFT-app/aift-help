@@ -86,14 +86,15 @@ Egy érték azt is eldöntheti, hova könyvelődik a sor. Egy „Tevékenység�
 1. A lista oldalán kattintson az érték melletti **Szerkesztés** gombra.
 2. A **Leírás** mezőbe írja le, mi áll ilyenkor a számlán: telephely, azonosító, megjegyzés. Az AI ebből ismeri fel az értéket.
 3. A **Könyvelés, ha egy számlasor ezt kapja** részben válassza ki a **Számlakategóriát** és az **ÁFA-kódot**. Ha a **Partnerek** mezőt üresen hagyja, minden partnerre érvényes.
-4. Az **Alkalmazás a meglévő számlákon is** a meglévő, még nem exportált számlák sorait is átkönyveli, és mentés előtt megmutatja, hány számlát érint.
+4. Az **Alkalmazás a meglévő számlákon is** a meglévő, még nem exportált számlák sorait is átkönyveli, és mentés előtt megmutatja, hány számlát érint. A könyvelésre jóváhagyott számlákon csak javaslatot ad, így a jóváhagyás megmarad.
 
 A lista oldalán a **Könyvelés** oszlop mutatja minden érték szabályát.
 
 - A szabály könyvel, ha az értéket ember, a partner rögzített értéke vagy **Magas** biztonsággal az AI állította be. A sor kategóriája lila **Szabály: (érték)** jelvényt kap, amely a listára visz.
-- Csak javasol, ha az AI **Közepes** biztonsággal adta az értéket, ha a sor kategóriáját ember állította be, vagy ha a számlát már exportálták. A sor alatt **Javaslat** jelenik meg az **Elfogadás** és az **Elvetés** gombbal, a számla pedig **Adatjavaslat vár** teendőt kap. Az elvetett javaslat nem tér vissza.
+- Csak javasol, ha az AI **Közepes** biztonsággal adta az értéket, ha a sor kategóriáját ember állította be, vagy ha a számlát már könyvelésre jóváhagyták vagy exportálták. A sor alatt **Javaslat** jelenik meg az **Elfogadás** és az **Elvetés** gombbal, a számla pedig **Adatjavaslat vár** teendőt kap. Az elvetett javaslat nem tér vissza. Ha a szabályt módosítja vagy törli, a korábbi javaslatai frissülnek vagy eltűnnek.
+- Az ÁFA-kódot csak akkor írja a sorra, ha illik hozzá: a számla iránya (beszerzés vagy értékesítés), a partner ÁFA-csoportja, a számlán szereplő ÁFA-kulcs és a cég ÁFA-helyzete is egyezik. Ha nem illik, a sor ÁFA-kódját a rendszer a szokásos módon állapítja meg. Kézzel beállított vagy jóváhagyott ÁFA-kódot nem cserél le.
 - Ha egy sor két listából kap értéket, és a két szabály mást mond, egyik sem érvényesül.
-- Erősebb a partner rögzített számlakategóriájánál. Csak számlákra hat, banki tételekre nem.
+- Erősebb a partner rögzített számlakategóriájánál: sem a partner szabálya, sem annak utólagos futtatása nem írja felül. Csak számlákra hat, banki tételekre nem.
 
 A számla **Áttekintés** fülén az AI által adott érték alatt egy sor jelzi, mi alapján döntött, például „AI: felhasználási hely Fácánkert, FH-40017”.
 

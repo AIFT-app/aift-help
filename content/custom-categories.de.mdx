@@ -86,14 +86,15 @@ Ein Wert kann auch entscheiden, wohin eine Position gebucht wird. Der Wert „Wi
 1. Klicken Sie auf der Seite der Liste neben dem Wert auf **Bearbeiten**.
 2. Schreiben Sie in **Beschreibung**, was in diesem Fall auf der Rechnung steht: der Standort, eine Kennung, eine Notiz. Daran erkennt die KI den Wert.
 3. Wählen Sie unter **Buchung, wenn eine Position diesen Wert erhält** die **Rechnungskategorie** und den **USt-Code**. Lassen Sie **Partner** leer, gilt die Regel für alle Partner.
-4. **Auch auf bestehende Rechnungen anwenden** bucht auch die Positionen vorhandener, nicht exportierter Rechnungen um und zeigt vor dem Speichern, wie viele es betrifft.
+4. **Auch auf bestehende Rechnungen anwenden** bucht auch die Positionen vorhandener, nicht exportierter Rechnungen um und zeigt vor dem Speichern, wie viele es betrifft. Auf für die Buchhaltung freigegebenen Rechnungen schlägt sie nur vor, damit die Freigabe bestehen bleibt.
 
 Die Seite der Liste zeigt die Regel jedes Werts in der Spalte **Buchung**.
 
 - Die Regel bucht die Position, wenn eine Person, der feste Wert des Partners oder die KI mit **Hoch** den Wert gesetzt hat. Die Kategorie der Position erhält das violette Abzeichen **Regel: (Wert)**, das die Liste öffnet.
-- Sie schlägt nur vor, wenn die KI **Mittel** sicher war, wenn eine Person die Kategorie der Position gesetzt hat oder wenn die Rechnung exportiert wurde. Unter der Position erscheint ein **Vorschlag** mit **Übernehmen** und **Verwerfen**, und die Rechnung erhält die Aufgabe **Datenvorschlag offen**. Ein verworfener Vorschlag kommt nicht wieder.
+- Sie schlägt nur vor, wenn die KI **Mittel** sicher war, wenn eine Person die Kategorie der Position gesetzt hat oder wenn die Rechnung für die Buchhaltung freigegeben oder exportiert wurde. Unter der Position erscheint ein **Vorschlag** mit **Übernehmen** und **Verwerfen**, und die Rechnung erhält die Aufgabe **Datenvorschlag offen**. Ein verworfener Vorschlag kommt nicht wieder. Wenn Sie die Regel ändern oder entfernen, werden ihre früheren Vorschläge aktualisiert oder entfallen.
+- Den USt-Code schreibt sie nur, wenn er zur Position passt: Richtung der Rechnung (Einkauf oder Verkauf), USt-Gruppe des Partners, der auf der Rechnung gedruckte Steuersatz und der USt-Status des Unternehmens stimmen überein. Passt er nicht, wird der USt-Code der Position wie gewohnt ermittelt. Einen von Hand gesetzten oder bestätigten USt-Code ersetzt sie nie.
 - Hat eine Position Werte aus zwei Listen, deren Regeln sich widersprechen, gilt keine.
-- Sie hat Vorrang vor der festen Rechnungskategorie des Partners. Sie wirkt nur auf Rechnungen, nicht auf Banktransaktionen.
+- Sie hat Vorrang vor der festen Rechnungskategorie des Partners: Weder die Partnerregel noch ihre spätere erneute Ausführung überschreibt sie. Sie wirkt nur auf Rechnungen, nicht auf Banktransaktionen.
 
 Im Reiter **Übersicht** der Rechnung steht unter einem Wert, den die KI gesetzt hat, eine Zeile, woran sie sich gehalten hat, zum Beispiel „KI: Verbrauchsstelle Fácánkert, FH-40017“.
 
