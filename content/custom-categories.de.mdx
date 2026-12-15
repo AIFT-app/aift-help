@@ -65,11 +65,11 @@ Eine Unschönheit: Bei einem Beleg, dessen Kategorie archiviert wurde, steht der
 
 ## Wie die KI sie anwendet
 
-Sobald eine Rechnung oder Transaktion ihre normale Kategorisierung abgeschlossen hat, liest ein separater Lauf Ihre aktiven Listen. Duplikate und abgelehnte Rechnungen werden übersprungen.
+Sobald eine Rechnung oder Transaktion ihre normale Kategorisierung abgeschlossen hat, liest ein separater Lauf Ihre aktiven Listen. Duplikate und abgelehnte Rechnungen werden übersprungen. In einem Arbeitsbereich mit einem Wert, der die Rechnungskategorien einschränkt, läuft dieser Lauf bei einer neuen Rechnung zuerst (siehe [Nur aus diesen Kategorien](#nur-aus-diesen-kategorien)).
 
 - **Bei einer Banktransaktion** ordnet er pro anwendbarer Liste eine Kategorie zu.
 - **Bei einer Rechnung** antwortet er für **jede Position einzeln**, sodass ein Laptop und ein Flugticket auf derselben Rechnung auf verschiedenen Kostenstellen landen können.
-- Eine sichere Antwort (**0.70** oder besser) wird übernommen und mit dem Abzeichen **Hoch** oder **Mittel** angezeigt, denselben beiden, die auch die Buchungskategorie verwendet.
+- Eine sichere Antwort (**0.70** oder besser) wird übernommen und mit dem Abzeichen **Hoch** oder **Mittel** angezeigt, denselben beiden, die auch die Buchungskategorie verwendet. Auf einer Liste mit einem einschränkenden Wert übernimmt eine Rechnungsposition nur eine Antwort mit **Hoch** (0.85 oder besser); eine unsicherere wird zum Vorschlag.
 - Ist die KI bei einer einzelnen Position unsicher, erhält die Position die Antwort der KI für die Rechnung als Ganzes, sofern diese sicher ist. Andernfalls bleibt die Position leer.
 - Auf einer **Pflichtliste** markiert ein leerer Wert den Beleg: Eine Rechnung mit auch nur einer leeren Position zeigt einen bernsteinfarbenen Aufgaben-Chip und zählt in die Monatsabschluss-Prüfungen, und Banktransaktionen zeigen den Chip auf ihrer Detailseite, mit dem Filter **Eigene Kategorie fehlt** in der Transaktionsliste.
 
@@ -84,21 +84,47 @@ Eine von Hand gewählte Kategorie gewinnt immer, und die KI überschreibt nie ei
 Ein Wert kann auch entscheiden, wohin eine Position gebucht wird. Der Wert „Wildbewirtschaftung“ einer Liste „Tätigkeit“ bucht die Position zum Beispiel auf die Kategorie für Versorgungskosten der Wildbewirtschaftung mit dem anteiligen USt-Code. So werden die Rechnungen eines Versorgers nach der Verbrauchsstelle, dem Zähler oder einer handschriftlichen Notiz gebucht, ohne dass Sie irgendwo einen genauen Text eingeben.
 
 1. Klicken Sie auf der Seite der Liste neben dem Wert auf **Bearbeiten**.
-2. Schreiben Sie in **Beschreibung**, was in diesem Fall auf der Rechnung steht: der Standort, eine Kennung, eine Notiz. Daran erkennt die KI den Wert.
-3. Wählen Sie unter **Buchung, wenn eine Position diesen Wert erhält** die **Rechnungskategorie** und den **USt-Code**. Lassen Sie **Partner** leer, gilt die Regel für alle Partner.
-4. **Auch auf bestehende Rechnungen anwenden** bucht auch die Positionen vorhandener, nicht exportierter Rechnungen um und zeigt vor dem Speichern, wie viele es betrifft. Auf für die Buchhaltung freigegebenen Rechnungen schlägt sie nur vor, damit die Freigabe bestehen bleibt.
+2. Schreiben Sie in **Beschreibung**, was in diesem Fall auf der Rechnung steht: der Standort, eine Kennung, eine Notiz, das empfangende Unternehmen, der Lieferant. Daran erkennt die KI den Wert.
+3. Wählen Sie unter **Buchung, wenn eine Position diesen Wert erhält**, was die Position erhält:
+   - **Keine**: Der Wert bucht nichts.
+   - **Eine Rechnungskategorie**: Die Position erhält diese **Rechnungskategorie** und diesen **USt-Code** (siehe unten).
+   - **Nur aus diesen Kategorien**: Die KI wählt die Kategorie der Position, aber nur aus den ausgewählten Kategorien (siehe unten).
 
-Die Seite der Liste zeigt die Regel jedes Werts in der Spalte **Buchung**.
+   Lassen Sie **Partner** leer, gilt die Regel für alle Partner.
+4. **Auch auf bestehende Rechnungen anwenden** wendet sie auch auf die Positionen vorhandener, nicht exportierter Rechnungen an und zeigt vor dem Speichern, wie viele es betrifft. Auf für die Buchhaltung freigegebenen Rechnungen schlägt sie nur vor, damit die Freigabe bestehen bleibt.
+
+Die Seite der Liste zeigt die Regel jedes Werts in der Spalte **Buchung**. Im Reiter **Übersicht** der Rechnung steht unter einem Wert, den die KI gesetzt hat, eine Zeile, woran sie sich gehalten hat, zum Beispiel „KI: Verbrauchsstelle Fácánkert, FH-40017“. Für eine Regel brauchen Sie die Berechtigung **Stammdaten bearbeiten**. Eine Regel wirkt nur auf Rechnungen, nicht auf Banktransaktionen.
+
+### Eine Rechnungskategorie
 
 - Die Regel bucht die Position, wenn eine Person, der feste Wert des Partners oder die KI mit **Hoch** den Wert gesetzt hat. Die Kategorie der Position erhält das violette Abzeichen **Regel: (Wert)**, das die Liste öffnet.
 - Sie schlägt nur vor, wenn die KI **Mittel** sicher war, wenn eine Person die Kategorie der Position gesetzt hat oder wenn die Rechnung für die Buchhaltung freigegeben oder exportiert wurde. Unter der Position erscheint ein **Vorschlag** mit **Übernehmen** und **Verwerfen**, und die Rechnung erhält die Aufgabe **Datenvorschlag offen**. Ein verworfener Vorschlag kommt nicht wieder. Wenn Sie die Regel ändern oder entfernen, werden ihre früheren Vorschläge aktualisiert oder entfallen.
 - Den USt-Code schreibt sie nur, wenn er zur Position passt: Richtung der Rechnung (Einkauf oder Verkauf), USt-Gruppe des Partners, der auf der Rechnung gedruckte Steuersatz und der USt-Status des Unternehmens stimmen überein. Passt er nicht, wird der USt-Code der Position wie gewohnt ermittelt. Einen von Hand gesetzten oder bestätigten USt-Code ersetzt sie nie.
 - Hat eine Position Werte aus zwei Listen, deren Regeln sich widersprechen, gilt keine.
-- Sie hat Vorrang vor der festen Rechnungskategorie des Partners: Weder die Partnerregel noch ihre spätere erneute Ausführung überschreibt sie. Sie wirkt nur auf Rechnungen, nicht auf Banktransaktionen.
+- Sie hat Vorrang vor der festen Rechnungskategorie des Partners: Weder die Partnerregel noch ihre spätere erneute Ausführung überschreibt sie.
 
-Im Reiter **Übersicht** der Rechnung steht unter einem Wert, den die KI gesetzt hat, eine Zeile, woran sie sich gehalten hat, zum Beispiel „KI: Verbrauchsstelle Fácánkert, FH-40017“.
+### Nur aus diesen Kategorien
 
-Für eine Regel brauchen Sie die Berechtigung **Stammdaten bearbeiten**.
+Hier gibt der Wert keine Kategorie vor, sondern schränkt ein, welche Kategorien die Position erhalten kann. Für den Wert „Tierhaltung“ einer Liste „Geschäftsbereich“ wählen Sie zum Beispiel die Kategorien aus, deren Name auf „Tierhaltung“ endet, und die KI wählt die Kategorie der Position unter ihnen.
+
+**Kategorien auswählen.** Haken Sie sie in der Liste an, oder geben Sie etwas in **Name endet auf** (zum Beispiel „Tierhaltung“) oder **Sachkontonummer beginnt mit** (zum Beispiel „5121“) ein, und **Auswählen** hakt die passenden Kategorien an. Die Kopfzeile der Liste zeigt, wie viele ausgewählt sind. Gespeichert werden die ausgewählten Kategorien, und eine später angelegte Kategorie kommt nicht von selbst hinzu. Entsteht eine neue Kategorie mit dem gespeicherten Namensende, zeigt die Zeile des Werts auf der Seite der Liste zum Beispiel **1 neue Kategorie passt hierher**, und **Hinzufügen** nimmt sie auf. Der **USt-Code** ist hier freiwillig und kommt nur auf die Position, wenn er passt (siehe oben).
+
+**Vorgeschlagene Beschreibung.** Die KI erkennt den Wert an seiner Beschreibung, deshalb sollte sie die empfangenden Unternehmen und die typischen Lieferanten nennen. **Vorgeschlagene Beschreibung** neben der Beschreibung stellt das aus den Eingangsrechnungen der letzten 150 Tage im Arbeitsbereich zusammen: Sie nennt die empfangenden Unternehmen und Lieferanten, deren gebuchte Positionen zu mindestens 80% in den ausgewählten Kategorien liegen. **Einfügen** setzt den Vorschlag hinter den vorhandenen Text, **Verwerfen** schließt ihn. Die KI liest nur die gespeicherte Beschreibung, der Vorschlag erreicht sie also erst, wenn Sie ihn eingefügt, geprüft und gespeichert haben. Die Schaltfläche funktioniert, sobald der Wert gespeichert ist und Kategorien ausgewählt sind. Liegen Buchungen von weniger als 10 Rechnungen auf diesen Kategorien, bittet statt eines Vorschlags ein Satz darum, die Beschreibung selbst zu schreiben.
+
+**Wer den Wert setzt.** Eine Person, der feste Wert des Partners oder die KI, auf einer Liste mit einem einschränkenden Wert aber nur mit **Hoch** (0.85 oder besser). Darunter zeigt die Position einen Vorschlag, zum Beispiel „Vorschlag: Geschäftsbereich: Tierhaltung · mittlere Sicherheit“, mit **Übernehmen** und **Verwerfen**. Ein übernommener Wert schränkt ein wie jeder andere.
+
+**Was mit der Position geschieht:**
+
+- Liegt die Kategorie der Position unter den ausgewählten, bleibt sie, und die Position erhält das violette Abzeichen **Eingeschränkt: (Wert)**, das die Liste öffnet.
+- Liegt sie außerhalb, kategorisiert die KI die Position noch einmal, diesmal nur aus den ausgewählten Kategorien. Bis dahin ist die Kategorie abgeblendet, darunter steht „Wird erneut aus den Kategorien von (Wert) kategorisiert…“. Liegt die Antwort weiterhin außerhalb, wird ein Vorschlag daraus.
+- Hat eine Person die Position gesetzt oder wurde die Rechnung für die Buchhaltung freigegeben oder exportiert, ändert sich die Kategorie nicht. Enthält die Auswahl eine Kategorie mit demselben Namen wie die aktuelle (nur das Ende ist anders), zeigt die Position „Vorschlag: (Kategorie) · nur aus den Kategorien von (Wert)“ mit **Übernehmen** und **Verwerfen**, sonst „Bitte prüfen: Die Kategorie gehört nicht zu den Kategorien von (Wert)“ mit **In Ordnung**. Die Rechnung erhält die Aufgabe **Datenvorschlag offen**.
+- Die Kategorieauswahl der Position zeigt die Kategorien des Werts zuerst, die übrigen unter **Weitere Kategorien**.
+- Hat eine Position einschränkende Werte aus zwei Listen, gelten nur die Kategorien, die beide Auswahlen gemeinsam haben. Haben sie keine gemeinsam, gilt keine.
+- Die feste Rechnungskategorie des Partners kommt nur auf die Position, wenn sie unter den ausgewählten Kategorien liegt.
+
+**Bei einer neuen Rechnung entscheidet zuerst der Wert.** In einem Arbeitsbereich mit einem einschränkenden Wert läuft bei einer neuen Rechnung zuerst der Lauf für die eigenen Kategorien, und wenn jede Position der Rechnung einen einschränkenden Wert hat, erhält die Kategorisierung nur noch die ausgewählten Kategorien. Die Kategorisierung wartet höchstens ein paar Minuten auf diesen Lauf.
+
+**Auch auf bestehende Rechnungen anwenden.** Vor dem Speichern werden die betroffenen Rechnungen gezählt, die Rechnungen, deren Positionen erneut kategorisiert werden, und die Positionen, die einen Vorschlag erhalten. Ein Speichern kategorisiert höchstens 200 Rechnungen erneut; für den Rest speichern Sie erneut.
 
 ## Einen Wert von Hand setzen
 

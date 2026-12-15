@@ -96,6 +96,8 @@ Confidence is shown as a word, not a percentage: **High** from 0.85, **Medium** 
 
 On an invoice the AI sees, beside the line's text, what the invoice shows that has no field of its own, such as the consumption place, the meter number or the licence plate (see the invoice's [References and other details](/invoices) card). The [custom categories](/custom-categories#booking-a-line-by-its-value) read them too, and a booking rule on a custom category value is stronger than the AI's suggestion.
 
+A custom category value can also narrow the choice: with [Only from these categories](/custom-categories#only-from-these-categories), the AI picks a line's category only from the value's categories. In a workspace with such a value, a new invoice gets its custom categories first, and when every line has a narrowing value, the AI is offered only those categories. A line whose category falls outside its value's categories is categorised once more from them; a line a person set, or a line of an approved or exported invoice, gets a suggestion instead.
+
 ## Correcting a Category
 
 - **On an invoice**: open the invoice, and on a line click the pencil next to the category to pick another. This needs "Edit invoices".
