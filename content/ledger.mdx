@@ -313,6 +313,8 @@ Each company of the workspace connects to its own SMARTBooks company. With two o
 
 The helper can only fill an invoice that is already in SMARTBooks's **Szállító számla** list in **Új** state. If SMARTBooks does not record NAV invoices automatically, they wait in **Pénzügy → Adatfeldolgozó központ** as "Feldolgozásra vár". Process them there before you send, or the helper rejects them and gives that as the reason in the row.
 
+A foreign supplier's invoice never reaches SMARTBooks from NAV. The helper records such a purchase invoice itself on the **Új szállító számla** screen, as **Új**. If SMARTBooks does not know the partner yet, it creates the partner first. Before recording, it looks the invoice up by its number, and if someone already entered it, it fills that one in. It types the HUF rate from AI Finance Team. Before the first such invoice it asks which **Termék** to put on the lines and which **Szállító csoport** the new partner goes into. It does not record receipts, or foreign corrective or cancelling invoices.
+
 What stops an invoice:
 
 | Reason on the row | What to do |
