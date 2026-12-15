@@ -18,7 +18,7 @@ Eine gescannte Auszugsseite, die seitlich liegt oder auf dem Kopf steht, wird vo
 
 Nur gebuchte Umsätze werden zu Transaktionen. Manche Banken schließen den Auszug mit Informationstabellen ab: vorgemerkte Posten, abgelehnte Kartenzahlungen und fällige Zinsen des Kontokorrentkredits. Diese Zeilen haben im Zeitraum kein Geld bewegt; sie werden gelesen, aber nicht importiert.
 
-Auf der ersten Seite liest AI Finance Team die Kontonummer und sucht sie im Arbeitsbereich. IBAN (`HU12 3456 7890 1234 5678 0000 0000`) und nationales Format (`34567890-12345678`) funktionieren beide, Leerzeichen und Bindestriche werden ignoriert. Ist das Konto noch nicht im Arbeitsbereich, aber unter einem Ihrer Unternehmen in **Stammdaten → Unternehmen** hinterlegt, wird es dort angelegt und verknüpft.
+Auf der ersten Seite liest AI Finance Team die Kontonummer und sucht sie im Arbeitsbereich. IBAN (`HU12 3456 7890 1234 5678 0000 0000`) und nationales Format (`34567890-12345678`) funktionieren beide, Leerzeichen und Bindestriche werden ignoriert. Manche Anbieter (zum Beispiel BinX) drucken nur das Ende der Nummer: 8 oder mehr Ziffern genügen, wenn genau ein Konto des Arbeitsbereichs darauf endet. Ist das Konto noch nicht im Arbeitsbereich, aber unter einem Ihrer Unternehmen in **Stammdaten → Unternehmen** hinterlegt, wird es dort angelegt und verknüpft.
 
 Passt nichts, liest die Extraktion den Auszug trotzdem vollständig. Die Zeilen werden zurückgehalten, es entstehen keine Transaktionen, und der Auszug endet als **Fehlgeschlagen** mit der Angabe, welche Kontonummer nicht gefunden wurde. Nichts geht verloren: siehe [Wenn Ihr Eingreifen nötig ist](#wenn-ihr-eingreifen-nötig-ist).
 
@@ -44,7 +44,7 @@ Vier Auszüge: einer ist fertig, einer liest noch Seiten, einer hat kein Bankkon
 |--------|-----------|
 | Ausstehend | Die Extraktion hat noch nicht begonnen |
 | Extrahieren | Läuft, Seite für Seite |
-| Abgeschlossen | Jede Seite wurde gelesen |
+| Abgeschlossen | Jede Seite wurde gelesen, oder die Zeilen ergeben nach einer Bearbeitung die Salden |
 | Fehler | Einige Seiten konnten nicht gelesen werden, oder die Zahlen des Auszugs gehen nicht auf. Alles andere wurde importiert |
 | Fehlgeschlagen | Der Auszug konnte nicht importiert werden |
 
@@ -52,7 +52,7 @@ Jede Zeile, die nicht Ausstehend ist, öffnet per Klick den Auszug. Eine Zeile i
 
 ## Wenn Ihr Eingreifen nötig ist
 
-**Kein Bankkonto.** Die Zeile sagt das, mit der gelesenen Kontonummer. Legen Sie das Konto unter dem Unternehmen in **Stammdaten → Unternehmen** an, oder korrigieren Sie die Nummer eines vorhandenen Kontos: beim Speichern werden die zurückgehaltenen Zeilen geschrieben, der Auszug wird abgeschlossen, und eine Meldung sagt, wie viele wartende Auszüge importiert wurden. Nichts muss erneut hochgeladen und keine Schaltfläche gedrückt werden. Wird der Auszug trotzdem nicht abgeschlossen (etwa weil die Kontonummer auf der ersten Seite nicht lesbar war), bietet die Zeile **Import abschließen** an.
+**Kein Bankkonto.** Die Zeile sagt das, mit der gelesenen Kontonummer. Legen Sie das Konto unter dem Unternehmen in **Stammdaten → Unternehmen** an, oder korrigieren Sie die Nummer eines vorhandenen Kontos: beim Speichern werden die zurückgehaltenen Zeilen geschrieben, der Auszug wird abgeschlossen, und eine Meldung sagt, wie viele wartende Auszüge importiert wurden. Nichts muss erneut hochgeladen und keine Schaltfläche gedrückt werden. Ist das Konto beim Unternehmen bereits hinterlegt, führt der Auszug aber nicht dorthin (er zeigt keine Kontonummer, oder nur eine kurze Nummer, auf die mehrere Konten enden), listet die Zeile die Bankkonten des Unternehmens auf: Wählen Sie das Konto, zu dem der Auszug gehört, und drücken Sie **Import abschließen**. Die Zeilen werden sofort geschrieben, und auch andere wartende Auszüge, die nach der Auswahl zugeordnet werden können, werden abgeschlossen. Ein Auszug, dessen Buchungen eine andere Währung haben als das gewählte Konto, wird abgelehnt: Wählen Sie das Konto in der Währung des Auszugs. Die eigene Seite des Auszugs bietet dieselbe Liste. Ist beim Unternehmen kein Bankkonto hinterlegt, bittet die Zeile, eines anzulegen, und bietet **Import abschließen** für den Fall an, dass die Kontonummer nicht lesbar war.
 
 **Ein als Rechnung hochgeladener Auszug.** Wenn Sie einen Kontoauszug auf der Seite **Rechnungen** hochladen, erkennt die App ihn und macht keine Rechnung daraus: sie stellt ihn zurück (archiviert ihn) und fragt nach. Die Upload-Zeile und die Rechnungsseite bieten **Als Kontoauszug importieren** an; damit kommt die Datei hierher zu den Kontoauszügen und wird wie gewohnt importiert. Enthält das PDF die Auszüge mehrerer Bankkonten, gibt es keine Schaltfläche: ein Upload gehört zu einem Bankkonto, laden Sie die Auszüge deshalb hier kontoweise hoch. Hat sich die App geirrt und die Datei ist doch eine Rechnung, verarbeitet **Als Rechnung verarbeiten** sie als solche.
 
@@ -60,7 +60,7 @@ Jede Zeile, die nicht Ausstehend ist, öffnet per Klick den Auszug. Eine Zeile i
 
 **Mit Fehlern abgeschlossen.** Dafür gibt es zwei Gründe, und der Auszug sagt, welcher es ist.
 
-- **Seiten, die nicht gelesen werden konnten.** Sie haben nichts beigetragen. Alles andere wurde normal importiert. Der Auszug nennt die Seiten, und jede öffnet sich im PDF.
+- **Seiten, die nicht gelesen werden konnten.** Sie haben nichts beigetragen. Alles andere wurde normal importiert. Der Auszug nennt die Seiten, und jede öffnet sich im PDF. Vergleichen Sie jede Seite mit dem PDF und erfassen Sie eine Zeile, die dort steht, im Editor. Druckt der Auszug Anfangs- und Endsaldo und gehen die Zeilen nach dem Speichern auf, steht der Auszug auf Abgeschlossen. Die Seiten bleiben grau aufgeführt, mit der Person, die den Auszug abgeschlossen hat, und dem Datum.
 - **Die Zahlen gehen nicht auf.** Druckt der Auszug Anfangs- und Endsaldo, prüft die App, ob Anfangssaldo plus importierte Zeilen den Endsaldo ergeben. Druckt er die Summen der Belastungen und Gutschriften des Zeitraums, müssen die Zeilen auch diese ergeben. Ist das nicht der Fall, steht in der Zeile „Saldo geht nicht auf“ mit der Differenz, und der Auszug erklärt es über den Buchungen. Meist wurde ein Betrag falsch gelesen oder eine Zeile fehlt. Suchen Sie sie anhand des PDF und korrigieren Sie sie im Editor. Gehen die Zeilen wieder auf und Sie speichern, steht der Auszug wieder auf Abgeschlossen.
 
 Beträge werden aus dem Text gelesen, den die Bank druckt. Ein ungarischer Betrag wie „-15.109“ wird also als fünfzehntausendeinhundertneun gelesen.

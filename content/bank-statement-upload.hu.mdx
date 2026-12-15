@@ -18,7 +18,7 @@ Az oldalra fordult vagy fejjel lefelé álló szkennelt kivonatoldalt a rendszer
 
 Csak a könyvelt tételekből lesz tranzakció. Egyes bankok a kivonat végén tájékoztató táblázatokat közölnek: a várakozó tételeket, az elutasított kártyás fizetéseket és a folyószámlahitel esedékes kamatait. Ezek a sorok az időszakban nem mozgattak pénzt, ezért a rendszer beolvassa, de nem importálja őket.
 
-Az első oldalon az AI Finance Team beolvassa a számlaszámot, és megkeresi a munkaterületen. IBAN (`HU12 3456 7890 1234 5678 0000 0000`) és belföldi formátum (`34567890-12345678`) egyaránt működik, a szóközök és a kötőjelek pedig figyelmen kívül maradnak. Ha a számla még nem szerepel a munkaterületen, de fel van véve valamelyik cégénél a **Törzsadatok → Cégek** alatt, a rendszer létrehozza, és oda köti.
+Az első oldalon az AI Finance Team beolvassa a számlaszámot, és megkeresi a munkaterületen. IBAN (`HU12 3456 7890 1234 5678 0000 0000`) és belföldi formátum (`34567890-12345678`) egyaránt működik, a szóközök és a kötőjelek pedig figyelmen kívül maradnak. Egyes szolgáltatók (például a BinX) csak a számlaszám végét nyomtatják: 8 vagy több számjegy elég, ha a munkaterületen pontosan egy számla végződik rájuk. Ha a számla még nem szerepel a munkaterületen, de fel van véve valamelyik cégénél a **Törzsadatok → Cégek** alatt, a rendszer létrehozza, és oda köti.
 
 Ha semmi nem illeszkedik, a kinyerés akkor is végigolvassa a teljes kivonatot. A sorok visszatartva maradnak, tranzakció nem jön létre, a kivonat pedig **Sikertelen** állapotban zárul, és megírja, melyik számlaszámot nem találta. Semmi nem vész el: lásd [Amikor Önre van szükség](#amikor-önre-van-szükség).
 
@@ -44,7 +44,7 @@ Négy kivonat: egy befejezett; egy, amely még az oldalakat olvassa; egy, amely 
 |--------|-----------|
 | Függőben | A kinyerés még nem indult el |
 | Kinyerés | Fut, oldalról oldalra |
-| Kész | Minden oldal beolvasásra került |
+| Kész | Minden oldal beolvasásra került, vagy szerkesztés után a sorok kiadják az egyenleget |
 | Hibák | Néhány oldalt nem sikerült beolvasni, vagy nem egyeznek a kivonat számai. Minden más importálva lett |
 | Sikertelen | A kivonatot nem sikerült importálni |
 
@@ -52,7 +52,7 @@ Minden olyan sor, amely nem Függőben áll, kattintásra megnyitja a kivonatot.
 
 ## Amikor Önre van szükség
 
-**Nincs bankszámla.** A sor ezt ki is írja, a beolvasott számlaszámmal együtt. Vegye fel a számlát a cégnél a **Törzsadatok → Cégek** alatt, vagy javítsa a meglévő számla számát: a mentés pillanatában a visszatartott sorok kiíródnak, a kivonat befejeződik, és a mentés után egy üzenet jelzi, hány várakozó kivonat importja fejeződött be. Semmit nem kell újra feltölteni, és gombot sem kell nyomni. Ha a kivonat így sem fejeződik be (például mert az első oldalon nem volt olvasható a számlaszám), a sor felkínálja az **Importálás befejezése** gombot.
+**Nincs bankszámla.** A sor ezt ki is írja, a beolvasott számlaszámmal együtt. Vegye fel a számlát a cégnél a **Törzsadatok → Cégek** alatt, vagy javítsa a meglévő számla számát: a mentés pillanatában a visszatartott sorok kiíródnak, a kivonat befejeződik, és a mentés után egy üzenet jelzi, hány várakozó kivonat importja fejeződött be. Semmit nem kell újra feltölteni, és gombot sem kell nyomni. Ha a számla már fel van véve a cégnél, de a kivonat nem vezet el hozzá (nincs rajta számlaszám, vagy csak egy rövid szám, amelyre több számla is végződik), a sor felsorolja a cég bankszámláit: válassza ki, melyikhez tartozik a kivonat, és nyomja meg az **Importálás befejezése** gombot. A sorok azonnal kiíródnak, és befejeződnek azok a várakozó kivonatok is, amelyeket a választás után már felismer a rendszer. Ha a kivonat tételei más pénznemben vannak, mint a választott számla, a rendszer elutasítja: válassza a kivonat pénznemében vezetett számlát. A kivonat saját oldala ugyanezt a listát kínálja. Ha a cégnél nincs bankszámla, a sor arra kéri, hogy vegye fel, és felkínálja az **Importálás befejezése** gombot arra az esetre, ha a számlaszám nem volt olvasható.
 
 **Számlaként feltöltött kivonat.** Ha egy bankkivonatot a **Számlák** oldalon tölt fel, a rendszer felismeri, és nem csinál belőle számlát: félreteszi (archiválja), és megkérdezi. A feltöltési sor és a számla oldala is felkínálja az **Importálás bankkivonatként** gombot; erre a fájl ide, a Bankkivonatok közé kerül, és a szokásos módon importálódik. Ha a PDF több bankszámla kivonatát tartalmazza, gomb nincs: egy feltöltés egy bankszámláé, ezért a kivonatokat számlánként töltse fel itt. Ha a rendszer tévedett, és a fájl mégis számla, a **Feldolgozás számlaként** gombbal dolgozhatja fel.
 
@@ -60,7 +60,7 @@ Minden olyan sor, amely nem Függőben áll, kattintásra megnyitja a kivonatot.
 
 **Hibákkal fejeződött be.** Ennek két oka lehet, és a kivonat megírja, melyik.
 
-- **Oldalak, amelyeket nem sikerült beolvasni.** Ezek semmivel nem járultak hozzá. Minden más a szokásos módon importálódott. A kivonat megnevezi az oldalakat, és mindegyik megnyílik a PDF-ben.
+- **Oldalak, amelyeket nem sikerült beolvasni.** Ezek semmivel nem járultak hozzá. Minden más a szokásos módon importálódott. A kivonat megnevezi az oldalakat, és mindegyik megnyílik a PDF-ben. Vesse össze az oldalakat a PDF-fel, és ha egy oldalon tétel van, vegye fel a szerkesztőben. Ha a kivonat kiírja a nyitó és a záró egyenleget, és mentés után a sorok kiadják, a kivonat Kész állapotba kerül. Az oldalak szürkén továbbra is látszanak, azzal együtt, hogy ki és mikor zárta le a kivonatot.
 - **Nem egyeznek a kivonat számai.** Ha a kivonat kiírja a nyitó és a záró egyenleget, az alkalmazás ellenőrzi, hogy a nyitó egyenleg és az importált sorok összege kiadja-e a záró egyenleget. Ha a kivonat kiírja az időszak terheléseinek és jóváírásainak összesenjét, a soroknak azt is ki kell adniuk. Ha nem adják ki, a sorban ez áll: „Nem egyezik az egyenleg”, az eltéréssel együtt, és a kivonat a tranzakciók fölött elmagyarázza. Általában egy összeget olvastunk be rosszul, vagy hiányzik egy sor. Keresse meg a PDF alapján, és írja át a szerkesztőben. Ha a sorok ismét kiadják az egyenleget, és ment, a kivonat visszakerül Kész állapotba.
 
 Az összegeket a bank által nyomtatott szövegből vesszük, így egy „-15.109” összeg tizenötezer-százkilenc forint.
