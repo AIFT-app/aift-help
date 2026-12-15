@@ -103,7 +103,7 @@ The file is named for the period you exported.
 | **Business Central** | expense invoices as drafts and bank lines as unposted journal lines, written straight in | the client's Business Central |
 | **Profit** | customer and supplier invoices and bank movements, as DBF files in one ZIP | the office's Eurosoft PROFIT, through EDI receive |
 | **Kontír.NET** | customer and supplier invoices and bank movements, as XML files in one ZIP | the office's Infotéka Kontír.NET, through its XML file load |
-| **SMARTBooks** | purchase invoices, and sales invoices if you switch them on, one by one | the office's SMARTBooks, filled in by the SMARTBooks helper on your computer |
+| **SMARTBooks** | purchase invoices, and sales invoices if you switch them on, one by one | the office's SMARTBooks, filled in by the SMARTBooks helper in Claude |
 
 All six need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. Business Central appears only once it is connected, and has its own article: [Business Central](/business-central). SMARTBooks appears only in a workspace whose accounting software is SMARTBooks.
 
@@ -303,13 +303,17 @@ In Kontír.NET: unzip the package and load each file in its own journal with **X
 
 ### SMARTBooks
 
-SMARTBooks cannot load a file and has no way for another program to send it data. So the **SMARTBooks** page does not make a file: it puts the invoices in a queue, and the SMARTBooks helper on your computer fills them in SMARTBooks, where they wait as **Új** (new) for you to book. Neither AI Finance Team nor the helper ever books or closes anything in SMARTBooks.
+SMARTBooks cannot load a file and has no way for another program to send it data. So the **SMARTBooks** page does not make a file: it puts the invoices in a queue, and the SMARTBooks helper in Claude fills them in SMARTBooks, where they wait as **Új** (new) for you to book. Neither AI Finance Team nor the helper ever books or closes anything in SMARTBooks.
 
-1. **Connection**: **Create connection** shows the helper's key once. Press **Copy** next to it and ask the helper on your computer to save it (see [Custom Claude skills](/claude-skills)). If it is lost, **New key for the helper** replaces it and the old key stops working. **Disconnect** stops the key at once; the invoices already sent stay in SMARTBooks. **Send sales invoices too** lets you send customer invoices as well, separately from purchase invoices. It is off by default. Connecting and sending need the **"Push to the accounting software"** permission.
-2. **Send**: choose the period and its date basis, and, with sales invoices on, the direction. The page lists every invoice of the period with its state. **Send** sends the ticked invoices, or all ready ones when none is ticked, at most 100 at a time. AI Finance Team switches SMARTBooks sending on for each company. Until then the page says so and **Send** stays off.
-3. **Refresh** reads what SMARTBooks reported since the last refresh. When an invoice has waited for the helper for more than a day, the page says how many wait and for how long: check that the helper runs on your computer.
+Each company of the workspace connects to its own SMARTBooks company. With two or more active companies, pick the company at the top of the page under **Company**: the connection, **Send** and the list below are that company's.
+
+1. **Connection**: **Create connection** connects the company. The helper then gets the sent invoices through the AI Finance Team connector, as you (see [Custom Claude skills](/claude-skills)). There is no key to copy. **Disconnect** stops it at once. The invoices already sent stay in SMARTBooks. **Send sales invoices too** lets you send customer invoices as well, separately from purchase invoices. It is off by default. Connecting and sending need the **"Push to the accounting software"** permission.
+2. **Send**: choose the period and its date basis, and, with sales invoices on, the direction. The page lists every invoice of the period with its state. **Send** sends the ticked invoices, or all ready ones when none is ticked, at most 100 at a time. AI Finance Team switches SMARTBooks sending on for each client workspace. Until then the page says so and **Send** stays off.
+3. **Refresh** reads what SMARTBooks reported since the last refresh. When an invoice has waited for the helper for more than a day, the page says how many wait and for how long: ask the helper in Claude to fill in the waiting invoices.
 
 The helper can only fill an invoice that is already in SMARTBooks's **Szállító számla** list in **Új** state. If SMARTBooks does not record NAV invoices automatically, they wait in **Pénzügy → Adatfeldolgozó központ** as "Feldolgozásra vár". Process them there before you send, or the helper rejects them and gives that as the reason in the row.
+
+A foreign supplier's invoice never reaches SMARTBooks from NAV. The helper records such a purchase invoice itself on the **Új szállító számla** screen, as **Új**. If SMARTBooks does not know the partner yet, it creates the partner first. Before recording, it looks the invoice up by its number, and if someone already entered it, it fills that one in. It types the HUF rate from AI Finance Team. Before the first such invoice it asks which **Termék** to put on the lines and which **Szállító csoport** the new partner goes into. It does not record receipts, or foreign corrective or cancelling invoices.
 
 What stops an invoice:
 
@@ -320,6 +324,7 @@ What stops an invoice:
 | No HUF exchange rate | Set the rate on the foreign-currency invoice |
 | No invoice number, partner, issue date, delivery date, totals or line items | Complete the invoice |
 | VAT-only line on a sales invoice | A SMARTBooks sales invoice has no such line. Record it by hand |
+| Not assigned to a company | Only with two or more companies: set the invoice's company, and it moves to that company's list |
 
 The states on the page:
 
@@ -332,6 +337,14 @@ The states on the page:
 | **Booked**, **Closed**, **Voided**, **Deleted in SMARTBooks** | What SMARTBooks reported about the invoice since. The helper reads SMARTBooks's adatexport at the end of every run, once you set it up (see [Custom Claude skills](/claude-skills)). Closed and Booked also show the registration number (iktatószám). A Booked invoice is **Confirmed by the program** in the **Handover** filter |
 | **Rejected** | SMARTBooks or the helper refused it. The reason is on the row. Fix it and send it again |
 | **Unknown whether it went in** | The send got no answer. Send it again: an invoice already in does not go in twice |
+
+**Bank statement for SMARTBooks.** At the bottom of the page the **Bank statement for SMARTBooks** card downloads one bank account's lines for a period in the shape of SMARTBooks's bank statement import (xlsx). Pick the account and the period, type the statement number and the opening balance from the bank's statement, then press **Download**. The file works out the closing balance from the opening balance and the lines.
+
+- A line matched to exactly one invoice carries that invoice's number as its remittance, so SMARTBooks pairs it with the closed invoice on import.
+- A line that pays several invoices keeps the bank's own text: SMARTBooks pairs only one invoice number per line, so pair these by hand. After the download the card says how many there are.
+- A categorised line without an invoice gets the posting type "Főkönyvre könyvelés" and the category's **Code** as its ledger account.
+
+In SMARTBooks, import the file, check the preview and press **Mentés**: Mentés books the statement. If SMARTBooks also pulls the same account's lines with AutoBank, every line goes in twice: use only one of the two for an account.
 
 ## Tips
 
