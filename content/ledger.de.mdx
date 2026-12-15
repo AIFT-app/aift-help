@@ -305,6 +305,8 @@ In Kontír.NET: entpacken Sie das Paket und laden Sie jede Datei in ihrem eigene
 
 SMARTBooks kann keine Datei laden, und kein anderes Programm kann ihm Daten senden. Deshalb erzeugt die Seite **SMARTBooks** keine Datei: Sie stellt die Rechnungen in eine Warteschlange, und der SMARTBooks-Assistent auf Ihrem Rechner erfasst sie in SMARTBooks, wo sie im Status **Új** (neu) darauf warten, dass Sie sie buchen. Weder AI Finance Team noch der Assistent bucht oder schließt etwas in SMARTBooks ab.
 
+Jedes Unternehmen des Arbeitsbereichs verbindet sich mit seinem eigenen SMARTBooks-Unternehmen, mit einem eigenen Schlüssel für den Assistenten. Bei zwei oder mehr aktiven Unternehmen wählen Sie oben auf der Seite unter **Unternehmen** das Unternehmen: Verbindung, **Übergeben** und die Liste gelten für dieses Unternehmen.
+
 1. **Verbindung**: **Verbindung anlegen** zeigt den Schlüssel des Assistenten einmal an. Drücken Sie daneben auf **Kopieren** und bitten Sie den Assistenten auf Ihrem Rechner, ihn zu speichern (siehe [Individuelle Claude-Skills](/claude-skills)). Geht er verloren, ersetzt **Neuer Schlüssel für den Assistenten** ihn, und der alte wird ungültig. **Verbindung trennen** macht den Schlüssel sofort ungültig. Bereits übergebene Rechnungen bleiben in SMARTBooks. Mit **Auch Ausgangsrechnungen übergeben** lassen sich auch Ausgangsrechnungen übergeben, getrennt von den Eingangsrechnungen. Standardmäßig ist es ausgeschaltet. Für Verbindung und Übergabe brauchen Sie die Berechtigung **„Übergabe an das Buchhaltungsprogramm“**.
 2. **Übergabe**: Wählen Sie den Zeitraum und seine Datumsbasis, bei eingeschalteten Ausgangsrechnungen auch die Richtung. Die Seite listet jede Rechnung des Zeitraums mit ihrem Status. **Übergeben** übergibt die markierten Rechnungen, ohne Markierung alle übergabebereiten, höchstens 100 auf einmal. AI Finance Team schaltet die SMARTBooks-Übergabe je Unternehmen ein. Bis dahin sagt die Seite das, und **Übergeben** ist gesperrt.
 3. **Aktualisieren** liest, was SMARTBooks seit der letzten Aktualisierung gemeldet hat. Wartet eine Rechnung länger als einen Tag auf den Assistenten, nennt die Seite, wie viele warten und seit wann: Prüfen Sie, ob der Assistent auf Ihrem Rechner läuft.
@@ -320,6 +322,7 @@ Was eine Rechnung aufhält:
 | Kein HUF-Wechselkurs | Tragen Sie den Kurs auf der Fremdwährungsrechnung ein |
 | Keine Rechnungsnummer, kein Partner, kein Rechnungsdatum, kein Leistungsdatum, keine Summen oder keine Positionen | Vervollständigen Sie die Rechnung |
 | Reine Steuerposition auf einer Ausgangsrechnung | Eine SMARTBooks-Ausgangsrechnung hat keine solche Zeile. Erfassen Sie sie von Hand |
+| Keinem Unternehmen zugeordnet | Nur bei zwei oder mehr Unternehmen: Ordnen Sie der Rechnung ihr Unternehmen zu, dann steht sie in der Liste dieses Unternehmens |
 
 Die Status auf der Seite:
 
