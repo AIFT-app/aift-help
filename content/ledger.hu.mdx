@@ -103,7 +103,7 @@ Az **Exportok** menüben a Főkönyv mellett még hat oldal van. Mindegyik egyet
 | **Business Central** | a bejövő számlákat piszkozatként, a banki tételeket könyveletlen naplósorként, közvetlenül beírva | az ügyfél Business Centraljába |
 | **Profit** | kimenő és bejövő számlákat és banki tételeket, DBF fájlokban egy ZIP csomagban | az iroda Eurosoft PROFIT programjába, az EDI fogadásán át |
 | **Kontír.NET** | kimenő és bejövő számlákat és banki tételeket, XML fájlokban egy ZIP csomagban | az iroda Infotéka Kontír.NET programjába, az XML állomány betöltésén át |
-| **SMARTBooks** | bejövő számlákat, és ha bekapcsolja, kimenő számlákat, egyenként | az iroda SMARTBooks programjába, amelyben a gépén futó SMARTBooks segéd tölti ki őket |
+| **SMARTBooks** | bejövő számlákat, és ha bekapcsolja, kimenő számlákat, egyenként | az iroda SMARTBooks programjába, amelyben a Claude-ban futó SMARTBooks segéd tölti ki őket |
 
 Mind a hathoz ugyanaz a **„Könyvelési exportok futtatása”** jogosultság kell, mint a Főkönyvhöz, és az ügyféloldali felhasználók nem látják őket. A fájlok a felület nyelvétől függetlenül magyar, mert az őket beolvasó programok ezt várják. A Business Central csak a csatlakoztatása után jelenik meg, és saját cikke van: [Business Central](/business-central). A SMARTBooks csak olyan munkaterületen jelenik meg, amelynek Könyvelőprogramja a SMARTBooks.
 
@@ -303,13 +303,13 @@ A Kontír.NET-ben: csomagolja ki a csomagot, és minden fájlt a saját naplój�
 
 ### SMARTBooks
 
-A SMARTBooks nem tud fájlt betölteni, és más program sem tud neki adatot küldeni. Ezért a **SMARTBooks** oldal nem fájlt készít: sorba állítja a számlákat, és a gépén futó SMARTBooks segéd tölti ki őket a SMARTBooksban, ahol **Új** állapotban várják, hogy lekönyvelje őket. Sem az AI Finance Team, sem a segéd nem könyvel és nem zár le semmit a SMARTBooksban.
+A SMARTBooks nem tud fájlt betölteni, és más program sem tud neki adatot küldeni. Ezért a **SMARTBooks** oldal nem fájlt készít: sorba állítja a számlákat, és a Claude-ban futó SMARTBooks segéd tölti ki őket a SMARTBooksban, ahol **Új** állapotban várják, hogy lekönyvelje őket. Sem az AI Finance Team, sem a segéd nem könyvel és nem zár le semmit a SMARTBooksban.
 
-A munkaterület minden cége a saját SMARTBooks cégéhez kapcsolódik, saját kulccsal a segédnek. Két vagy több aktív cégnél az oldal tetején, a **Cég** alatt válassza ki a céget: a kapcsolat, a **Feladás** és a lista ennek a cégnek szól.
+A munkaterület minden cége a saját SMARTBooks cégéhez kapcsolódik. Két vagy több aktív cégnél az oldal tetején, a **Cég** alatt válassza ki a céget: a kapcsolat, a **Feladás** és a lista ennek a cégnek szól.
 
-1. **Kapcsolat**: a **Kapcsolat létrehozása** egyszer mutatja meg a segéd kulcsát. A mellette lévő **Másolás** után kérje a gépén futó segédet, hogy mentse el (lásd [Egyedi Claude-skill](/claude-skills)). Ha elveszett, az **Új kulcs a segédnek** lecseréli, és a régi kulcs érvényét veszti. A **Kapcsolat bontása** azonnal érvényteleníti a kulcsot, a már feladott számlák a SMARTBooksban maradnak. A **Kimenő számlák feladása is** kapcsolóval a kimenő számlák is feladhatók, a bejövőktől külön. Alapból ki van kapcsolva. A kapcsolathoz és a Feladáshoz a **„Feladás a könyvelőprogramba”** jogosultság kell.
-2. **Feladás**: válassza ki az időszakot és a dátum alapját, bekapcsolt kimenő számláknál az irányt is. Az oldal az időszak minden számláját mutatja az állapotával. A **Feladás** a kijelölt számlákat adja fel, ha nincs kijelölés, az összes feladhatót, egyszerre legfeljebb 100-at. A SMARTBooks feladást az AI Finance Team kapcsolja be cégenként. Addig az oldal ezt kiírja, és a **Feladás** nem indítható.
-3. A **Frissítés** beolvassa, mit jelzett a SMARTBooks a legutóbbi frissítés óta. Ha egy számla egy napnál régebben vár a segédre, az oldal kiírja, hány számla és mióta vár: ellenőrizze, hogy fut-e a segéd a gépén.
+1. **Kapcsolat**: a **Kapcsolat létrehozása** összeköti a céget. A segéd ezután az AI Finance Team csatolón keresztül, az Ön nevében kéri le a feladott számlákat (lásd [Egyedi Claude-skill](/claude-skills)). Kulcsot nem kell másolni. A **Kapcsolat bontása** ezt azonnal leállítja. A már feladott számlák a SMARTBooksban maradnak. A **Kimenő számlák feladása is** kapcsolóval a kimenő számlák is feladhatók, a bejövőktől külön. Alapból ki van kapcsolva. A kapcsolathoz és a Feladáshoz a **„Feladás a könyvelőprogramba”** jogosultság kell.
+2. **Feladás**: válassza ki az időszakot és a dátum alapját, bekapcsolt kimenő számláknál az irányt is. Az oldal az időszak minden számláját mutatja az állapotával. A **Feladás** a kijelölt számlákat adja fel, ha nincs kijelölés, az összes feladhatót, egyszerre legfeljebb 100-at. A SMARTBooks feladást az AI Finance Team kapcsolja be ügyfél-munkaterületenként. Addig az oldal ezt kiírja, és a **Feladás** nem indítható.
+3. A **Frissítés** beolvassa, mit jelzett a SMARTBooks a legutóbbi frissítés óta. Ha egy számla egy napnál régebben vár a segédre, az oldal kiírja, hány számla és mióta vár: kérje a Claude-ban a segédet, hogy töltse ki a várakozó számlákat.
 
 A segéd csak olyan számlát tud kitölteni, amely a SMARTBooks **Szállító számla** listájában már **Új** állapotban szerepel. Ha a SMARTBooks a NAV-ból érkezett számlákat nem rögzíti automatikusan, azok a **Pénzügy → Adatfeldolgozó központ** listában „Feldolgozásra vár” állapotban állnak. Ezeket a Feladás előtt dolgozza fel ott, különben a segéd elutasítja őket, és a sorban ezt írja okként.
 

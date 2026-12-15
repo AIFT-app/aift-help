@@ -36,7 +36,7 @@ The section with one skill: its newest version, marked **New version** because y
 
 ## Installing It in Claude
 
-These steps are for skills that run on claude.ai. The SMARTBooks helper, which runs in the Claude desktop app, is below.
+These steps are for skills that run on claude.ai. The SMARTBooks helper, which works in your browser, is below.
 
 1. Download the skill with **Download**. Do not unpack the zip.
 2. In claude.ai, open **Settings → Capabilities** and turn on **Run code in the cloud**.
@@ -47,16 +47,16 @@ claude.ai rearranges its menus from time to time. If you cannot find these items
 
 Do not use an incognito chat: code does not run there, so the skill cannot either. To keep the work separate from your other chats, use an empty project.
 
-## A Skill in the Claude Desktop App: the SMARTBooks Helper
+## A Skill That Works in Your Browser: the SMARTBooks Helper
 
-Some skills do not work from uploaded files but in another program, in your browser. The **SMARTBooks helper** is one. For the invoices sent on the SMARTBooks page, it enters the ledger account and the VAT code on every line in SMARTBooks, saves the invoice with **Mentés**, and reports back to AI Finance Team what it did. The invoice stays **Új**; booking it is yours. The helper never presses **Könyvelés**, **Lezárás** or **Törlés**, never creates an invoice or a partner, and works only in the company whose key it saved. When it does not recognise a screen, it stops. Before it fills a line, it compares the name SMARTBooks shows for the ledger account with the name of the AI Finance Team category. If the two names do not fit, it does not fill the invoice: it rejects it and states both names. Then check the category's ledger account number.
+Some skills do not work from uploaded files but in another program, in your browser. The **SMARTBooks helper** is one. For the invoices sent on the SMARTBooks page, it enters the ledger account and the VAT code on every line in SMARTBooks, saves the invoice with **Mentés**, and reports back to AI Finance Team what it did. The invoice stays **Új**; booking it is yours. The helper never presses **Könyvelés**, **Lezárás** or **Törlés**, never creates an invoice or a partner, and works only in the SMARTBooks company of the AI Finance Team company you name. When it does not recognise a screen, it stops. Before it fills a line, it compares the name SMARTBooks shows for the ledger account with the name of the AI Finance Team category. If the two names do not fit, it does not fill the invoice: it rejects it and states both names. Then check the category's ledger account number.
 
-This skill runs in the **Code** tab of the Claude desktop app, with the **Claude in Chrome** extension: it clicks in Chrome and reaches AI Finance Team from your computer. Setup, once per company:
+This skill runs in Claude with the **AI Finance Team connector** (see [MCP](/mcp)) and the **Claude in Chrome** extension: it clicks in Chrome and gets its work from AI Finance Team as you, with your permissions. There is no key to copy. Setup, once:
 
-1. Install the Claude desktop app and the Claude in Chrome extension, and sign in to SMARTBooks in Chrome.
-2. Download the skill from **Settings → AI & data**, then ask in the Code tab: *"Install the downloaded zip as a skill."*
-3. In the client's workspace, on **Exports → SMARTBooks**, press **Copy** next to the helper's key and ask in the Code tab: *"Save the SMARTBooks key for this company."* The helper asks for the company's SMARTBooks address (for example `company.smartbooks.hu`) and saves the key from the clipboard on your computer. Do not type the key into the conversation. If that happened, get a new one with **New key for the helper**.
-4. To see in AI Finance Team what you booked, set up SMARTBooks's adatexport. In SMARTBooks, under **Adminisztráció → Cég → Adatexport felhasználó**, create an adatexport user, copy its password and ask: *"Save the adatexport login, my SMARTBooks e-mail is …"*. Then, on the **Pénzügy → Szállító számla** list, save the filter with the type **Adatexport** while the Státusz, Könyvelt, Iktatószám, Bizonylatszám and Szállító columns are visible, and give the helper the address it shows. The helper saves the password from the clipboard too: do not type it into the conversation.
+1. Add the AI Finance Team connector to Claude with **Make changes** ticked, install the Claude in Chrome extension, and sign in to SMARTBooks in Chrome.
+2. Download the skill from **Settings → AI & data** and upload it in Claude under **Plugins → Add → Upload plugin**, without unpacking it.
+3. The first time it works for a company, the helper asks for the company's SMARTBooks address (for example `company.smartbooks.hu`) and saves it in AI Finance Team.
+4. To see in AI Finance Team what you booked, save the filter on the **Pénzügy → Szállító számla** list in SMARTBooks with the type **Adatexport** while the Státusz, Könyvelt, Iktatószám, Bizonylatszám and Szállító columns are visible, and give the helper the address it shows. The helper reads the list in your signed-in SMARTBooks tab, so no adatexport password is needed.
 
 After sending, ask: *"Fill in the waiting invoices in SMARTBooks."* The helper works one invoice at a time and ends with a summary: how many it filled in, which it rejected and why. In AI Finance Team, after **Refresh**, filled invoices show **In SMARTBooks, not booked** and rejected ones **Rejected**, with the helper's reason. With the adatexport set up, the helper sends the Szállító számla list to AI Finance Team at the end of every run, so after Refresh closed and booked invoices show **Closed** or **Booked**, with the registration number (iktatószám). How sending to SMARTBooks works is in the [Ledger](/ledger) article.
 
