@@ -2,7 +2,7 @@
 
 A Főkönyv az a hely, ahol az adataival válaszol meg egy kérdést: az előző negyedév összes EUR-kiadása, egyetlen bankszámla összes márciusi tranzakciója, egyetlen szállító összes idei számlája. Egyszerre böngészi a számláit és a banki tranzakcióit, szűri őket, majd exportálja az eredményt.
 
-Az oldalsávban az **Exportok → Főkönyv** alatt találja, és az **Exportok** menüpontra kattintva közvetlenül ide jut. Az ügyféloldali felhasználók egyáltalán nem látják. Ugyanebben a menüben vannak az iroda programjainak szóló fájlok, az **RLB** és a **HessynKettős**, valamint a **Business Central**; lásd [További exportok](#további-exportok).
+Az oldalsávban az **Exportok → Főkönyv** alatt találja, és az **Exportok** menüpontra kattintva közvetlenül ide jut. Az ügyféloldali felhasználók egyáltalán nem látják. Ugyanebben a menüben, a Főkönyv alatt ábécérendben vannak az egyes könyvelőprogramoknak szóló exportok; lásd [További exportok](#további-exportok).
 
 A megnyitásához a **„Könyvelési exportok futtatása”** jogosultság kell. Ez jogosultság kérdése, nem beosztás, így egy könyvelőnél is előfordulhat, hogy nincs meg - az oldalsáv pedig ettől is mutatja a hivatkozást: megnyomva minden üzenet nélkül visszakerül a munkaterület áttekintőjére. Ha Önnel ez történik, ez a jogosultság hiányzik.
 
@@ -98,11 +98,11 @@ Az **Exportok** menüben a Főkönyv mellett még hat oldal van. Mindegyik egyet
 
 | Oldal | Mit küld | Hová |
 |---|---|---|
-| **RLB** | kimenő és bejövő számlákat és banki mozgásokat, egy CSV fájlban | az iroda RLB-60 programjába |
-| **HessynKettős** | csak a kimenő számlákat, egy CSV fájlban | a HessynKettősbe, a Számlázz.hu importján át |
 | **Business Central** | a bejövő számlákat piszkozatként, a banki tételeket könyveletlen naplósorként, közvetlenül beírva | az ügyfél Business Centraljába |
-| **Profit** | kimenő és bejövő számlákat és banki tételeket, DBF fájlokban egy ZIP csomagban | az iroda Eurosoft PROFIT programjába, az EDI fogadásán át |
+| **HessynKettős** | csak a kimenő számlákat, egy CSV fájlban | a HessynKettősbe, a Számlázz.hu importján át |
 | **Kontír.NET** | kimenő és bejövő számlákat és banki tételeket, XML fájlokban egy ZIP csomagban | az iroda Infotéka Kontír.NET programjába, az XML állomány betöltésén át |
+| **Profit** | kimenő és bejövő számlákat és banki tételeket, DBF fájlokban egy ZIP csomagban | az iroda Eurosoft PROFIT programjába, az EDI fogadásán át |
+| **RLB** | kimenő és bejövő számlákat és banki mozgásokat, egy CSV fájlban | az iroda RLB-60 programjába |
 | **SMARTBooks** | bejövő számlákat, és ha bekapcsolja, kimenő számlákat, egyenként | az iroda SMARTBooks programjába, amelyben a Claude-ban futó SMARTBooks segéd tölti ki őket |
 
 Mind a hathoz ugyanaz a **„Könyvelési exportok futtatása”** jogosultság kell, mint a Főkönyvhöz, és az ügyféloldali felhasználók nem látják őket. A fájlok a felület nyelvétől függetlenül magyar, mert az őket beolvasó programok ezt várják. A Business Central csak a csatlakoztatása után jelenik meg, és saját cikke van: [Business Central](/business-central). A SMARTBooks csak olyan munkaterületen jelenik meg, amelynek Könyvelőprogramja a SMARTBooks.

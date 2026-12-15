@@ -2,7 +2,7 @@
 
 The Ledger is where you answer a question with your data: every expense in EUR last quarter, every transaction on one bank account in March, every invoice from one supplier this year. It browses your invoices and bank transactions together, filters them, and exports the result.
 
-It lives under **Exports → Ledger** in the sidebar, and clicking **Exports** lands you here directly. Client-side users never see it. The same menu holds the files for the office's own programs, **RLB** and **HessynKettős**, and **Business Central**; see [Other exports](#other-exports).
+It lives under **Exports → Ledger** in the sidebar, and clicking **Exports** lands you here directly. Client-side users never see it. The same menu lists the exports for each accounting program below the Ledger, in alphabetical order; see [Other exports](#other-exports).
 
 Opening it needs the **"Run exports"** permission. That is a permission rather than a job title, so an accountant can be without it, and the sidebar still shows the link: pressing it returns you to the workspace overview with no message. If that happens to you, that is the permission you are missing.
 
@@ -98,11 +98,11 @@ The file is named for the period you exported.
 
 | Page | What it sends | To |
 |---|---|---|
-| **RLB** | sales and purchase invoices and bank movements, in one CSV file | the office's RLB-60 |
-| **HessynKettős** | outgoing sales invoices only, in one CSV file | HessynKettős, through its Számlázz.hu import |
 | **Business Central** | expense invoices as drafts and bank lines as unposted journal lines, written straight in | the client's Business Central |
-| **Profit** | customer and supplier invoices and bank movements, as DBF files in one ZIP | the office's Eurosoft PROFIT, through EDI receive |
+| **HessynKettős** | outgoing sales invoices only, in one CSV file | HessynKettős, through its Számlázz.hu import |
 | **Kontír.NET** | customer and supplier invoices and bank movements, as XML files in one ZIP | the office's Infotéka Kontír.NET, through its XML file load |
+| **Profit** | customer and supplier invoices and bank movements, as DBF files in one ZIP | the office's Eurosoft PROFIT, through EDI receive |
+| **RLB** | sales and purchase invoices and bank movements, in one CSV file | the office's RLB-60 |
 | **SMARTBooks** | purchase invoices, and sales invoices if you switch them on, one by one | the office's SMARTBooks, filled in by the SMARTBooks helper in Claude |
 
 All six need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. Business Central appears only once it is connected, and has its own article: [Business Central](/business-central). SMARTBooks appears only in a workspace whose accounting software is SMARTBooks.
