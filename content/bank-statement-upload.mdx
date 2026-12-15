@@ -44,7 +44,7 @@ Four statements: one finished, one still reading pages, one that found no bank a
 |--------|---------|
 | Pending | Extraction has not started yet |
 | Extracting | Running, page by page |
-| Completed | Every page was read |
+| Completed | Every page was read, or the lines add up to the balances after an edit |
 | Errors | Some pages could not be read, or the statement figures do not add up. Everything else was imported |
 | Failed | The statement could not be imported |
 
@@ -60,7 +60,7 @@ Any row that is not Pending opens the statement when you click it. A Pending row
 
 **Done with errors.** There are two reasons, and the statement says which.
 
-- **Pages that could not be read.** They contributed nothing. Everything else was imported normally. The statement names the pages, and each one opens in the PDF.
+- **Pages that could not be read.** They contributed nothing. Everything else was imported normally. The statement names the pages, and each one opens in the PDF. Check each page against the PDF and add any line it holds in the editor. When the statement prints its opening and closing balance and, after you save, the lines add up to them, the statement goes to Completed. The pages stay listed, in grey, with who closed the statement and when.
 - **The figures do not add up.** When the statement prints its opening and closing balance, the app checks that the opening balance plus the imported lines gives the closing balance. When it prints the period total of debits and credits, the lines must give those too. If they do not, the row says "Balance does not add up" with the difference, and the statement explains it above the transactions. Usually one amount was read wrong or one line is missing. Find it against the PDF and fix it in the editor. When the lines add up again and you save, the statement goes back to Completed.
 
 Amounts are taken from the text the bank prints, so a Hungarian amount such as "-15.109" is read as fifteen thousand one hundred and nine.
