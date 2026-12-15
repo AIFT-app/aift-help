@@ -45,7 +45,7 @@ Vier Auszüge: einer ist fertig, einer liest noch Seiten, einer hat kein Bankkon
 | Ausstehend | Die Extraktion hat noch nicht begonnen |
 | Extrahieren | Läuft, Seite für Seite |
 | Abgeschlossen | Jede Seite wurde gelesen |
-| Fehler | Einige Seiten konnten nicht gelesen werden; alles andere wurde importiert |
+| Fehler | Einige Seiten konnten nicht gelesen werden, oder die Zahlen des Auszugs gehen nicht auf. Alles andere wurde importiert |
 | Fehlgeschlagen | Der Auszug konnte nicht importiert werden |
 
 Jede Zeile, die nicht Ausstehend ist, öffnet per Klick den Auszug. Eine Zeile im Status Ausstehend bietet **Extrahieren**, **Konto zuweisen** und **Verwerfen** an. **Verwerfen** blendet den Auszug endgültig aus: es gibt kein Zurück.
@@ -58,7 +58,12 @@ Jede Zeile, die nicht Ausstehend ist, öffnet per Klick den Auszug. Eine Zeile i
 
 **Der Auszug lautet auf eine andere Währung als das Konto.** Der Upload schlägt sofort fehl und nennt die beiden Währungen, die kollidieren. Löschen Sie ihn und laden Sie ihn erneut gegen das richtige Konto hoch.
 
-**Mit Fehlern abgeschlossen.** Seiten, die nicht gelesen werden konnten, haben nichts beigetragen; alles andere wurde normal importiert. Die App sagt Ihnen hinterher nicht, welche Seite fehlgeschlagen ist. Vergleichen Sie den Auszug also mit dem PDF oder mit dem Schlusssaldo im Editor.
+**Mit Fehlern abgeschlossen.** Dafür gibt es zwei Gründe, und der Auszug sagt, welcher es ist.
+
+- **Seiten, die nicht gelesen werden konnten.** Sie haben nichts beigetragen. Alles andere wurde normal importiert. Der Auszug nennt die Seiten, und jede öffnet sich im PDF.
+- **Die Zahlen gehen nicht auf.** Druckt der Auszug Anfangs- und Endsaldo, prüft die App, ob Anfangssaldo plus importierte Zeilen den Endsaldo ergeben. Druckt er die Summen der Belastungen und Gutschriften des Zeitraums, müssen die Zeilen auch diese ergeben. Ist das nicht der Fall, steht in der Zeile „Saldo geht nicht auf“ mit der Differenz, und der Auszug erklärt es über den Buchungen. Meist wurde ein Betrag falsch gelesen oder eine Zeile fehlt. Suchen Sie sie anhand des PDF und korrigieren Sie sie im Editor. Gehen die Zeilen wieder auf und Sie speichern, steht der Auszug wieder auf Abgeschlossen.
+
+Beträge werden aus dem Text gelesen, den die Bank druckt. Ein ungarischer Betrag wie „-15.109“ wird also als fünfzehntausendeinhundertneun gelesen.
 
 **Etwas ist ganz fehlgeschlagen.** Die fehlgeschlagene Zeile im Fortschrittsfenster bietet **Erneut versuchen** an. Das verwirft die Transaktionen, die es nur wegen dieses Uploads gibt, und beginnt wieder bei Seite eins. Jedes Mitglied darf darauf drücken. Das Fenster zeigt nur, was gerade läuft oder in der letzten Minute fertig geworden ist; ist es verschwunden, löschen Sie den Auszug und laden Sie ihn erneut hoch.
 
@@ -78,7 +83,7 @@ Die Fußzeile summiert die Transaktionen, die Duplikate und den Nettobetrag.
 
 **Bearbeiten**, in der Kopfzeile der Überlagerung, öffnet den Auszug als Tabelle, in der Sie arbeiten können. Nur für Buchhalter, und nicht während die Extraktion läuft. Auf einem breiten Bildschirm steht das PDF links neben der Tabelle; **PDF ausblenden** in der Kopfzeile gibt der Tabelle die volle Breite, **PDF einblenden** holt es zurück. Das PDF neben der Tabelle und das in der Ansicht des Auszugs lassen sich mit denselben Minus-, Prozent- und Plus-Schaltflächen vergrößern wie das Dokument einer Rechnung und, wenn sie vergrößert sind, ebenso mit der Maus verschieben. Das kleine Symbol am Ende der PDF-Werkzeugleiste öffnet den Auszug in einem eigenen Fenster, demselben, in dem auch das Dokument einer Rechnung öffnet, sodass er auf einem zweiten Bildschirm geöffnet bleiben kann.
 
-Sie können jedes Feld korrigieren, eine Zeile ergänzen, die der Extraktor übersehen hat, eine löschen, die er erfunden hat, sie wiederherstellen, die Zeilen umsortieren und den Partner setzen. **Eröffnungs- und Schlusssaldo** werden aus dem Kopf des Auszugs gelesen, sofern es einen gibt, und der Editor warnt Sie, wenn Ihre Zeilen nicht dazu passen. Das ist eine Warnung, keine Sperre: speichern Sie trotzdem, wenn Sie es besser wissen. Der Editor lässt Sie nicht mit ungespeicherten Änderungen weggehen.
+Sie können jedes Feld korrigieren, eine Zeile ergänzen, die der Extraktor übersehen hat, eine löschen, die er erfunden hat, sie wiederherstellen, die Zeilen umsortieren und den Partner setzen. **Eröffnungs- und Schlusssaldo** werden von der Seite gelesen, auf der der Auszug sie druckt (viele Banken drucken sie am Ende der letzten Seite), und der Editor warnt Sie, wenn Ihre Zeilen nicht dazu passen. Das ist eine Warnung, keine Sperre: speichern Sie trotzdem, wenn Sie es besser wissen. Der Editor lässt Sie nicht mit ungespeicherten Änderungen weggehen.
 
 **Wenn Sie eine Zeile löschen, wird auch ihre Transaktion gelöscht**, sofern die Transaktion nur aus dieser Zeile stammt, zum Beispiel eine abgelehnte Kartenzahlung, die die Bank auf dem Auszug aufgeführt hat. Das geschieht beim Speichern, und die Leiste über der Tabelle zeigt, wie viele Transaktionen gelöscht werden. Eine Transaktion, die auch aus der Bankverbindung oder aus einem anderen Auszug stammt, bleibt erhalten; nur ihre Verknüpfung mit diesem Auszug wird entfernt. Eine Zeile, deren Transaktion einer Rechnung zugeordnet, abgeschlossen, Teil eines Ausgleichs oder bereits an Business Central übertragen ist, lässt sich nicht löschen: Ihre Löschen-Schaltfläche ist ausgegraut. Ein Klick darauf zeigt unter der Zeile den Grund und **Transaktion öffnen**, das die Transaktion in einem neuen Tab öffnet, damit Ihre ungespeicherten Änderungen erhalten bleiben. Dort können Sie zuerst die Zuordnung aufheben oder sie wieder öffnen.
 
