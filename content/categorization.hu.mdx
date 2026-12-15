@@ -91,6 +91,8 @@ Hová esik egy megbízhatósági érték. A sávok az alkalmazás saját küszö
 - **0,70 és fölötte**: a kategória rákerül. A saját számlák közötti, az AI által felismert átvezetés a pontszámtól függetlenül megkapja. Ha az átvezetés mindkét oldala megvan a munkaterületen, a kategóriát nem az AI adja, hanem a **Saját számlák közötti átvezetés** jelölésű kategória (lásd fent).
 - **0,70 alatt**: a javaslat javaslatként marad meg.
 - **0,60 alatt**: a tranzakció ellenőrzésre kerül megjelölésre.
+- **Nincs kategória**: a szállítónak küldött vagy a vevőtől érkező fizetés a számláján keresztül könyvelődik. Ha a listában van szállító- vagy vevőszámla, az AI azt választja. Ha egyik kategória sem írja le magát a tranzakciót, az AI nem ad kategóriát és javaslatot sem: a párosítás a számlájához kapcsolja, és a tranzakció nem kerül ellenőrzésre.
+- **Ellentétes irány**: a csak bevételre (vagy csak kiadásra) szánt kategória a pontszámtól függetlenül soha nem kerül rá magától a másik irányba mozgó pénzre. Javaslat marad, és a tranzakció ellenőrzésre kerül. Akkor fogadja el, ha a tranzakció ennek a költségnek a visszatérítése, például a bank visszautalt díja.
 
 A megbízhatóság szóban jelenik meg, nem százalékban: **Magas** 0,85-től, **Közepes** 0,60-tól, **Alacsony** az alatt. A számla tételein és a tranzakció részletező paneljén látja.
 

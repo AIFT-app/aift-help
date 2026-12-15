@@ -91,6 +91,8 @@ Wo eine Konfidenz landet. Die Balken sind die Schwellen der App selbst.
 - **0,70 und darüber**: Die Kategorie wird gesetzt. Eine Umbuchung zwischen Ihren eigenen Konten, die die KI erkennt, wird unabhängig vom Wert gesetzt. Sind beide Seiten der Umbuchung im Arbeitsbereich vorhanden, kommt die Kategorie nicht von der KI, sondern von der Kategorie mit der Markierung **Umbuchungen zwischen eigenen Konten** (siehe oben).
 - **Unter 0,70**: Der Vorschlag bleibt als Vorschlag erhalten.
 - **Unter 0,60**: Die Transaktion wird zur Prüfung markiert.
+- **Keine Kategorie**: Eine Zahlung an einen Lieferanten oder von einem Kunden wird über ihre Rechnung gebucht. Enthält die Liste ein Lieferanten- oder Kundenkonto, wählt die KI dieses. Beschreibt keine Kategorie die Transaktion selbst, lässt die KI sie ohne Kategorie und ohne Vorschlag: Die Zuordnung verbindet sie mit ihrer Rechnung, und sie wird nicht zur Prüfung markiert.
+- **Gegenläufige Richtung**: Eine Kategorie nur für Einnahmen (oder nur für Ausgaben) wird bei Geld, das in die andere Richtung fließt, unabhängig vom Wert nie von selbst gesetzt. Sie bleibt ein Vorschlag, und die Transaktion wird zur Prüfung markiert. Übernehmen Sie sie, wenn die Transaktion diese Kosten erstattet, etwa eine zurückgezahlte Bankgebühr.
 
 Die Konfidenz erscheint als Wort, nicht als Prozentsatz: **Hoch** ab 0,85, **Mittel** ab 0,60, **Niedrig** darunter. Sie sehen sie auf den Positionen der Rechnung und im Detailbereich einer Transaktion.
 
