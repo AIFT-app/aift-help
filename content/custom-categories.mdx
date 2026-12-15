@@ -65,11 +65,11 @@ One rough edge: on a record whose category was archived, the name still shows bu
 
 ## How the AI Applies Them
 
-After an invoice or transaction has finished its normal categorisation, a separate pass reads your active lists. Duplicates and rejected invoices are skipped.
+After an invoice or transaction has finished its normal categorisation, a separate pass reads your active lists. Duplicates and rejected invoices are skipped. In a workspace with a value that narrows the invoice categories, a new invoice runs this pass first (see [Only from these categories](#only-from-these-categories)).
 
 - **On a bank transaction** it assigns one category per applicable list.
 - **On an invoice** it answers for **every line separately**, so a laptop and a plane ticket on the same invoice can land in different cost centres.
-- A confident answer (**0.70** or better) is applied and shown with a **High** or **Medium** badge, the same two the accounting category uses.
+- A confident answer (**0.70** or better) is applied and shown with a **High** or **Medium** badge, the same two the accounting category uses. On a list with a narrowing value, an invoice line only takes a **High** (0.85 or better) answer; a less certain one becomes a suggestion.
 - When the AI is unsure about a single line, that line takes the AI's answer for the invoice as a whole, if that answer is confident. Otherwise the line stays empty.
 - On a **mandatory** list, an empty value flags the item: an invoice with even one empty line shows an amber to-do chip and counts into the monthly closing checks, and bank transactions show the chip on their detail page, with a **Custom category missing** filter on the list.
 
@@ -84,21 +84,47 @@ A category you pick by hand always wins, and the AI never overwrites an existing
 A value can also decide where a line is booked. The value "Game management" of an "Activity" list, say, books the line to the game management utilities category with the pro-rata VAT code. A supplier's invoices are then booked by the consumption place, the meter or a handwritten note, without your typing the exact text anywhere.
 
 1. On the list's page, click **Edit** beside the value.
-2. In **Description**, write what the invoice shows in this case: the site, an identifier, a note. The AI recognises the value from it.
-3. Under **Booking when a line gets this value**, pick the **Invoice category** and the **VAT code**. Leave **Partners** empty for every partner.
-4. **Also apply to existing invoices** rebooks the lines of invoices you already have that were not exported, and tells you how many it reaches before you save. On invoices approved for bookkeeping it only suggests, so the approval stays.
+2. In **Description**, write what the invoice shows in this case: the site, an identifier, a note, the receiving company, the supplier. The AI recognises the value from it.
+3. Under **Booking when a line gets this value**, choose what the line gets:
+   - **None**: the value books nothing.
+   - **One invoice category**: the line gets this **Invoice category** and **VAT code** (see below).
+   - **Only from these categories**: the AI picks the line's category, but only from the categories you select (see below).
 
-The list's page shows each value's rule in the **Booking** column.
+   Leave **Partners** empty for every partner.
+4. **Also apply to existing invoices** also applies it to the lines of invoices you already have that were not exported, and tells you how many it reaches before you save. On invoices approved for bookkeeping it only suggests, so the approval stays.
+
+The list's page shows each value's rule in the **Booking** column. On the invoice's **Overview** tab, a value the AI set shows one line under it saying what the AI went by, for example "AI: consumption place Fácánkert, FH-40017". Setting a rule needs the **Edit master data** permission. A rule works on invoices only, not on bank transactions.
+
+### One invoice category
 
 - The rule books the line when a person, the partner's fixed value or the AI with **High** confidence set the value. The line's category gets a purple **Rule: (value)** badge that opens the list.
 - It only suggests when the AI was **Medium** sure, when a person set the line's category, or when the invoice was approved for bookkeeping or exported. A **Suggestion** appears under the line with **Accept** and **Dismiss**, and the invoice gets the **Data suggestion waiting** to-do. A dismissed suggestion does not come back. When you change or remove the rule, its earlier suggestions are updated or go away.
 - It writes the VAT code only when the code fits the line: the invoice's direction (purchase or sale), the partner's VAT group, the VAT rate printed on the invoice and the company's VAT status all match. When it does not fit, the line's VAT code is worked out as usual. A VAT code set or confirmed by hand is never replaced.
 - When a line has values from two lists whose rules disagree, neither applies.
-- It is stronger than the partner's fixed invoice category: neither the partner's rule nor running it again later overwrites it. It works on invoices only, not on bank transactions.
+- It is stronger than the partner's fixed invoice category: neither the partner's rule nor running it again later overwrites it.
 
-On the invoice's **Overview** tab, a value the AI set shows one line under it saying what the AI went by, for example "AI: consumption place Fácánkert, FH-40017".
+### Only from these categories
 
-Setting a rule needs the **Edit master data** permission.
+Here the value does not give one category; it narrows which categories the line can get. For the value "Livestock" of a "Business line" list, say, you select the categories whose names end in "Livestock", and the AI picks the line's category among them.
+
+**Selecting the categories.** Tick them in the list, or type in **Name ends with** (for example "Livestock") or **Ledger number starts with** (for example "5121") and **Select** ticks the matching categories. The list's header shows how many are selected. The selected categories are saved, and a category created later does not join them by itself. When a new category with the saved name ending appears, the value's row on the list's page shows, for example, **1 new category fits here**, and **Add** adds it. The **VAT code** is optional here and only goes on the line when it fits (see above).
+
+**Suggested description.** The AI recognises the value from its Description, so the Description should name the receiving companies and the typical suppliers. **Suggested description** beside the Description builds this from the workspace's purchase invoices of the last 150 days: it lists the receiving companies and suppliers with at least 80% of their booked lines in the selected categories. **Insert** adds it after any existing text, **Dismiss** closes it. The AI only reads the saved Description, so the proposal reaches it only after you insert it, review it and save. The button works once the value is saved and categories are selected. With bookings on fewer than 10 invoices in these categories, a sentence asks you to write it yourself instead.
+
+**Who sets the value.** A person, the partner's fixed value, or the AI, but on a list with a narrowing value only with **High** (0.85 or better) confidence. Below that the line shows a suggestion, for example "Suggestion: Business line: Livestock · medium confidence", with **Accept** and **Dismiss**. An accepted value narrows like any other.
+
+**What happens to the line:**
+
+- When the line's category is among the selected ones, it stays, and gets a purple **Narrowed: (value)** badge that opens the list.
+- When it is outside, the AI categorises the line once more, this time only from the selected categories. Until then the category shows dimmed with "Categorizing again from the categories of (value)…" under it. If the answer still falls outside, it becomes a suggestion.
+- When a person set the line, or the invoice was approved for bookkeeping or exported, the category does not change. When the selection holds a category with the same name as the current one (only the ending differs), the line shows "Suggestion: (category) · only from the categories of (value)" with **Accept** and **Dismiss**; otherwise "Review: the category is not among the categories of (value)" with **OK**. The invoice gets the **Data suggestion waiting** to-do.
+- The line's category picker lists the value's categories first, and the rest under **Other categories**.
+- When a line has narrowing values from two lists, only the categories both selections share apply. If they share none, neither applies.
+- The partner's fixed invoice category only goes on the line when it is among the selected categories.
+
+**On a new invoice the value comes first.** In a workspace with a narrowing value, a new invoice runs the custom category pass first, and when every line of the invoice has a narrowing value, categorisation is offered only the selected categories. Categorisation waits a few minutes at most for that pass.
+
+**Also apply to existing invoices.** Before you save it counts the invoices it reaches, the invoices whose lines are categorised again, and the lines that get a suggestion. One save categorises at most 200 invoices again; save again for the rest.
 
 ## Setting a Value by Hand
 
