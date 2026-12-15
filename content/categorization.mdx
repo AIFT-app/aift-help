@@ -90,6 +90,8 @@ Where a confidence lands. The bars are the app's own thresholds.
 - **0.70 and above**: the category is applied. A transfer the AI recognises between your own accounts is applied whatever the score.
 - **Below 0.70**: the proposal is kept as a suggestion.
 - **Below 0.60**: the transaction is marked for review.
+- **No category**: a payment to a supplier or from a customer is booked through its invoice. If the list has a supplier or customer account, the AI picks it. If no category describes the transaction itself, the AI leaves it without a category and without a suggestion: matching pairs it with its invoice, and it is not marked for review.
+- **Opposite direction**: a category meant only for income (or only for expenses) is never applied on its own to money moving the other way, whatever the score. It stays a suggestion and the transaction is marked for review. Accept it when the transaction refunds that cost, for example a bank fee paid back.
 
 Confidence is shown as a word, not a percentage: **High** from 0.85, **Medium** from 0.60, **Low** below it. You see it on the invoice's lines and on a transaction's detail panel.
 
