@@ -58,7 +58,7 @@ Amint egy feltöltés elindul, a **jobb alsó sarokban** megjelenik egy panel, f
 | **Ez bankkivonatnak tűnik, nem számla.** | A fájl bankkivonat. Félretettük, és az **Importálás bankkivonatként** gombbal a Bankkivonatok közé teheti. Lásd: [Ha a fájl nem számla](#ha-a-fájl-nem-számla). |
 | **Feldolgozva; nem számla, hanem …** | A fájl nem számla (például szerződés vagy fizetési értesítő), de a szokásos módon feldolgoztuk. |
 | **Kész · N tranzakció (M egyesítve)** | Egy kivonat elkészült. Kattintson a sorra a megnyitásához. |
-| **Kész hibákkal · részletek megtekintése** | A kivonat elkészült, de néhány oldala nem. Nyissa meg, hogy lássa, melyek azok. |
+| **Kész hibákkal · részletek megtekintése** | A kivonat elkészült, de néhány oldala nem, vagy nem egyeznek a számai. Nyissa meg, hogy lássa, mi a gond. |
 | **Már fent van: …** | Pontosan ez a fájl már a munkaterületen van. A sor megnevezi az eredetit a számlaszámával (vagy a fájlnevével, amíg nincs számlaszáma). Kattintson a sorra a megnyitásához. |
 | **Megszakítva** | A kivonatot a feldolgozás közben elvetették. |
 | Egy piros sor | Valami hiba történt. Lásd: [Ha egy feltöltés sikertelen](#ha-egy-feltöltés-sikertelen). |
@@ -193,6 +193,17 @@ Feltöltés után:
 | Legtöbb oldal egy részben | 10 |
 
 A szétbontás a **Számlák** oldalon, feltöltéskor működik. Az e-mailben továbbított hosszú PDF-et a rendszer továbbra is visszautasítja: töltse fel a Számlák oldalon.
+
+## Oldalra fordult vagy fejjel lefelé álló szkennelt oldalak
+
+A szkennelt vagy telefonnal fotózott oldal gyakran oldalra fordulva kerül a PDF-be. Amikor az AI Finance Team beolvas egy számla- vagy bankkivonat-PDF-et, minden szkennelt vagy fotózott oldalt megnéz, és az oldalra fordult vagy fejjel lefelé álló oldalt beolvasás előtt álló helyzetbe fordítja. Önnek ehhez semmit nem kell tennie.
+
+- **A tárolt fájlban az oldal elfordítva marad.** A dokumentumnézet, a letöltés és az export is álló helyzetben mutatja.
+- **Csak az oldal megjelenítése változik.** A PDF oldalának elforgatása módosul, a szkennelt kép és a fájlban lévő szöveg a feltöltöttel azonos marad. Ha ugyanazt az eredeti fájlt újra feltölti, azt továbbra is duplikátumnak ismeri fel.
+- **Az oldal a beolvasáskor fordul el, nem a feltöltés előtt.** A szétbontás ablakának oldalképei úgy mutatják az oldalakat, ahogy a fájlban vannak, az oldalra fordultakat is.
+- **A digitális PDF-et nem nézi meg**, mert annak oldalait már az azt készítő program jó irányba tette.
+- **A JPEG, PNG, WebP vagy HEIC fotót nem fordítja el.** Az ilyen fotót álló helyzetben töltse fel, vagy szkennelje PDF-be a dokumentumot.
+- **Ritkán egy oldal rossz irányba fordulhat**, például az, amelynek fő szövegét szándékosan oldalra fordítva nyomtatták. Ha ilyet lát, írjon nekünk.
 
 ## Alátámasztó dokumentumok a számlán
 

@@ -58,7 +58,7 @@ A panel appears in the **bottom-right corner** as soon as an upload starts, with
 | **This looks like a bank statement, not an invoice.** | The file is a bank statement. It was set aside, and **Import as bank statement** moves it to Bank statements. See [When the file is not an invoice](#when-the-file-is-not-an-invoice). |
 | **Processed; not an invoice: …** | The file is not an invoice (a contract or a payment notice, for example), but it was processed as usual. |
 | **Done · N transactions (M merged)** | A statement is done. Click the row to open it. |
-| **Done with errors · see detail** | A statement finished, but some pages did not. Open it to see which. |
+| **Done with errors · see detail** | A statement finished, but some pages did not, or its figures do not add up. Open it to see which. |
 | **Already uploaded: …** | This exact file is already in the workspace. The row names the original by its invoice number (or its file name, while it has none). Click the row to open it. |
 | **Cancelled** | The statement was dismissed while it was processing. |
 | A red row | Something went wrong. See [When an upload fails](#when-an-upload-fails). |
@@ -193,6 +193,17 @@ After the upload:
 | Most pages in one part | 10 |
 
 Splitting works on the **Invoices** page, when you upload. A long PDF forwarded by email is still refused: upload it on the Invoices page.
+
+## Sideways and Upside-Down Scanned Pages
+
+A page scanned or photographed with a phone often lies on its side. When AI Finance Team reads an invoice PDF or a bank statement PDF, it checks every page that is a scan or a photo and turns a sideways or upside-down page upright before reading it. You do not need to do anything.
+
+- **The stored file keeps the turned page.** The document viewer, a download and an export all show it upright.
+- **Only how the page is shown changes.** The page rotation in the PDF is set; the scanned image and any text in the file stay as uploaded. Uploading the same original file again is still recognised as a duplicate.
+- **Pages are turned when they are read, not before the upload.** The page pictures in the split dialog show the pages as they are in your file, sideways ones included.
+- **A digital PDF is not checked**, because the program that made it already put its pages the right way up.
+- **Photos uploaded as JPEG, PNG, WebP or HEIC are not turned.** Upload such a photo upright, or scan the document to PDF.
+- **A page can occasionally be turned wrongly**, for example one whose main text is printed sideways on purpose. Write to us if you see one.
 
 ## Supporting Documents on an Invoice
 

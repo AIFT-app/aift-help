@@ -14,6 +14,8 @@ Egyvalami nem működik: **az e-mailben beküldött kivonatot a rendszer nem nye
 
 A kinyerés mindig abban a pillanatban elindul, amint a fájl megérkezik, és egyszerre egy oldalt olvas be. Egy hosszú kivonat ezért inkább percekig tart, mint másodpercekig, oldalszámkorlát viszont nincs.
 
+Az oldalra fordult vagy fejjel lefelé álló szkennelt kivonatoldalt a rendszer beolvasás előtt álló helyzetbe fordítja, és a tárolt fájlban is elfordítva marad, így a nézetben is álló helyzetben látja. Lásd: [Oldalra fordult vagy fejjel lefelé álló szkennelt oldalak](/uploading-files#oldalra-fordult-vagy-fejjel-lefelé-álló-szkennelt-oldalak).
+
 Csak a könyvelt tételekből lesz tranzakció. Egyes bankok a kivonat végén tájékoztató táblázatokat közölnek: a várakozó tételeket, az elutasított kártyás fizetéseket és a folyószámlahitel esedékes kamatait. Ezek a sorok az időszakban nem mozgattak pénzt, ezért a rendszer beolvassa, de nem importálja őket.
 
 Az első oldalon az AI Finance Team beolvassa a számlaszámot, és megkeresi a munkaterületen. IBAN (`HU12 3456 7890 1234 5678 0000 0000`) és belföldi formátum (`34567890-12345678`) egyaránt működik, a szóközök és a kötőjelek pedig figyelmen kívül maradnak. Ha a számla még nem szerepel a munkaterületen, de fel van véve valamelyik cégénél a **Törzsadatok → Cégek** alatt, a rendszer létrehozza, és oda köti.
@@ -43,7 +45,7 @@ Négy kivonat: egy befejezett; egy, amely még az oldalakat olvassa; egy, amely 
 | Függőben | A kinyerés még nem indult el |
 | Kinyerés | Fut, oldalról oldalra |
 | Kész | Minden oldal beolvasásra került |
-| Hibák | Néhány oldalt nem sikerült beolvasni; minden más importálva lett |
+| Hibák | Néhány oldalt nem sikerült beolvasni, vagy nem egyeznek a kivonat számai. Minden más importálva lett |
 | Sikertelen | A kivonatot nem sikerült importálni |
 
 Minden olyan sor, amely nem Függőben áll, kattintásra megnyitja a kivonatot. A Függőben lévő sor a **Kinyerés**, a **Számla hozzárendelése** és az **Elvetés** műveletet kínálja. Az **Elvetés** véglegesen elrejti a kivonatot: nincs visszavonás.
@@ -56,7 +58,12 @@ Minden olyan sor, amely nem Függőben áll, kattintásra megnyitja a kivonatot.
 
 **A kivonat más pénznemben van, mint a számla.** A feltöltés egyenesen meghiúsul, és megírja, melyik két pénznem ütközött. Törölje, és töltse fel újra a megfelelő számlához.
 
-**Hibákkal fejeződött be.** Azok az oldalak, amelyeket nem sikerült beolvasni, semmivel nem járultak hozzá; minden más a szokásos módon importálódott. Az alkalmazás utólag nem árulja el, melyik oldal hiúsult meg, ezért vesse össze a kivonatot a PDF-fel, vagy a szerkesztőben látható záró egyenleggel.
+**Hibákkal fejeződött be.** Ennek két oka lehet, és a kivonat megírja, melyik.
+
+- **Oldalak, amelyeket nem sikerült beolvasni.** Ezek semmivel nem járultak hozzá. Minden más a szokásos módon importálódott. A kivonat megnevezi az oldalakat, és mindegyik megnyílik a PDF-ben.
+- **Nem egyeznek a kivonat számai.** Ha a kivonat kiírja a nyitó és a záró egyenleget, az alkalmazás ellenőrzi, hogy a nyitó egyenleg és az importált sorok összege kiadja-e a záró egyenleget. Ha a kivonat kiírja az időszak terheléseinek és jóváírásainak összesenjét, a soroknak azt is ki kell adniuk. Ha nem adják ki, a sorban ez áll: „Nem egyezik az egyenleg”, az eltéréssel együtt, és a kivonat a tranzakciók fölött elmagyarázza. Általában egy összeget olvastunk be rosszul, vagy hiányzik egy sor. Keresse meg a PDF alapján, és írja át a szerkesztőben. Ha a sorok ismét kiadják az egyenleget, és ment, a kivonat visszakerül Kész állapotba.
+
+Az összegeket a bank által nyomtatott szövegből vesszük, így egy „-15.109” összeg tizenötezer-százkilenc forint.
 
 **Valami teljesen meghiúsult.** A folyamatpanel sikertelen sora felkínálja az **Újra** gombot, amely eldobja azokat a tranzakciókat, amelyek kizárólag ebből a feltöltésből származnak, és elölről kezdi az első oldaltól. Ezt bármelyik tag megnyomhatja. A panel csak azt mutatja, ami éppen fut, vagy körülbelül egy percen belül fejeződött be, így ha már eltűnt, törölje a kivonatot, és töltse fel újra.
 
@@ -76,7 +83,7 @@ A lábléc összesíti a tranzakciókat, a duplikációkat és a nettó összege
 
 A réteg fejlécében lévő **Szerkesztés** a kivonatot olyan táblázatként nyitja meg, amelyben dolgozni tud. Csak könyvelőknek, és nem futó kinyerés közben. Széles képernyőn a PDF a táblázattól balra áll; a fejléc **PDF elrejtése** gombja a teljes szélességet a táblázatnak adja, a **PDF megjelenítése** pedig visszahozza. A táblázat melletti PDF, és a kivonat saját nézetében látható is, ugyanazzal a mínusz, százalék és plusz gombbal nagyítható, mint a számlák dokumentuma, és nagyítva ugyanúgy egérrel húzva mozgatható. A PDF eszközsorának végén lévő kis ikon a kivonatot külön ablakban nyitja meg, ugyanabban, amelyben a számlák dokumentuma is megnyílik, így nyitva maradhat egy második képernyőn.
 
-Bármelyik mezőt javíthatja, felvehet olyan sort, amelyet a kinyerés kihagyott, törölheti azt, amelyet kitalált, vissza is állíthatja, átrendezheti a sorokat, és beállíthatja a partnert. A **nyitó és záró egyenleget** a rendszer a kivonat fejlécéből olvassa ki, ha van ilyen, és a szerkesztő figyelmeztet, ha a sorai nem adják ki őket. Ez figyelmeztetés, nem tiltás: ha jobban tudja, mentsen így is. A szerkesztő nem engedi elhagyni az oldalt mentetlen változtatásokkal.
+Bármelyik mezőt javíthatja, felvehet olyan sort, amelyet a kinyerés kihagyott, törölheti azt, amelyet kitalált, vissza is állíthatja, átrendezheti a sorokat, és beállíthatja a partnert. A **nyitó és záró egyenleget** a rendszer arról az oldalról olvassa ki, amelyen a kivonat kiírja őket (sok bank az utolsó oldal végére nyomtatja), és a szerkesztő figyelmeztet, ha a sorai nem adják ki őket. Ez figyelmeztetés, nem tiltás: ha jobban tudja, mentsen így is. A szerkesztő nem engedi elhagyni az oldalt mentetlen változtatásokkal.
 
 **Egy sor törlése a tranzakcióját is törli**, ha a tranzakció csak ebből a sorból származik, például egy elutasított kártyás terhelésnél, amelyet a bank a kivonaton is feltüntetett. A törlés mentéskor történik, és a táblázat feletti sáv jelzi, hány tranzakció törlődik. Az a tranzakció, amely a banki kapcsolatból vagy egy másik kivonatból is bekerült, megmarad; csak az ehhez a kivonathoz fűződő kapcsolata szűnik meg. Nem törölhető az a sor, amelynek tranzakciója számlához van párosítva, le van zárva, egy kiegyenlítés része, vagy már a Business Centralba került: a törlés gombja ilyenkor szürke. Ha rákattint, a sor alatt megjelenik az ok, a **Tranzakció megnyitása** hivatkozással, amely új lapon nyitja meg a tranzakciót, így a nem mentett módosításai megmaradnak. Ott előbb bonthatja a párosítást vagy újranyithatja.
 
