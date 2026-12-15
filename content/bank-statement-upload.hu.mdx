@@ -44,7 +44,7 @@ Négy kivonat: egy befejezett; egy, amely még az oldalakat olvassa; egy, amely 
 |--------|-----------|
 | Függőben | A kinyerés még nem indult el |
 | Kinyerés | Fut, oldalról oldalra |
-| Kész | Minden oldal beolvasásra került |
+| Kész | Minden oldal beolvasásra került, vagy szerkesztés után a sorok kiadják az egyenleget |
 | Hibák | Néhány oldalt nem sikerült beolvasni, vagy nem egyeznek a kivonat számai. Minden más importálva lett |
 | Sikertelen | A kivonatot nem sikerült importálni |
 
@@ -60,7 +60,7 @@ Minden olyan sor, amely nem Függőben áll, kattintásra megnyitja a kivonatot.
 
 **Hibákkal fejeződött be.** Ennek két oka lehet, és a kivonat megírja, melyik.
 
-- **Oldalak, amelyeket nem sikerült beolvasni.** Ezek semmivel nem járultak hozzá. Minden más a szokásos módon importálódott. A kivonat megnevezi az oldalakat, és mindegyik megnyílik a PDF-ben.
+- **Oldalak, amelyeket nem sikerült beolvasni.** Ezek semmivel nem járultak hozzá. Minden más a szokásos módon importálódott. A kivonat megnevezi az oldalakat, és mindegyik megnyílik a PDF-ben. Vesse össze az oldalakat a PDF-fel, és ha egy oldalon tétel van, vegye fel a szerkesztőben. Ha a kivonat kiírja a nyitó és a záró egyenleget, és mentés után a sorok kiadják, a kivonat Kész állapotba kerül. Az oldalak szürkén továbbra is látszanak, azzal együtt, hogy ki és mikor zárta le a kivonatot.
 - **Nem egyeznek a kivonat számai.** Ha a kivonat kiírja a nyitó és a záró egyenleget, az alkalmazás ellenőrzi, hogy a nyitó egyenleg és az importált sorok összege kiadja-e a záró egyenleget. Ha a kivonat kiírja az időszak terheléseinek és jóváírásainak összesenjét, a soroknak azt is ki kell adniuk. Ha nem adják ki, a sorban ez áll: „Nem egyezik az egyenleg”, az eltéréssel együtt, és a kivonat a tranzakciók fölött elmagyarázza. Általában egy összeget olvastunk be rosszul, vagy hiányzik egy sor. Keresse meg a PDF alapján, és írja át a szerkesztőben. Ha a sorok ismét kiadják az egyenleget, és ment, a kivonat visszakerül Kész állapotba.
 
 Az összegeket a bank által nyomtatott szövegből vesszük, így egy „-15.109” összeg tizenötezer-százkilenc forint.

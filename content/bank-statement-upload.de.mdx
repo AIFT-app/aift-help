@@ -44,7 +44,7 @@ Vier Auszüge: einer ist fertig, einer liest noch Seiten, einer hat kein Bankkon
 |--------|-----------|
 | Ausstehend | Die Extraktion hat noch nicht begonnen |
 | Extrahieren | Läuft, Seite für Seite |
-| Abgeschlossen | Jede Seite wurde gelesen |
+| Abgeschlossen | Jede Seite wurde gelesen, oder die Zeilen ergeben nach einer Bearbeitung die Salden |
 | Fehler | Einige Seiten konnten nicht gelesen werden, oder die Zahlen des Auszugs gehen nicht auf. Alles andere wurde importiert |
 | Fehlgeschlagen | Der Auszug konnte nicht importiert werden |
 
@@ -60,7 +60,7 @@ Jede Zeile, die nicht Ausstehend ist, öffnet per Klick den Auszug. Eine Zeile i
 
 **Mit Fehlern abgeschlossen.** Dafür gibt es zwei Gründe, und der Auszug sagt, welcher es ist.
 
-- **Seiten, die nicht gelesen werden konnten.** Sie haben nichts beigetragen. Alles andere wurde normal importiert. Der Auszug nennt die Seiten, und jede öffnet sich im PDF.
+- **Seiten, die nicht gelesen werden konnten.** Sie haben nichts beigetragen. Alles andere wurde normal importiert. Der Auszug nennt die Seiten, und jede öffnet sich im PDF. Vergleichen Sie jede Seite mit dem PDF und erfassen Sie eine Zeile, die dort steht, im Editor. Druckt der Auszug Anfangs- und Endsaldo und gehen die Zeilen nach dem Speichern auf, steht der Auszug auf Abgeschlossen. Die Seiten bleiben grau aufgeführt, mit der Person, die den Auszug abgeschlossen hat, und dem Datum.
 - **Die Zahlen gehen nicht auf.** Druckt der Auszug Anfangs- und Endsaldo, prüft die App, ob Anfangssaldo plus importierte Zeilen den Endsaldo ergeben. Druckt er die Summen der Belastungen und Gutschriften des Zeitraums, müssen die Zeilen auch diese ergeben. Ist das nicht der Fall, steht in der Zeile „Saldo geht nicht auf“ mit der Differenz, und der Auszug erklärt es über den Buchungen. Meist wurde ein Betrag falsch gelesen oder eine Zeile fehlt. Suchen Sie sie anhand des PDF und korrigieren Sie sie im Editor. Gehen die Zeilen wieder auf und Sie speichern, steht der Auszug wieder auf Abgeschlossen.
 
 Beträge werden aus dem Text gelesen, den die Bank druckt. Ein ungarischer Betrag wie „-15.109“ wird also als fünfzehntausendeinhundertneun gelesen.
