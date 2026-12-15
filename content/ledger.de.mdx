@@ -338,6 +338,14 @@ Die Status auf der Seite:
 | **Abgelehnt** | SMARTBooks oder der Assistent hat sie nicht angenommen. Der Grund steht in der Zeile. Beheben Sie ihn und übergeben Sie erneut |
 | **Unklar, ob angekommen** | Die Übergabe bekam keine Antwort. Übergeben Sie erneut: was schon da ist, kommt nicht doppelt an |
 
+**Kontoauszug für SMARTBooks.** Unten auf der Seite lädt die Karte **Kontoauszug für SMARTBooks** die Buchungen eines Bankkontos für einen Zeitraum in der Form des Kontoauszugsimports von SMARTBooks herunter (xlsx). Wählen Sie das Konto und den Zeitraum, geben Sie die Auszugsnummer und den Anfangssaldo vom Kontoauszug der Bank ein und drücken Sie **Herunterladen**. Den Endsaldo berechnet die Datei aus dem Anfangssaldo und den Buchungen.
+
+- Eine Buchung, die genau einer Rechnung zugeordnet ist, trägt deren Nummer als Verwendungszweck, sodass SMARTBooks sie beim Import der abgeschlossenen Rechnung zuordnet.
+- Eine Buchung, die mehrere Rechnungen bezahlt, behält den Text der Bank: SMARTBooks ordnet je Zeile nur eine Rechnungsnummer zu, ordnen Sie diese von Hand zu. Nach dem Herunterladen nennt die Karte ihre Anzahl.
+- Eine kategorisierte Buchung ohne Rechnung erhält den Buchungsgrund „Főkönyvre könyvelés“ und als Sachkonto den **Code** der Kategorie.
+
+Importieren Sie die Datei in SMARTBooks, prüfen Sie die Vorschau und drücken Sie **Mentés**: Mentés bucht den Auszug. Holt SMARTBooks die Buchungen desselben Kontos auch mit AutoBank, kommt jede Buchung doppelt hinein: Nutzen Sie für ein Konto nur einen der beiden Wege.
+
 ## Tipps
 
 - **Erweitern Sie zuerst den Zeitraum.** Die meisten „wo sind meine Daten“-Momente sind die 30-Tage-Voreinstellung.

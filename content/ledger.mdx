@@ -338,6 +338,14 @@ The states on the page:
 | **Rejected** | SMARTBooks or the helper refused it. The reason is on the row. Fix it and send it again |
 | **Unknown whether it went in** | The send got no answer. Send it again: an invoice already in does not go in twice |
 
+**Bank statement for SMARTBooks.** At the bottom of the page the **Bank statement for SMARTBooks** card downloads one bank account's lines for a period in the shape of SMARTBooks's bank statement import (xlsx). Pick the account and the period, type the statement number and the opening balance from the bank's statement, then press **Download**. The file works out the closing balance from the opening balance and the lines.
+
+- A line matched to exactly one invoice carries that invoice's number as its remittance, so SMARTBooks pairs it with the closed invoice on import.
+- A line that pays several invoices keeps the bank's own text: SMARTBooks pairs only one invoice number per line, so pair these by hand. After the download the card says how many there are.
+- A categorised line without an invoice gets the posting type "Főkönyvre könyvelés" and the category's **Code** as its ledger account.
+
+In SMARTBooks, import the file, check the preview and press **Mentés**: Mentés books the statement. If SMARTBooks also pulls the same account's lines with AutoBank, every line goes in twice: use only one of the two for an account.
+
 ## Tips
 
 - **Widen the date range first.** Most "where is my data" moments are the 30-day default.

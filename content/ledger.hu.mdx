@@ -338,6 +338,14 @@ Az állapotok az oldalon:
 | **Elutasítva** | A SMARTBooks vagy a segéd nem fogadta el. Az ok a sorban látszik. Javítsa, és adja fel újra |
 | **Nem tudjuk, bekerült-e** | A feladásra nem jött válasz. Adja fel újra: ami már bekerült, nem kerül be kétszer |
 
+**Bankkivonat a SMARTBooksba.** Az oldal alján a **Bankkivonat a SMARTBooksba** kártya egy bankszámla egy időszakának tételeit a SMARTBooks bankkivonat-importjának formájában tölti le (xlsx). Válassza ki a bankszámlát és az időszakot, írja be a kivonat számát és a bank kivonatáról a nyitó egyenleget, majd nyomja meg a **Letöltés** gombot. A záró egyenleget a fájl a nyitó egyenlegből és a tételekből számolja.
+
+- Az egyetlen számlához párosított tétel közleménye a számla száma, így a SMARTBooks importáláskor párosítja a lezárt számlával.
+- A több számlát fizető tétel a bank saját közleményét tartja meg: a SMARTBooks soronként csak egy számlaszámot párosít, ezeket kézzel párosítsa. Letöltés után a kártya kiírja, hány ilyen tétel van.
+- A számla nélküli, kategorizált tétel jogcíme „Főkönyvre könyvelés”, a főkönyvi száma a kategória **Kódja**.
+
+A SMARTBooksban importálja a fájlt, nézze át az előnézetet, és nyomja meg a **Mentés** gombot: a Mentés lekönyveli a kivonatot. Ha a SMARTBooks AutoBankkal is behúzza ugyanennek a számlának a tételeit, minden tétel kétszer kerül be: egy számlához csak az egyiket használja.
+
 ## Tippek
 
 - **Először a dátumtartományt szélesítse ki.** A „hol vannak az adataim” pillanatok többsége a 30 napos alapértelmezés.
