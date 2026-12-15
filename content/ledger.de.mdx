@@ -2,7 +2,7 @@
 
 Im Hauptbuch beantworten Sie eine Frage mit Ihren Daten: jede Ausgabe in EUR im letzten Quartal, jede Transaktion auf einem Bankkonto im März, jede Rechnung eines Lieferanten in diesem Jahr. Es durchsucht Ihre Rechnungen und Banktransaktionen gemeinsam, filtert sie und exportiert das Ergebnis.
 
-Es liegt in der Seitenleiste unter **Exporte → Hauptbuch**, und ein Klick auf **Exporte** führt Sie direkt hierher. Benutzer auf Mandantenseite sehen es nie. Im selben Menü liegen die Dateien für die Programme des Büros, **RLB** und **HessynKettős**, sowie **Business Central**; siehe [Weitere Exporte](#weitere-exporte).
+Es liegt in der Seitenleiste unter **Exporte → Hauptbuch**, und ein Klick auf **Exporte** führt Sie direkt hierher. Benutzer auf Mandantenseite sehen es nie. Im selben Menü stehen unter dem Hauptbuch die Exporte für die einzelnen Buchhaltungsprogramme, in alphabetischer Reihenfolge; siehe [Weitere Exporte](#weitere-exporte).
 
 Zum Öffnen brauchen Sie die Berechtigung **„Buchhaltungsexporte ausführen“**. Das ist eine Berechtigung und keine Rollenbezeichnung, ein Buchhalter kann sie also auch nicht haben, und die Seitenleiste zeigt den Link trotzdem: ein Klick darauf bringt Sie zurück zur Arbeitsbereichsübersicht, ohne Meldung. Wenn Ihnen das passiert, fehlt Ihnen genau diese Berechtigung.
 
@@ -98,11 +98,11 @@ Unter **Exporte** liegen neben dem Hauptbuch sechs weitere Seiten. Jede ist für
 
 | Seite | Was sie sendet | Wohin |
 |---|---|---|
-| **RLB** | Ausgangs- und Eingangsrechnungen und Bankbewegungen, in einer CSV-Datei | in das RLB-60 des Büros |
-| **HessynKettős** | nur ausgehende Rechnungen, in einer CSV-Datei | in HessynKettős, über dessen Számlázz.hu-Import |
 | **Business Central** | Eingangsrechnungen als Entwürfe und Bankzeilen als ungebuchte Erfassungszeilen, direkt geschrieben | in das Business Central des Mandanten |
-| **Profit** | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als DBF-Dateien in einer ZIP-Datei | in das Eurosoft PROFIT der Kanzlei, über den EDI-Empfang |
+| **HessynKettős** | nur ausgehende Rechnungen, in einer CSV-Datei | in HessynKettős, über dessen Számlázz.hu-Import |
 | **Kontír.NET** | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als XML-Dateien in einer ZIP-Datei | in das Infotéka Kontír.NET der Kanzlei, über das Laden der XML-Datei |
+| **Profit** | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als DBF-Dateien in einer ZIP-Datei | in das Eurosoft PROFIT der Kanzlei, über den EDI-Empfang |
+| **RLB** | Ausgangs- und Eingangsrechnungen und Bankbewegungen, in einer CSV-Datei | in das RLB-60 des Büros |
 | **SMARTBooks** | Eingangsrechnungen, und eingeschaltet auch Ausgangsrechnungen, einzeln | in das SMARTBooks der Kanzlei, wo der SMARTBooks-Assistent in Claude sie erfasst |
 
 Alle sechs brauchen dieselbe Berechtigung **„Buchhaltungsexporte ausführen“** wie das Hauptbuch, und Benutzer auf Mandantenseite sehen sie nicht. Die Dateien sind unabhängig von Ihrer Oberflächensprache ungarisch, weil die Programme, die sie einlesen, das erwarten. Business Central erscheint erst, wenn es verbunden ist, und hat einen eigenen Artikel: [Business Central](/business-central). SMARTBooks erscheint nur in einem Arbeitsbereich, dessen Buchhaltungssoftware SMARTBooks ist.
