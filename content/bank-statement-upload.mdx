@@ -14,6 +14,8 @@ One thing does not work: **a statement sent in by email is not extracted**. It i
 
 Extraction starts the moment the file lands, always, and reads one page at a time. A long statement therefore takes minutes rather than seconds, and there is no page limit.
 
+A scanned statement page that lies sideways or upside down is turned upright before it is read, and the stored file keeps the turned page, so the viewer shows it upright too. See [Sideways and upside-down scanned pages](/uploading-files#sideways-and-upside-down-scanned-pages).
+
 Only booked movements become transactions. Some banks end the statement with information tables: items waiting to be booked, rejected or declined card payments, and credit-line interest that falls due. Those rows moved no money in the period, so they are read but not imported.
 
 On the first page AI Finance Team reads the account number and looks it up in the workspace. IBAN (`HU12 3456 7890 1234 5678 0000 0000`) and domestic format (`34567890-12345678`) both work, and spaces and hyphens are ignored. If the account is not in the workspace yet but is listed under one of your companies in **Master data → Companies**, it is created and linked there.
