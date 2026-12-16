@@ -69,7 +69,7 @@ After an invoice or transaction has finished its normal categorisation, a separa
 
 - **On a bank transaction** it assigns one category per applicable list.
 - **On an invoice** it answers for **every line separately**, so a laptop and a plane ticket on the same invoice can land in different cost centres.
-- A confident answer (**0.70** or better) is applied and shown with a **High** or **Medium** badge, the same two the accounting category uses. On a list with a narrowing value, an invoice line only takes a **High** (0.85 or better) answer; a less certain one becomes a suggestion.
+- A confident answer (**0.70** or better) is applied and shown with a **High** or **Medium** badge, the same two the accounting category uses. On a list with a narrowing value, an invoice line only takes a **High** (0.85 or better) answer; a less certain one becomes a suggestion. It narrows the line's categories only when the AI is very sure (0.95 or better); below that the line is categorised as usual.
 - When the AI is unsure about a single line, that line takes the AI's answer for the invoice as a whole, if that answer is confident. Otherwise the line stays empty.
 - On a **mandatory** list, an empty value flags the item: an invoice with even one empty line shows an amber to-do chip and counts into the monthly closing checks, and bank transactions show the chip on their detail page, with a **Custom category missing** filter on the list.
 

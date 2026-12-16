@@ -69,7 +69,7 @@ Miután egy számla vagy tranzakció végzett a normál kategorizálással, egy 
 
 - **Banki tranzakción** listánként egy kategóriát rendel hozzá.
 - **Számlán** **minden sorra külön** válaszol, így ugyanazon a számlán egy laptop és egy repülőjegy más-más költséghelyre kerülhet.
-- A magabiztos választ (**0.70** vagy afölött) a rendszer alkalmazza, és **Magas** vagy **Közepes** jelvénnyel mutatja, ugyanazzal a kettővel, amelyet a könyvelési kategória is használ. Egy olyan listán, amelynek van szűkítő értéke, számlasorra csak a **Magas** (0.85 vagy afölött) válasz kerül, a kisebb biztonságú javaslat lesz.
+- A magabiztos választ (**0.70** vagy afölött) a rendszer alkalmazza, és **Magas** vagy **Közepes** jelvénnyel mutatja, ugyanazzal a kettővel, amelyet a könyvelési kategória is használ. Egy olyan listán, amelynek van szűkítő értéke, számlasorra csak a **Magas** (0.85 vagy afölött) válasz kerül, a kisebb biztonságú javaslat lesz. A sor kategóriáit azonban csak akkor szűkíti, ha az AI nagyon biztos benne (0.95 vagy afölött); alatta a sor a szokásos módon kap kategóriát.
 - Ha az AI egy sornál bizonytalan, a sor az egész számlára adott választ kapja, amennyiben az magabiztos. Különben a sor üres marad.
 - **Kötelező** listán az üres érték megjelöli a tételt: azon a számlán, amelynek akár egyetlen sora üres, borostyánsárga teendőcímke jelenik meg, és a számla beleszámít a havi zárási ellenőrzésekbe; a banki tranzakcióknál a címke a részletoldalon látszik, a tranzakciólistán pedig ott a **Hiányzó egyéni kategória** szűrő.
 
