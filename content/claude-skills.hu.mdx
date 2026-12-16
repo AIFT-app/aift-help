@@ -2,7 +2,7 @@
 
 Az **egyedi Claude-skill** olyan munkautasítás és kis program, amelyet az AI Finance Team az Ön egyik ügyfélcégére készít, és amely az Ön saját Claude-jában fut. Átveszi az adott cég egy ismétlődő, szabálykövető könyvelési feladatát: beolvassa a hónap dokumentumait, elkészíti azokat a sorokat, amelyeket egyébként kézzel rögzítene, összeveti őket egymással, és megnevezi azokat a kivételeket, amelyekről Önnek kell döntenie.
 
-Nem könyvel le semmit, és nem módosítja az ügyfél adatait az AI Finance Teamben. Az eredményt Ön nézi át és könyveli le. A SMARTBooks segéd ennél többet tesz: a SMARTBooksba is ír, lásd lent.
+Az eredményt Ön nézi át és könyveli le, az ügyfél adatait az AI Finance Teamben a skill csak olvassa. A SMARTBooks segéd ennél többet tesz: a SMARTBooksba is ír, és jelzi az AI Finance Teamnek, mit végzett, lásd lent.
 
 ## Mire jó
 
@@ -26,24 +26,24 @@ Elkészítjük a skillt, az adott hónapra egyeztetjük a főkönyvével, és az
 
 ## Hol találja
 
-Ha egy munkaterülethez van skill, a munkaterület **Beállítások → AI és adatok** oldalának tetején jelenik meg, **Claude-skill ehhez a céghez** címmel. Ahol nincs skill, ott ez a rész nem látszik.
+Ha egy munkaterülethez van skill, a munkaterület **Beállítások → AI és adatok** oldalán, a **Feldolgozási régió** alatt jelenik meg, **Claude-skill ehhez a céghez** címmel. Ahol nincs skill, ott ez a rész nem látszik. A SMARTBooks segédet olyan munkaterületen, amelynek Könyvelőprogramja a SMARTBooks, a **Beállítások → SMARTBooks** oldalon, a **SMARTBooks segéd** részben találja.
 
 Csak a könyvelőiroda oldalán álló tagok látják. Az ügyfele nem.
 
 <ClaudeSkillsSectionFigure>
-A rész egy skillel: a legfrissebb verzió **Új verzió** jelzéssel, mert még nem töltötte le, a **Letöltés** gomb, az összecsukott **Telepítés a claude.ai-ban** sor a telepítés lépéseivel, és az összecsukott **Korábbi verziók** sor.
+A rész egy skillel: a legfrissebb verzió **Új verzió** jelzéssel, mert még nem töltötte le, a **Letöltés** gomb, alatta a **Telepítés lépései a súgóban** hivatkozás, amely erre a cikkre vezet.
 </ClaudeSkillsSectionFigure>
 
 ## Telepítés a Claude-ban
 
-Ezek a lépések a claude.ai-ban futó skillekre vonatkoznak. A böngészőben dolgozó SMARTBooks segédé lent található.
+A skill a Claude-ban kódot futtat, ezért előbb a kódfuttatást kell bekapcsolni. A lépések a Claude webes felületére vonatkoznak.
 
 1. Töltse le a skillt a **Letöltés** gombbal. A zipet ne csomagolja ki.
-2. A claude.ai-ban nyissa meg a **Settings → Capabilities** oldalt, és kapcsolja be a **Run code in the cloud** opciót.
-3. Nyissa meg a **Plugins → Add → Upload plugin** menüt, válassza ki a zipet, és kattintson az **Upload** gombra.
+2. A Claude-ban a **Settings → Capabilities** oldalon kapcsolja be a **Create and edit files** opciót (régebbi nevén **Code execution and file creation**). Team- és Enterprise-előfizetésnél ennek és a skilleknek a szervezet beállításaiban is bekapcsolva kell lenniük.
+3. Töltse fel a zipet: a bal oldali sávban a **Plugins → Add → Upload plugin** alatt. Ha a sávban **Plugins** helyett **Customize** látszik: **Customize → Skills**, majd **+**, **+ Create skill** és **Upload a skill**.
 4. Indítson új beszélgetést, töltse fel a hónap fájljait, és kérje a feladatot, például: *„Készítsd el az októberi értékesítési oldalt.”* A skill magától betöltődik.
 
-A claude.ai időnként átrendezi a menüit. Ha nem találja ezeket a pontokat, keressen **Upload** gombot a Plugins vagy a Skills oldalon.
+A Claude időnként átrendezi a menüit. Az aktuális lépéseket a Claude saját súgója írja le: [Skillek használata](https://support.claude.com/en/articles/12512180-use-skills-in-claude), [Egyedi skillek feltöltése](https://support.claude.com/en/articles/12512198-creating-custom-skills), [Pluginok használata](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). Ezek az oldalak angolul érhetők el.
 
 Ne használjon inkognitó beszélgetést: abban nem fut kód, így a skill sem. Ha el szeretné különíteni a munkát a többi beszélgetésétől, használjon egy üres projektet.
 
@@ -53,27 +53,30 @@ Néhány skill nem feltöltött fájlokból dolgozik, hanem egy másik programba
 
 Ez a skill a Claude-ban fut, az **AI Finance Team csatolóval** (lásd [MCP](/mcp)) és a **Claude in Chrome** bővítménnyel: a Chrome-ban kattint, a munkát pedig az Ön nevében, az Ön jogosultságaival kéri le az AI Finance Teamtől. Kulcsot nem kell másolni. A beállítás egyszer:
 
-1. Adja hozzá a Claude-hoz az AI Finance Team csatolót, a **Módosítások végrehajtása** bepipálásával, telepítse a Claude in Chrome bővítményt, és a Chrome-ban jelentkezzen be a SMARTBooksba.
-2. Töltse le a skillt a **Beállítások → AI és adatok** oldalról, és töltse fel a Claude-ban a **Plugins → Add → Upload plugin** alatt, kicsomagolás nélkül.
-3. Amikor először dolgozik egy cégnek, a segéd megkérdezi a cég SMARTBooks-címét (például `ceg.smartbooks.hu`), és elmenti az AI Finance Teamben.
-4. Ha azt is látni szeretné az AI Finance Teamben, mit könyvelt le, a SMARTBooksban a **Pénzügy → Szállító számla** listán mentse el a szűrőt **Adatexport** típussal úgy, hogy a Státusz, Könyvelt, Iktatószám, Bizonylatszám és Szállító oszlop látszik, és a megjelenő címet adja meg a segédnek. A segéd a bejelentkezett SMARTBooks fülön olvassa a listát, adatexport jelszó nem kell hozzá.
+1. Adja hozzá a Claude-hoz az AI Finance Team csatolót, a **Módosítások végrehajtása** bepipálásával (lásd [MCP](/mcp), és a Claude súgójában: [egyedi csatolók](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)).
+2. Telepítse a Claude in Chrome bővítményt a Chrome Web Store-ból, jelentkezzen be benne a Claude-fiókjával, és a Chrome-ban jelentkezzen be a SMARTBooksba is (a Claude súgójában: [Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome)). A Claude in Chrome fizetős Claude-előfizetéssel érhető el.
+3. Töltse le a skillt a **Beállítások → SMARTBooks** oldal **SMARTBooks segéd** részéből, és töltse fel a Claude-ban a fenti **Telepítés a Claude-ban** lépései szerint, kicsomagolás nélkül, bekapcsolt **Create and edit files** opcióval.
+4. Amikor először dolgozik egy cégnek, a segéd megkérdezi a cég SMARTBooks-címét (például `ceg.smartbooks.hu`), és elmenti az AI Finance Teamben.
+5. Ha azt is látni szeretné az AI Finance Teamben, mit könyvelt le, a SMARTBooksban a **Pénzügy → Szállító számla** listán mentse el a szűrőt **Adatexport** típussal úgy, hogy a Státusz, Könyvelt, Iktatószám, Bizonylatszám és Szállító oszlop látszik, és a megjelenő címet adja meg a segédnek. A segéd a bejelentkezett SMARTBooks fülön olvassa a listát, adatexport jelszó nem kell hozzá.
 
 Feladás után kérje: *„Töltsd ki a SMARTBooksban a várakozó számlákat.”* A segéd egyesével dolgozik, és a végén összefoglalja, hány számlát töltött ki, melyiket utasította el és miért. Az AI Finance Teamben a **Frissítés** után a kitöltött számlák **Bekerült, könyvelésre vár**, az elutasítottak **Elutasítva** állapotúak, a segéd indoklásával. Beállított adatexportnál a segéd minden futás végén elküldi az AI Finance Teamnek a Szállító számla listát, így a Frissítés után a lezárt és lekönyvelt számlák **Lezárva** vagy **Könyvelve** állapotúak, az iktatószámmal. A SMARTBooks feladás menetét a [Főkönyv](/ledger) cikk írja le.
 
-Minden futás végén a segéd rövid jelentést küld a futásról az AI Finance Team csapatának: hány számlát vett át, töltött ki és utasított el, melyik lépésnél akadt el, melyik SMARTBooks képernyő nézett ki másképp, mint várta, és mit javasol változtatni. A jelentés nem tartalmaz partnernevet, összeget, jelszót vagy képernyőképet, a számlákra csak azonosítóval hivatkozik. Az alkalmazásban nem jelenik meg: a segéd a csevegésben egy mondatban jelzi, hogy elküldte. Ha a **Beállítások → AI és adatok** oldalon a skillnek újabb verziója érhető el, a segéd a futás elején szól.
+Ha az **Exportok → SMARTBooks** oldalon, a **Bankkivonat a SMARTBooksba** kártyán egy hónapot az **Átadás a segédnek** gombbal átadott, a segéd a következő futásakor azt is elvégzi. A SMARTBooksban a **Pénzügy → Bankbizonylat → Bankszámlakivonat importálása** képernyőn kiválasztja a bankszámlát, **Excel fájl**ként betölti a hónap fájlját, lefuttatja a **Kipontozás újrafuttatása** lépést, és az előnézetnél megáll. Az előnézetet Ön nézi át, és Ön nyomja meg a **Mentés** gombot. Az AI Finance Teamben a hónap ekkor **Betöltve, Mentésre vár** állapotú, vagy **Nem sikerült**, a segéd üzenetével. A hónapokat sorrendben adja át, mert a SMARTBooks nem fogad el a legutolsónál korábbi kivonatot.
+
+Minden futás végén a segéd rövid jelentést küld a futásról az AI Finance Team csapatának: hány számlát vett át, töltött ki és utasított el, melyik lépésnél akadt el, melyik SMARTBooks képernyő nézett ki másképp, mint várta, és mit javasol változtatni. A jelentés nem tartalmaz partnernevet, összeget, jelszót vagy képernyőképet, a számlákra csak azonosítóval hivatkozik. Az alkalmazásban nem jelenik meg: a segéd a csevegésben egy mondatban jelzi, hogy elküldte. Ha a skillnek újabb verziója érhető el, a segéd a futás elején szól, és megnevezi a **Beállítások → SMARTBooks** oldalt, ahonnan letöltheti.
 
 ## Verziók
 
-A skill verziója egy **dátum**, például `2026-11-17`. Az oldal a legfrissebbet mutatja, **Új verzió** jelzéssel, ha Ön még nem töltötte le, a korábbiakat pedig a **Korábbi verziók** alatt őrzi, arra az esetre, ha egy hónapot azzal a verzióval kellene újrafuttatni, amelyik lekönyvelte.
+A skill verziója egy **dátum**, például `2026-11-17`. Az oldal minden skillből csak a legfrissebb verziót kínálja letöltésre, **Új verzió** jelzéssel, ha Ön még nem töltötte le. Ha egy hónapot egy korábbi verzióval kellene újrafuttatnia, például azzal, amelyik lekönyvelte, írjon az ügyfélszolgálatnak, és elküldjük azt a verziót.
 
 A skill a verzióját mindenbe beleírja, amit készít: a munkafüzet összesítőjének első sorába és az összefoglaló elejére. Ha egy eredménnyel kapcsolatban kérdése van, mondja meg a verziót, és pontosan látjuk, mely szabályok szerint készült.
 
-Ha módosítunk egy skillt (új szabály, javítás, új dokumentumtípus), az oldalon új verzió jelenik meg. Töltse le, és ugyanúgy töltse fel a claude.ai-ba; a régit felváltja.
+Ha módosítunk egy skillt (új szabály, javítás, új dokumentumtípus), az oldalon az új verzió jelenik meg. Töltse le, és ugyanúgy töltse fel a Claude-ba. A régit felváltja. A SMARTBooks segéd a futás elején maga is szól, ha újabb verziója érhető el, és megnevezi a **Beállítások → SMARTBooks** oldalt.
 
 ## Mit lát és mit ír
 
 - Az Ön Claude-jában fut, és csak azt olvassa, amit Ön feltölt, illetve amit az AI Finance Team kapcsolat mutat, ha azt is használja (lásd: [AI-asszisztensek (MCP)](/mcp)).
-- Magától semmit nem ír az AI Finance Teambe. Kivétel a SMARTBooks segéd: az a feladott számlákról visszajelzi, hogy kitöltötte vagy elutasította őket, minden futásról rövid jelentést küld, beállított adatexportnál azt is, hogy lezárták vagy lekönyvelték-e őket, és a SMARTBooksban a tételsorok főkönyvi számát és áfakódját írja. Ahol egy lépést az alkalmazásban kellene elvégezni (például a kifizetésből levont jutalékszámlák lezárását), arról átnézhető listát ad.
+- Magától semmit nem ír az AI Finance Teambe. Kivétel a SMARTBooks segéd: az a feladott számlákról visszajelzi, hogy kitöltötte vagy elutasította őket, beállított adatexportnál azt is, hogy lezárták vagy lekönyvelték-e őket, az átadott bankhónapokról, hogy betöltötte-e őket, és minden futásról rövid jelentést küld. A SMARTBooksban a tételsorok főkönyvi számát és áfakódját írja, és az átadott bankhónapot az importálás előnézetéig tölti be. Ahol egy lépést az alkalmazásban kellene elvégezni (például a kifizetésből levont jutalékszámlák lezárását), arról átnézhető listát ad.
 - A jelszavas fájlok jelszavát csak az adott futáshoz használja, nem írja vissza és nem menti el.
 
 ## Gyakori kérdések

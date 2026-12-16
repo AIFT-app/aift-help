@@ -2,7 +2,7 @@
 
 Az ügyfelek ezt kérdezik a könyvelőjüktől, a könyvelők pedig tőlünk. Ez az oldal érthetően megválaszolja: mit csinál az AI Finance Team azokkal a dokumentumokkal, amelyeket beletesz, milyen gépeken történik ez, és meddig őrzünk meg bármit.
 
-Ez a magyarázat, nem a szerződés. A kötelező érvényű változatok az [Adatkezelési tájékoztató](https://aift.aifinance.team/legal/privacy?lang=hu) és az [Adatfeldolgozói nyilvántartás](https://aift.aifinance.team/legal/subprocessors?lang=hu). Ha ez az oldal és azok eltérnek egymástól, azok az irányadók.
+A kötelező érvényű változatok az [Adatkezelési tájékoztató](https://aift.aifinance.team/legal/privacy?lang=hu) és az [Adatfeldolgozói nyilvántartás](https://aift.aifinance.team/legal/subprocessors?lang=hu). Ha ez az oldal és azok eltérnek egymástól, azok az irányadók.
 
 ---
 
@@ -29,7 +29,7 @@ Ugyanez a felépítés vonatkozik a kategorizálásra, a számla-kiegyenlítés 
 
 ## Melyik AI, és hol fut
 
-Minden munkaterületen van egy beállítás a **Beállítások ▸ AI és adatok** oldalon. **Három** lehetőség van, nem kettő.
+Minden munkaterületen van egy beállítás a **Beállítások ▸ AI és adatok** oldalon. **Három** lehetőség van.
 
 | Lehetőség | Hol fut | Ki láthatja még a kérést |
 |---|---|---|
@@ -39,7 +39,13 @@ Minden munkaterületen van egy beállítás a **Beállítások ▸ AI és adatok
 
 Az új munkaterületek az **Az AIFT alapértelmezését követi** beállítással indulnak, nem az EU-ra rögzítve. A különbség számít egy auditnál: az alapértelmezést követő munkaterület elmozdul, ha megváltoztatjuk az alapértelmezésünket, a kifejezetten Európai Unióra állított pedig nem. Ha szüksége van a garanciára, állítsa be kifejezetten.
 
-A módosításához a „Munkaterület-beállítások szerkesztése” jogosultság kell, amellyel a könyvelőirodai adminisztrátorok alapértelmezés szerint rendelkeznek; az alkalmazás ezt a személyt **munkaterületi adminisztrátornak** nevezi. A munkaterület minden más tagja, az ügyfélfelhasználókat is beleértve, látja, melyik lehetőség van érvényben. A váltás körülbelül egy percen belül életbe lép, és a tárolás tekintetében semmit nem változtat.
+A módosításához a „Munkaterület-beállítások szerkesztése” jogosultság kell, amellyel a könyvelőirodai adminisztrátorok alapértelmezés szerint rendelkeznek; az alkalmazás ezt a személyt **munkaterületi adminisztrátornak** nevezi. A munkaterület minden más tagja, az ügyfélfelhasználókat is beleértve, látja, melyik lehetőség van érvényben. A váltás körülbelül egy percen belül az új feldolgozásra érvényes. A már feldolgozott és tárolt tételek a helyükön maradnak.
+
+### Mit mutat az oldal
+
+Az oldal a **Feldolgozási régió** szakasszal kezdődik: ez a fenti három lehetőség. Alattuk egy szürke doboz, **Mindkét régiónál ugyanaz** címmel, azt sorolja fel, ami a választástól független: hol tároljuk a dokumentumokat és azok adatait, meddig őrizzük az AI-kérések naplóit, és hogyan működik a jelentés szerinti keresés. A könyvelőiroda oldalán ezután a **Claude-skill ehhez a céghez** szakasz következik, ha a munkaterülethez készült egyedi skill.
+
+A **Feldolgozott számlák** beállítás (bejövő és kimenő számlák, vagy csak bejövők) a **Beállítások ▸ Könyvelési alapértelmezések** oldalon van, a **Könyvelőprogram** alatt.
 
 ### Két dolog, ami bármelyik beállítás mellett futhat az EU-n kívül
 
@@ -91,7 +97,7 @@ A naplók törlése automatikus. Az első sor nem az: a könyvelési adatai addi
 
 Semmit, amit Ön vagy az ügyfelei feltöltenek, nem használunk AI-modell tanítására. Ez minden érintett szolgáltatóval szerződéses kérdés, nem egy beállítás, amelyet valaki átkapcsolhatna, és minden feldolgozási régióra vonatkozik.
 
-A rendszer tanul, de kizárólag a saját munkaterületén belül: amikor egy könyvelő javít egy kategórián, azt a javítást a jövőbeli dokumentumoknál **csak annál az ügyfélnél** használja fel. Soha nem kerül át másik munkaterületre, és soha nem hagyja el az adatbázist.
+A rendszer tanul, de kizárólag a saját munkaterületén belül: amikor egy könyvelő beállítja egy tétel kategóriáját, ezt a döntést a jövőbeli dokumentumoknál **csak annál az ügyfélnél** használja fel. Soha nem kerül át másik munkaterületre, és soha nem hagyja el az adatbázist.
 
 ---
 
