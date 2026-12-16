@@ -305,10 +305,12 @@ A Kontír.NET-ben: csomagolja ki a csomagot, és minden fájlt a saját naplój�
 
 A SMARTBooks nem tud fájlt betölteni, és más program sem tud neki adatot küldeni. Ezért a **SMARTBooks** oldal nem fájlt készít: sorba állítja a számlákat, és a Claude-ban futó SMARTBooks segéd tölti ki őket a SMARTBooksban, ahol **Új** állapotban várják, hogy lekönyvelje őket. Sem az AI Finance Team, sem a segéd nem könyvel és nem zár le semmit a SMARTBooksban.
 
-A munkaterület minden cége a saját SMARTBooks cégéhez kapcsolódik. Két vagy több aktív cégnél az oldal tetején, a **Cég** alatt válassza ki a céget: a kapcsolat, a **Feladás** és a lista ennek a cégnek szól.
+A munkaterület minden cége a saját SMARTBooks cégéhez kapcsolódik, az első **Feladás**sal. A segéd ettől kezdve az AI Finance Team csatolón keresztül, az Ön nevében kéri le a cég feladott számláit (lásd [Egyedi Claude-skill](/claude-skills)). Kulcsot nem kell másolni. Két vagy több aktív cégnél az oldal tetején, a **Cég** alatt válassza ki a céget: a **Feladás** és a lista ennek a cégnek szól.
 
-1. **Kapcsolat**: a **Kapcsolat létrehozása** összeköti a céget. A segéd ezután az AI Finance Team csatolón keresztül, az Ön nevében kéri le a feladott számlákat (lásd [Egyedi Claude-skill](/claude-skills)). Kulcsot nem kell másolni. A **Kapcsolat bontása** ezt azonnal leállítja. A már feladott számlák a SMARTBooksban maradnak. A **Kimenő számlák feladása is** kapcsolóval a kimenő számlák is feladhatók, a bejövőktől külön. Alapból ki van kapcsolva. A kapcsolathoz és a Feladáshoz a **„Feladás a könyvelőprogramba”** jogosultság kell.
-2. **Feladás**: válassza ki az időszakot és a dátum alapját, bekapcsolt kimenő számláknál az irányt is. Az oldal az időszak minden számláját mutatja az állapotával. A **Feladás** a kijelölt számlákat adja fel, ha nincs kijelölés, az összes feladhatót, egyszerre legfeljebb 100-at. A SMARTBooks feladást az AI Finance Team kapcsolja be ügyfél-munkaterületenként. Addig az oldal ezt kiírja, és a **Feladás** nem indítható.
+**Beállítások → SMARTBooks.** Ez az oldal cégenként egy sort mutat a feladás állapotával: **Fut** (és mióta), **Még nem volt Feladás**, vagy **Leállítva** (és mióta). Futó cégnél a **Kimenő számlák feladása is** kapcsolóval a kimenő számlák is feladhatók, a bejövőktől külön. Alapból ki van kapcsolva. A **Leállítás** megerősítés után leállítja a cég feladását: az AI Finance Team nem ad fel több számlát, és a segéd nem kap újat. A már feladott számlák a SMARTBooksban maradnak. Leállított cégnél a **Feladás** gomb nem nyomható, és a Feladás kártya kiírja, mióta áll a feladás, egy hivatkozással erre az oldalra. Az **Újraindítás** itt indítja újra a cég feladását. Az oldal alján, a **SMARTBooks segéd** részben töltheti le a segéd legfrissebb verzióját. Az oldal csak olyan munkaterületen jelenik meg, amelynek Könyvelőprogramja a SMARTBooks, és az ügyféloldali felhasználók nem látják. A Feladáshoz, a Leállításhoz és az Újraindításhoz a **„Feladás a könyvelőprogramba”** jogosultság kell.
+
+1. **Feladás**: válassza ki az időszakot és a dátum alapját, bekapcsolt kimenő számláknál az irányt is. Az oldal az időszak minden számláját mutatja az állapotával. A **Feladás** csak a kijelölt számlákat adja fel. A fejléc jelölőnégyzete minden **Feladható** és **Nem tudjuk, bekerült-e** állapotú számlát kijelöl. Az **Elutasítva** állapotú számlát a javítása után egyenként jelölje ki. A lista fölötti sor, például „3 / 12 kijelölve”, mutatja, hány számla van kijelölve. A gomb a kijelölt számlák számát mutatja. Egy Feladás legfeljebb 100 számlát ad fel, a többi a következő Feladással megy. A SMARTBooks feladást az AI Finance Team kapcsolja be ügyfél-munkaterületenként. Addig az oldal ezt kiírja, és a **Feladás** nem indítható.
+2. **Előző feladások**: a Feladás kártya **Előző feladások** hivatkozása az **Exportok → SMARTBooks → Előző feladások** oldalt nyitja meg. Ott minden Feladás egy sor, naponként csoportosítva: az időpont, ki adta fel, hány számlát, és hogy a számlák most hol tartanak (a SMARTBooksban, vár a segédre, elutasítva, nem tudjuk, bekerült-e, érvénytelenítve vagy törölve). Egy sorra kattintva megjelennek a számlái az állapotukkal, az iktatószámmal és az elutasítás okával.
 3. A **Frissítés** beolvassa, mit jelzett a SMARTBooks a legutóbbi frissítés óta. Ha egy számla egy napnál régebben vár a segédre, az oldal kiírja, hány számla és mióta vár: kérje a Claude-ban a segédet, hogy töltse ki a várakozó számlákat.
 
 A segéd csak olyan számlát tud kitölteni, amely a SMARTBooks **Szállító számla** listájában már **Új** állapotban szerepel. Ha a SMARTBooks a NAV-ból érkezett számlákat nem rögzíti automatikusan, azok a **Pénzügy → Adatfeldolgozó központ** listában „Feldolgozásra vár” állapotban állnak. Ezeket a Feladás előtt dolgozza fel ott, különben a segéd elutasítja őket, és a sorban ezt írja okként.
@@ -320,7 +322,7 @@ Mi állítja meg a számlát:
 | Ok a sorban | Teendő |
 |---|---|
 | Tételsor főkönyvi szám nélkül | Adjon **Kódot** a tételsor kategóriájának: a Kód a SMARTBooks főkönyvi szám |
-| Tételsor SMARTBooks áfakód nélkül | A **Törzsadatok → Áfakódok** alatt az áfakód **Könyvelési kód** mezőjében adja meg pontosan úgy, ahogy a SMARTBooksban szerepel, például 27% |
+| Tételsor SMARTBooks ÁFA-kód nélkül | A **Törzsadatok → ÁFA-kódok** alatt az ÁFA-kód **Könyvelési kód** mezőjében adja meg pontosan úgy, ahogy a SMARTBooksban szerepel, például 27%. Amíg ilyen sor van, az oldal a lista alatt is kiírja ezt az útvonalat |
 | Nincs forint árfolyam | Adja meg az árfolyamot a devizás számlán |
 | Nincs számlaszám, partner, kelte, teljesítési dátum, végösszeg vagy tételsor | Egészítse ki a számlát |
 | Kimenő számlán csak áfás tételsor | A SMARTBooks kimenő számláján nincs ilyen sor. Rögzítse kézzel |
@@ -335,16 +337,29 @@ Az állapotok az oldalon:
 | **Vár a segédre** | Sorban áll. A segéd még nem töltötte ki |
 | **Bekerült, könyvelésre vár** | A segéd kitöltötte, és Új állapotban vár a SMARTBooksban. Innentől a számla átadottnak számít |
 | **Könyvelve**, **Lezárva**, **Érvénytelenítve**, **Törölve a SMARTBooksban** | Amit azóta a SMARTBooks jelzett a számláról. A segéd minden futás végén beolvassa a SMARTBooks adatexportját, ha beállította (lásd [Egyedi Claude-skill](/claude-skills)). A Lezárva és a Könyvelve mellett az iktatószám is látszik. A Könyvelve számla az **Átadás** szűrőben **Visszaigazolva** |
-| **Elutasítva** | A SMARTBooks vagy a segéd nem fogadta el. Az ok a sorban látszik. Javítsa, és adja fel újra |
+| **Elutasítva** | A SMARTBooks vagy a segéd nem fogadta el. Az ok a sorban látszik. Javítsa, és adja fel újra. Ha a segéd azért utasította el, mert a számla a SMARTBooksban már le van könyvelve, és így nem szerkeszthető, a számla **Lezárva** vagy **Könyvelve** lesz az iktatószámmal, amint a segéd beolvasta a SMARTBooks adatexportját. A többi elutasított számla Elutasítva marad |
 | **Nem tudjuk, bekerült-e** | A feladásra nem jött válasz. Adja fel újra: ami már bekerült, nem kerül be kétszer |
 
-**Bankkivonat a SMARTBooksba.** Az oldal alján a **Bankkivonat a SMARTBooksba** kártya egy bankszámla egy időszakának tételeit a SMARTBooks bankkivonat-importjának formájában tölti le (xlsx). Válassza ki a bankszámlát és az időszakot, írja be a kivonat számát és a bank kivonatáról a nyitó egyenleget, majd nyomja meg a **Letöltés** gombot. A záró egyenleget a fájl a nyitó egyenlegből és a tételekből számolja.
+**Bankkivonat a SMARTBooksba.** Az oldal alján a **Bankkivonat a SMARTBooksba** kártya egy bankszámla egy naptári hónapjának tételeit állítja össze a SMARTBooks bankkivonat-importjának formájában (xlsx). Válassza ki a **Bankszámlát** és a **Hónapot** (az aktuális hónap előtti 13 hónap egyikét), és írja be a **Kivonat számát**. Ha a hónapot egy feltöltött bankkivonat lefedi, a **Nyitó egyenleg** és a **Záró egyenleg** abból töltődik ki. Minden más esetben, például GoCardless-szel szinkronizált bankszámlánál, mindkét egyenleget a bank havi kivonatáról írja be.
+
+A kártya ezután mutatja a **Tételek összegét** és a **Nyitó egyenleg és a tételek** összegét, és kiírja, hogy ez **Egyezik a záró egyenleggel**, vagy mekkora az **Eltérés a záró egyenlegtől**. Az eltérés azt jelenti, hogy abban a hónapban egy banki tétel hiányzik az AI Finance Teamből, vagy fölösleges. Eltérésnél egyik gomb sem nyomható, mert a SMARTBooks nem menti azt a kivonatot, amelynek számolt záró egyenlege eltér a várt záró egyenlegtől. A fájlba mindig a bank záró egyenlege kerül, az, amelyet a kártyán lát.
+
+Egyező egyenlegeknél két gomb közül választhat:
+
+- **Átadás a segédnek**: a hónapot a SMARTBooks segédre bízza. A segéd a következő futásakor a SMARTBooks **Bankszámlakivonat importálása** képernyőjén **Excel fájl**ként betölti a fájlt, lefuttatja a **Kipontozás újrafuttatása** lépést, és az előnézetnél megáll. Az előnézetet Ön nézi át, és Ön nyomja meg a **Mentés** gombot.
+- **Letöltés (xlsx)**: letölti a fájlt, és Ön importálja a SMARTBooksban.
+
+Az átadott hónapok az **Átadott hónapok** listában látszanak, állapotukkal: **Vár a segédre**, **A segéd dolgozik rajta**, **Betöltve, Mentésre vár**, vagy **Nem sikerült** a segéd üzenetével. A még várakozó hónapot a **Visszavonás** gombbal visszaveheti.
+
+A kivonat azért havi, és azért a hónap lezárása után megy, mert a SMARTBooks egy bankon belül egy időszakra egy bankbizonylatot tart, és a legutolsónál korábbi kivonatot nem fogadja el: a hónapokat sorrendben adja át. A SMARTBooks ráadásul csak a nála **Lezárt** számlákkal párosít, ezért a hónapot akkor adja át, amikor a hónap számláit már lezárta.
+
+A fájl tételei:
 
 - Az egyetlen számlához párosított tétel közleménye a számla száma, így a SMARTBooks importáláskor párosítja a lezárt számlával.
 - A több számlát fizető tétel a bank saját közleményét tartja meg: a SMARTBooks soronként csak egy számlaszámot párosít, ezeket kézzel párosítsa. Letöltés után a kártya kiírja, hány ilyen tétel van.
 - A számla nélküli, kategorizált tétel jogcíme „Főkönyvre könyvelés”, a főkönyvi száma a kategória **Kódja**.
 
-A SMARTBooksban importálja a fájlt, nézze át az előnézetet, és nyomja meg a **Mentés** gombot: a Mentés lekönyveli a kivonatot. Ha a SMARTBooks AutoBankkal is behúzza ugyanennek a számlának a tételeit, minden tétel kétszer kerül be: egy számlához csak az egyiket használja.
+Ha a fájlt Ön tölti le, a SMARTBooksban importálja, nézze át az előnézetet, és nyomja meg a **Mentés** gombot: a Mentés lekönyveli a kivonatot. Ha a SMARTBooks AutoBankkal is behúzza ugyanennek a számlának a tételeit, minden tétel kétszer kerül be: egy számlához csak az egyiket használja.
 
 ## Tippek
 
