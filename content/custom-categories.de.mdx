@@ -109,7 +109,15 @@ Hier gibt der Wert keine Kategorie vor, sondern schränkt ein, welche Kategorien
 
 **Kategorien auswählen.** Haken Sie sie in der Liste an, oder geben Sie etwas in **Name endet auf** (zum Beispiel „Tierhaltung“) oder **Sachkontonummer beginnt mit** (zum Beispiel „5121“) ein, und **Auswählen** hakt die passenden Kategorien an. Die Kopfzeile der Liste zeigt, wie viele ausgewählt sind. Gespeichert werden die ausgewählten Kategorien, und eine später angelegte Kategorie kommt nicht von selbst hinzu. Entsteht eine neue Kategorie mit dem gespeicherten Namensende, zeigt die Zeile des Werts auf der Seite der Liste zum Beispiel **1 neue Kategorie passt hierher**, und **Hinzufügen** nimmt sie auf. Der **USt-Code** ist hier freiwillig und kommt nur auf die Position, wenn er passt (siehe oben).
 
+<ValueNarrowingFigure>
+Das Fenster ist bis Buchung, wenn eine Position diesen Wert erhält gescrollt: Nur aus diesen Kategorien ist gewählt, die fünf Tierhaltung-Kategorien sind angehakt. Die Kategorien und Sachkontonummern sind Beispiele.
+</ValueNarrowingFigure>
+
 **Vorgeschlagene Beschreibung.** Die KI erkennt den Wert an seiner Beschreibung, deshalb sollte sie die empfangenden Unternehmen und die typischen Lieferanten nennen. **Vorgeschlagene Beschreibung** neben der Beschreibung stellt das aus den Eingangsrechnungen der letzten 150 Tage im Arbeitsbereich zusammen: Sie nennt die empfangenden Unternehmen und Lieferanten, deren gebuchte Positionen zu mindestens 80% in den ausgewählten Kategorien liegen. Haben andere Werte der Liste eigene Kategorien, zählen nur die Positionen, die auf die Kategorien der Liste gebucht sind; Kosten, die ein Unternehmen auf allgemeine Kategorien außerhalb der Liste bucht, halten es also nicht heraus. Sie nennt höchstens 10 Unternehmen und 25 Lieferanten, die häufigsten zuerst, und nur so viele, wie in die Beschreibung mit 500 Zeichen passen. **Einfügen** setzt den Vorschlag hinter den vorhandenen Text, **Verwerfen** schließt ihn. Die KI liest nur die gespeicherte Beschreibung, der Vorschlag erreicht sie also erst, wenn Sie ihn eingefügt, geprüft und gespeichert haben. Die Schaltfläche funktioniert, sobald der Wert gespeichert ist und Kategorien ausgewählt sind. Liegen Buchungen von weniger als 10 Rechnungen auf diesen Kategorien, bittet statt eines Vorschlags ein Satz darum, die Beschreibung selbst zu schreiben.
+
+<ValueDescriptionFigure>
+Vorgeschlagene Beschreibung hat die empfangenden Unternehmen und die Lieferanten zusammengestellt; Einfügen setzt sie hinter den vorhandenen Text. Die Unternehmen und Lieferanten sind Beispiele.
+</ValueDescriptionFigure>
 
 **Wer den Wert setzt.** Eine Person, der feste Wert des Partners oder die KI, auf einer Liste mit einem einschränkenden Wert aber nur mit **Hoch** (0.85 oder besser). Darunter zeigt die Position einen Vorschlag, zum Beispiel „Vorschlag: Geschäftsbereich: Tierhaltung · mittlere Sicherheit“, mit **Übernehmen** und **Verwerfen**. Ein übernommener Wert gilt als von einer Person gesetzt und schränkt ein. Ein von der KI gesetzter Wert schränkt nur ein, wenn die KI sehr sicher ist (etwa 95%); sonst bleibt der Wert auf der Position, und die Position wird wie gewohnt aus allen Kategorien kategorisiert.
 
@@ -121,6 +129,10 @@ Hier gibt der Wert keine Kategorie vor, sondern schränkt ein, welche Kategorien
 - Die Kategorieauswahl der Position zeigt die Kategorien des Werts zuerst, die übrigen unter **Weitere Kategorien**.
 - Hat eine Position einschränkende Werte aus zwei Listen, gelten nur die Kategorien, die beide Auswahlen gemeinsam haben. Haben sie keine gemeinsam, gilt keine.
 - Die feste Rechnungskategorie des Partners kommt nur auf die Position, wenn sie unter den ausgewählten Kategorien liegt.
+
+<NarrowedLinesFigure>
+Vier Positionen einer Rechnung: eine aus den ausgewählten Kategorien, eingeschränkt; eine von Hand außerhalb gesetzt, mit einem Vorschlag daraus; eine von Hand gesetzt, zu der die Auswahl nichts Ähnliches hat; und eine, deren Wert sich die KI nicht sicher genug war. Die Rechnung ist ein Beispiel.
+</NarrowedLinesFigure>
 
 **Bei einer neuen Rechnung entscheidet zuerst der Wert.** In einem Arbeitsbereich mit einem einschränkenden Wert läuft bei einer neuen Rechnung zuerst der Lauf für die eigenen Kategorien, und wenn jede Position der Rechnung einen einschränkenden Wert hat, erhält die Kategorisierung nur noch die ausgewählten Kategorien. Die Kategorisierung wartet höchstens ein paar Minuten auf diesen Lauf.
 
