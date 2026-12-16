@@ -85,6 +85,8 @@ There are three kinds of failure, and they behave differently.
 
 **Reading the document failed.** The file is in the workspace but the AI could not read it. These rows say **Failed:** with the reason, and offer **Retry**.
 
+**Reading stopped part way.** Reading a very large file, a high-resolution scan of several pages for example, can be cut off before it finishes. The row keeps showing **Extracting…** for a while. An invoice then fails within about 30 minutes of the upload (10 minutes after a Retry) with **Failed: Reading stopped before it finished. Click Retry. If it stops again, upload a smaller scan or each page as a separate file.** A bank statement is restarted by itself and fails only after three cut-off attempts in a row, with **Failed: Reading stopped before it finished. Click Retry. If it stops again, contact support.** Click **Retry** first. If the same invoice stops again, scan it at a lower resolution or upload each page as its own file.
+
 Retry helps with a temporary problem. It cannot help when the reason is the document itself: more than 10 pages, an unsupported type, a password-protected PDF, a document too complex to read, or a file whose several documents could not be told apart (see [Several invoices in one file](#several-invoices-in-one-file)). For those:
 
 - **Make it smaller or simpler.** Re-export the PDF at a lower size, or split a bundle into single invoices.
