@@ -2,7 +2,7 @@
 
 Clients ask their accountant this, and accountants ask us. This page answers it plainly: what AI Finance Team does with the documents you put into it, which computers that happens on, and how long anything is kept.
 
-This is the explanation, not the contract. The binding versions are the [Privacy Notice](https://aift.aifinance.team/legal/privacy) and the [Sub-processor Register](https://aift.aifinance.team/legal/subprocessors). Where this page and those disagree, they win.
+The binding versions are the [Privacy Notice](https://aift.aifinance.team/legal/privacy) and the [Sub-processor Register](https://aift.aifinance.team/legal/subprocessors). Where this page and those disagree, they win.
 
 ---
 
@@ -29,7 +29,7 @@ The same shape applies to categorisation, invoice-payment matching and the one-l
 
 ## Which AI, and where it runs
 
-Every workspace has a setting at **Settings ▸ AI & data**. There are **three** choices, not two.
+Every workspace has a setting at **Settings ▸ AI & data**. There are **three** choices.
 
 | Option | Where it runs | Who else sees the request |
 |---|---|---|
@@ -39,7 +39,13 @@ Every workspace has a setting at **Settings ▸ AI & data**. There are **three**
 
 A new workspace is on **Follow AIFT's default**, not pinned to the EU. The difference matters for an audit: a workspace that follows the default moves if we change our default, and one explicitly set to European Union does not. If you need the guarantee, set it explicitly.
 
-Changing it needs the "Edit workspace settings" permission, which accountant admins hold by default; the app calls that person a **workspace admin**. Everyone else in the workspace, client users included, can see which option is in force. Switching takes effect within about a minute and changes nothing about storage.
+Changing it needs the "Edit workspace settings" permission, which accountant admins hold by default; the app calls that person a **workspace admin**. Everyone else in the workspace, client users included, can see which option is in force. Switching applies to new processing within about a minute. Items already processed and stored stay where they are.
+
+### What the page shows
+
+The page starts with **Processing region**: the three options above. Under them, a grey box titled **The same in both regions** lists what the choice leaves as it is: where your documents and their data are stored, how long AI request logs are kept, and how meaning search works. On the accounting firm's side, a **Claude skill for this company** section follows when the workspace has a custom skill.
+
+The **Invoices processed** setting (purchase and sales invoices, or purchases only) is at **Settings ▸ Ledger defaults**, under **Accounting software**.
 
 ### Two things that can run outside the EU on any setting
 
@@ -91,7 +97,7 @@ The log deletions are automatic. The first row is not: your bookkeeping data sta
 
 Nothing you or your clients upload is used to train an AI model. This is contractual with every provider involved, not a setting someone could flip, and it applies to every processing region.
 
-The system does learn, but only inside your own workspace: when an accountant corrects a category, that correction is used on future documents **for that client only**. It never crosses to another workspace and never leaves the database.
+The system does learn, but only inside your own workspace: when an accountant sets a category, that decision is used on future documents **for that client only**. It never crosses to another workspace and never leaves the database.
 
 ---
 
