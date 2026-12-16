@@ -86,7 +86,7 @@ A value can also decide where a line is booked. The value "Game management" of a
 1. On the list's page, click **Edit** beside the value.
 2. In **Description**, write what the invoice shows in this case: the site, an identifier, a note, the receiving company, the supplier. The AI recognises the value from it.
 3. Under **Booking when a line gets this value**, choose what the line gets:
-   - **None**: the value books nothing.
+   - **Any category**: the value does not affect the line's category; the AI chooses it as usual.
    - **One invoice category**: the line gets this **Invoice category** and **VAT code** (see below).
    - **Only from these categories**: the AI picks the line's category, but only from the categories you select (see below).
 
@@ -109,7 +109,15 @@ Here the value does not give one category; it narrows which categories the line 
 
 **Selecting the categories.** Tick them in the list, or type in **Name ends with** (for example "Livestock") or **Ledger number starts with** (for example "5121") and **Select** ticks the matching categories. The list's header shows how many are selected. The selected categories are saved, and a category created later does not join them by itself. When a new category with the saved name ending appears, the value's row on the list's page shows, for example, **1 new category fits here**, and **Add** adds it. The **VAT code** is optional here and only goes on the line when it fits (see above).
 
+<ValueNarrowingFigure>
+The drawer scrolled to Booking when a line gets this value, with Only from these categories chosen and the five Livestock categories ticked. The categories and ledger numbers are examples.
+</ValueNarrowingFigure>
+
 **Suggested description.** The AI recognises the value from its Description, so the Description should name the receiving companies and the typical suppliers. **Suggested description** beside the Description builds this from the workspace's purchase invoices of the last 150 days: it lists the receiving companies and suppliers with at least 80% of their booked lines in the selected categories. When other values of the list have their own categories, only the lines booked to the list's categories count, so costs a company books to general categories outside the list do not keep it out. It names at most 10 companies and 25 suppliers, the most frequent first, and only as many as fit in the 500-character Description. **Insert** adds it after any existing text, **Dismiss** closes it. The AI only reads the saved Description, so the proposal reaches it only after you insert it, review it and save. The button works once the value is saved and categories are selected. With bookings on fewer than 10 invoices in these categories, a sentence asks you to write it yourself instead.
+
+<ValueDescriptionFigure>
+Suggested description has proposed the receiving companies and the suppliers; Insert adds them after the existing text. The companies and suppliers are examples.
+</ValueDescriptionFigure>
 
 **Who sets the value.** A person, the partner's fixed value, or the AI, but on a list with a narrowing value only with **High** (0.85 or better) confidence. Below that the line shows a suggestion, for example "Suggestion: Business line: Livestock · medium confidence", with **Accept** and **Dismiss**. An accepted value counts as a person's and narrows. A value the AI set narrows only when the AI is very sure (about 95%); otherwise the value stays on the line and the line is categorised from all categories as usual.
 
@@ -121,6 +129,10 @@ Here the value does not give one category; it narrows which categories the line 
 - The line's category picker lists the value's categories first, and the rest under **Other categories**.
 - When a line has narrowing values from two lists, only the categories both selections share apply. If they share none, neither applies.
 - The partner's fixed invoice category only goes on the line when it is among the selected categories.
+
+<NarrowedLinesFigure>
+Four lines of one invoice: one from the selected categories, narrowed; one set by hand outside them, with a suggestion from them; one set by hand with nothing similar among them; and one whose value the AI was not sure enough of. The invoice is an example.
+</NarrowedLinesFigure>
 
 **On a new invoice the value comes first.** In a workspace with a narrowing value, a new invoice runs the custom category pass first, and when every line of the invoice has a narrowing value, categorisation is offered only the selected categories. Categorisation waits a few minutes at most for that pass.
 

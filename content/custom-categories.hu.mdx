@@ -86,7 +86,7 @@ Egy érték azt is eldöntheti, hova könyvelődik a sor. Egy „Tevékenység�
 1. A lista oldalán kattintson az érték melletti **Szerkesztés** gombra.
 2. A **Leírás** mezőbe írja le, mi áll ilyenkor a számlán: telephely, azonosító, megjegyzés, címzett cég, szállító. Az AI ebből ismeri fel az értéket.
 3. A **Könyvelés, ha egy számlasor ezt kapja** részben válassza ki, mit kap a sor:
-   - **Nincs**: az érték nem könyvel.
+   - **Bármelyik kategória**: az érték nem befolyásolja a sor kategóriáját, azt az AI a szokásos módon választja.
    - **Egy számlakategória**: a sor ezt a **Számlakategóriát** és **ÁFA-kódot** kapja (lásd lent).
    - **Csak ezek közül a kategóriák közül**: a sor kategóriáját az AI választja, de csak a kijelölt kategóriák közül (lásd lent).
 
@@ -109,7 +109,15 @@ Ilyenkor az érték nem egy kategóriát ad, hanem leszűkíti, melyek közül k
 
 **A kategóriák kijelölése.** Pipálja be őket a listában, vagy írjon a **Név vége** (például „Állattenyésztés”) vagy a **Főkönyvi szám eleje** (például „5121”) mezőbe, és a **Kijelölés** bepipálja az illeszkedő kategóriákat. A lista fejléce mutatja, hány van kijelölve. A kijelölt kategóriák mentődnek, egy később létrejövő kategória magától nem kerül közéjük. Ha a mentett névvéggel jön létre új kategória, a lista oldalán az érték sorában például **1 új kategória illik ide** áll, és a **Hozzáadás** felveszi. Az **ÁFA-kód** itt nem kötelező, és csak akkor kerül a sorra, ha illik hozzá (lásd fent).
 
+<ValueNarrowingFigure>
+A panel a Könyvelés, ha egy számlasor ezt kapja részig görgetve: a Csak ezek közül a kategóriák közül van kiválasztva, és az öt Állattenyésztés kategória be van pipálva. A kategóriák és a főkönyvi számok példák.
+</ValueNarrowingFigure>
+
 **Javasolt leírás.** Az AI a Leírásból ismeri fel az értéket, ezért abban a címzett cégeknek és a jellemző szállítóknak kell szerepelniük. A Leírás melletti **Javasolt leírás** ezt a munkaterület elmúlt 150 napjának beszerzési számláiból állítja össze: azokat a címzett cégeket és szállítókat sorolja fel, amelyek könyvelt sorainak legalább 80%-a a kijelölt kategóriákra esik. Ha a lista más értékeinek is vannak kijelölt kategóriái, csak a lista kategóriáira könyvelt sorok számítanak, így ha egy cég általános, a listán kívüli kategóriákra is könyvel, attól még szerepelhet. Legfeljebb 10 céget és 25 szállítót sorol fel, a leggyakoribbakat előre, és csak annyit, amennyi elfér az 500 karakteres Leírásban. A **Beillesztés** a meglévő szöveg után teszi, az **Elvetés** bezárja. Az AI csak a mentett Leírást olvassa, így a javaslat csak akkor jut el hozzá, ha beillesztette, átnézte és elmentette. A gomb akkor használható, ha az érték már mentve van, és vannak kijelölt kategóriák. Ha 10 számlánál kevesebb könyvelés esik rájuk, javaslat helyett egy mondat kéri, hogy írja le maga.
+
+<ValueDescriptionFigure>
+A Javasolt leírás összegyűjtötte a címzett cégeket és a szállítókat; a Beillesztés a meglévő szöveg után teszi őket. A cégek és a szállítók példák.
+</ValueDescriptionFigure>
 
 **Ki állítja be az értéket.** Ember, a partner rögzített értéke, vagy az AI, de egy olyan listán, amelynek van szűkítő értéke, csak **Magas** (0.85 vagy afölött) biztonsággal. Kisebb biztonságnál a sor alatt javaslat áll, például „Javaslat: Üzletág: Állattenyésztés · közepes biztonság”, az **Elfogadás** és az **Elvetés** gombbal. Az elfogadott érték emberi beállításnak számít, és szűkít. Az AI által beállított érték csak akkor szűkít, ha az AI nagyon biztos benne (körülbelül 95%); egyébként az érték a soron marad, a sor pedig a szokásos módon, az összes kategória közül kap kategóriát.
 
@@ -121,6 +129,10 @@ Ilyenkor az érték nem egy kategóriát ad, hanem leszűkíti, melyek közül k
 - A sor kategóriaválasztója elöl az érték kategóriáit mutatja, a többit a **Többi kategória** alatt.
 - Ha egy sor két listából kap szűkítő értéket, a két kijelölés közös része érvényes. Ha nincs közös kategória, egyik sem.
 - A partner rögzített számlakategóriája csak akkor kerül a sorra, ha a kijelöltek között van.
+
+<NarrowedLinesFigure>
+Egy számla négy sora: egy a kijelölt kategóriák közül, szűkítve; egy kézzel beállított a kijelölésen kívül, javaslattal onnan; egy kézzel beállított, amelyhez a kijelölésben nincs hasonló; és egy, amelynek értékében az AI nem volt elég biztos. A számla példa.
+</NarrowedLinesFigure>
 
 **Új számlán előbb az érték dől el.** Ha a munkaterületen van szűkítő érték, egy új számlán előbb az egyéni kategóriák menete fut, és ha a számla minden sorának van szűkítő értéke, a kategorizálás már csak a kijelölt kategóriákat kapja meg. A kategorizálás legfeljebb néhány percet vár erre a menetre.
 
