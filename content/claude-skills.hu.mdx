@@ -60,6 +60,8 @@ Ez a skill a Claude-ban fut, az **AI Finance Team csatolóval** (lásd [MCP](/mc
 
 Feladás után kérje: *„Töltsd ki a SMARTBooksban a várakozó számlákat.”* A segéd egyesével dolgozik, és a végén összefoglalja, hány számlát töltött ki, melyiket utasította el és miért. Az AI Finance Teamben a **Frissítés** után a kitöltött számlák **Bekerült, könyvelésre vár**, az elutasítottak **Elutasítva** állapotúak, a segéd indoklásával. Beállított adatexportnál a segéd minden futás végén elküldi az AI Finance Teamnek a Szállító számla listát, így a Frissítés után a lezárt és lekönyvelt számlák **Lezárva** vagy **Könyvelve** állapotúak, az iktatószámmal. A SMARTBooks feladás menetét a [Főkönyv](/ledger) cikk írja le.
 
+Minden futás végén a segéd rövid jelentést küld a futásról az AI Finance Team csapatának: hány számlát vett át, töltött ki és utasított el, melyik lépésnél akadt el, melyik SMARTBooks képernyő nézett ki másképp, mint várta, és mit javasol változtatni. A jelentés nem tartalmaz partnernevet, összeget, jelszót vagy képernyőképet, a számlákra csak azonosítóval hivatkozik. Az alkalmazásban nem jelenik meg: a segéd a csevegésben egy mondatban jelzi, hogy elküldte. Ha a **Beállítások → AI és adatok** oldalon a skillnek újabb verziója érhető el, a segéd a futás elején szól.
+
 ## Verziók
 
 A skill verziója egy **dátum**, például `2026-11-17`. Az oldal a legfrissebbet mutatja, **Új verzió** jelzéssel, ha Ön még nem töltötte le, a korábbiakat pedig a **Korábbi verziók** alatt őrzi, arra az esetre, ha egy hónapot azzal a verzióval kellene újrafuttatni, amelyik lekönyvelte.
@@ -71,7 +73,7 @@ Ha módosítunk egy skillt (új szabály, javítás, új dokumentumtípus), az o
 ## Mit lát és mit ír
 
 - Az Ön Claude-jában fut, és csak azt olvassa, amit Ön feltölt, illetve amit az AI Finance Team kapcsolat mutat, ha azt is használja (lásd: [AI-asszisztensek (MCP)](/mcp)).
-- Magától semmit nem ír az AI Finance Teambe. Kivétel a SMARTBooks segéd: az a feladott számlákról visszajelzi, hogy kitöltötte vagy elutasította őket, beállított adatexportnál azt is, hogy lezárták vagy lekönyvelték-e őket, és a SMARTBooksban a tételsorok főkönyvi számát és áfakódját írja. Ahol egy lépést az alkalmazásban kellene elvégezni (például a kifizetésből levont jutalékszámlák lezárását), arról átnézhető listát ad.
+- Magától semmit nem ír az AI Finance Teambe. Kivétel a SMARTBooks segéd: az a feladott számlákról visszajelzi, hogy kitöltötte vagy elutasította őket, minden futásról rövid jelentést küld, beállított adatexportnál azt is, hogy lezárták vagy lekönyvelték-e őket, és a SMARTBooksban a tételsorok főkönyvi számát és áfakódját írja. Ahol egy lépést az alkalmazásban kellene elvégezni (például a kifizetésből levont jutalékszámlák lezárását), arról átnézhető listát ad.
 - A jelszavas fájlok jelszavát csak az adott futáshoz használja, nem írja vissza és nem menti el.
 
 ## Gyakori kérdések
