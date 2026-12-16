@@ -1,15 +1,16 @@
 // The "Claude skill for this company" section of Settings → AI & data, for
 // the claude-skills article.
 //
-// Rebuilt 1:1 from aift-web (origin/main, 2026-11-17), class for class:
+// Rebuilt 1:1 from aift-web (origin/main, 2026-11-17; newest version only and
+// one help link, smartbooks-settings-ux 2026-12-16), class for class:
 //   SettingsSection        src/components/settings/SettingsSection.tsx
 //   WorkspaceSkillsSection src/components/workspace/WorkspaceSkillsSection.tsx
 // The section only exists on a workspace with a published skill, and only for
 // the accounting firm's side, so most readers can never open it to look: the
 // figure is how they recognise it. One skill, its newest version not yet
-// downloaded (so "New version" shows), one earlier version under the
-// collapsed "Earlier versions" line. Labels come from ./copy.ts; the skill is
-// fictional.
+// downloaded (so "New version" shows), then the help link for the
+// installation steps. Only the newest version is offered (no earlier-versions
+// list). Labels come from ./copy.ts; the skill is fictional.
 //
 // The aift-web files this figure copies, one `mirrors:` line each. aift-web
 // scripts/help-impact.mjs reads them to flag this figure when one changes;
@@ -39,7 +40,7 @@ export function ClaudeSkillsSectionFigure({ locale, children }: FigureProps) {
       zoomWidth={SCREEN_MIN_WIDTH}
       art={
         <AppScreen minWidth={SCREEN_MIN_WIDTH}>
-          {/* The page's content column is the crop; the section is the first one on the page. */}
+          {/* The page's content column is the crop; the section follows Feldolgozási régió on the page. */}
           <div className="bg-white p-6">
             <section className="mt-10 first:mt-0">
               <div className="flex items-center justify-between gap-4">
@@ -50,33 +51,28 @@ export function ClaudeSkillsSectionFigure({ locale, children }: FigureProps) {
               <Text className="mt-1">{ui['settings.ai_data.skills_section_desc']}</Text>
               <div className="mt-4">
                 <div className="space-y-6">
-                  <div className="space-y-4">
-                    <div className="rounded-lg border border-zinc-950/10 p-4 dark:border-white/10">
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="min-w-0 space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-sm/6 font-semibold text-zinc-950 dark:text-white">{c.skill.title}</span>
-                            <Badge color="blue">{ui['settings.ai_data.skills_new_version']}</Badge>
-                          </div>
-                          <p className="text-sm/6 text-zinc-600 dark:text-zinc-400">{c.skill.description}</p>
-                          <p className="text-xs/5 text-zinc-500 dark:text-zinc-400">
-                            {c.rendered.version} · {LATEST.size} · {c.skill.changeNote}
-                          </p>
+                  <div className="rounded-lg border border-zinc-950/10 p-4 dark:border-white/10">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm/6 font-semibold text-zinc-950 dark:text-white">{c.skill.title}</span>
+                          <Badge color="blue">{ui['settings.ai_data.skills_new_version']}</Badge>
                         </div>
-                        <Button type="button">{ui['settings.ai_data.skills_download']}</Button>
+                        <p className="text-sm/6 text-zinc-600 dark:text-zinc-400">{c.skill.description}</p>
+                        <p className="text-xs/5 text-zinc-500 dark:text-zinc-400">
+                          {c.rendered.version} · {LATEST.size} · {c.skill.changeNote}
+                        </p>
                       </div>
+                      <Button type="button">{ui['settings.ai_data.skills_download']}</Button>
                     </div>
-
-                    {/* Collapsed, as the page first shows it (ux-review-low-fixes-dec L13). */}
-                    <details className="text-sm/6 text-zinc-700 dark:text-zinc-300">
-                      <summary className="cursor-pointer font-medium">{ui['settings.ai_data.skills_install_title']}</summary>
-                    </details>
-
-                    {/* Collapsed, as the page first shows it. */}
-                    <details className="text-sm/6">
-                      <summary className="cursor-pointer text-zinc-700 dark:text-zinc-300">{c.rendered.earlier}</summary>
-                    </details>
                   </div>
+
+                  {/* The app's <a> to the help centre; a span here, so the figure does not navigate. */}
+                  <p className="text-sm/6">
+                    <span className="underline decoration-zinc-950/30 hover:decoration-zinc-950 dark:decoration-white/30 dark:hover:decoration-white">
+                      {ui['settings.ai_data.skills_help_link']}
+                    </span>
+                  </p>
                 </div>
               </div>
             </section>

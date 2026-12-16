@@ -2,7 +2,7 @@
 
 A **custom Claude skill** is a set of instructions and a small program, built by AI Finance Team for one of your client companies, that runs in your own Claude. It takes over a recurring, rule-bound bookkeeping task for that company: it reads the month's documents, produces the rows you would otherwise type, checks them against each other, and names the exceptions you need to decide on.
 
-It does not book anything and does not change your client's data in AI Finance Team. You review the result and post it. The SMARTBooks helper does more: it also writes into SMARTBooks, see below.
+You review the result and post it, and in AI Finance Team the skill only reads your client's data. The SMARTBooks helper does more: it also writes into SMARTBooks and reports back to AI Finance Team what it did, see below.
 
 ## What It Is Good For
 
@@ -26,24 +26,24 @@ We build the skill, tie it out against your ledger for that month, and walk thro
 
 ## Where You Find It
 
-Once a skill exists for a workspace, it appears at the top of **Settings → AI & data** in that workspace, as **Claude skill for this company**. Workspaces without a skill show nothing there.
+Once a skill exists for a workspace, it appears on **Settings → AI & data** in that workspace, below **Processing region**, as **Claude skill for this company**. Workspaces without a skill show nothing there. In a workspace whose Accounting software is SMARTBooks, you find the SMARTBooks helper on **Settings → SMARTBooks**, in the **SMARTBooks helper** section.
 
 Only members on the accounting firm's side see it. Your client does not.
 
 <ClaudeSkillsSectionFigure>
-The section with one skill: its newest version, marked **New version** because you have not downloaded it yet, the **Download** button, the collapsed **Install in claude.ai** line with the install steps, and the collapsed **Earlier versions** line.
+The section with one skill: its newest version, marked **New version** because you have not downloaded it yet, the **Download** button, and below it the link **Installation steps in the help centre**, which leads to this article.
 </ClaudeSkillsSectionFigure>
 
 ## Installing It in Claude
 
-These steps are for skills that run on claude.ai. The SMARTBooks helper, which works in your browser, is below.
+A skill runs code in Claude, so code execution has to be on first. The steps are for Claude on the web.
 
 1. Download the skill with **Download**. Do not unpack the zip.
-2. In claude.ai, open **Settings → Capabilities** and turn on **Run code in the cloud**.
-3. Open **Plugins → Add → Upload plugin**, choose the zip and click **Upload**.
+2. In Claude, open **Settings → Capabilities** and turn on **Create and edit files** (earlier called **Code execution and file creation**). On a Team or Enterprise plan, this and skills must also be on in the organisation's settings.
+3. Upload the zip: in the left sidebar under **Plugins → Add → Upload plugin**. If the sidebar shows **Customize** instead of **Plugins**: **Customize → Skills**, then **+**, **+ Create skill** and **Upload a skill**.
 4. Start a new chat, upload the month's files and ask for the task, for example: *"Prepare the sales side for October."* The skill loads by itself.
 
-claude.ai rearranges its menus from time to time. If you cannot find these items, look for an **Upload** button on the Plugins or Skills page.
+Claude rearranges its menus from time to time. Claude's own help has the current steps: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude), [Creating custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills), [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
 
 Do not use an incognito chat: code does not run there, so the skill cannot either. To keep the work separate from your other chats, use an empty project.
 
@@ -53,27 +53,30 @@ Some skills do not work from uploaded files but in another program, in your brow
 
 This skill runs in Claude with the **AI Finance Team connector** (see [MCP](/mcp)) and the **Claude in Chrome** extension: it clicks in Chrome and gets its work from AI Finance Team as you, with your permissions. There is no key to copy. Setup, once:
 
-1. Add the AI Finance Team connector to Claude with **Make changes** ticked, install the Claude in Chrome extension, and sign in to SMARTBooks in Chrome.
-2. Download the skill from **Settings → AI & data** and upload it in Claude under **Plugins → Add → Upload plugin**, without unpacking it.
-3. The first time it works for a company, the helper asks for the company's SMARTBooks address (for example `company.smartbooks.hu`) and saves it in AI Finance Team.
-4. To see in AI Finance Team what you booked, save the filter on the **Pénzügy → Szállító számla** list in SMARTBooks with the type **Adatexport** while the Státusz, Könyvelt, Iktatószám, Bizonylatszám and Szállító columns are visible, and give the helper the address it shows. The helper reads the list in your signed-in SMARTBooks tab, so no adatexport password is needed.
+1. Add the AI Finance Team connector to Claude with **Make changes** ticked (see [MCP](/mcp), and in Claude's help: [custom connectors](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)).
+2. Install the Claude in Chrome extension from the Chrome Web Store, sign in to it with your Claude account, and sign in to SMARTBooks in Chrome as well (in Claude's help: [Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome)). Claude in Chrome is available on paid Claude plans.
+3. Download the skill from the **SMARTBooks helper** section of **Settings → SMARTBooks** and upload it in Claude following **Installing It in Claude** above, without unpacking it and with **Create and edit files** on.
+4. The first time it works for a company, the helper asks for the company's SMARTBooks address (for example `company.smartbooks.hu`) and saves it in AI Finance Team.
+5. To see in AI Finance Team what you booked, save the filter on the **Pénzügy → Szállító számla** list in SMARTBooks with the type **Adatexport** while the Státusz, Könyvelt, Iktatószám, Bizonylatszám and Szállító columns are visible, and give the helper the address it shows. The helper reads the list in your signed-in SMARTBooks tab, so no adatexport password is needed.
 
 After sending, ask: *"Fill in the waiting invoices in SMARTBooks."* The helper works one invoice at a time and ends with a summary: how many it filled in, which it rejected and why. In AI Finance Team, after **Refresh**, filled invoices show **In SMARTBooks, not booked** and rejected ones **Rejected**, with the helper's reason. With the adatexport set up, the helper sends the Szállító számla list to AI Finance Team at the end of every run, so after Refresh closed and booked invoices show **Closed** or **Booked**, with the registration number (iktatószám). How sending to SMARTBooks works is in the [Ledger](/ledger) article.
 
-At the end of every run the helper sends the AI Finance Team staff a short report on the run: how many invoices it took, filled in and rejected, which step it got stuck on, which SMARTBooks screen looked different from what it expected, and what it suggests changing. The report holds no partner name, amount, password or screenshot, and refers to invoices by their ID only. It does not appear in the app: the helper tells you in one sentence in the chat that it sent it. When a newer version of the skill is on the **Settings → AI & data** page, the helper tells you at the start of the run.
+If you handed a month over with **Hand over to the helper** on the **Bank statement for SMARTBooks** card of **Exports → SMARTBooks**, the helper does that too on its next run. In SMARTBooks, on **Pénzügy → Bankbizonylat → Bankszámlakivonat importálása**, it picks the bank account, loads the month's file as **Excel fájl**, runs **Kipontozás újrafuttatása** (re-run pairing) and stops at the preview. You check the preview and press **Mentés**. In AI Finance Team the month then shows **Loaded, waiting for Mentés**, or **Failed** with the helper's message. Hand the months over in order, because SMARTBooks does not accept a statement earlier than the last one.
+
+At the end of every run the helper sends the AI Finance Team staff a short report on the run: how many invoices it took, filled in and rejected, which step it got stuck on, which SMARTBooks screen looked different from what it expected, and what it suggests changing. The report holds no partner name, amount, password or screenshot, and refers to invoices by their ID only. It does not appear in the app: the helper tells you in one sentence in the chat that it sent it. When a newer version of the skill is available, the helper tells you at the start of the run and names the **Settings → SMARTBooks** page, where you download it.
 
 ## Versions
 
-The version of a skill is a **date**, for example `2026-11-17`. The page shows the current one, marks it **New version** when you have not downloaded it yet, and keeps the earlier versions under **Earlier versions**, in case you need to re-run a month with the version that booked it.
+The version of a skill is a **date**, for example `2026-11-17`. The page offers only the newest version of each skill, marked **New version** when you have not downloaded it yet. If you need to re-run a month with an earlier version, for example the one that booked it, write to support and we send you that version.
 
 The skill writes its version into everything it produces: the first line of the workbook's summary and the start of its report. If a result raises a question, tell us the version and we can see exactly which rules produced it.
 
-When we change a skill (a new rule, a fix, a new kind of document), a new version appears on the page. Download it and upload it to claude.ai the same way; it replaces the old one.
+When we change a skill (a new rule, a fix, a new kind of document), the new version appears on the page. Download it and upload it to Claude the same way. It replaces the old one. The SMARTBooks helper also tells you at the start of a run when a newer version is available, and names the **Settings → SMARTBooks** page.
 
 ## What It Sees and Writes
 
 - It runs in your Claude and reads only what you upload, or what the AI Finance Team connection shows if you use one (see [AI assistants (MCP)](/mcp)).
-- It writes nothing into AI Finance Team on its own. The exception is the SMARTBooks helper: it reports back whether it filled in or rejected each sent invoice, sends a short report on each run and, with the adatexport set up, whether it was closed or booked, and in SMARTBooks it writes the lines' ledger account and VAT code. Where a step could be done in the app (for example closing commission invoices settled from a payout), it gives you a list to review.
+- It writes nothing into AI Finance Team on its own. The exception is the SMARTBooks helper: it reports back whether it filled in or rejected each sent invoice, with the adatexport set up also whether it was closed or booked, whether it loaded each handed-over bank month, and it sends a short report on each run. In SMARTBooks it writes the lines' ledger account and VAT code, and it loads a handed-over bank month up to the import preview. Where a step could be done in the app (for example closing commission invoices settled from a payout), it gives you a list to review.
 - Passwords of protected files are used for that run only and are never repeated or saved.
 
 ## Frequently Asked Questions
