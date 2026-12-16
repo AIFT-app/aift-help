@@ -102,6 +102,8 @@ The category must be an active invoice category whose direction fits the invoice
 
 Every bank transaction from this partner is booked to this category **when it has none**. Unlike the invoice rule, it does not overrule a category that is already there. It only sets the category; whether a transaction needs an invoice is decided by [Transaction types](/transaction-types), which the tab links to.
 
+When the partner has a bank account on its **Bank accounts** tab, the rule applies only to transactions to or from one of those accounts. A card payment prints the card holder's name, so an owner who is a partner for transfers to her private account and also pays an insurer with the company card does not get that card payment booked to her category. A partner with no bank account, such as a card merchant, keeps the rule on all its transactions.
+
 Both fixed categories follow the category's companies: when a category is limited to some companies, the rule applies only on their records, and on another company's record the AI decides. See [Categories for some companies only](/categorization#categories-for-some-companies-only).
 
 #### Fixed custom categories
