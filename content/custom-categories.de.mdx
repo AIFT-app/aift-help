@@ -69,7 +69,7 @@ Sobald eine Rechnung oder Transaktion ihre normale Kategorisierung abgeschlossen
 
 - **Bei einer Banktransaktion** ordnet er pro anwendbarer Liste eine Kategorie zu.
 - **Bei einer Rechnung** antwortet er für **jede Position einzeln**, sodass ein Laptop und ein Flugticket auf derselben Rechnung auf verschiedenen Kostenstellen landen können.
-- Eine sichere Antwort (**0.70** oder besser) wird übernommen und mit dem Abzeichen **Hoch** oder **Mittel** angezeigt, denselben beiden, die auch die Buchungskategorie verwendet. Auf einer Liste mit einem einschränkenden Wert übernimmt eine Rechnungsposition nur eine Antwort mit **Hoch** (0.85 oder besser); eine unsicherere wird zum Vorschlag.
+- Eine sichere Antwort (**0.70** oder besser) wird übernommen und mit dem Abzeichen **Hoch** oder **Mittel** angezeigt, denselben beiden, die auch die Buchungskategorie verwendet. Auf einer Liste mit einem einschränkenden Wert übernimmt eine Rechnungsposition nur eine Antwort mit **Hoch** (0.85 oder besser); eine unsicherere wird zum Vorschlag. Die Kategorien der Position schränkt sie aber nur ein, wenn die KI sehr sicher ist (0.95 oder besser); darunter wird die Position wie gewohnt kategorisiert.
 - Ist die KI bei einer einzelnen Position unsicher, erhält die Position die Antwort der KI für die Rechnung als Ganzes, sofern diese sicher ist. Andernfalls bleibt die Position leer.
 - Auf einer **Pflichtliste** markiert ein leerer Wert den Beleg: Eine Rechnung mit auch nur einer leeren Position zeigt einen bernsteinfarbenen Aufgaben-Chip und zählt in die Monatsabschluss-Prüfungen, und Banktransaktionen zeigen den Chip auf ihrer Detailseite, mit dem Filter **Eigene Kategorie fehlt** in der Transaktionsliste.
 
