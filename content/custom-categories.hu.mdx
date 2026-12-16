@@ -65,11 +65,11 @@ Egy érdesség: azon a tételen, amelynek a kategóriáját archiválták, a né
 
 ## Hogyan alkalmazza az AI
 
-Miután egy számla vagy tranzakció végzett a normál kategorizálással, egy külön menet elolvassa az aktív listáit. A duplikált és az elutasított számlákat kihagyja.
+Miután egy számla vagy tranzakció végzett a normál kategorizálással, egy külön menet elolvassa az aktív listáit. A duplikált és az elutasított számlákat kihagyja. Ha a munkaterületen van olyan érték, amely szűkíti a számlakategóriákat, egy új számlán fordítva van: előbb ez a menet fut (lásd [Csak ezek közül a kategóriák közül](#csak-ezek-közül-a-kategóriák-közül)).
 
 - **Banki tranzakción** listánként egy kategóriát rendel hozzá.
 - **Számlán** **minden sorra külön** válaszol, így ugyanazon a számlán egy laptop és egy repülőjegy más-más költséghelyre kerülhet.
-- A magabiztos választ (**0.70** vagy afölött) a rendszer alkalmazza, és **Magas** vagy **Közepes** jelvénnyel mutatja, ugyanazzal a kettővel, amelyet a könyvelési kategória is használ.
+- A magabiztos választ (**0.70** vagy afölött) a rendszer alkalmazza, és **Magas** vagy **Közepes** jelvénnyel mutatja, ugyanazzal a kettővel, amelyet a könyvelési kategória is használ. Egy olyan listán, amelynek van szűkítő értéke, számlasorra csak a **Magas** (0.85 vagy afölött) válasz kerül, a kisebb biztonságú javaslat lesz.
 - Ha az AI egy sornál bizonytalan, a sor az egész számlára adott választ kapja, amennyiben az magabiztos. Különben a sor üres marad.
 - **Kötelező** listán az üres érték megjelöli a tételt: azon a számlán, amelynek akár egyetlen sora üres, borostyánsárga teendőcímke jelenik meg, és a számla beleszámít a havi zárási ellenőrzésekbe; a banki tranzakcióknál a címke a részletoldalon látszik, a tranzakciólistán pedig ott a **Hiányzó egyéni kategória** szűrő.
 
@@ -84,21 +84,47 @@ A kézzel választott kategória mindig erősebb, és az AI soha nem ír felül 
 Egy érték azt is eldöntheti, hova könyvelődik a sor. Egy „Tevékenység” lista „Vadgazdálkodás” értéke például a vadgazdálkodás közüzemi díj kategóriájára és az arányosított ÁFA-kódra könyveli a sort. Így egy szolgáltató számláit a felhasználási hely, a mérőóra vagy egy kézzel írt megjegyzés szerint könyveli a rendszer, anélkül, hogy pontos szöveget kellene bárhol megadnia.
 
 1. A lista oldalán kattintson az érték melletti **Szerkesztés** gombra.
-2. A **Leírás** mezőbe írja le, mi áll ilyenkor a számlán: telephely, azonosító, megjegyzés. Az AI ebből ismeri fel az értéket.
-3. A **Könyvelés, ha egy számlasor ezt kapja** részben válassza ki a **Számlakategóriát** és az **ÁFA-kódot**. Ha a **Partnerek** mezőt üresen hagyja, minden partnerre érvényes.
-4. Az **Alkalmazás a meglévő számlákon is** a meglévő, még nem exportált számlák sorait is átkönyveli, és mentés előtt megmutatja, hány számlát érint. A könyvelésre jóváhagyott számlákon csak javaslatot ad, így a jóváhagyás megmarad.
+2. A **Leírás** mezőbe írja le, mi áll ilyenkor a számlán: telephely, azonosító, megjegyzés, címzett cég, szállító. Az AI ebből ismeri fel az értéket.
+3. A **Könyvelés, ha egy számlasor ezt kapja** részben válassza ki, mit kap a sor:
+   - **Nincs**: az érték nem könyvel.
+   - **Egy számlakategória**: a sor ezt a **Számlakategóriát** és **ÁFA-kódot** kapja (lásd lent).
+   - **Csak ezek közül a kategóriák közül**: a sor kategóriáját az AI választja, de csak a kijelölt kategóriák közül (lásd lent).
 
-A lista oldalán a **Könyvelés** oszlop mutatja minden érték szabályát.
+   Ha a **Partnerek** mezőt üresen hagyja, minden partnerre érvényes.
+4. Az **Alkalmazás a meglévő számlákon is** a meglévő, még nem exportált számlák soraira is alkalmazza, és mentés előtt megmutatja, hány számlát érint. A könyvelésre jóváhagyott számlákon csak javaslatot ad, így a jóváhagyás megmarad.
+
+A lista oldalán a **Könyvelés** oszlop mutatja minden érték szabályát. A számla **Áttekintés** fülén az AI által adott érték alatt egy sor jelzi, mi alapján döntött, például „AI: felhasználási hely Fácánkert, FH-40017”. A szabály beállításához a **Törzsadatok szerkesztése** jogosultság kell. A szabály csak számlákra hat, banki tételekre nem.
+
+### Egy számlakategória
 
 - A szabály könyvel, ha az értéket ember, a partner rögzített értéke vagy **Magas** biztonsággal az AI állította be. A sor kategóriája lila **Szabály: (érték)** jelvényt kap, amely a listára visz.
 - Csak javasol, ha az AI **Közepes** biztonsággal adta az értéket, ha a sor kategóriáját ember állította be, vagy ha a számlát már könyvelésre jóváhagyták vagy exportálták. A sor alatt **Javaslat** jelenik meg az **Elfogadás** és az **Elvetés** gombbal, a számla pedig **Adatjavaslat vár** teendőt kap. Az elvetett javaslat nem tér vissza. Ha a szabályt módosítja vagy törli, a korábbi javaslatai frissülnek vagy eltűnnek.
 - Az ÁFA-kódot csak akkor írja a sorra, ha illik hozzá: a számla iránya (beszerzés vagy értékesítés), a partner ÁFA-csoportja, a számlán szereplő ÁFA-kulcs és a cég ÁFA-helyzete is egyezik. Ha nem illik, a sor ÁFA-kódját a rendszer a szokásos módon állapítja meg. Kézzel beállított vagy jóváhagyott ÁFA-kódot nem cserél le.
 - Ha egy sor két listából kap értéket, és a két szabály mást mond, egyik sem érvényesül.
-- Erősebb a partner rögzített számlakategóriájánál: sem a partner szabálya, sem annak utólagos futtatása nem írja felül. Csak számlákra hat, banki tételekre nem.
+- Erősebb a partner rögzített számlakategóriájánál: sem a partner szabálya, sem annak utólagos futtatása nem írja felül.
 
-A számla **Áttekintés** fülén az AI által adott érték alatt egy sor jelzi, mi alapján döntött, például „AI: felhasználási hely Fácánkert, FH-40017”.
+### Csak ezek közül a kategóriák közül
 
-A szabály beállításához a **Törzsadatok szerkesztése** jogosultság kell.
+Ilyenkor az érték nem egy kategóriát ad, hanem leszűkíti, melyek közül kaphat a sor. Egy „Üzletág” lista „Állattenyésztés” értékéhez például az „Állattenyésztés” végű kategóriákat jelöli ki, a sor kategóriáját pedig ezeken belül az AI választja.
+
+**A kategóriák kijelölése.** Pipálja be őket a listában, vagy írjon a **Név vége** (például „Állattenyésztés”) vagy a **Főkönyvi szám eleje** (például „5121”) mezőbe, és a **Kijelölés** bepipálja az illeszkedő kategóriákat. A lista fejléce mutatja, hány van kijelölve. A kijelölt kategóriák mentődnek, egy később létrejövő kategória magától nem kerül közéjük. Ha a mentett névvéggel jön létre új kategória, a lista oldalán az érték sorában például **1 új kategória illik ide** áll, és a **Hozzáadás** felveszi. Az **ÁFA-kód** itt nem kötelező, és csak akkor kerül a sorra, ha illik hozzá (lásd fent).
+
+**Javasolt leírás.** Az AI a Leírásból ismeri fel az értéket, ezért abban a címzett cégeknek és a jellemző szállítóknak kell szerepelniük. A Leírás melletti **Javasolt leírás** ezt a munkaterület elmúlt 150 napjának beszerzési számláiból állítja össze: azokat a címzett cégeket és szállítókat sorolja fel, amelyek könyvelt sorainak legalább 80%-a a kijelölt kategóriákra esik. Ha a lista más értékeinek is vannak kijelölt kategóriái, csak a lista kategóriáira könyvelt sorok számítanak, így ha egy cég általános, a listán kívüli kategóriákra is könyvel, attól még szerepelhet. Legfeljebb 10 céget és 25 szállítót sorol fel, a leggyakoribbakat előre, és csak annyit, amennyi elfér az 500 karakteres Leírásban. A **Beillesztés** a meglévő szöveg után teszi, az **Elvetés** bezárja. Az AI csak a mentett Leírást olvassa, így a javaslat csak akkor jut el hozzá, ha beillesztette, átnézte és elmentette. A gomb akkor használható, ha az érték már mentve van, és vannak kijelölt kategóriák. Ha 10 számlánál kevesebb könyvelés esik rájuk, javaslat helyett egy mondat kéri, hogy írja le maga.
+
+**Ki állítja be az értéket.** Ember, a partner rögzített értéke, vagy az AI, de egy olyan listán, amelynek van szűkítő értéke, csak **Magas** (0.85 vagy afölött) biztonsággal. Kisebb biztonságnál a sor alatt javaslat áll, például „Javaslat: Üzletág: Állattenyésztés · közepes biztonság”, az **Elfogadás** és az **Elvetés** gombbal. Az elfogadott érték emberi beállításnak számít, és szűkít. Az AI által beállított érték csak akkor szűkít, ha az AI nagyon biztos benne (körülbelül 95%); egyébként az érték a soron marad, a sor pedig a szokásos módon, az összes kategória közül kap kategóriát.
+
+**Mi történik a sorral:**
+
+- Ha a sor kategóriája a kijelöltek között van, nem változik, és lila **Szűkítve: (érték)** jelvényt kap, amely a listára visz.
+- Ha kívül esik, az AI egyszer újra kategorizálja, ezúttal csak a kijelölt kategóriák közül. Addig a kategória halványan látszik, alatta „Újra kategorizálás a(z) (érték) kategóriái közül…”. Ha a válasz így is kívül esne, javaslat lesz belőle.
+- Ha a sort ember állította be, vagy a számlát könyvelésre jóváhagyták vagy exportálták, a kategória nem változik. Ha a kijelöltek között van a jelenlegivel azonos nevű kategória (csak a névvég más), a sor alatt „Javaslat: (kategória) · csak a(z) (érték) kategóriái közül” áll az **Elfogadás** és az **Elvetés** gombbal, egyébként „Nézd át: a kategória nincs a(z) (érték) kategóriái között” a **Rendben** gombbal. A számla **Adatjavaslat vár** teendőt kap.
+- A sor kategóriaválasztója elöl az érték kategóriáit mutatja, a többit a **Többi kategória** alatt.
+- Ha egy sor két listából kap szűkítő értéket, a két kijelölés közös része érvényes. Ha nincs közös kategória, egyik sem.
+- A partner rögzített számlakategóriája csak akkor kerül a sorra, ha a kijelöltek között van.
+
+**Új számlán előbb az érték dől el.** Ha a munkaterületen van szűkítő érték, egy új számlán előbb az egyéni kategóriák menete fut, és ha a számla minden sorának van szűkítő értéke, a kategorizálás már csak a kijelölt kategóriákat kapja meg. A kategorizálás legfeljebb néhány percet vár erre a menetre.
+
+**Alkalmazás a meglévő számlákon is.** Mentés előtt megszámolja, hány számlát érint, hány számla sorai kategorizálódnak újra, és hány sor kap javaslatot. Egy mentés legfeljebb 200 számlát kategorizál újra; a többihez mentse el újra.
 
 ## Érték beállítása kézzel
 
