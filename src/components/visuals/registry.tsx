@@ -73,6 +73,7 @@ import { InvoiceAttachmentsFigure } from './attachments'
 import { StageChainingFigure } from './stage-chaining'
 import { VatCompositionFigure } from './vat-composition'
 import { NarrowedLinesFigure, ValueDescriptionFigure, ValueNarrowingFigure } from './custom-categories'
+import { ExtraDataCardFigure } from './extra-data'
 
 type WithLocale = { locale: Locale; children?: React.ReactNode }
 
@@ -163,6 +164,7 @@ const FIGURES: Record<string, (props: WithLocale) => React.ReactNode> = {
   ValueNarrowingFigure,
   ValueDescriptionFigure,
   NarrowedLinesFigure,
+  ExtraDataCardFigure,
 }
 
 export function visualComponents(locale: Locale) {
