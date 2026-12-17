@@ -30,7 +30,7 @@
 //
 // Both are states the drawer produces for an EDIT of a saved value whose
 // saved scope is the five ticked categories: bookingMode starts as 'narrow'
-// (hadScope), the suffix box starts with the saved name_suffix, the
+// (hadScope), the name box starts with the saved name_suffix, the
 // checklist's order basis is the saved set, and canSuggest holds (edit, narrow,
 // a non-empty set), so the button is enabled and its answer shows the box.
 // The footer (Cancel, Save) is sticky at the bottom of the window and is not
@@ -186,30 +186,33 @@ function BookingSection({ c }: { c: Copy }) {
 
       {/* ScopeChecklist.tsx */}
       <div className="space-y-3">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field>
-            <Label>{r('set_suffix')}</Label>
-            <div className="mt-2 flex items-center gap-2">
-              <div className="min-w-0 flex-1">
-                <Input readOnly value={c.value.name} placeholder={r('set_suffix_placeholder')} maxLength={120} />
+        <div role="group" aria-label={r('set_helpers')} className="space-y-2">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{r('set_helpers')}</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field>
+              <Label>{r('set_suffix')}</Label>
+              <div className="mt-2 flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <Input readOnly value={c.value.name} placeholder={r('set_suffix_placeholder')} maxLength={120} />
+                </div>
+                <Button outline type="button" aria-label={fill(r('set_apply_suffix'), { value: c.value.name })}>
+                  {r('set_apply')}
+                </Button>
               </div>
-              <Button outline type="button" aria-label={fill(r('set_apply_suffix'), { value: c.value.name })}>
-                {r('set_apply')}
-              </Button>
-            </div>
-          </Field>
-          <Field>
-            <Label>{r('set_prefix')}</Label>
-            <div className="mt-2 flex items-center gap-2">
-              <div className="min-w-0 flex-1">
-                <Input readOnly value="" placeholder={r('set_prefix_placeholder')} inputMode="numeric" maxLength={32} />
+            </Field>
+            <Field>
+              <Label>{r('set_prefix')}</Label>
+              <div className="mt-2 flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <Input readOnly value="" placeholder={r('set_prefix_placeholder')} inputMode="numeric" maxLength={32} />
+                </div>
+                {/* Disabled while the box is empty, as in the app. */}
+                <Button outline type="button" disabled>
+                  {r('set_apply')}
+                </Button>
               </div>
-              {/* Disabled while the box is empty, as in the app. */}
-              <Button outline type="button" disabled>
-                {r('set_apply')}
-              </Button>
-            </div>
-          </Field>
+            </Field>
+          </div>
         </div>
 
         <div className="overflow-hidden rounded-lg border border-zinc-950/10 dark:border-white/10">
