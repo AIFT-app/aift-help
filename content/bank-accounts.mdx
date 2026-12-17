@@ -65,6 +65,8 @@ Each connection lists its accounts as rows: the full account number with its sta
 
 **Sync now** on an account's row fetches immediately, for example after a payment has just cleared. It is limited to **two manual syncs a day per account**. The button does not count them down: when the limit is reached, clicking it says so.
 
+Once a day the sync also reads the account's balance, with the same read-only access. The SMARTBooks bank statement uses it for the closing balance (see [Ledger](/ledger)).
+
 ## Consent Expiry and Reconnecting
 
 <BankConsentLifecycleFigure>
