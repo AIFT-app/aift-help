@@ -1,6 +1,6 @@
 # Bankszámlakivonatok feltöltése
 
-Ha egy bankszámla nincs nyílt bankoláson keresztül csatlakoztatva, a tranzakcióit PDF-kivonat feltöltésével importálhatja. Az AI Finance Team oldalról oldalra beolvassa a kivonatot, kinyeri az összes sort, és a tranzakciókat a megfelelő bankszámlára írja.
+Ha egy bankszámla nincs nyílt bankoláson keresztül csatlakoztatva, a tranzakcióit PDF-kivonat vagy a bank CSV-exportjának feltöltésével importálhatja (OTP Netbank és Revolut Business, lásd [CSV-export a banktól](#csv-export-a-banktól)). Az AI Finance Team oldalról oldalra beolvassa a kivonatot, kinyeri az összes sort, és a tranzakciókat a megfelelő bankszámlára írja.
 
 ## Egy kivonat feltöltése
 
@@ -9,6 +9,17 @@ Lépjen a munkaterület oldalsávjában a **Banki tranzakciók** menüpontra, é
 A feltöltés minden további része ugyanúgy működik, mint bármely más dokumentumnál: a fogd és vidd, a ZIP-archívumok, a fájlonkénti 50 MB-os korlát és a folyamatpanel tartalma is. Lásd: [Fájlok feltöltése](/uploading-files).
 
 Egyvalami nem működik: **az e-mailben beküldött kivonatot a rendszer nem nyeri ki**. A Gyűjtőben, az e-mail oldalán marad **Kinyerőre vár** jelöléssel, és arra vár, hogy valaki foglalkozzon vele. A kivonatokat itt töltse fel.
+
+### CSV-export a banktól
+
+Egyes bankok a számla mozgásait CSV-fájlba is exportálják. Ezt a PDF helyett is feltöltheti, ugyanígy. Az AI Finance Team ma két exportot olvas:
+
+- **OTP Netbank** (az `export.csv` fájl, fájlonként egy számla). Az export nem tartalmaz nyitó és záró egyenleget, ezért a kivonatot nem ellenőrizzük velük. Ha szeretné az ellenőrzést, írja be a szerkesztőben a két egyenleget a PDF-kivonatról, és mentsen.
+- **Revolut Business** számlakivonat (az `account-statement_….csv` fájl). Az egyenlegek a fájl folyó egyenleg oszlopából jönnek, így a kivonatot a szokásos módon ellenőrizzük. Egy Revolut-fájl általában a cég összes alszámláját tartalmazza (például a forintot és az eurót). Alszámlánként külön kivonatként töltődik fel, mindegyik saját sorral a folyamatpanelen. A Revolut díja külön sor lesz, így az átutalás pontosan annak a számlának az összegét viseli, amelyet kifizet.
+
+A CSV-t AI nélkül olvassuk, így az összegek pontosan azok, amelyeket a bank exportált. Más CSV-t a rendszer elutasít ezzel az üzenettel: **Ezt a CSV-t nem tudjuk beolvasni**. Ilyenkor töltse fel a PDF-kivonatot. A CSV-kivonatnak nincs megjeleníthető oldala, ezért a dokumentumpanel csak a fájl nevét és a **Letöltés** gombot mutatja, a szerkesztőben pedig nincs **PDF megjelenítése** gomb. A CSV-nek nincs kivonatszáma.
+
+A Revolut a cég forint- és euróalszámlájának ugyanazt az IBAN-t adja. Az IBAN-t egyszer vegye fel a cégnél a **Törzsadatok → Cégek** alatt, bármelyik pénznemmel. Minden kivonat a saját pénznemében vezetett bankszámlára kerül, és a másik pénznem első kivonata létrehozza azt a bankszámlát.
 
 ## Mi történik vele
 
