@@ -1,6 +1,6 @@
 # Kontoauszüge hochladen
 
-Ist ein Bankkonto nicht über Open Banking verbunden, können Sie seine Transaktionen importieren, indem Sie einen Kontoauszug als PDF hochladen. AI Finance Team liest den Auszug Seite für Seite, extrahiert jede Zeile und schreibt die Transaktionen auf das richtige Bankkonto.
+Ist ein Bankkonto nicht über Open Banking verbunden, können Sie seine Transaktionen importieren, indem Sie einen Kontoauszug als PDF oder den CSV-Export der Bank hochladen (OTP Netbank und Revolut Business, siehe [Ein CSV-Export der Bank](#ein-csv-export-der-bank)). AI Finance Team liest den Auszug Seite für Seite, extrahiert jede Zeile und schreibt die Transaktionen auf das richtige Bankkonto.
 
 ## Einen Auszug hochladen
 
@@ -9,6 +9,17 @@ Gehen Sie in der Seitenleiste des Arbeitsbereichs zu **Banktransaktionen** und k
 Alles Übrige am Hochladen funktioniert wie bei jedem anderen Beleg: Drag-and-drop, ZIP-Archive, die Grenze von 50 MB je Datei und das, was das Fortschrittsfenster zeigt. Siehe [Dateien hochladen](/uploading-files).
 
 Eines funktioniert nicht: **ein per E-Mail eingesandter Auszug wird nicht extrahiert**. Er bleibt im Posteingang, auf der Seite der E-Mail, mit der Markierung **Wartet auf Extraktor** liegen und wartet darauf, dass sich jemand darum kümmert. Laden Sie Auszüge hier hoch.
+
+### Ein CSV-Export der Bank
+
+Manche Banken exportieren die Kontobewegungen als CSV-Datei. Sie können diese statt des PDF hochladen, auf dieselbe Weise. AI Finance Team liest heute zwei Exporte:
+
+- **OTP Netbank** (die Datei `export.csv`, ein Konto pro Datei). Der Export enthält keinen Anfangs- und Endsaldo, deshalb wird der Auszug nicht dagegen geprüft. Wenn Sie die Prüfung möchten, tragen Sie die beiden Salden aus dem PDF-Auszug im Editor ein und speichern Sie.
+- **Revolut Business** Kontoauszug (die Datei `account-statement_….csv`). Die Salden stammen aus der laufenden Saldospalte der Datei, der Auszug wird also wie gewohnt geprüft. Eine Revolut-Datei enthält meist alle Unterkonten des Unternehmens (zum Beispiel HUF und EUR). Sie wird als ein Auszug pro Unterkonto hochgeladen, jeder mit einer eigenen Zeile im Fortschrittsbereich. Eine Revolut-Gebühr wird zu einer eigenen Zeile, sodass die Überweisung genau den Betrag der Rechnung trägt, die sie bezahlt.
+
+Eine CSV-Datei wird ohne KI gelesen, die Beträge sind also genau die, die die Bank exportiert hat. Jede andere CSV-Datei wird mit der Meldung **Diese CSV-Datei ist kein Bankexport, den wir lesen können** abgelehnt: laden Sie dann den PDF-Auszug hoch. Ein CSV-Auszug hat keine Seite zum Anzeigen, daher zeigt sein Dokumentbereich nur den Dateinamen und **Herunterladen**, und der Editor hat keine Schaltfläche **PDF einblenden**. Eine CSV-Datei hat keine Auszugsnummer.
+
+Revolut gibt den HUF- und EUR-Unterkonten eines Unternehmens dieselbe IBAN. Legen Sie die IBAN einmal beim Unternehmen unter **Stammdaten → Unternehmen** an, in einer der beiden Währungen. Jeder Auszug kommt auf das Bankkonto in seiner eigenen Währung, und der erste Auszug in der anderen Währung legt dieses Bankkonto an.
 
 ## Was damit geschieht
 

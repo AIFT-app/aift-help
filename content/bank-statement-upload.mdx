@@ -1,6 +1,6 @@
 # Uploading Bank Statements
 
-If a bank account is not connected through open banking, you can import its transactions by uploading a PDF statement. AI Finance Team reads the statement page by page, extracts every line, and writes the transactions to the right bank account.
+If a bank account is not connected through open banking, you can import its transactions by uploading a PDF statement, or the bank's CSV export (OTP Netbank and Revolut Business, see [A CSV export from the bank](#a-csv-export-from-the-bank)). AI Finance Team reads the statement page by page, extracts every line, and writes the transactions to the right bank account.
 
 ## Uploading One
 
@@ -9,6 +9,17 @@ Go to **Bank transactions** in the workspace sidebar and click **Upload statemen
 Everything else about uploading works the same as for any other document, including drag and drop, ZIP archives, the 50 MB limit per file and what the progress panel shows: see [Uploading Files](/uploading-files).
 
 One thing does not work: **a statement sent in by email is not extracted**. It is parked in the Inbox, on the email's page, as **Awaiting extractor**, waiting for someone to deal with it. Upload statements here.
+
+### A CSV export from the bank
+
+Some banks let you export the account's movements as a CSV file. You can upload that instead of the PDF, the same way. AI Finance Team reads two exports today:
+
+- **OTP Netbank** (the `export.csv` file, one account per file). The export prints no opening or closing balance, so the statement is not checked against them. If you want the check, type the two balances from the PDF statement in the editor and save.
+- **Revolut Business** account statement (the `account-statement_….csv` file). The balances come from the file's running balance column, so the statement is checked as usual. A Revolut file usually holds every sub-account of the company (HUF and EUR, for example). It goes up as one statement per sub-account, each with its own row in the progress panel. A Revolut fee becomes its own line, so the transfer keeps the exact amount of the invoice it pays.
+
+A CSV is read without AI, so the amounts are exactly what the bank exported. Any other CSV is refused with the message **This CSV is not a bank export we can read**: upload the PDF statement instead. A CSV statement has no page to show, so its document pane shows the file name and **Download** only, and the editor has no **Show PDF** button. A CSV has no statement number.
+
+Revolut gives a company's HUF and EUR sub-accounts the same IBAN. Add the IBAN once under the company in **Master data → Companies**, in either currency. Each statement goes to the bank account in its own currency, and the first statement in the other currency creates that bank account.
 
 ## What Happens To It
 
