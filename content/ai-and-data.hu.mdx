@@ -41,9 +41,11 @@ Az új munkaterületek az **Az AIFT alapértelmezését követi** beállítássa
 
 A módosításához a „Munkaterület-beállítások szerkesztése” jogosultság kell, amellyel a könyvelőirodai adminisztrátorok alapértelmezés szerint rendelkeznek; az alkalmazás ezt a személyt **munkaterületi adminisztrátornak** nevezi. A munkaterület minden más tagja, az ügyfélfelhasználókat is beleértve, látja, melyik lehetőség van érvényben. A váltás körülbelül egy percen belül az új feldolgozásra érvényes. A már feldolgozott és tárolt tételek a helyükön maradnak.
 
+Az oldal azt is megmutatja, melyik Claude-modell dolgozik a munkaterületen. Az **AI-modell** sor a dokumentumok olvasására, a kategorizálásra és a többi lépésre vonatkozik, a **Párosítás** sor a banki tranzakciók és a számlák párosítására. Mindkét sor egy AIFT-verziószámot és a mögötte futó modellek nevét mutatja, például „AIFT v2 · Claude Sonnet 5.5 és Haiku 5.5”. Ha egy lépés átmenetileg még korábbi modellen fut, mert az újat arra a lépésre még mérjük, a **Kivétel** sor megnevezi. A modellverziót az AIFT csapata állítja be, és a munkaterületeket fokozatosan viszi át az újabb verziókra. A régióval ellentétben ezt senki nem módosíthatja a munkaterületen, csak megjelenik, a könyvelői és az ügyféloldalon is. A modellverzió nem változtat azon, hol fut a feldolgozás: azt továbbra is a fenti beállítás dönti el.
+
 ### Mit mutat az oldal
 
-Az oldal a **Feldolgozási régió** szakasszal kezdődik: ez a fenti három lehetőség. Alattuk egy szürke doboz, **Mindkét régiónál ugyanaz** címmel, azt sorolja fel, ami a választástól független: hol tároljuk a dokumentumokat és azok adatait, meddig őrizzük az AI-kérések naplóit, és hogyan működik a jelentés szerinti keresés. A könyvelőiroda oldalán ezután a **Claude-skill ehhez a céghez** szakasz következik, ha a munkaterülethez készült egyedi skill.
+Az oldal a **Feldolgozási régió** szakasszal kezdődik. Legfelül az **AI-modell** és a **Párosítás** sor áll, és ha van, a **Kivétel** sor, alattuk a fenti három lehetőség. Alattuk egy szürke doboz, **Mindkét régiónál ugyanaz** címmel, azt sorolja fel, ami a választástól független: hol tároljuk a dokumentumokat és azok adatait, meddig őrizzük az AI-kérések naplóit, és hogyan működik a jelentés szerinti keresés. A könyvelőiroda oldalán ezután a **Claude-skill ehhez a céghez** szakasz következik, ha a munkaterülethez készült egyedi skill.
 
 A **Feldolgozott számlák** beállítás (bejövő és kimenő számlák, vagy csak bejövők) a **Beállítások ▸ Könyvelési alapértelmezések** oldalon van, a **Könyvelőprogram** alatt.
 
