@@ -41,9 +41,11 @@ A new workspace is on **Follow AIFT's default**, not pinned to the EU. The diffe
 
 Changing it needs the "Edit workspace settings" permission, which accountant admins hold by default; the app calls that person a **workspace admin**. Everyone else in the workspace, client users included, can see which option is in force. Switching applies to new processing within about a minute. Items already processed and stored stay where they are.
 
+The page also shows which Claude models work in the workspace. The **AI model** line covers reading documents, categorization and the other steps; the **Matching** line covers matching bank transactions to invoices. Each shows an AIFT version number and the models behind it, for example "AIFT v2 · Claude Sonnet 5.5 and Haiku 5.5". If a step still runs on an earlier model for now, because we are still measuring the new one on that step, an **Exception** line names it. The AIFT team sets the model version and moves workspaces to newer versions step by step. Unlike the region, nobody in the workspace can change it; it is shown, on the accounting firm's side and the client's side alike. The model version does not change where processing runs: the setting above still decides that.
+
 ### What the page shows
 
-The page starts with **Processing region**: the three options above. Under them, a grey box titled **The same in both regions** lists what the choice leaves as it is: where your documents and their data are stored, how long AI request logs are kept, and how meaning search works. On the accounting firm's side, a **Claude skill for this company** section follows when the workspace has a custom skill.
+The page starts with **Processing region**. At the top are the **AI model** and **Matching** lines, and the **Exception** line when there is one, then the three options above. Under them, a grey box titled **The same in both regions** lists what the choice leaves as it is: where your documents and their data are stored, how long AI request logs are kept, and how meaning search works. On the accounting firm's side, a **Claude skill for this company** section follows when the workspace has a custom skill.
 
 The **Invoices processed** setting (purchase and sales invoices, or purchases only) is at **Settings ▸ Ledger defaults**, under **Accounting software**.
 
