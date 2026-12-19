@@ -85,11 +85,13 @@ Items your accountant withdrew do not appear there. They simply leave the page.
 
 ## The Emails
 
-If you are a client-side member of the workspace and your accounting firm has switched the weekly email on, you get one email on Monday morning, around 09:00 Budapest time. It sums up the items we asked you for that are still open, workspace by workspace: it lists the 8 oldest, each with how many days it has been waiting, and gives the number of the rest. The **Upload documents** button takes you to that workspace's Missing receipts page.
+If you are a client-side member of the workspace and your accounting firm has switched the email on, you get one email in the morning, around 09:00 Budapest time, on the days your accountant set: every Monday, every Monday and Thursday, or every working day. It sums up the items we asked you for that are still open, workspace by workspace: it lists the 8 oldest, each with how many days it has been waiting, and gives the number of the rest. The **Upload documents** button takes you to that workspace's Missing receipts page.
 
-The weekly email is set per workspace and starts switched off. The accounting firm switches it on, separately for payments without an invoice and for invoices without a document, and the email lists only the kind that is switched on. With the email off, every item we asked for still stays on this page.
+The email is set per workspace and starts switched off. The accounting firm switches it on, separately for payments without an invoice and for invoices without a document, and the email lists only the kind that is switched on. With the email off, every item we asked for still stays on this page.
 
-When nothing is waiting, no email goes out that Monday. You get none during the week either, even when a new item appears: it will be in the next Monday email. Members of the accounting firm do not get this email.
+When nothing is waiting, no email goes out that day. A new item does not trigger an email of its own: it will be in the next one. Your accountant can also send a reminder at any time. Either way you get at most one of these emails a day. Members of the accounting firm do not get this email.
+
+The email comes from AI Finance Team, or from your accountant's own email address if they chose that. Both are genuine, and both lead to the same page.
 
 To switch the email off, use the **Missing receipts** row in the **Messages** section under **Account → Notifications**, or the link at the bottom of the email. Switching it off stops only the email. It never hides this page, and your open items stay here.
 
@@ -103,7 +105,13 @@ One extra control appears on each card for anyone holding "Edit bank transaction
 
 Accountants see the page from their own side. The items we asked for are under **Waiting for the client**, because they do not wait on you. The items nobody was asked about are under **Not asked**, with the reason above them: the workspace has no client-side member, or the item is older than the day the client joined. On those cards the day count says how long the receipt has been missing.
 
-You switch the weekly email on per workspace, with the two switches of **Weekly email to the client**: **Payments without an invoice** and **Invoices without a document**. They are in two places: on **Settings → Ledger defaults**, under the **Invoice documents** section, and on this page above the list, when the workspace has a client-side member. Both start switched off, and changing them needs the "Edit master data" permission. The line under the switches says how many client-side members receive the email and how many have unsubscribed. Switching off stops only the email: the requests stay open, and the client still sees them on this page. Where the workspace expects no invoice document, no invoice without a document is asked for, so no email goes out about one either.
+You switch the email on per workspace, with the two switches of **Email to the client about missing receipts**: **Payments without an invoice** and **Invoices without a document**. They are in two places: on **Settings → Ledger defaults**, under the **Invoice documents** section, and on this page above the list, when the workspace has a client-side member. Both start switched off, and changing them needs the "Edit master data" permission. The line under the switches says how many client-side members receive the email and how many have unsubscribed. Switching off stops only the email: the requests stay open, and the client still sees them on this page. Where the workspace expects no invoice document, no invoice without a document is asked for, so no email goes out about one either.
+
+Three more controls sit beside the switches.
+
+- **Repeat** sets the days the email goes out by itself: **Weekly, on Monday** (the default), **Twice a week, on Monday and Thursday**, or **Every working day**. Every email lists all open requests, and a recipient gets at most one a day.
+- **Sender** chooses whose address the email comes from: **AI Finance Team**, or **My own address** once you have connected your Google account. You can only name yourself, and anyone with the permission can set it back to AI Finance Team. It shows only where sending from your own address is switched on for the workspace, see [Sending from Your Own Address](/sending-from-your-own-address). If your Google account stops accepting the connection, the email goes from AI Finance Team until you authorize it again.
+- **Send reminder now** sends the same email at once, after a confirmation that says how many open requests it covers and who the sender is. It works once a day per workspace, and it skips anyone who already got that day's email. The button is for members of the accounting firm.
 
 Requests open and close on their own. Nothing on this page feeds the period-closing checklist. The invoice has its own to-do, though: where the workspace expects a document under [We expect an invoice document](/invoices#we-expect-an-invoice-document), an invoice without one carries the **Document needed** to-do, and that to-do also shows in Mission Control. It goes away when the document arrives, or when you accept on the invoice that no document will come. So an empty page is not a sign that the month is finished.
 
