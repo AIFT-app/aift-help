@@ -382,6 +382,14 @@ export const navGroups: NavGroup[] = [
         title: { en: 'Messages', hu: 'Üzenetek', de: 'Nachrichten' },
         audience: 'client',
       },
+      {
+        slug: 'sending-from-your-own-address',
+        title: {
+          en: 'Sending from Your Own Address',
+          hu: 'Küldés saját címről',
+          de: 'Senden von der eigenen Adresse',
+        },
+      },
     ],
   },
 ]
