@@ -33,8 +33,8 @@ Az üzenetek rövidre szántak. A korlát 2 000 karakter, és a **Küldés** e f
 
 A **Címzett** mező a sablonsor fölött van. Üresen azt mutatja: **„Ügyféloldal (mindenki)”** (az ügyféloldalon: **„Könyvelői oldal (mindenki)”**), és az üzenet pontosan úgy működik, mint eddig.
 
-- **Kik szerepelnek a listában.** A munkaterületen mindenki, aki meg tudja nyitni a rekordot, elöl a másik oldal, mindenki a szerepkör-jelzésével. Ön soha nincs benne, és az sem, aki nem tudja megnyitni a rekordot.
-- **Egy egész oldal egy kattintással.** A lista tetején a **„Mindenki”** sor mindkét oldal összes tagját kijelöli, az oldalak elején pedig az **„Ügyféloldal (mindenki)”** és a **„Könyvelői oldal (mindenki)”** sor az adott oldal minden tagját (ha az oldalon legalább ketten vannak). Ha egy oldalnak csak néhány tagja van kijelölve, a sor négyzetében egy vonal látszik. Ha egy oldal minden tagját kijelölte, a mezőben egyetlen elem jelzi, a létszámmal.
+- **Kik szerepelnek a listában.** A munkaterületen mindenki, aki meg tudja nyitni a rekordot, elöl a másik oldal, mindenki a szerepkör-jelzésével. Ön soha nincs benne, és az sem, aki nem tudja megnyitni a rekordot. A könyvelő a munkaterület ügyfél e-mail-címeit is látja, külön csoportban, **Ügyfél e-mail-címek** néven, az ügyféloldal után: lásd [Fiók nélküli ügyfelek](#fiók-nélküli-ügyfelek).
+- **Egy egész oldal egy kattintással.** A lista tetején a **„Mindenki”** sor mindkét oldal összes tagját kijelöli, az oldalak elején pedig az **„Ügyféloldal (mindenki)”** és a **„Könyvelői oldal (mindenki)”** sor az adott oldal minden tagját (ha az oldalon legalább ketten vannak). Ha egy oldalnak csak néhány tagja van kijelölve, a sor négyzetében egy vonal látszik. Ha egy oldal minden tagját kijelölte, a mezőben egyetlen elem jelzi, a létszámmal. Ezek a sorok csak tagokat jelölnek ki: ügyfél e-mail-cím soha nincs köztük, azt külön kell kiválasztania.
 - **Mit jelent, ha valakit megnevez.** A megnevezett emberek kapnak róla e-mailt, olyan szöveggel, amely szerint nekik szól, akkor is, ha az Ön oldalán vannak. A másik oldal többi tagja erről az üzenetről **nem kap e-mailt**, de olvasatlanként látja.
 - **Válasz.** Amikor megnyit egy szálat, a **Címzett** mezőben már az áll, aki utoljára írt bele (Önön kívül, automatikus kérés soha). Az × jellel kiveheti, vagy másokat is hozzáadhat.
 - **Csak a saját oldala.** Ha mindenki, akit megnevezett, az Ön oldalán van, és nem jelölte be a **Csak a címzettek lássák** négyzetet, a mező alatt egy sor jelzi: **„Csak a címzettek kapnak e-mailt, de az ügyféloldal is látja ezt az üzenetet.”** Ez igaz: a címzés önmagában nem teszi privát üzenetté.
@@ -97,11 +97,11 @@ Ha az üzenete olvasatlan marad, a **másik** oldalon lévők e-mailt kapnak ró
 
 - Megnevezi a rekordot, és **tartalmazza az olvasatlan üzeneteket** (legfeljebb ötöt, a legújabb alul), amelyeket a címzett elolvashat. Privát üzenet szövege csak a címzettjeihez jut el. Az e-mailre **válaszolni is lehet**, lásd: [Válasz e-mailben](#válasz-e-mailben).
 - **Kitől érkezik.** A könyvelői oldalon írt üzenet az író nevével érkezik, zárójelben az iroda nevével, ha az író az iroda tagja, például **Minta Anna (Minta Könyvelőiroda)**. A cím az AI Finance Team értesítő címe marad, így a válasz továbbra is a beszélgetésbe kerül. Az ügyféloldalon írt üzenet feladója **AI Finance Team**. Ha a könyvelő megadott **Név a leveleken** nevet, az áll ott. Ha a könyvelő csatlakoztatta a Google-fiókját, az e-mail a saját címéről megy, és az ügyfél válasza abba a postafiókba is megérkezik: lásd [Küldés saját címről](/sending-from-your-own-address).
-- Címzett nélkül csak a másik oldalra megy, a saját oldala soha nem kap e-mailt. Címzettekkel azokhoz megy, akiket megnevezett, bármelyik oldalon, és senki máshoz. Privát üzenetről is csak a címzettjei kapnak e-mailt.
+- Címzett nélkül csak a másik oldalra megy, a saját oldala soha nem kap e-mailt. Címzettekkel azokhoz megy, akiket megnevezett, bármelyik oldalon, és senki máshoz. Privát üzenetről is csak a címzettjei kapnak e-mailt. Ügyfél e-mail-cím csak akkor kap e-mailt, ha a **Címzett** mezőben megnevezi.
 - Beszélgetésenként és címzettenként **tíz percenként legfeljebb egy**, így egy rekordon érkező üzenetdömping nem lesz e-maildömping.
 - Az automatikus kérések soha nem küldenek ilyet.
 
-Ezeket bárki kikapcsolhatja magának a **Fiók → Értesítések** alatt, az **Olvasatlan üzenet emlékeztető** sorral.
+Ezeket minden tag kikapcsolhatja magának a **Fiók → Értesítések** alatt, az **Olvasatlan üzenet emlékeztető** sorral.
 
 ## Válasz e-mailben
 
@@ -109,12 +109,27 @@ Az emlékeztető e-mailre egyszerűen válaszolhat a levelezőprogramjából. A 
 
 - **Kinek szól.** Annak, akinek az üzenetére válaszolt, ahogy egy e-mailes válasz is. Ha az privát üzenet volt, a válasza is privát marad ugyanazoknak.
 - **Csatolmány.** A válaszhoz csatolt fájlokat a rendszer pontosan úgy dolgozza fel, mintha [e-mailben továbbította volna](/email-forwarding) őket, és az e-mail megjelenik a **Gyűjtő**ben. Az üzenet alatt egy link vezet hozzájuk.
-- **Csak a saját címéről.** A választ csak akkor tesszük be, ha arról az e-mail-címről érkezett, amellyel az AIFT-be belép, és a levelezőrendszere igazolta, hogy tényleg Öntől jött (SPF vagy DKIM). Egy továbbított levélre más nem tud az Ön nevében válaszolni.
+- **Csak a saját címéről.** A választ csak akkor tesszük be, ha arról az e-mail-címről érkezett, amellyel az AIFT-be belép (ügyfél e-mail-cím esetén arról a címről), és a levelezőrendszere igazolta, hogy tényleg Öntől jött (SPF vagy DKIM). Egy továbbított levélre más nem tud az Ön nevében válaszolni.
 - **Az idézett rész elmarad.** Csak az új szöveg kerül be, az idézett korábbi levél és az aláírás nem. Egy válasz legfeljebb 2000 karakter.
 - **Ha nem sikerült**, például más címről válaszolt, vagy a levél 90 napnál régebbi, kap egy rövid e-mailt a belépési címére arról, miért nem jelent meg, és egy linket a beszélgetéshez.
 - Az automatikus válaszokat (szabadság, házon kívül) figyelmen kívül hagyjuk.
 
-A munkaterület kikapcsolhatja a **Beállítások → E-mail beolvasás → Üzenetek e-mailben** kapcsolóval. Ekkor az emlékeztető csak jelzi, hogy új üzenet jött, és válaszolni az AIFT-ben lehet.
+A munkaterület kikapcsolhatja a **Beállítások → E-mail beolvasás → Üzenetek e-mailben** kapcsolóval. Ekkor az emlékeztető csak jelzi, hogy új üzenet jött, és válaszolni az AIFT-ben lehet. Egy ügyfél e-mail-cím ilyenkor nem tud válaszolni, mert nincs AIFT-fiókja.
+
+## Fiók nélküli ügyfelek
+
+Vannak ügyfelek, akik soha nem lépnek be az AIFT-be. Nekik is írhat egy beszélgetésből: mentse el az e-mail-címüket a munkaterületen, és nevezze meg a **Címzett** mezőben. Az üzenetét e-mailben kapják meg, és a levélre válaszolva felelnek.
+
+- **Hol a lista.** **Beállítások → Csapatkezelés → Csapattagok**, a tagok alatti **Ügyfél e-mail-címek** szakaszban. Minden sorban a név (ha megadott), a cím és egy **Üzenetek** kapcsoló áll.
+- **Ki módosíthatja.** Akinek „Tagok meghívása” joga van, a **Cím hozzáadása** gombbal vesz fel címet, a **Szerkesztés** gombbal módosítja vagy távolítja el. A munkaterület többi tagja látja a listát, de nem módosíthatja. Lásd: [Szerepek és jogosultságok](/roles-and-permissions).
+- **A cím felvétele nem küld semmit.** A név nem kötelező: a levelek megszólításában szerepel. Csak olyan címet vegyen fel, amelynek gazdája tudja, hogy innen ír neki. A munkaterület egy tagjának belépési címét nem lehet felvenni, mert ő tagként már megkapja az e-maileket. Ha az illető később csatlakozik a munkaterülethez, a címe kikerül a listából.
+- **Megnevezés.** A könyvelő a **Címzett** mezőben az **Ügyfél e-mail-címek** csoportban találja a címeket, mindegyiknél **csak e-mail** jelzéssel. Az ügyféloldali tagok nem látják ezt a csoportot. Ha egy címnél az **Üzenetek** kapcsoló ki van kapcsolva, a cím látszik, de nem választható, mellette: **üzenetek kikapcsolva**. Ha kiválaszt egyet, a mező alatt egy sor jelzi, hogy az illető e-mailben kapja meg az üzenetet, és e-mailben válaszolhat.
+- **Ki kap levelet.** A cím csak olyan üzenetről kap levelet, amely megnevezi. Az, hogy az ügyfél oldalán áll, ehhez nem elég: a címzett nélküli üzenet és az **Ügyféloldal (mindenki)** címre küldött üzenet soha nem jut el hozzá. Beszélgetésenként tíz percenként legfeljebb egy levelet kap, mint a tagok.
+- **Mi van a levélben.** Azok az üzenetek szó szerint, amelyek az előző levele óta megnevezték, a beszélgetésből semmi más. Nincs benne gomb az AIFT megnyitására, mert az ügyfélnek nincs fiókja. Helyette egy sor arra kéri, hogy válaszoljon a levélre, a lábléc pedig megnevezi az irodáját mint feladót.
+- **Kitől érkezik.** Az Ön Gmail-címéről, ha csatlakoztatta (lásd [Küldés saját címről](/sending-from-your-own-address)), különben az AI Finance Team címéről, az Ön nevével.
+- **A válasza.** Ügyféloldali üzenetként jelenik meg a beszélgetésben, a mentett névvel (vagy a címmel), **e-mailben** jelzéssel. Annak szól, akinek az üzenetére válaszolt. A csatolt fájlokat a rendszer úgy dolgozza fel, mintha [e-mailben továbbították volna](/email-forwarding) őket, és az e-mail megjelenik a **Gyűjtő**ben. Ahogy egy tag válasza, ez is olvasatlanként jelenik meg, és a beszélgetést a **Válaszra vár** szűrő alá teszi.
+- **Ugyanazok a szabályok, mint a tagoknál.** A választ csak akkor tesszük be, ha arról a címről érkezett, és a levelezőrendszere igazolta, hogy tényleg onnan jött (SPF vagy DKIM). Ha nem tesszük be, a cím kap egy rövid e-mailt arról, miért.
+- **A levelek leállítása.** A levelekben nincs leiratkozó hivatkozás. Ha az ügyfél azt kéri, hogy ne kapjon több levelet, kapcsolja ki az **Üzenetek** kapcsolót a cím sorában, vagy távolítsa el a címet a **Szerkesztés** alatt.
 
 ## A beszélgetések megtalálása
 

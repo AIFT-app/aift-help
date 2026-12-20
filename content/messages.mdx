@@ -33,8 +33,8 @@ Messages are meant to be short. The limit is 2,000 characters, and **Send** simp
 
 **To** sits above the template row. Left empty it reads **"Client side (everyone)"** (on the client side: **"Accountant side (everyone)"**), and the message behaves exactly as it always has.
 
-- **Who is in the list.** Everyone in the workspace who can open the record, the other side first, each with their role badge. You are never in it, and neither is anyone who cannot open the record.
-- **A whole side in one click.** At the top of the list, **"Everyone"** picks every member of both sides; at the head of each side, **"Client side (everyone)"** and **"Accountant side (everyone)"** pick everyone on that side (when the side has at least two people). A side where only some are picked shows a dash in its box. When you pick a whole side, the field shows it as one item with the head count.
+- **Who is in the list.** Everyone in the workspace who can open the record, the other side first, each with their role badge. You are never in it, and neither is anyone who cannot open the record. An accountant also sees the workspace's client email addresses, in their own group, **Client email addresses**, after the client side: see [Clients without an account](#clients-without-an-account).
+- **A whole side in one click.** At the top of the list, **"Everyone"** picks every member of both sides; at the head of each side, **"Client side (everyone)"** and **"Accountant side (everyone)"** pick everyone on that side (when the side has at least two people). A side where only some are picked shows a dash in its box. When you pick a whole side, the field shows it as one item with the head count. These rows pick members only: a client email address is never included, you pick it on its own.
 - **What naming someone does.** The people you name get the email about it, with wording that says it is for them, even when they are on your own side. The rest of the other side gets **no email** for that message, though they still see it as unread.
 - **Replying.** When you open a thread, **To** already holds the last person who wrote in it (other than you, and never an automatic request). Remove them with the ×, or add others.
 - **Your own side only.** If everyone you named is on your side and you have not ticked **Only the recipients can see it**, a line under the field says **"Only the recipients get an email, but the client side sees this message too."** It is true: naming someone does not make a message private on its own.
@@ -97,11 +97,11 @@ When your message stays unread, the people on the **other** side get an email ab
 
 - It names the record and **contains the unread messages** (up to five, newest last) the recipient may read. A private message's text only reaches its recipients. You **can reply to it**, see [Replying by email](#replying-by-email).
 - **Who it comes from.** A message written on the accountant side arrives under that person's name, with the firm's name in brackets when they belong to the firm, for example **Anna Minta (Minta Accounting)**. The address stays AI Finance Team's notification address, so a reply still goes back into the conversation. A message written on the client side arrives as **AI Finance Team**. The name is the person's **Name on letters** when they set one. An accountant who connected their Google account sends from their own address instead, and the client's reply then also reaches that mailbox: see [Sending from Your Own Address](/sending-from-your-own-address).
-- Without a recipient it goes to the other side only, and your own side is never emailed. With recipients it goes to the people you named, on either side, and to nobody else. A private message, too, emails only its recipients.
+- Without a recipient it goes to the other side only, and your own side is never emailed. With recipients it goes to the people you named, on either side, and to nobody else. A private message, too, emails only its recipients. A client email address gets an email only when you name it in **To**.
 - At most **one per conversation per recipient every ten minutes**, so a flurry on one record does not become a flurry of email.
 - Automatic requests never send one.
 
-Anyone can turn these off for themselves under **Account → Notifications**, with **Unread message reminders**.
+Every member can turn these off for themselves under **Account → Notifications**, with **Unread message reminders**.
 
 ## Replying by email
 
@@ -109,12 +109,27 @@ You can simply reply to the email from your mail program. Your reply appears in 
 
 - **Who it is for.** The person whose message you answered, the way an email reply is. If that was a private message, your reply stays private to the same people.
 - **Attachments.** Files attached to your reply are processed exactly as if you had [forwarded them by email](/email-forwarding), and the email shows in the **Inbox**. A link under the message leads to them.
-- **Only from your own address.** A reply is posted only when it came from the email address you sign in to AIFT with, and your mail system confirmed it really came from you (SPF or DKIM). Nobody else can answer a forwarded email in your name.
+- **Only from your own address.** A reply is posted only when it came from the email address you sign in to AIFT with (or, for a client email address, from that address), and your mail system confirmed it really came from you (SPF or DKIM). Nobody else can answer a forwarded email in your name.
 - **The quoted part is left out.** Only your new text is posted, not the quoted earlier email or your signature. A reply can be up to 2000 characters.
 - **If it did not work**, for example you replied from another address or the email is older than 90 days, you get a short email at your sign-in address saying why, with a link to the conversation.
 - Automatic replies (vacation, out of office) are ignored.
 
-A workspace can turn this off with **Settings → Email ingestion → Messages by email**. Then the email only says there is a new message, and replies happen in AIFT.
+A workspace can turn this off with **Settings → Email ingestion → Messages by email**. Then the email only says there is a new message, and replies happen in AIFT. A client email address cannot reply then, because it has no AIFT account.
+
+## Clients without an account
+
+Some clients never sign in to AIFT. You can still write to them from a conversation: save their email address in the workspace and name it in **To**. They get your message by email and answer by replying to it.
+
+- **Where the list is.** **Settings → Team management → Team members**, in the **Client email addresses** section under the members. Each row shows the name (if you gave one), the address and a **Messages** switch.
+- **Who can change it.** Members holding "Invite members" add an address with **Add address**, and change or remove one with **Edit**. Everyone else in the workspace sees the list but cannot change it. See [Roles & Permissions](/roles-and-permissions).
+- **Adding an address sends nothing.** The name is optional: it is used in the greeting of the letters. Add only an address whose owner knows that you write to them from here. The sign-in address of a member of the workspace cannot be added, because that person already gets the emails as a member. If the person joins the workspace later, the address leaves the list.
+- **Naming it.** In **To**, accountants find the addresses in the **Client email addresses** group, each marked **email only**. Client-side members do not see the group. An address whose **Messages** switch is off is listed but cannot be picked, marked **messages off**. Once you pick one, a line under the field says that the person gets the message by email and can reply by email.
+- **Who gets a letter.** The address gets a letter only about a message that names it. Being on the client side is not enough: a message with no recipients, or one sent to **Client side (everyone)**, never reaches it. At most one letter per conversation every ten minutes, as for members.
+- **What the letter contains.** The messages that named the address since its last letter, word for word, and nothing else from the conversation. It has no button to open AIFT, because the client has no account. A line asks them to reply to the email instead, and a footer names your office as the sender.
+- **Who it comes from.** From your own Gmail address when you have connected it (see [Sending from Your Own Address](/sending-from-your-own-address)), otherwise from AI Finance Team's address under your name.
+- **Their reply.** It appears in the conversation as a message on the client side, under the saved name (or the address) and marked **by email**. It is for the person whose message they answered. Files attached to it are processed as if they had been [forwarded by email](/email-forwarding), and the email shows in the **Inbox**. Like a member's reply, it counts as unread and puts the conversation under **Awaiting reply**.
+- **The same reply rules as for members.** A reply is posted only when it came from that address and its mail server confirmed it really came from there (SPF or DKIM). If it is refused, the address gets a short email saying why.
+- **Stopping the letters.** The letters have no unsubscribe link. When the client asks you to stop, switch **Messages** off on the address's row, or remove the address under **Edit**.
 
 ## Finding your conversations
 
@@ -186,4 +201,5 @@ Chips narrow the list:
   aift-web scripts/help-impact.mjs reads them (aift-ops/docs/help-drift-guards.md).
   mirrors: src/app/(app)/workspaces/[workspaceId]/messages/page.tsx
   mirrors: src/components/layout/InboxBell.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/team/members/page.tsx
 */}
