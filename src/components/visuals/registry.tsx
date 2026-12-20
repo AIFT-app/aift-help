@@ -74,6 +74,7 @@ import { StageChainingFigure } from './stage-chaining'
 import { VatCompositionFigure } from './vat-composition'
 import { NarrowedLinesFigure, ValueDescriptionFigure, ValueNarrowingFigure } from './custom-categories'
 import { ExtraDataCardFigure } from './extra-data'
+import { OwnMailboxConnectedFigure, OwnMailboxRevokedFigure, OwnMailboxSenderLineFigure } from './own-mailbox'
 
 type WithLocale = { locale: Locale; children?: React.ReactNode }
 
@@ -165,6 +166,9 @@ const FIGURES: Record<string, (props: WithLocale) => React.ReactNode> = {
   ValueDescriptionFigure,
   NarrowedLinesFigure,
   ExtraDataCardFigure,
+  OwnMailboxConnectedFigure,
+  OwnMailboxRevokedFigure,
+  OwnMailboxSenderLineFigure,
 }
 
 export function visualComponents(locale: Locale) {
