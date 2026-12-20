@@ -29,7 +29,7 @@ Once the list is in place, select records on the **Invoices** or **Bank transact
 - **Code**, optional: your own identifier, typically the GL account number. The AI reads it together with the name. When two categories share a name, the code and the description are what set them apart for the AI.
 - **Name**.
 - **Direction**: income, expense, or neither. This decides what the AI may choose for a line or a transaction, and what the picker offers. A category with no direction is offered for both directions.
-- **Description**, optional, and worth writing: the AI reads it when a case is ambiguous.
+- **Description**, optional, and worth writing: the AI reads it when a case is ambiguous. On a cash category it can name the partner's bank account: the AI sees the account each bank transaction was paid to or from, so payments under one partner name can go to different categories. For example, every tax payment is named NAV, and only the NAV account says which tax it is: “NAV, account 10032000-06055819” on the social security contribution category and “NAV, account 10032000-06055950” on the personal income tax category.
 - **Active**.
 - On a cash category only, **Books without invoice**: transactions in this category book straight to their GL account and are marked as needing no invoice.
 - On a cash category only, **Transfers between own accounts**: both legs of a transfer between two of the company's own bank accounts (for example a currency conversion) are booked to this category, without the AI. One category per workspace can be marked, and the list shows it with an **Own transfers** label. If none is marked and exactly one active category has **Code** 389, that one is used. Details: [Transaction types and "no invoice needed"](/transaction-types).
