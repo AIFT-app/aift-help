@@ -11,6 +11,10 @@
 //                                   the connected row (lime badge) and the
 //                                   needs_reconnect row (amber notice, amber
 //                                   badge, Re-authorize), no workspace exception
+//   account/profile/LetterIdentityForm.tsx
+//                                   the name on letters and the signature
+//                                   switch under the row, in both states
+//                                   (letters UX review 2026-12-20)
 //   _components/SubjectCommentsPanel.tsx
 //                                   the record-page card (p-5) and its
 //                                   recipientField as the editor opens:
@@ -34,15 +38,19 @@
 // mirrors: src/app/(app)/account/layout.tsx
 // mirrors: src/app/(app)/account/profile/page.tsx
 // mirrors: src/app/(app)/account/profile/MailboxSection.tsx
+// mirrors: src/app/(app)/account/profile/LetterIdentityForm.tsx
 // mirrors: src/app/(app)/_components/SubjectCommentsPanel.tsx
 
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import type { Locale } from '@/lib/i18n'
 import { Badge } from '@/components/catalyst/badge'
 import { Button } from '@/components/catalyst/button'
+import { Description, Field, FieldGroup, Fieldset, Label } from '@/components/catalyst/fieldset'
+import { Input } from '@/components/catalyst/input'
+import { Switch, SwitchField } from '@/components/catalyst/switch'
 import { Text } from '@/components/catalyst/text'
 import { AppScreen, Figure, Pin } from '../kit'
-import { ADDRESS, CONNECTED_ON, ownMailboxCopy } from './copy'
+import { ADDRESS, CONNECTED_ON, LETTER_NAME, ownMailboxCopy } from './copy'
 
 type FigureProps = { locale: Locale; children?: React.ReactNode }
 
@@ -90,6 +98,33 @@ function MailboxScreen({ locale, revoked }: { locale: Locale; revoked: boolean }
                 </div>
               </li>
             </ul>
+            <div className="mt-3">
+              <form className="max-w-md">
+                <Fieldset>
+                  <FieldGroup>
+                    <Field>
+                      <Label>
+                        {ui['settings.mailbox.letter_name_label']}
+                        {!revoked && <Pin n={3} at="right" cancel="" />}
+                      </Label>
+                      <Description>{ui['settings.mailbox.letter_name_help']}</Description>
+                      <Input name="letter_name" type="text" maxLength={60} defaultValue={LETTER_NAME[locale]} />
+                    </Field>
+                    <SwitchField>
+                      <Label>
+                        {ui['settings.mailbox.letter_signature_label']}
+                        {!revoked && <Pin n={4} at="right" cancel="" />}
+                      </Label>
+                      <Description>{ui['settings.mailbox.letter_signature_help']}</Description>
+                      <Switch name="letter_signature" defaultChecked />
+                    </SwitchField>
+                  </FieldGroup>
+                </Fieldset>
+                <Button type="submit" className="mt-5">
+                  {ui['settings.mailbox.letter_save']}
+                </Button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
