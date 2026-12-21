@@ -94,33 +94,34 @@ The file is named for the period you exported.
 
 ## Other exports
 
-**Exports** holds six more pages beside the Ledger. Each one is for a single accounting program:
+**Exports** holds seven more pages beside the Ledger. Each one is for a single accounting program:
 
 | Page | What it sends | To |
 |---|---|---|
 | **Business Central** | expense invoices as drafts and bank lines as unposted journal lines, written straight in | the client's Business Central |
 | **HessynKettős** | outgoing sales invoices only, in one CSV file | HessynKettős, through its Számlázz.hu import |
+| **IMA** | supplier invoices only, corrective invoices included, one by one, each with its partner and its invoice document | the office's IMA, through IMA's API |
 | **Kontír.NET** | customer and supplier invoices and bank movements, as XML files in one ZIP | the office's Infotéka Kontír.NET, through its XML file load |
 | **Profit** | customer and supplier invoices and bank movements, as DBF files in one ZIP | the office's Eurosoft PROFIT, through EDI receive |
 | **RLB** | sales and purchase invoices and bank movements, in one CSV file | the office's RLB-60 |
 | **SMARTBooks** | purchase invoices, and sales invoices if you switch them on, one by one | the office's SMARTBooks, filled in by the SMARTBooks helper in Claude |
 
-All six need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. Business Central appears only once it is connected, and has its own article: [Business Central](/business-central). SMARTBooks appears only in a workspace whose accounting software is SMARTBooks.
+All seven need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. Business Central appears only once it is connected, and has its own article: [Business Central](/business-central). SMARTBooks appears only in a workspace whose accounting software is SMARTBooks. IMA appears only in a workspace whose accounting software is IMA.
 
 ### The accounting software and the handover
 
-Under **Settings → Ledger defaults → Accounting software**, name the program this workspace hands its invoices over to: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central** or **SMARTBooks**. One per workspace, because a workspace is one client. It can stay empty, and then nothing below appears and the exports work as before. The first time you choose a program, the dialog says how many invoices will show as **To hand over** before you save.
+Under **Settings → Ledger defaults → Accounting software**, name the program this workspace hands its invoices over to: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central**, **SMARTBooks** or **IMA**. One per workspace, because a workspace is one client. It can stay empty, and then nothing below appears and the exports work as before. The first time you choose a program, the dialog says how many invoices will show as **To hand over** before you save.
 
-With a program set, every handover is recorded on the invoice: each RLB, Profit and Kontír.NET export (a period exported again included), each HessynKettős file, each Business Central send, and each SMARTBooks invoice once SMARTBooks reports it filled in. The invoice list then has the **To hand over to the accounting software** to-do and a **Handover** group in the **Workflow** filter:
+With a program set, every handover is recorded on the invoice: each RLB, Profit and Kontír.NET export (a period exported again included), each HessynKettős file, each Business Central send, each SMARTBooks invoice once SMARTBooks reports it filled in, and each invoice sent to IMA. The invoice list then has the **To hand over to the accounting software** to-do and a **Handover** group in the **Workflow** filter:
 
 | Value | Meaning |
 |---|---|
 | **To hand over** | With bookkeeping approval on: approved for bookkeeping, and not handed over since the approval. With it off: every line coded, and never handed over, or changed since |
 | **Handed over** | Handed over, and nothing changed since |
 | **Changed after the handover** | The amounts, the dates, the partner or a line's category or VAT code changed after the last handover, so it is due again |
-| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted, SMARTBooks when the adatexport the helper reads shows the invoice booked (Könyvelt). HessynKettős, Profit and Kontír.NET never confirm |
+| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted, SMARTBooks when the adatexport the helper reads shows the invoice booked (Könyvelt). HessynKettős, Profit, Kontír.NET and IMA never confirm |
 
-AI Finance Team knows what it handed over, never what is booked, so no invoice reads "booked". Business Central receives only expense invoices from AI Finance Team and the HessynKettős file carries only sales invoices. An invoice going the other way is still To hand over there, until you mark it handed over manually or set it aside as Not to be booked (see below). The invoice's **Approvals** card shows the last handover, whether the invoice changed since, and the confirmation with its evidence.
+AI Finance Team knows what it handed over, never what is booked, so no invoice reads "booked". Business Central and IMA receive only expense invoices from AI Finance Team and the HessynKettős file carries only sales invoices. An invoice going the other way is still To hand over there, until you mark it handed over manually or set it aside as Not to be booked (see below). The invoice's **Approvals** card shows the last handover, whether the invoice changed since, and the confirmation with its evidence.
 
 An invoice handed over some other way is taken off the list on its page: under **Accept to-dos**, tick **Handed over manually**, add a note if you like, and accept; this needs the **"Run exports"** permission. Its history shows it. With bookkeeping approval on, a **Not to be booked** decision takes the invoice off the list too, whatever its reason: **Already booked** for an invoice booked by hand in the accounting program, **Sales invoice** for an outgoing invoice that is not booked from here, such as a sales invoice in a Business Central workspace. See [Filing and Bookkeeping Approval](/filing-and-bookkeeping-approval#not-to-be-booked-checked-but-not-booked). Handovers made before the record began are read from the export history, but only from 12 October 2026 for HessynKettős; older ones can be cleared the same way.
 
@@ -375,6 +376,28 @@ The lines in the file:
 
 If you download the file yourself, import it in SMARTBooks, check the preview and press **Mentés**: Mentés books the statement. If SMARTBooks also pulls the same account's lines with AutoBank, every line goes in twice: use only one of the two for an account.
 
+### IMA
+
+The **IMA** page sends ready supplier invoices and their corrective invoices into IMA (In mid Air ERP) through IMA's API. Sales invoices do not go. You check and post the invoices in IMA.
+
+**Settings → IMA.** You enter three things once. The **API key** is the office's IMA licence key (stored encrypted, never shown again). The **IMA user name** is best a separate user for this company only. The **Company code** is shown in IMA's Cégek menu. **Test and save connection** reads the company's GL accounts and VAT keys from IMA. If IMA refuses the data, nothing is saved. **Refresh lists** reads the lists again. **Disconnect** deletes the stored key. Invoices already sent stay in IMA.
+
+**Sending.** One send takes at most 50 invoices. The invoice goes with its partner: IMA finds or creates it. Every line carries its GL number and its IMA VAT key. The invoice document goes attached (PDF, JPEG, PNG, TIFF or WebP, up to 10 MB).
+
+**What stops an invoice.** The GL number is the category's **Code**. Enter the IMA VAT key under **Master data → VAT codes**, in the VAT code's **Accounting code** field, exactly as IMA shows it. Before sending, AI Finance Team compares both to the company's IMA lists and names the line that IMA would not know. It does the same when the GL number is a summary account in IMA. It never creates GL accounts or VAT keys in IMA.
+
+| State | Meaning |
+|---|---|
+| **Ready** | Can be sent |
+| **To fix** | The reason is on the row |
+| **Sent** | IMA accepted it. From here the invoice is **Handed over** |
+| **Rejected** | The row shows IMA's own message |
+| **Unknown whether it arrived** | The answer was lost. Look the invoice up in IMA by its number and mark it: **It is in IMA** or **It is not in IMA** |
+
+IMA does not report the booking back, so there is no **Confirmed** here.
+
+**Partly non-deductible VAT.** IMA's invoice line has no field for the percent, so AI Finance Team writes it as a comment on the invoice. Check the deductible share in IMA before you post.
+
 ## Tips
 
 - **Widen the date range first.** Most "where is my data" moments are the 30-day default.
@@ -386,16 +409,21 @@ If you download the file yourself, import it in SMARTBooks, check the preview an
 
 - [Reports](/reports) - saved, category-based summaries, as against the Ledger's ad-hoc browsing
 - [VAT in exports](/vat-in-exports) - why an invoice can be left out of an export
-- [Business Central](/business-central) - the third export, written straight into the client's Business Central
+- [Business Central](/business-central) - the export written straight into the client's Business Central
 - [Working with Invoices](/invoices)
 - [Invoice Matching](/invoice-matching)
 
 {/*
-  The aift-web files this article's SMARTBooks section describes, one `mirrors:` line each.
+  The aift-web files this article's SMARTBooks and IMA sections describe, one `mirrors:` line each.
   aift-web scripts/help-impact.mjs reads them (aift-ops/docs/help-drift-guards.md).
   mirrors: src/app/(app)/workspaces/[workspaceId]/exports/smartbooks/_components/SmartbooksPanel.tsx
   mirrors: src/app/(app)/workspaces/[workspaceId]/exports/smartbooks/_components/SmartbooksBankCard.tsx
   mirrors: src/app/(app)/workspaces/[workspaceId]/exports/smartbooks/_components/SmartbooksPushHistory.tsx
   mirrors: src/app/(app)/workspaces/[workspaceId]/exports/smartbooks/view.ts
   mirrors: src/app/(app)/workspaces/[workspaceId]/settings/smartbooks/_components/SmartbooksCompanySettings.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/exports/ima/_components/ImaPanel.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/exports/ima/view.ts
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaConnectionSettings.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaListsStatus.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaMasterLists.tsx
 */}
