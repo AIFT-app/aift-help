@@ -6,7 +6,7 @@ A document in a foreign currency keeps its original amounts, and AI Finance Team
 
 A foreign-currency invoice can carry **two independent rates**, and most confusion here comes from mixing them up.
 
-- **The base conversion** turns the document into the workspace's **base currency**. It is used everywhere in the product: lists, reports, the ledger. It comes from the European Central Bank.
+- **The base conversion** turns the document into the workspace's **base currency**. It is used everywhere in the product: lists, reports, the ledger. It comes from the European Central Bank, except in a workspace whose base currency is HUF and whose rate source is MNB (see below).
 - **The HUF booking rate** is a second, separately frozen rate, used where a company reports VAT in Hungary and its workspace is not already in forints. It feeds the statutory booking and the RLB export, has its own date, its own source and its own status, and it is the only rate you can set by hand.
 
 <TwoRatesFigure>
@@ -23,7 +23,7 @@ The two rates side by side. Only a document in a foreign currency can carry eith
 - **Invoice rate date**: fulfillment, issue or VAT date.
 - **Report display currency**, the workspace default for showing reports in another currency.
 
-**Changing the rate source or the date basis re-freezes every foreign-currency invoice and bank transaction that has no manual override.** Overrides are kept. While it runs, an **Exchange rate update** row with a counter appears in the upload panel at the bottom right.
+**Changing the rate source or the date basis re-freezes every foreign-currency invoice and bank transaction that has no manual override.** Overrides are kept. While it runs, an **Exchange rate update** row with a counter appears in the upload panel at the bottom right. In a workspace whose base currency is HUF, the save also re-converts the HUF amounts themselves (except those taken from the document), within about 10 minutes.
 
 ## How the Base Conversion Works
 
@@ -32,6 +32,8 @@ The rate comes from the **ECB** reference feed, on the invoice's **fulfillment d
 The ECB publishes nothing on weekends and holidays, so a rate date on a non-trading day takes the most recent published rate, looking back up to five days.
 
 Where neither currency is the euro, the rate is a **cross-rate** computed from the two ECB rates of the same day, and the caption says so.
+
+**A HUF workspace with MNB as the rate source.** When the base currency is HUF, the HUF amounts are the booking amounts, so the base conversion follows the **Statutory booking rate** settings. With **Rate source** set to **MNB**, it uses the MNB rate on the **Invoice rate date** you chose (fulfillment, issue or VAT date). A bank transaction uses its booking date. MNB publishes only on business days, so a date without a published rate takes the most recent one, looking back up to 14 days. A new invoice usually gets the MNB rate during extraction. A new bank transaction has no HUF amount until the background job fills in the MNB rate, within about 10 minutes. If MNB does not publish a currency at all, the ECB rate is used, whatever the fallback setting says, because base amounts cannot be typed in.
 
 Each of net, VAT and gross is converted separately and rounded to two decimals, and so is every line. That is exactly what an accounting system does, and it has one consequence worth knowing: the converted net plus the converted VAT need not equal the converted gross to the cent.
 
@@ -46,6 +48,10 @@ The **Amounts** card puts the currencies side by side: the invoice's own amounts
 and, for a cross-rate:
 
 > Rate: 370.370000 HUF/USD · 2026-04-17 · cross via EUR
+
+and for an MNB rate in a HUF workspace:
+
+> Rate: 391.470000 HUF/EUR · 2026-11-28 · MNB
 
 That caption is your audit trail: it names the source date you can look up in your own currency table. It is shown in English in every language.
 
@@ -84,6 +90,6 @@ A report can be shown in a currency other than the base one, either from the wor
 ## Tips
 
 - **Check the fulfillment date first.** It decides the base rate, ahead of the issue date.
-- **The two rates can legitimately differ.** One is ECB on the fulfillment date, the other may be MNB on the VAT date. That is a setting, not a bug.
+- **The two rates can legitimately differ.** One is ECB on the fulfillment date, the other may be MNB on the VAT date. That is a setting, not a bug. In a HUF workspace there is only one rate: the base conversion is the booking rate.
 - **Cross-rate documents need both legs.** A USD invoice in a HUF workspace needs the ECB's EUR/USD and EUR/HUF for the same day; until both exist it stays pending.
 - **Do not expect net plus VAT to equal gross after conversion.** Each is converted and rounded on its own.

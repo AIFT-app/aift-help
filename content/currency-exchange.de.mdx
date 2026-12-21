@@ -6,7 +6,7 @@ Ein Beleg in Fremdwährung behält seine Originalbeträge, und AI Finance Team s
 
 Eine Fremdwährungsrechnung kann **zwei voneinander unabhängige Kurse** tragen, und die meiste Verwirrung entsteht hier daraus, dass beide verwechselt werden.
 
-- **Die Basisumrechnung** rechnet den Beleg in die **Basiswährung** des Arbeitsbereichs um. Sie wird überall im Produkt verwendet: in Listen, in Berichten, im Hauptbuch. Sie stammt von der Europäischen Zentralbank.
+- **Die Basisumrechnung** rechnet den Beleg in die **Basiswährung** des Arbeitsbereichs um. Sie wird überall im Produkt verwendet: in Listen, in Berichten, im Hauptbuch. Sie stammt von der Europäischen Zentralbank, außer in einem Arbeitsbereich mit der Basiswährung HUF und der Kursquelle MNB (siehe unten).
 - **Der HUF-Buchungskurs** ist ein zweiter, separat eingefrorener Kurs. Er gilt dort, wo ein Unternehmen die Umsatzsteuer in Ungarn meldet und sein Arbeitsbereich nicht ohnehin in Forint geführt wird. Er speist die gesetzliche Buchung und den RLB-Export, hat ein eigenes Datum, eine eigene Quelle und einen eigenen Status, und er ist der einzige Kurs, den Sie von Hand setzen können.
 
 <TwoRatesFigure>
@@ -23,7 +23,7 @@ Unter **Einstellungen → Währung & FX** steht alles, was das Verhalten der bei
 - **Kursdatum der Rechnung**: Erfüllungsdatum, Ausstellungsdatum oder USt-Datum.
 - **Berichts-Anzeigewährung**, der Standard des Arbeitsbereichs für die Anzeige von Berichten in einer anderen Währung.
 
-**Ein Wechsel der Kursquelle oder der Datumsbasis friert jede Fremdwährungsrechnung und jede Banktransaktion ohne manuelle Überschreibung neu ein.** Überschreibungen bleiben erhalten. Während das läuft, erscheint im Upload-Panel unten rechts eine Zeile **Wechselkurs-Aktualisierung** mit einem Zähler.
+**Ein Wechsel der Kursquelle oder der Datumsbasis friert jede Fremdwährungsrechnung und jede Banktransaktion ohne manuelle Überschreibung neu ein.** Überschreibungen bleiben erhalten. Während das läuft, erscheint im Upload-Panel unten rechts eine Zeile **Wechselkurs-Aktualisierung** mit einem Zähler. In einem Arbeitsbereich mit der Basiswährung HUF rechnet das Speichern auch die HUF-Beträge selbst neu um (außer denen, die vom Beleg stammen), innerhalb von etwa 10 Minuten.
 
 ## So funktioniert die Basisumrechnung
 
@@ -32,6 +32,8 @@ Der Kurs stammt aus dem Referenzkurs-Feed der **EZB**, zum **Leistungsdatum** de
 Die EZB veröffentlicht an Wochenenden und Feiertagen nichts, deshalb übernimmt ein Kursdatum an einem Nichthandelstag den zuletzt veröffentlichten Kurs, mit einem Rückblick von bis zu fünf Tagen.
 
 Ist keine der beiden Währungen der Euro, ist der Kurs ein **Kreuzkurs**, berechnet aus den beiden EZB-Kursen desselben Tages, und die Beschriftung sagt das auch.
+
+**Ein HUF-Arbeitsbereich mit der Kursquelle MNB.** Ist die Basiswährung HUF, sind die HUF-Beträge die Buchungsbeträge, deshalb folgt die Basisumrechnung den Einstellungen unter **Buchungskurs**. Steht die **Kursquelle** auf **MNB**, verwendet sie den MNB-Kurs zum gewählten **Kursdatum der Rechnung** (Erfüllungsdatum, Ausstellungsdatum oder USt-Datum). Eine Banktransaktion verwendet ihr Buchungsdatum. Die MNB veröffentlicht nur an Arbeitstagen, deshalb übernimmt ein Datum ohne veröffentlichten Kurs den letzten, mit einem Rückblick von bis zu 14 Tagen. Eine neue Rechnung erhält den MNB-Kurs meist schon bei der Extraktion. Eine neue Banktransaktion hat keinen HUF-Betrag, bis der Hintergrundprozess den MNB-Kurs einträgt, innerhalb von etwa 10 Minuten. Veröffentlicht die MNB eine Währung überhaupt nicht, gilt der EZB-Kurs, unabhängig von der Rückfall-Einstellung, weil sich Basisbeträge nicht eintippen lassen.
 
 Netto, USt und Brutto werden jeweils einzeln umgerechnet und auf zwei Nachkommastellen gerundet, und jede Position ebenso. Genau so arbeitet ein Buchhaltungssystem, und das hat eine Folge, die man kennen sollte: umgerechnetes Netto plus umgerechnete USt muss nicht auf den Cent genau das umgerechnete Brutto ergeben.
 
@@ -46,6 +48,10 @@ Die Karte **Beträge** stellt die Währungen nebeneinander: die eigenen Beträge
 und bei einem Kreuzkurs:
 
 > Rate: 370.370000 HUF/USD · 2026-04-17 · cross via EUR
+
+und bei einem MNB-Kurs in einem HUF-Arbeitsbereich:
+
+> Rate: 391.470000 HUF/EUR · 2026-11-28 · MNB
 
 Diese Beschriftung ist Ihr Prüfpfad: Sie nennt das Quelldatum, das Sie in Ihrer eigenen Währungstabelle nachschlagen können. Sie wird in jeder Sprache auf Englisch angezeigt.
 
@@ -84,6 +90,6 @@ Ein Bericht kann in einer anderen Währung als der Basiswährung angezeigt werde
 ## Tipps
 
 - **Prüfen Sie zuerst das Leistungsdatum.** Es bestimmt den Basiskurs, vor dem Rechnungsdatum.
-- **Die beiden Kurse dürfen legitim auseinandergehen.** Der eine ist die EZB zum Leistungsdatum, der andere kann die MNB zum USt-Datum sein. Das ist eine Einstellung, kein Fehler.
+- **Die beiden Kurse dürfen legitim auseinandergehen.** Der eine ist die EZB zum Leistungsdatum, der andere kann die MNB zum USt-Datum sein. Das ist eine Einstellung, kein Fehler. In einem HUF-Arbeitsbereich gibt es nur einen Kurs: Die Basisumrechnung ist der Buchungskurs.
 - **Kreuzkurs-Belege brauchen beide Seiten.** Eine USD-Rechnung in einem HUF-Arbeitsbereich braucht EUR/USD und EUR/HUF der EZB zum selben Tag; bis beide vorliegen, bleibt sie ausstehend.
 - **Erwarten Sie nicht, dass Netto plus USt nach der Umrechnung das Brutto ergibt.** Jeder Wert wird für sich umgerechnet und gerundet.

@@ -6,7 +6,7 @@ A devizás bizonylat megtartja az eredeti összegeit, az AI Finance Team pedig m
 
 Egy devizás számla **két, egymástól független árfolyamot** hordozhat, és az itteni félreértések többsége abból fakad, hogy a kettő összekeveredik.
 
-- **A bázisátváltás** a bizonylatot a munkaterület **bázis pénznemére** váltja át. A termék minden pontján ezt látja: a listákban, a jelentésekben, a főkönyvben. Az Európai Központi Banktól származik.
+- **A bázisátváltás** a bizonylatot a munkaterület **bázis pénznemére** váltja át. A termék minden pontján ezt látja: a listákban, a jelentésekben, a főkönyvben. Az Európai Központi Banktól származik, kivéve, ha a munkaterület bázis pénzneme HUF és az árfolyam forrása MNB (lásd lent).
 - **A forintos könyvelési árfolyam** egy második, külön rögzített árfolyam, amely ott használatos, ahol a cég Magyarországon vall áfát, és a munkaterülete nem eleve forintban van. Ez táplálja a jogszabályi könyvelést és az RLB-exportot, saját dátuma, saját forrása és saját státusza van, és ez az egyetlen árfolyam, amelyet kézzel is megadhat.
 
 <TwoRatesFigure>
@@ -23,7 +23,7 @@ A **Beállítások → Pénznem és árfolyam** alatt van minden, ami a két ár
 - **Számla árfolyamnapja**: a teljesítés napja, a kelte vagy az áfa-dátum.
 - **Riport megjelenítési pénznem**, a munkaterület alapértelmezése ahhoz, hogy a jelentések más pénznemben jelenjenek meg.
 
-**Az árfolyamforrás vagy a dátumalap megváltoztatása minden olyan devizás számlát és banki tranzakciót újrarögzít, amelyen nincs kézi felülírás.** A felülírások megmaradnak. Amíg fut, a jobb alsó feltöltési panelen megjelenik egy **Árfolyam frissítés** sor egy számlálóval.
+**Az árfolyamforrás vagy a dátumalap megváltoztatása minden olyan devizás számlát és banki tranzakciót újrarögzít, amelyen nincs kézi felülírás.** A felülírások megmaradnak. Amíg fut, a jobb alsó feltöltési panelen megjelenik egy **Árfolyam frissítés** sor egy számlálóval. Ha a munkaterület bázis pénzneme HUF, a mentés magukat a forintösszegeket is újraszámolja (a bizonylatról átvett forintösszegek kivételével), nagyjából 10 percen belül.
 
 ## Hogyan működik a bázisátváltás
 
@@ -32,6 +32,8 @@ Az árfolyam az **EKB** referenciaárfolyam-forrásából származik, a számla 
 Az EKB hétvégén és munkaszüneti napon semmit nem tesz közzé, ezért a nem kereskedési napra eső árfolyamdátum a legutóbb közzétett árfolyamot veszi át, legfeljebb öt napra visszatekintve.
 
 Ahol egyik pénznem sem az euró, az árfolyam **keresztárfolyam**, amelyet ugyanannak a napnak a két EKB-árfolyamából számol a rendszer, és a felirat ezt ki is írja.
+
+**Forint bázisú munkaterület MNB árfolyamforrással.** Ha a bázis pénznem HUF, a forintösszegek maguk a könyvelési összegek, ezért a bázisátváltás a **Könyvelési árfolyam** beállításait követi. Ha az **Árfolyam forrása** **MNB**, az MNB árfolyamát használja a beállított **Számla árfolyamnapja** szerint (teljesítés napja, kelte vagy áfa-dátum). Banki tranzakciónál a könyvelési dátum számít. Az MNB csak munkanapokon tesz közzé árfolyamot, ezért ha az adott napra nincs, a legutóbbit veszi, legfeljebb 14 napra visszatekintve. Az új számla általában már a kinyeréskor megkapja az MNB árfolyamot. Az új banki tranzakciónak addig nincs forintösszege, amíg a háttérfolyamat be nem írja az MNB árfolyamot, ez nagyjából 10 perc. Ha az MNB egy pénznemre egyáltalán nem tesz közzé árfolyamot, az EKB árfolyama lesz érvényes, bármi is a visszaesési beállítás, mert a bázisösszegek nem gépelhetők be.
 
 A nettót, az áfát és a bruttót külön-külön váltja át és kerekíti két tizedesre, és így jár el minden tételsorral is. Pontosan ezt teszi egy könyvelőrendszer, és van egy következménye, amelyet érdemes tudni: az átváltott nettó és az átváltott áfa összege nem feltétlenül adja ki az utolsó tizedesig az átváltott bruttót.
 
@@ -46,6 +48,10 @@ Az **Összegek** kártya egymás mellé teszi a pénznemeket: a számla saját �
 keresztárfolyamnál pedig:
 
 > Rate: 370.370000 HUF/USD · 2026-04-17 · cross via EUR
+
+forint bázisú munkaterületen MNB árfolyamnál pedig:
+
+> Rate: 391.470000 HUF/EUR · 2026-11-28 · MNB
 
 Ez a felirat az Ön audit-nyomvonala: megnevezi azt a forrásdátumot, amelyet a saját árfolyamtáblájában kikereshet. Minden nyelven angolul jelenik meg.
 
@@ -84,6 +90,6 @@ Egy jelentés a bázistól eltérő pénznemben is megjeleníthető, akár a mun
 ## Tippek
 
 - **Először a teljesítés dátumát ellenőrizze.** Ez dönti el a bázisárfolyamot, a kiállítás dátuma előtt.
-- **A két árfolyam jogszerűen térhet el.** Az egyik az EKB árfolyama a teljesítés napjára, a másik lehet az MNB árfolyama az áfa-dátumra. Ez beállítás, nem hiba.
+- **A két árfolyam jogszerűen térhet el.** Az egyik az EKB árfolyama a teljesítés napjára, a másik lehet az MNB árfolyama az áfa-dátumra. Ez beállítás, nem hiba. Forint bázisú munkaterületen csak egy árfolyam van: a bázisátváltás maga a könyvelési árfolyam.
 - **A keresztárfolyamos bizonylatokhoz mindkét láb kell.** Egy HUF-munkaterületen lévő USD-számlához ugyanarra a napra kell az EKB EUR/USD és EUR/HUF árfolyama is; amíg mindkettő nincs meg, függőben marad.
 - **Ne várja, hogy a nettó és az áfa összege átváltás után kiadja a bruttót.** Mindegyiket külön váltja át és kerekíti a rendszer.
