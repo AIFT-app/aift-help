@@ -94,33 +94,34 @@ Die Datei ist nach dem exportierten Zeitraum benannt.
 
 ## Weitere Exporte
 
-Unter **Exporte** liegen neben dem Hauptbuch sechs weitere Seiten. Jede ist für ein bestimmtes Buchhaltungsprogramm:
+Unter **Exporte** liegen neben dem Hauptbuch sieben weitere Seiten. Jede ist für ein bestimmtes Buchhaltungsprogramm:
 
 | Seite | Was sie sendet | Wohin |
 |---|---|---|
 | **Business Central** | Eingangsrechnungen als Entwürfe und Bankzeilen als ungebuchte Erfassungszeilen, direkt geschrieben | in das Business Central des Mandanten |
 | **HessynKettős** | nur ausgehende Rechnungen, in einer CSV-Datei | in HessynKettős, über dessen Számlázz.hu-Import |
+| **IMA** | nur Eingangsrechnungen, auch Korrekturrechnungen, einzeln, jede mit ihrem Partner und ihrem Rechnungsdokument | in das IMA der Kanzlei, über die IMA-API |
 | **Kontír.NET** | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als XML-Dateien in einer ZIP-Datei | in das Infotéka Kontír.NET der Kanzlei, über das Laden der XML-Datei |
 | **Profit** | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als DBF-Dateien in einer ZIP-Datei | in das Eurosoft PROFIT der Kanzlei, über den EDI-Empfang |
 | **RLB** | Ausgangs- und Eingangsrechnungen und Bankbewegungen, in einer CSV-Datei | in das RLB-60 des Büros |
 | **SMARTBooks** | Eingangsrechnungen, und eingeschaltet auch Ausgangsrechnungen, einzeln | in das SMARTBooks der Kanzlei, wo der SMARTBooks-Assistent in Claude sie erfasst |
 
-Alle sechs brauchen dieselbe Berechtigung **„Buchhaltungsexporte ausführen“** wie das Hauptbuch, und Benutzer auf Mandantenseite sehen sie nicht. Die Dateien sind unabhängig von Ihrer Oberflächensprache ungarisch, weil die Programme, die sie einlesen, das erwarten. Business Central erscheint erst, wenn es verbunden ist, und hat einen eigenen Artikel: [Business Central](/business-central). SMARTBooks erscheint nur in einem Arbeitsbereich, dessen Buchhaltungssoftware SMARTBooks ist.
+Alle sieben brauchen dieselbe Berechtigung **„Buchhaltungsexporte ausführen“** wie das Hauptbuch, und Benutzer auf Mandantenseite sehen sie nicht. Die Dateien sind unabhängig von Ihrer Oberflächensprache ungarisch, weil die Programme, die sie einlesen, das erwarten. Business Central erscheint erst, wenn es verbunden ist, und hat einen eigenen Artikel: [Business Central](/business-central). SMARTBooks erscheint nur in einem Arbeitsbereich, dessen Buchhaltungssoftware SMARTBooks ist. IMA erscheint nur in einem Arbeitsbereich, dessen Buchhaltungssoftware IMA ist.
 
 ### Die Buchhaltungssoftware und die Übergabe
 
-Unter **Einstellungen → Buchungs-Standardwerte → Buchhaltungssoftware** legen Sie fest, an welches Programm dieser Arbeitsbereich seine Rechnungen übergibt: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central** oder **SMARTBooks**. Eines pro Arbeitsbereich, denn ein Arbeitsbereich ist ein Mandant. Das Feld kann leer bleiben; dann erscheint nichts von dem Folgenden, und die Exporte funktionieren wie bisher. Wenn Sie zum ersten Mal ein Programm wählen, sagt der Dialog vor dem Speichern, wie viele Rechnungen als **Zu übergeben** erscheinen werden.
+Unter **Einstellungen → Buchungs-Standardwerte → Buchhaltungssoftware** legen Sie fest, an welches Programm dieser Arbeitsbereich seine Rechnungen übergibt: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central**, **SMARTBooks** oder **IMA**. Eines pro Arbeitsbereich, denn ein Arbeitsbereich ist ein Mandant. Das Feld kann leer bleiben; dann erscheint nichts von dem Folgenden, und die Exporte funktionieren wie bisher. Wenn Sie zum ersten Mal ein Programm wählen, sagt der Dialog vor dem Speichern, wie viele Rechnungen als **Zu übergeben** erscheinen werden.
 
-Mit festgelegtem Programm merkt sich die Rechnung jede Übergabe: jeden RLB-, Profit- und Kontír.NET-Export (auch den erneuten Export eines Zeitraums), jede HessynKettős-Datei, jede Übergabe an Business Central und jede SMARTBooks-Rechnung, sobald SMARTBooks meldet, dass sie erfasst ist. Die Rechnungsliste hat dann die Aufgabe **An die Buchhaltungssoftware zu übergeben** und im Filter **Workflow** die Gruppe **Übergabe**:
+Mit festgelegtem Programm merkt sich die Rechnung jede Übergabe: jeden RLB-, Profit- und Kontír.NET-Export (auch den erneuten Export eines Zeitraums), jede HessynKettős-Datei, jede Übergabe an Business Central, jede SMARTBooks-Rechnung, sobald SMARTBooks meldet, dass sie erfasst ist, und jede an IMA übergebene Rechnung. Die Rechnungsliste hat dann die Aufgabe **An die Buchhaltungssoftware zu übergeben** und im Filter **Workflow** die Gruppe **Übergabe**:
 
 | Wert | Bedeutung |
 |---|---|
 | **Zu übergeben** | Mit eingeschalteter Buchungsfreigabe: zur Buchung freigegeben und seit der Freigabe nicht übergeben. Ohne sie: jede Position kontiert und noch nie übergeben oder seitdem geändert |
 | **Übergeben** | Übergeben und seitdem unverändert |
 | **Nach der Übergabe geändert** | Nach der letzten Übergabe haben sich der Betrag, ein Datum, der Partner oder die Kategorie oder der USt-Code einer Position geändert, daher ist sie erneut zu übergeben |
-| **Vom Programm bestätigt** | Das Programm hat die Buchung zurückgemeldet: RLB, wenn sein OSA-Register die Rechnung verknüpft und ihr eine Journalnummer gibt, Business Central, wenn ein erneutes Senden den Beleg gebucht vorfindet, SMARTBooks, wenn der vom Assistenten gelesene Datenexport (adatexport) die Rechnung als gebucht (Könyvelt) zeigt. HessynKettős, Profit und Kontír.NET bestätigen nie |
+| **Vom Programm bestätigt** | Das Programm hat die Buchung zurückgemeldet: RLB, wenn sein OSA-Register die Rechnung verknüpft und ihr eine Journalnummer gibt, Business Central, wenn ein erneutes Senden den Beleg gebucht vorfindet, SMARTBooks, wenn der vom Assistenten gelesene Datenexport (adatexport) die Rechnung als gebucht (Könyvelt) zeigt. HessynKettős, Profit, Kontír.NET und IMA bestätigen nie |
 
-AI Finance Team weiß, was es übergeben hat, nie, was gebucht ist, daher heißt keine Rechnung „gebucht“. Business Central erhält von AI Finance Team nur Eingangsrechnungen, und die HessynKettős-Datei enthält nur Ausgangsrechnungen. Eine Rechnung in die andere Richtung ist dort ebenfalls zu übergeben, bis Sie sie als manuell übergeben markieren oder mit Nicht zu buchen beiseitelegen (siehe unten). Die Karte **Freigaben** der Rechnung zeigt die letzte Übergabe, ob sich die Rechnung seitdem geändert hat, und die Bestätigung mit ihrem Nachweis.
+AI Finance Team weiß, was es übergeben hat, nie, was gebucht ist, daher heißt keine Rechnung „gebucht“. Business Central und IMA erhalten von AI Finance Team nur Eingangsrechnungen, und die HessynKettős-Datei enthält nur Ausgangsrechnungen. Eine Rechnung in die andere Richtung ist dort ebenfalls zu übergeben, bis Sie sie als manuell übergeben markieren oder mit Nicht zu buchen beiseitelegen (siehe unten). Die Karte **Freigaben** der Rechnung zeigt die letzte Übergabe, ob sich die Rechnung seitdem geändert hat, und die Bestätigung mit ihrem Nachweis.
 
 Eine auf anderem Weg übergebene Rechnung nehmen Sie auf ihrer Seite von der Liste: Haken Sie unter **Aufgaben akzeptieren** **Manuell übergeben** an, fügen Sie bei Bedarf eine Notiz hinzu und akzeptieren Sie; dafür braucht es die Berechtigung **„Buchhaltungsexporte ausführen“**. Der Verlauf zeigt es. Bei eingeschalteter Buchungsfreigabe nimmt auch eine Entscheidung **Nicht zu buchen** die Rechnung von der Liste, gleich mit welchem Grund: **Bereits gebucht** für eine Rechnung, die im Buchhaltungsprogramm von Hand gebucht wurde, **Ausgangsrechnung** für eine ausgestellte Rechnung, die nicht von hier aus gebucht wird, etwa eine Ausgangsrechnung in einem Business-Central-Arbeitsbereich. Siehe [Erfassungs- und Buchungsfreigabe](/filing-and-bookkeeping-approval#nicht-zu-buchen-geprüft-aber-nicht-gebucht). Übergaben aus der Zeit vor der Aufzeichnung werden aus dem Exportverlauf gelesen, bei HessynKettős aber erst ab dem 12. Oktober 2026; ältere nehmen Sie auf dieselbe Weise von der Liste.
 
@@ -375,6 +376,28 @@ Die Buchungen in der Datei:
 
 Laden Sie die Datei selbst herunter, importieren Sie sie in SMARTBooks, prüfen Sie die Vorschau und drücken Sie **Mentés**: Mentés bucht den Auszug. Holt SMARTBooks die Buchungen desselben Kontos auch mit AutoBank, kommt jede Buchung doppelt hinein: Nutzen Sie für ein Konto nur einen der beiden Wege.
 
+### IMA
+
+Die Seite **IMA** sendet fertige Eingangsrechnungen und ihre Korrekturrechnungen über die IMA-API an IMA (In mid Air ERP). Ausgangsrechnungen gehen nicht. Geprüft und gebucht wird in IMA.
+
+**Einstellungen → IMA.** Sie geben einmal drei Angaben ein. Der **API-Schlüssel** ist der IMA-Lizenzschlüssel der Kanzlei (verschlüsselt gespeichert, nie wieder angezeigt). Für den **IMA-Benutzernamen** wird ein eigener Benutzer nur für dieses Unternehmen empfohlen. Der **Firmencode** steht im IMA-Menü Cégek. **Verbindung testen und speichern** liest die Sachkonten und Steuerschlüssel des Unternehmens aus IMA. Lehnt IMA die Angaben ab, wird nichts gespeichert. **Listen aktualisieren** liest die Listen erneut. **Verbindung trennen** löscht den gespeicherten Schlüssel. Bereits übergebene Rechnungen bleiben in IMA.
+
+**Übergabe.** Eine Übergabe nimmt höchstens 50 Rechnungen auf. Die Rechnung geht mit ihrem Partner: IMA findet ihn oder legt ihn an. Jede Position trägt ihr Sachkonto und ihren IMA-Steuerschlüssel. Das Rechnungsdokument wird angehängt (PDF, JPEG, PNG, TIFF oder WebP, bis 10 MB).
+
+**Was eine Rechnung aufhält.** Das Sachkonto ist der **Code** der Kategorie. Den IMA-Steuerschlüssel tragen Sie unter **Stammdaten → USt.-Codes** im Feld **Buchhaltungscode** des USt.-Codes ein, genau wie in IMA. Vor der Übergabe vergleicht AI Finance Team beides mit den IMA-Listen des Unternehmens und nennt die Position, die IMA nicht kennen würde. Das gilt auch, wenn das Sachkonto in IMA ein Sammelkonto ist. In IMA legt es nie Sachkonten oder Steuerschlüssel an.
+
+| Status | Bedeutung |
+|---|---|
+| **Übergabebereit** | Kann übergeben werden |
+| **Zu korrigieren** | Der Grund steht in der Zeile |
+| **Übergeben** | IMA hat sie angenommen. Ab jetzt gilt die Rechnung als **Übergeben** |
+| **Abgelehnt** | In der Zeile steht die Meldung von IMA |
+| **Unklar, ob angekommen** | Die Antwort ging verloren. Suchen Sie die Rechnung in IMA anhand ihrer Nummer und markieren Sie: **Ist in IMA** oder **Ist nicht in IMA** |
+
+IMA meldet die Buchung nicht zurück, daher gibt es hier kein **Vom Programm bestätigt**.
+
+**Teilweise nicht abzugsfähige USt.** Die Rechnungsposition in IMA hat kein Feld für den Prozentsatz, deshalb schreibt AI Finance Team ihn als Kommentar auf die Rechnung. Prüfen Sie vor dem Buchen den abzugsfähigen Anteil in IMA.
+
 ## Tipps
 
 - **Erweitern Sie zuerst den Zeitraum.** Die meisten „wo sind meine Daten“-Momente sind die 30-Tage-Voreinstellung.
@@ -386,6 +409,6 @@ Laden Sie die Datei selbst herunter, importieren Sie sie in SMARTBooks, prüfen 
 
 - [Berichte](/reports) - gespeicherte, kategoriebasierte Auswertungen, im Gegensatz zum spontanen Stöbern im Hauptbuch
 - [USt in Exporten](/vat-in-exports) - warum eine Rechnung aus einem Export wegfallen kann
-- [Business Central](/business-central) - der dritte Export, direkt in das Business Central des Mandanten
+- [Business Central](/business-central) - der Export direkt in das Business Central des Mandanten
 - [Arbeiten mit Rechnungen](/invoices)
 - [Rechnungsabgleich](/invoice-matching)
