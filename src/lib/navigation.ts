@@ -86,6 +86,11 @@ export const navGroups: NavGroup[] = [
         slug: 'nav-online-szamla',
         title: { en: 'NAV Online Számla (Hungary)', hu: 'NAV Online Számla (Magyarország)', de: 'NAV Online Számla (Ungarn)' },
       },
+      // szamlazz-outgoing-pdf: outgoing invoice PDFs downloaded with a Számla Agent key.
+      {
+        slug: 'szamlazz-hu',
+        title: { en: 'Invoice PDFs from Számlázz.hu', hu: 'Számla PDF-ek a Számlázz.hu-ból', de: 'Rechnungs-PDFs aus Számlázz.hu' },
+      },
       { slug: 'documents', title: { en: 'Documents', hu: 'Dokumentumok', de: 'Dokumente' } },
       // Invoice attachments (invoice-attachments): supporting documents on an invoice.
       {
