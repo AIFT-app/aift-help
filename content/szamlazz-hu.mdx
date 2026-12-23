@@ -1,0 +1,38 @@
+# Invoice PDFs from Számlázz.hu (Hungary)
+
+If your company issues its sales invoices in **Számlázz.hu**, AI Finance Team can download the PDF of each one and attach it to the invoice. Your sales invoices already arrive from [NAV Online Számla](/nav-online-szamla), but as data only: NAV does not hold the document. With a Számla Agent key saved in AI Finance Team, the PDFs follow automatically.
+
+This works for **outgoing (sales) invoices only**. Számlázz.hu does not let other programs download the invoices you received. For those, forward the Számlázz.hu notification e-mail to your workspace address: see [Forwarding Documents by Email](/email-forwarding).
+
+## Before you start
+
+- The page exists only for companies whose country is **Hungary (HU)**.
+- The key can be saved by whoever may set up the NAV connection: an **accountant**, an **accountant admin** or the **finance lead**. Everyone else sees the state and the counts only.
+- You need a **Számla Agent key** from Számlázz.hu. Only the owner or an administrator of the Számlázz.hu account can create one: in Számlázz.hu, open **Vezérlőpult**, then **Fiók hozzáférések**, then **Számla Agent kulcsok**.
+
+**A Számla Agent key can also issue invoices.** Számlázz.hu has no read-only key. AI Finance Team stores the key encrypted, never shows it again, and uses it only to download the PDFs of your outgoing invoices.
+
+The Számla Agent is a paid add-on in Számlázz.hu, billed by the number of documents issued per month. Számlázz.hu does not say whether downloading a PDF counts. If you are unsure, ask Számlázz.hu.
+
+## Connecting
+
+1. Open **Settings**, then **Számlázz.hu**.
+2. Paste the key into **Számla Agent key** and press **Test and save key**.
+3. AI Finance Team asks Számlázz.hu once with the key. If Számlázz.hu refuses it, nothing is saved and the page says so.
+
+After saving, the download starts at once for every outgoing invoice that has no PDF yet. Invoices that arrive later from NAV follow on their own. The downloads run one at a time, so a few hundred invoices can take some minutes.
+
+## What you see
+
+- **On the invoice:** the PDF appears on the **Document** tab, the **No PDF** label disappears from the invoice list, and the invoice's history shows "Invoice PDF downloaded from Számlázz.hu".
+- **On the settings page:** four counts for your outgoing invoices: **Downloaded**, **Waiting**, **Not in Számlázz.hu** and **Failed**.
+
+**Not in Számlázz.hu** means Számlázz.hu has no invoice with that number. Those invoices were most likely issued with another program, or by hand. Attach their PDF on the invoice yourself: see [Working with Invoices](/invoices).
+
+## When the key stops working
+
+If Számlázz.hu refuses the key later (for example it was deleted, or the Számlázz.hu subscription expired), the page shows **Key refused** with the date and the downloads stop. Create a new key in Számlázz.hu and save it on the same page. Saving a new key also asks again about the invoices the old key did not find.
+
+## Disconnecting
+
+**Disconnect** deletes the saved key, and no more PDFs are downloaded. PDFs already downloaded stay on the invoices. Delete the key in Számlázz.hu as well if you no longer use it.
