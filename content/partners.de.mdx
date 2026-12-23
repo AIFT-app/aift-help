@@ -198,14 +198,41 @@ Wenn Geld zwischen zwei Ihrer eigenen Bankkonten fließt, ist die Gegenpartei Ih
 
 ## Rechnungen an Privatpersonen
 
-Wenn Sie einer Privatperson eine Rechnung stellen, meldet NAV **überhaupt keinen Käufer**: Das ungarische Recht erlaubt keine Meldung personenbezogener Daten, daher teilt NAV nur mit, dass der Käufer eine Privatperson *ist*. Ohne Partner hatten diese Rechnungen im RLB- und Hessyn-Export einen leeren Partner und tauchten nie im Kontokorrent auf.
+Jede Rechnung an einen Privatkunden wird auf einen gemeinsamen Partner gebucht. Der Name des Kunden wird standardmäßig nicht im AI Finance Team gespeichert: Auf der Rechnung steht **Privatperson**, der Name ist nur auf dem PDF zu lesen.
 
-Das beheben Sie einmalig, indem Sie einen Partner benennen, auf den sie alle gebucht werden:
+### Den gemeinsamen Partner einrichten
 
-- **Einrichtung.** Legen Sie einen Partner an oder wählen Sie einen aus (die meisten Kanzleien nennen ihn *Magánszemély*), und wählen Sie unter **Partnerart** die Option **Steht für eine Gruppe, die nicht einzeln identifiziert werden kann** mit der Rolle **Privatperson**. Pro Arbeitsbereich kann nur ein Partner die Rolle tragen.
-- **Was sich ändert.** Ab dann wird jede NAV-Ausgangsrechnung, die als an eine Privatperson gestellt gemeldet ist, auf diesen Partner gebucht, trägt in den Exporten einen Namen und erscheint im Kontokorrent.
-- **Erkannt wird aus der NAV-Meldung, nicht aus einem leeren Feld.** Eine Rechnung, die lediglich unvollständig eintrifft, wird nie mit erfasst.
-- **Auf diesem Partner werden Zahlungen nie zugeordnet.** Er steht für viele Personen, daher gelten zwei Rechnungen, die ihn teilen, nicht als zusammengehörig.
-- **Er lernt nie aus einer Zuordnung.** Weder ein Bankname noch eine Kontonummer wird bei ihm gespeichert, weil alles Erfasste allen dort gebuchten Personen zugeschrieben würde.
+Legen Sie einen Partner an oder wählen Sie einen aus (die meisten Kanzleien nennen ihn *Magánszemély*), und wählen Sie unter **Partnerart** die Option **Steht für eine Gruppe, die nicht einzeln identifiziert werden kann** mit der Rolle **Privatperson**. Pro Arbeitsbereich kann ein Partner die Rolle tragen. Neben seinem Namen steht die Kennzeichnung **Privatpersonen**.
 
-> **Wenn Sie wissen, wer der Käufer ist, nehmen Sie einen echten Partner.** Legen Sie für einen einmaligen Verkauf von echtem Wert, etwa ein Fahrzeug, einen normalen Partner an. Der Privatpersonen-Partner ist für Käufer gedacht, die Sie nie einzeln identifizieren werden, etwa alltägliche Online-Bestellungen. Er gilt für Rechnungen, die ab dem Moment der Einrichtung eintreffen.
+Ab dann werden eingehende Rechnungen auf diesen Partner gebucht, tragen im RLB- und Hessyn-Export seinen Namen und erscheinen im Kontokorrent. Ohne gemeinsamen Partner bleiben diese Rechnungen ohne Partner.
+
+### Woran wir eine Privatperson erkennen
+
+- **An der NAV-Meldung.** NAV darf weder Name noch Steuernummer melden, nur dass der Käufer eine Privatperson ist. Das entscheidet immer, auch wenn das PDF zuerst eingetroffen ist.
+- **Am PDF, wenn das Unternehmen keine aktive NAV-Verbindung hat.** Stehen beim Käufer ein Personenname und eine Adresse, keine Steuernummer und nichts, was auf ein Unternehmen hinweist, wird die Rechnung als die einer Privatperson markiert. Auf der Karte **Parteien** steht dann **Laut PDF**.
+- **An Ihrer Antwort.** Klärt das PDF die Frage nicht, fragt die Karte **Parteien**: **Ist der Käufer eine Privatperson?** Mit **Ja, Privatperson** wird die Rechnung auf den gemeinsamen Partner gebucht. Nach **Keine Privatperson** erhält sie einen gewöhnlichen Partner.
+
+Ist die Markierung falsch, klicken Sie auf der Karte **Parteien** auf **Keine Privatperson**. Wurde der Name nicht gespeichert, lesen wir das PDF erneut. Eine Markierung aus der NAV-Meldung lässt sich nicht zurücknehmen, Sie können der Rechnung aber jederzeit einen anderen Partner geben. Einen von Hand gewählten Partner überschreiben wir nie.
+
+### Namen der Kunden speichern
+
+Unter **Einstellungen ▸ KI & Daten** können Sie im Abschnitt **Privatkunden** die Option **Namen von Privatpersonen speichern** einschalten. Ändern kann sie ein Arbeitsbereichs-Admin.
+
+| | Aus (Standard) | Ein |
+|---|---|---|
+| Rechnungsliste und Rechnungsseite | „Privatperson“ | Der Name des Kunden mit der Kennzeichnung **Privatperson** |
+| Suche nach dem Namen | Kein Treffer | Findet die Rechnung |
+| Zuordnung | Betrag, Datum, Verwendungszweck | Auch der Name hilft, aber nur als Vorschlag |
+| Buchhaltungsexport | Name des gemeinsamen Partners | Name des gemeinsamen Partners |
+
+Das Einschalten gilt für danach eingehende Rechnungen. Das Ausschalten löscht die bereits gespeicherten Namen: Wir fragen vorher nach und nennen die Zahl der betroffenen Rechnungen. Auf dem PDF und in den Banktransaktionen bleibt der Name in beiden Fällen lesbar.
+
+### Zahlungen zuordnen
+
+- **Über den gemeinsamen Partner werden Zahlungen nie zugeordnet.** Er steht für viele Personen, daher gelten zwei Rechnungen, die ihn teilen, nicht als zusammengehörig.
+- **Er lernt nie aus einer Zuordnung.** Weder ein Bankname noch eine Kontonummer wird bei ihm gespeichert.
+- **Ein gespeicherter Name allein ordnet nie zu.** Stimmen Name und Betrag mit einer Banktransaktion überein, erhalten Sie einen Vorschlag auf der Seite **Zuordnung**. Steht im Verwendungszweck auch die Rechnungsnummer, kann die Zuordnung automatisch erfolgen.
+
+> **Möchten Sie einen Kunden einzeln verfolgen, wählen Sie für ihn einen eigenen Partner.** Legen Sie für einen einmaligen Verkauf von echtem Wert, etwa ein Fahrzeug, einen normalen Partner an und wählen Sie ihn auf der Rechnung aus.
+
+Die Regeln für Privatpersonen gelten für Rechnungen, die nach ihrer Einführung eintreffen. Frühere Rechnungen ändern wir nicht.
