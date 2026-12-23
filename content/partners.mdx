@@ -192,14 +192,41 @@ When money moves between two of your own bank accounts, the other party is your 
 
 ## Invoices to private individuals
 
-When you invoice a private individual, NAV reports **no buyer at all**: Hungarian law does not allow personal data to be reported, so NAV only says that the buyer *is* a private individual. Without a partner, those invoices had an empty partner in the RLB and Hessyn exports and never appeared in the Partner Ledger.
+Every invoice to a private customer is booked to one shared partner. By default the customer's name is not stored in AI Finance Team: the invoice reads **Private person**, and only the PDF has the name.
 
-You fix this once, by nominating a partner they are all booked to:
+### Set up the shared partner
 
-- **Set it up.** Create or pick a partner (most offices call it *Magánszemély*), and under **Partner kind** choose **Stands for a group that cannot be identified individually** with the role **Private person**. Only one partner per workspace can hold the role.
-- **What changes.** From then on, every NAV income invoice reported as issued to a private individual is booked to that partner, carries a name in the exports and appears in the Partner Ledger.
-- **It is recognised from NAV, not from a blank field.** An invoice that simply arrives incomplete is never swept in.
-- **Payments are never matched on this partner.** It stands for many people, so two invoices sharing it are not treated as related.
-- **It never learns from a match.** No bank name or account number is remembered on it, because anything captured would be attributed to everyone booked there.
+Create or pick a partner (most offices call it *Magánszemély*), and under **Partner kind** choose **Stands for a group that cannot be identified individually** with the role **Private person**. One partner per workspace can hold the role. The **Private persons** label beside its name shows it.
 
-> **If you know who the buyer is, use a real partner.** For a one-off sale of real value, such as a vehicle, create a normal partner. The private-person partner is for buyers you will never identify individually, such as everyday online orders. It applies to invoices arriving from the moment you set it.
+From then on, arriving invoices are booked to that partner, carry its name in the RLB and Hessyn exports and appear in the Partner Ledger. Without a shared partner these invoices stay without a partner.
+
+### How we know the buyer is a private person
+
+- **From NAV.** NAV may not report a name or a tax number, only that the buyer is a private person. This always decides, also when the PDF arrived first.
+- **From the PDF, when the company has no live NAV connection.** If the buyer has a person's name and an address, no tax number, and nothing points to a company, the invoice is marked as a private person's. The **Parties** card then reads **Based on the PDF**.
+- **From your answer.** If the PDF does not settle it, the **Parties** card asks: **Is the buyer a private person?** **Yes, private person** books the invoice to the shared partner. After **Not a private person** the invoice gets an ordinary partner.
+
+If the marking is wrong, click **Not a private person** on the **Parties** card. If the name was not stored, the PDF is read again. A marking that came from NAV cannot be undone, but you can choose another partner for the invoice at any time. A partner chosen by hand is never overwritten.
+
+### Storing customers' names
+
+In **Settings ▸ AI & data**, under **Private customers**, you can turn on **Store private persons' names**. A workspace admin can change it.
+
+| | Off (default) | On |
+|---|---|---|
+| Invoice list and invoice page | "Private person" | The customer's name with the **Private person** label |
+| Searching for the name | No result | Finds the invoice |
+| Matching | Amount, date, reference | The name helps too |
+| Accounting export | The shared partner's name | The shared partner's name |
+
+Turning it on applies to invoices that arrive afterwards. Turning it off deletes the names already stored: we ask first and say how many invoices are affected. The PDF and the bank transactions show the name either way.
+
+### Matching payments
+
+- **Payments are never matched on the shared partner.** It stands for many people, so two invoices sharing it are not treated as related.
+- **It never learns from a match.** No bank name or account number is remembered on it.
+- **A stored name never matches on its own.** The match is automatic, with or without a name, when only one open invoice and one transaction have that exact amount and the payment is within 30 days of the due date, or when the reference has the invoice number. Otherwise the name brings a suggestion on the **Matching** page, for example when the same customer has two invoices of the same amount.
+
+> **To follow one customer separately, choose a partner for them.** For a one-off sale of real value, such as a vehicle, create a normal partner and select it on the invoice.
+
+The rules for private persons apply to invoices that arrive after they were introduced. Earlier invoices are not changed.
