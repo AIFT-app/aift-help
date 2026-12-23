@@ -198,14 +198,41 @@ Amikor két saját bankszámlája között mozog pénz, a másik fél az Ön saj
 
 ## Magánszemélynek kiállított számlák
 
-Amikor magánszemélynek állít ki számlát, a NAV **egyáltalán nem közöl vevőt**: a magyar jogszabályok nem engedik a személyes adatok jelentését, így a NAV csak annyit közöl, hogy a vevő *magánszemély*. Partner nélkül ezek a számlák üres partnerrel kerültek az RLB- és Hessyn-exportba, és soha nem jelentek meg a folyószámlán.
+Minden magánszemély vevő számlája egyetlen közös partnerre könyvelődik. A vevő neve alapesetben nem kerül be az AI Finance Teambe: a számlán **Magánszemély** áll, a név csak a PDF-en olvasható.
 
-Ezt egyszer kell rendeznie, egy olyan partner kijelölésével, amelyre mindegyik könyvelődik:
+### A közös partner beállítása
 
-- **Beállítás.** Hozzon létre vagy válasszon ki egy partnert (a legtöbb iroda *Magánszemély* néven tartja), és a **Partner típusa** alatt válassza az **Egyenként nem azonosítható partnerek csoportját képviseli** lehetőséget, **Magánszemély** szereppel. Munkaterületenként csak egy partner töltheti be ezt a szerepet.
-- **Mi változik.** Ettől kezdve minden olyan NAV-os bevételi számla, amelyet a NAV magánszemélynek kiállítottként jelent, erre a partnerre könyvelődik, névvel szerepel az exportokban, és megjelenik a folyószámlán.
-- **A felismerés a NAV adatából történik, nem üres mezőből.** A pusztán hiányosan érkező számlát soha nem sorolja ide a rendszer.
-- **Ez a partner soha nem alapja a fizetések párosításának.** Sok különböző személyt képvisel, ezért két számla nem számít összetartozónak attól, hogy ez a közös partnerük.
-- **Soha nem tanul a párosításból.** Semmilyen banki név vagy számlaszám nem rögzül rajta, mert bármi, amit megjegyezne, mindenkire vonatkozna, aki ide van könyvelve.
+Hozzon létre vagy válasszon ki egy partnert (a legtöbb iroda *Magánszemély* néven tartja), és a **Partner típusa** alatt válassza az **Egyenként nem azonosítható partnerek csoportját képviseli** lehetőséget, **Magánszemély** szereppel. Munkaterületenként egy partner töltheti be ezt a szerepet. A partner neve mellett a **Magánszemélyek** címke jelzi.
 
-> **Ha tudja, ki a vevő, használjon valódi partnert.** Nagyobb értékű, eseti értékesítésnél, például egy gépjármű eladásakor, hozzon létre rendes partnert. A magánszemély partner azokra a vevőkre való, akiket soha nem fog egyenként azonosítani, például a mindennapi online rendelésekre. A beállítás pillanatától érkező számlákra vonatkozik.
+Ettől kezdve az érkező számlák erre a partnerre könyvelődnek, a partner nevével szerepelnek az RLB- és Hessyn-exportban, és megjelennek a folyószámlán. Közös partner nélkül ezek a számlák partner nélkül maradnak.
+
+### Honnan tudjuk, hogy a vevő magánszemély
+
+- **A NAV adatából.** A NAV nevet és adószámot nem közölhet, csak azt, hogy a vevő magánszemély. Ez mindig dönt, akkor is, ha a számla PDF-je előbb érkezett meg.
+- **A PDF-ből, ha a cégnek nincs élő NAV-kapcsolata.** Ha a vevőnél személynév és cím áll, adószám nincs, és cégre semmi nem utal, a számlát magánszemélyként jelöljük. A számla **Felek** kártyáján ilyenkor **A PDF alapján** felirat látszik.
+- **Az Ön válaszából.** Ha a PDF nem dönti el biztosan, a **Felek** kártya megkérdezi: **Magánszemély a vevő?** Az **Igen, magánszemély** a közös partnerre teszi a számlát, a **Nem magánszemély** után a számla rendes partnert kap.
+
+Ha a jelölés téves, kattintson a **Nem magánszemély** lehetőségre a **Felek** kártyán. Ha a nevet nem tároltuk, a PDF-et ilyenkor újra kiolvassuk. A NAV-tól kapott jelölést nem lehet visszavonni, de a számlához bármikor választhat másik partnert. A kézzel választott partnert nem írjuk felül.
+
+### A vevők nevének tárolása
+
+A **Beállítások ▸ AI és adatok** oldalon, a **Magánszemély vevők** szakaszban kapcsolhatja be a **Magánszemélyek nevének tárolása** beállítást. Munkaterületi adminisztrátor módosíthatja.
+
+| | Kikapcsolva (alapeset) | Bekapcsolva |
+|---|---|---|
+| Számlák listája és a számla oldala | „Magánszemély” | A vevő neve, mellette a **Magánszemély** címke |
+| Keresés névre | Nincs találat | Megtalálja a számlát |
+| Párosítás | Összeg, dátum, közlemény | A név is segít, de csak javaslatot ad |
+| Könyvelési export | A közös partner neve | A közös partner neve |
+
+A bekapcsolás az ezután érkező számlákra érvényes. A kikapcsolás törli a már tárolt neveket: előtte megerősítést kérünk, és kiírjuk, hány számláról van szó. A PDF-en és a banki tranzakciókon a név mindkét esetben olvasható marad.
+
+### Fizetések párosítása
+
+- **A közös partner soha nem alapja a párosításnak.** Sok különböző személyt képvisel, ezért két számla nem számít összetartozónak attól, hogy ez a közös partnerük.
+- **Soha nem tanul a párosításból.** Semmilyen banki név vagy számlaszám nem rögzül rajta.
+- **A tárolt név önmagában nem párosít.** Ha a vevő neve és az összeg egyezik a banki tétellel, javaslatot kap a **Párosítás** oldalon. Ha a közleményben a számlaszám is szerepel, a párosítás automatikus lehet.
+
+> **Ha egy vevőt külön szeretne követni, válasszon neki saját partnert.** Nagyobb értékű, eseti értékesítésnél, például egy gépjármű eladásakor, hozzon létre rendes partnert, és válassza ki a számlán.
+
+A magánszemélyekre vonatkozó szabályok a bevezetésük után érkező számlákra érvényesek. A korábbi számlákat nem módosítjuk.
