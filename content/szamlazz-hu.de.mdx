@@ -1,5 +1,7 @@
 # Rechnungs-PDFs aus Számlázz.hu (Ungarn)
 
+Wenn Ihr Unternehmen Billingo nutzt, siehe [Rechnungs-PDFs aus Billingo](/billingo).
+
 Wenn Ihr Unternehmen seine Ausgangsrechnungen in **Számlázz.hu** ausstellt, kann AI Finance Team das PDF jeder Rechnung herunterladen und an die Rechnung anhängen. Ihre Ausgangsrechnungen kommen bereits über [NAV Online Számla](/nav-online-szamla), aber nur als Daten: NAV hat das Dokument selbst nicht. Mit einem in AI Finance Team gespeicherten Számla-Agent-Schlüssel folgen die PDFs automatisch.
 
 Das funktioniert **nur für Ausgangsrechnungen**. Számlázz.hu erlaubt anderen Programmen nicht, empfangene Rechnungen herunterzuladen. Für diese leiten Sie die Benachrichtigungs-E-Mail von Számlázz.hu an die Adresse Ihres Arbeitsbereichs weiter: siehe [Dokumente per E-Mail weiterleiten](/email-forwarding).
@@ -16,22 +18,23 @@ Der Számla Agent ist ein kostenpflichtiges Zusatzmodul von Számlázz.hu, abger
 
 ## Verbinden
 
-1. Öffnen Sie **Einstellungen**, dann **Számlázz.hu**.
-2. Fügen Sie den Schlüssel in **Számla-Agent-Schlüssel** ein und klicken Sie auf **Schlüssel testen und speichern**.
-3. AI Finance Team fragt Számlázz.hu einmal mit dem Schlüssel an. Lehnt Számlázz.hu ihn ab, wird nichts gespeichert, und die Seite zeigt das an.
+1. Öffnen Sie **Einstellungen**, dann **Rechnungsprogramme**.
+2. Klicken Sie bei **Számlázz.hu** auf **Verbinden**.
+3. Fügen Sie den Schlüssel in **Számla-Agent-Schlüssel** ein und klicken Sie auf **Schlüssel testen und speichern**.
+4. AI Finance Team fragt Számlázz.hu einmal mit dem Schlüssel an. Lehnt Számlázz.hu ihn ab, wird nichts gespeichert, und die Seite zeigt das an.
 
 Nach dem Speichern beginnt sofort der Download für jede Ausgangsrechnung, die noch kein PDF hat. Rechnungen, die später aus NAV kommen, folgen von selbst. Die Downloads laufen nacheinander, daher können einige hundert Rechnungen einige Minuten dauern.
 
 ## Was Sie sehen
 
 - **An der Rechnung:** Das PDF erscheint im Reiter **Dokument**, in der Rechnungsliste verschwindet die Markierung **Kein PDF**, und der Verlauf der Rechnung zeigt „Rechnungs-PDF aus Számlázz.hu heruntergeladen“.
-- **Auf der Einstellungsseite:** vier Zahlen zu Ihren Ausgangsrechnungen: **Heruntergeladen**, **Wartet**, **Nicht in Számlázz.hu** und **Fehlgeschlagen**.
+- **Auf der Einstellungsseite:** vier Zahlen zu Ihren Ausgangsrechnungen: **Heruntergeladen**, **Wartet**, **Nicht in Számlázz.hu** und **Fehlgeschlagen**. Fehlt keiner Ausgangsrechnung das PDF, steht das dort statt der Zahlen.
 
 **Nicht in Számlázz.hu** bedeutet, dass Számlázz.hu keine Rechnung mit dieser Nummer kennt. Diese Rechnungen wurden vermutlich mit einem anderen Programm oder von Hand ausgestellt. Hängen Sie ihr PDF an der Rechnung selbst an: siehe [Arbeiten mit Rechnungen](/invoices).
 
 ## Wenn der Schlüssel nicht mehr funktioniert
 
-Lehnt Számlázz.hu den Schlüssel später ab (zum Beispiel weil er gelöscht wurde oder das Számlázz.hu-Abonnement abgelaufen ist), zeigt die Seite **Schlüssel abgelehnt** mit dem Datum, und die Downloads stoppen. Erstellen Sie in Számlázz.hu einen neuen Schlüssel und speichern Sie ihn auf derselben Seite. Ein neuer Schlüssel fragt auch die Rechnungen erneut an, die der alte nicht gefunden hat.
+Lehnt Számlázz.hu den Schlüssel später ab (zum Beispiel weil er gelöscht wurde oder das Számlázz.hu-Abonnement abgelaufen ist), zeigt die Seite **Schlüssel abgelehnt** mit dem Datum, und die Downloads stoppen. Erstellen Sie in Számlázz.hu einen neuen Schlüssel und speichern Sie ihn dort mit **Schlüssel ersetzen**. Ein neuer Schlüssel fragt auch die Rechnungen erneut an, die der alte nicht gefunden hat.
 
 ## Verbindung trennen
 

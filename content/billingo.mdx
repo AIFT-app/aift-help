@@ -1,0 +1,43 @@
+# Invoice PDFs from Billingo (Hungary)
+
+If your company issues its sales invoices in **Billingo**, AI Finance Team can download the PDF of each one and attach it to the invoice. Your sales invoices already arrive from [NAV Online Számla](/nav-online-szamla), but as data only: NAV does not hold the document. With a Billingo API key saved in AI Finance Team, the PDFs follow automatically.
+
+This works for **outgoing (sales) invoices only**. For the invoices you received, Billingo gives other programs the data but not the file. For those, forward the Billingo notification e-mail to your workspace address: see [Forwarding Documents by Email](/email-forwarding).
+
+If your company uses Számlázz.hu, see [Invoice PDFs from Számlázz.hu](/szamlazz-hu).
+
+## Before you start
+
+- The page exists only for companies whose country is **Hungary (HU)**.
+- The key can be saved by whoever may set up the NAV connection: an **accountant**, an **accountant admin** or the **finance lead**. Everyone else sees the state and the counts only.
+- The Billingo account needs Billingo's paid **API+Tömeges** add-on. Ask Billingo for its price.
+- You need a **V3 API key**: in Billingo, open **Beállítások**, then **Integrációk**, then **API-kulcsok**, and press **Új API-kulcs generálása**.
+
+**The API key can also issue invoices.** AI Finance Team stores the key encrypted, never shows it again, and uses it only to download the PDFs of your outgoing invoices.
+
+## Connecting
+
+1. Open **Settings**, then **Invoicing programs**.
+2. Under **Billingo**, press **Connect**.
+3. Paste the key into **API key (V3)** and press **Test and save key**.
+4. AI Finance Team asks Billingo which company the key belongs to. Nothing is saved if Billingo refuses the key, if the account has no API subscription, or if the account's tax number matches no company in the workspace. The page says which one happened.
+
+After saving, the download starts at once for every outgoing invoice that has no PDF yet. Invoices that arrive later from NAV follow on their own. The downloads run one at a time and Billingo limits the requests per minute, so a few hundred invoices can take a while.
+
+## What you see
+
+- **On the invoice:** the PDF appears on the **Document** tab, the **No PDF** label disappears from the invoice list, and the invoice's history shows "Invoice PDF downloaded from Billingo".
+- **On the settings page:** four counts for your outgoing invoices: **Downloaded**, **Waiting**, **Not in Billingo** and **Failed**. If no outgoing invoice is missing its PDF, the page says so instead of the counts.
+
+**Not in Billingo** means Billingo has no invoice with that number. Those invoices were most likely issued with another program, or by hand. Attach their PDF on the invoice yourself: see [Working with Invoices](/invoices).
+
+## When downloading stops
+
+- **Key refused:** Billingo no longer accepts the key, for example because it was deleted. Create a new key in Billingo.
+- **No API subscription:** the add-on of the Billingo account has expired. Renew it in Billingo.
+
+Then save the key in the same place with **Replace key**. Saving also asks again about the invoices that were not found before.
+
+## Disconnecting
+
+**Disconnect** deletes the saved key, and no more PDFs are downloaded. PDFs already downloaded stay on the invoices. Delete the key in Billingo as well if you no longer use it.

@@ -1,0 +1,43 @@
+# Számla PDF-ek a Billingóból (Magyarország)
+
+Ha a cége a kimenő számláit a **Billingóban** állítja ki, az AI Finance Team mindegyik PDF-jét letölti, és a számlához csatolja. A kimenő számlák a [NAV Online Számla](/nav-online-szamla) kapcsolatból már megérkeznek, de csak adatként: a NAV-nál nincs meg maga a bizonylat. Ha az AI Finance Team-ben elmenti a Billingo API-kulcsot, a PDF-ek maguktól jönnek.
+
+Ez **csak a kimenő számlákra** működik. A Billingo a beérkezett számláknak csak az adatait adja át más programnak, a fájlt nem. Azokhoz továbbítsa a Billingo értesítő e-mailjét a munkaterület címére: lásd [Dokumentumok továbbítása e-mailben](/email-forwarding).
+
+Ha a cége a Számlázz.hu-t használja, lásd: [Számla PDF-ek a Számlázz.hu-ból](/szamlazz-hu).
+
+## Mielőtt elkezdi
+
+- Az oldal csak azoknál a cégeknél létezik, amelyek országa **Magyarország (HU)**.
+- A kulcsot az mentheti, aki a NAV-kapcsolatot is beállíthatja: **Könyvelő**, **Könyvelő admin** vagy **Pénzügyi vezető**. A többiek csak az állapotot és a számokat látják.
+- A Billingo-fiókhoz kell a Billingo fizetős **API+Tömeges** kiegészítője. Az áráról a Billingo ad tájékoztatást.
+- Szüksége lesz egy **V3-as API-kulcsra**: a Billingóban nyissa meg a **Beállítások**, majd az **Integrációk**, majd az **API-kulcsok** oldalt, és nyomja meg az **Új API-kulcs generálása** gombot.
+
+**Az API-kulccsal számlát is ki lehet állítani.** Az AI Finance Team titkosítva tárolja a kulcsot, soha többé nem jeleníti meg, és kizárólag a kimenő számlák PDF-jének letöltésére használja.
+
+## Összekapcsolás
+
+1. Nyissa meg a **Beállítások**, majd a **Számlázóprogramok** oldalt.
+2. A **Billingo** résznél nyomja meg az **Összekapcsolás** gombot.
+3. Másolja be a kulcsot az **API-kulcs (V3)** mezőbe, és nyomja meg a **Kulcs tesztelése és mentése** gombot.
+4. Az AI Finance Team megkérdezi a Billingót, hogy melyik cégé a kulcs. Semmi nem mentődik el, ha a Billingo elutasítja a kulcsot, ha a fiókhoz nem tartozik API-előfizetés, vagy ha a fiók adószáma nem egyezik a munkaterület egyik cégével sem. Az oldal kiírja, melyik történt.
+
+Mentés után azonnal elindul a letöltés minden olyan kimenő számlához, amelynek még nincs PDF-je. A később a NAV-ból érkező számlák maguktól követik. A letöltések egyenként futnak, és a Billingo korlátozza a percenkénti kérések számát, így néhány száz számla hosszabb ideig is eltarthat.
+
+## Mit lát
+
+- **A számlán:** a PDF megjelenik a **Dokumentum** fülön, a számlalistán eltűnik a **Nincs PDF** címke, a számla előzményeiben pedig ez áll: „Számla PDF letöltve a Billingóból”.
+- **A beállítások oldalon:** négy szám a kimenő számlákról: **Letöltve**, **Várakozik**, **Nincs meg a Billingóban** és **Sikertelen**. Ha egyetlen kimenő számláról sem hiányzik a PDF, az oldal ezt írja ki a számok helyett.
+
+A **Nincs meg a Billingóban** azt jelenti, hogy a Billingóban nincs ilyen számú számla. Ezeket valószínűleg más programmal vagy kézzel állították ki. A PDF-et csatolja a számlán: lásd [Számlák kezelése](/invoices).
+
+## Ha a letöltés leáll
+
+- **Hibás kulcs:** a Billingo már nem fogadja el a kulcsot, például mert törölték. Hozzon létre új kulcsot a Billingóban.
+- **Nincs API-előfizetés:** a Billingo-fiók kiegészítője lejárt. Újítsa meg a Billingóban.
+
+Ezután mentse el a kulcsot ugyanitt a **Kulcs cseréje** gombbal. Mentéskor az AI Finance Team azokra a számlákra is újra rákérdez, amelyeket korábban nem talált.
+
+## Kapcsolat bontása
+
+A **Kapcsolat bontása** törli a mentett kulcsot, és több PDF nem töltődik le. A már letöltött PDF-ek a számlákon maradnak. Ha már nem használja, a kulcsot a Billingóban is törölje.
