@@ -91,6 +91,11 @@ export const navGroups: NavGroup[] = [
         slug: 'szamlazz-hu',
         title: { en: 'Invoice PDFs from Számlázz.hu', hu: 'Számla PDF-ek a Számlázz.hu-ból', de: 'Rechnungs-PDFs aus Számlázz.hu' },
       },
+      // billingo-outgoing-pdf: the same from Billingo, with an API V3 key.
+      {
+        slug: 'billingo',
+        title: { en: 'Invoice PDFs from Billingo', hu: 'Számla PDF-ek a Billingóból', de: 'Rechnungs-PDFs aus Billingo' },
+      },
       { slug: 'documents', title: { en: 'Documents', hu: 'Dokumentumok', de: 'Dokumente' } },
       // Invoice attachments (invoice-attachments): supporting documents on an invoice.
       {
