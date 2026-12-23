@@ -198,25 +198,27 @@ When money moves between two of your own bank accounts, the other party is your 
 
 ## Invoices to private individuals
 
-Every invoice to a private customer is booked to one shared partner. By default the customer's name is not stored in AI Finance Team: the invoice reads **Private person**, and only the PDF has the name.
+You can book the invoices of all private customers to one shared partner. Once you have set that partner, customers' names are not stored in AI Finance Team by default: the invoice reads **Private person**, and only the PDF has the name.
 
 ### Set up the shared partner
 
 Create or pick a partner (most offices call it *Magánszemély*), and under **Partner kind** choose **Stands for a group that cannot be identified individually** with the role **Private person**. One partner per workspace can hold the role. The **Private persons** label beside its name shows it.
 
-From then on, arriving invoices are booked to that partner, carry its name in the RLB and Hessyn exports and appear in the Partner Ledger. Without a shared partner these invoices stay without a partner.
+From then on, arriving invoices are booked to that partner, carry its name in the RLB and Hessyn exports and appear in the Partner Ledger. Invoices that arrived earlier do not change.
+
+**Until there is a shared partner,** the name on the PDF stays on the invoice and the customer gets a partner of their own. An invoice that comes only from NAV has no name, so it stays without a partner.
 
 ### How we know the buyer is a private person
 
 - **From NAV.** NAV may not report a name or a tax number, only that the buyer is a private person. This always decides, also when the PDF arrived first.
-- **From the PDF, when the company has no live NAV connection.** If the buyer has a person's name and an address, no tax number, and nothing points to a company, the invoice is marked as a private person's. The **Parties** card then reads **Based on the PDF**.
+- **From the PDF, when there is a shared partner but the company has no live NAV connection.** If the buyer has a person's name and an address, no tax number, and nothing points to a company, the invoice is marked as a private person's. The **Parties** card then reads **Based on the PDF**.
 - **From your answer.** If the PDF does not settle it, the **Parties** card asks: **Is the buyer a private person?** **Yes, private person** books the invoice to the shared partner. After **Not a private person** the invoice gets an ordinary partner.
 
 If the marking is wrong, click **Not a private person** on the **Parties** card. If the name was not stored, the PDF is read again. A marking that came from NAV cannot be undone, but you can choose another partner for the invoice at any time. A partner chosen by hand is never overwritten.
 
 ### Storing customers' names
 
-In **Settings ▸ AI & data**, under **Private customers**, you can turn on **Store private persons' names**. A workspace admin can change it.
+In **Settings ▸ AI & data**, under **Private customers**, you can turn on **Store private persons' names**. A workspace admin can change it. The table shows how it works once a shared partner is set.
 
 | | Off (default) | On |
 |---|---|---|
