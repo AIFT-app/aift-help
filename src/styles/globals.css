@@ -188,3 +188,17 @@ body {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
+
+/* Inline code: the typography plugin prints literal backticks around it, which
+   read as typos. A light background sets it apart instead. */
+.prose :not(pre) > code:not(.not-prose *) {
+  padding: 0.125rem 0.3125rem;
+  border-radius: 0.25rem;
+  background-color: rgb(244 244 245);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.prose code:not(.not-prose *)::before,
+.prose code:not(.not-prose *)::after {
+  content: none;
+}
