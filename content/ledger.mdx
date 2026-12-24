@@ -75,20 +75,20 @@ Everything is in the address bar: the tab, the filters, the sort, the page. A Le
 
 Click **Export** and pick a format first, then a scope:
 
-| | **Export all three sheets** | **Export this view only** |
+| | **Whole ledger** | **This tab only** |
 |---|---|---|
 | **Excel workbook (.xlsx)** | one workbook, every dataset | one workbook, the tab you are on |
 | **CSV bundle (.zip)** | a zip, one CSV per dataset | a zip with one CSV |
 
-**Despite its label, "all three sheets" produces five**: invoice headers, invoice lines, bank transactions, partners and companies. The label was written when there were three and has not caught up.
+**Whole ledger** holds five sheets: invoice headers, invoice lines, bank transactions, partners and companies. If invoices were left out, a sixth sheet at the end lists them.
 
 The two master-data sheets are the workspace's full registries. Your filters shape the three transactional sheets only.
 
-Two limits and one silent subtraction:
+Two limits, and one thing that is left out:
 
 - Above **50,000 rows** you are asked to confirm.
-- Above **200,000 rows** the export is refused until you narrow it, with a chip reading *"Refine filters to export - over 200000 rows."*
-- **Invoices whose VAT coding is incomplete are left out of the export.** Afterwards a summary tells you how many, with a **Review excluded** link that filters the headers tab down to exactly those invoices. Check this before reconciling a row count against anything. [VAT in exports](/vat-in-exports) explains the gate.
+- Above **200,000 rows** the export is refused until you narrow it, with a red message under the button.
+- **Invoices whose VAT coding is incomplete are left out of the export.** A line under the filters says how many, before you export and again after it. Its **Review & fix** link opens the invoice list with exactly those invoices. Check this before reconciling a row count against anything. [VAT in exports](/vat-in-exports) explains the gate.
 
 The file is named for the period you exported.
 
