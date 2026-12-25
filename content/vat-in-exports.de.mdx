@@ -10,7 +10,7 @@ AI Finance Team hat vier Exportziele, und **sie behandeln die USt nicht gleich.*
 
 ## Was der Hauptbuch-Export enthält
 
-Zwei Formen: eine **Excel-Arbeitsmappe** oder ein **CSV-Paket** als Zip. In beiden Fällen dieselben fünf Datensätze: Rechnungsköpfe, Rechnungspositionen, Banktransaktionen, Partner und Unternehmen. Sie können das gesamte Hauptbuch exportieren oder nur den Tab, den Sie gerade ansehen.
+Zwei Formen: eine **Excel-Arbeitsmappe** oder ein **CSV-Paket** als Zip. In beiden Fällen dieselben fünf Datensätze: Rechnungsköpfe, Rechnungspositionen, Banktransaktionen, Partner und Unternehmen. Wurden Rechnungen weggelassen, listet ein weiterer sie auf. Sie können das gesamte Hauptbuch exportieren oder nur den Tab, den Sie gerade ansehen.
 
 Wo die USt tatsächlich steckt:
 
@@ -69,18 +69,18 @@ Der erste Satz folgt der obigen Einstellung und ist das, was Ihr Buchhaltungssys
 
 Der **Hauptbuch**-Export lässt jede Rechnung weg, die eine Zeile ohne USt-Code hat, denn sie würde als unverbuchbares Fragment importiert. **RLB und Hessyn nicht**: sie liefern eine nicht codierte Rechnung mit einer leeren Zelle für die Erklärungszeile aus.
 
-Die Datei wird trotzdem heruntergeladen. Danach sagt Ihnen ein Hinweis, wie viele Rechnungen mitgegangen und wie viele weggelassen wurden, mit einem Link, der Sie auf den eigenen Tab **Rechnungsköpfe** des Exports führt, genau auf diese Rechnungen gefiltert. Er führt Sie nicht zur Rechnungsliste.
+Die Datei wird trotzdem heruntergeladen. Eine Zeile unter den Filtern des Hauptbuchs sagt Ihnen, wie viele Rechnungen weggelassen werden, schon vor dem Export. Nach dem Export sagt sie auch, wie viele Rechnungen die Datei enthält. Der Link **Prüfen & beheben** öffnet die Rechnungsliste mit genau diesen Rechnungen. Auch die Datei listet sie auf, auf ihrem letzten Blatt **Excluded Invoices** (im CSV-Paket `excluded_invoices.csv`).
 
 Eines fängt das Gate nicht ab: eine **standard-codierte** Zeile hat einen Code, ihre Rechnung wird also normal exportiert und trägt den Ersatzcode mit. Die Rechnungsliste kennzeichnet diese separat als **USt: standard-codiert**.
 
-Um sie ohne einen Export zu finden, filtern Sie die Rechnungsliste nach **USt-Codes unvollständig**.
+Um sie ohne einen Export zu finden, filtern Sie die Rechnungsliste nach **USt-Codes unvollständig** oder lesen Sie die Zeile unter den Filtern des Hauptbuchs.
 
 ### Einen Stapel beheben
 
-1. Nutzen Sie den Link nach dem Export, um zu sehen, welche Rechnungen zurückgehalten wurden.
+1. Öffnen Sie mit dem Link **Prüfen & beheben** im Hauptbuch die zurückgehaltenen Rechnungen.
 2. Öffnen Sie eine davon und sehen Sie sich auf ihrem Tab **Positionen & USt.** die Zeile an, in der `- fehlt -` steht.
 3. Legen Sie die fehlende Kombination unter **Stammdaten → USt.-Codes** an.
-4. Wählen Sie in der Rechnungsliste die Aufgabe **USt-Codes unvollständig** und führen Sie **USt-Codierung erneut ausführen** aus; das füllt nur die Zeilen, deren Code fehlt.
+4. Führen Sie auf derselben Rechnungsliste, oder auf der ganzen Liste mit der gewählten Aufgabe **USt-Codes unvollständig**, **USt-Codierung erneut ausführen** aus; das füllt nur die Zeilen, deren Code fehlt.
 5. Exportieren Sie erneut.
 
 Was bei einer einzelnen Rechnung zu tun ist, steht unter [USt-Codes auf Rechnungen](/vat-codes-on-invoices).

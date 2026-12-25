@@ -10,7 +10,7 @@ Az AI Finance Teamnek négy exportcélja van, és **nem egyformán kezelik az Á
 
 ## Mit tartalmaz a Főkönyv export
 
-Két formában kérhető: **Excel munkafüzet** vagy zipbe csomagolt **CSV csomag**. Mindkettőben ugyanaz az öt adatkészlet van: számlafejlécek, számlatételek, banki tranzakciók, partnerek és cégek. Exportálhatja a teljes főkönyvet, vagy csak azt a fület, amelyet éppen néz.
+Két formában kérhető: **Excel munkafüzet** vagy zipbe csomagolt **CSV csomag**. Mindkettőben ugyanaz az öt adatkészlet van: számlafejlécek, számlatételek, banki tranzakciók, partnerek és cégek. Ha kimaradt számla, egy további lap sorolja fel őket. Exportálhatja a teljes főkönyvet, vagy csak azt a fület, amelyet éppen néz.
 
 Hol található valójában az ÁFA:
 
@@ -69,18 +69,18 @@ Az **ÁFA arányosítási %** oszlopként kerül ki a Cégek lapra, és sehol ne
 
 A **Főkönyv** export kihagy minden olyan számlát, amelynek van ÁFA-kód nélküli sora, mert könyvelhetetlen töredékként importálódna. **Az RLB és a Hessyn nem**: ezek a kód nélküli számlát is elküldik, üres bevallási sor cellával.
 
-A fájl ettől még letöltődik. Utána egy üzenet megmutatja, hány számla ment el és hány maradt ki, egy hivatkozással, amely az export saját **Számla fejlécek** fülére vezet, pontosan ezekre a számlákra szűrve. Nem a számlalistára visz.
+A fájl ettől még letöltődik. A Főkönyv szűrői alatt egy mondat megmondja, hány számla marad ki, már az export előtt. Az export után azt is, hány számla van a fájlban. Az **Áttekintés és javítás** hivatkozás a számlalistát nyitja meg, pontosan ezekkel a számlákkal. A fájl is felsorolja őket az utolsó lapján, amelynek neve **Excluded Invoices** (a CSV csomagban `excluded_invoices.csv`).
 
 Egyet a kapu nem fog meg: az **alapértelmezéssel kódolt** sornak van kódja, így a számlája rendesen exportálódik, és viszi magával a tartalék kódot. A számlalista ezeket külön jelöli: **Áfa: alapértelmezéssel kódolt**.
 
-Ha export futtatása nélkül szeretné megtalálni őket, szűrje a számlalistát a **Hiányos ÁFA-kódok** szűrővel.
+Ha export futtatása nélkül szeretné megtalálni őket, szűrje a számlalistát a **Hiányos ÁFA-kódok** szűrővel, vagy nézze meg a mondatot a Főkönyv szűrői alatt.
 
 ### Több számla javítása egyszerre
 
-1. Az export utáni hivatkozáson nézze meg, mely számlák maradtak ki.
+1. A Főkönyv oldalon az **Áttekintés és javítás** hivatkozással nyissa meg a kimaradó számlákat.
 2. Nyisson meg egyet, és keresse meg a **Tételek & ÁFA** fülön azt a sort, amelyen `- hiányzik -` áll.
 3. Vegye fel a hiányzó kombinációt a **Törzsadatok → ÁFA-kódok** alatt.
-4. A számlalistán válassza ki a **Hiányos ÁFA-kódok** teendőt, és futtassa az **Áfakódolás újrafuttatása** műveletet; ez csak azokat a sorokat tölti ki, amelyekről hiányzik a kód.
+4. Ugyanezen a számlalistán, vagy a teljes listán a **Hiányos ÁFA-kódok** teendőt kiválasztva futtassa az **Áfakódolás újrafuttatása** műveletet; ez csak azokat a sorokat tölti ki, amelyekről hiányzik a kód.
 5. Exportáljon újra.
 
 Egyetlen számla esetén lásd az [ÁFA-kódok a számlákon](/vat-codes-on-invoices) cikket.

@@ -10,7 +10,7 @@ AI Finance Team has four export destinations, and **they do not treat VAT the sa
 
 ## What The Ledger Export Contains
 
-Two shapes: an **Excel workbook**, or a **CSV bundle** as a zip. Either way, five datasets: invoice headers, invoice lines, bank transactions, partners and companies. You can export the whole ledger or only the tab you are looking at.
+Two shapes: an **Excel workbook**, or a **CSV bundle** as a zip. Either way, five datasets: invoice headers, invoice lines, bank transactions, partners and companies. When invoices were left out, one more lists them. You can export the whole ledger or only the tab you are looking at.
 
 Where VAT actually sits:
 
@@ -69,18 +69,18 @@ The first set follows the setting above and is what your accounting system shoul
 
 The **Ledger export** leaves out any invoice with a line that has no VAT code, because it would import as an unbookable fragment. **RLB and Hessyn do not**: they will ship an un-coded invoice with an empty return-line cell.
 
-The file still downloads. Afterwards a note tells you how many invoices went and how many were left out, with a link that takes you to the export's own **Invoice Headers** tab, filtered to exactly those invoices. It does not take you to the invoice list.
+The file still downloads. A line under the Ledger's filters tells you how many invoices are left out, before you export and again after it, when it also says how many invoices the file holds. Its **Review & fix** link opens the invoice list with exactly those invoices. The file lists them too, on its last sheet, **Excluded Invoices** (in the CSV bundle, `excluded_invoices.csv`).
 
 One thing the gate does not catch: a **default-coded** line has a code, so its invoice exports normally, carrying the fallback code. The invoice list flags those separately as **VAT: default-coded**.
 
-To find them without running an export, filter the invoice list by **VAT codes incomplete**.
+To find them without running an export, filter the invoice list by **VAT codes incomplete**, or read the line under the Ledger's filters.
 
 ### Fixing a batch
 
-1. Use the link after the export to see which invoices were held back.
+1. Use the **Review & fix** link on the Ledger to open the invoices that are held back.
 2. Open one and look at the line reading `- missing -` on its **Lines & VAT** tab.
 3. Add the missing combination under **Master data → VAT codes**.
-4. On the invoice list, pick the **VAT codes incomplete** to-do and run **Re-run VAT coding**, which fills only the lines whose code is missing.
+4. On the same invoice list, or on the full list with the **VAT codes incomplete** to-do picked, run **Re-run VAT coding**, which fills only the lines whose code is missing.
 5. Export again.
 
 See [VAT codes on invoices](/vat-codes-on-invoices) for what to do on a single invoice.
