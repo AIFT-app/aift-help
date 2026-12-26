@@ -41,6 +41,7 @@ export const UI_KEYS = [
   'attachments.types.delivery_note',
   'attachments.types.handover_record',
   'attachments.types.pos_slip',
+  'attachments.types.proforma',
   'attachments.types.other',
 ] as const
 
@@ -56,6 +57,7 @@ export const ATTACHMENT_TYPES = [
   'delivery_note',
   'handover_record',
   'pos_slip',
+  'proforma',
   'other',
 ] as const
 
@@ -140,6 +142,7 @@ const en: Copy = {
     'attachments.types.delivery_note': 'Delivery note',
     'attachments.types.handover_record': 'Handover record',
     'attachments.types.pos_slip': 'Card-terminal slip',
+    'attachments.types.proforma': 'Proforma invoice',
     'attachments.types.other': 'Other',
   },
   rendered: {
@@ -196,6 +199,7 @@ const hu: Copy = {
     'attachments.types.delivery_note': 'Szállítólevél',
     'attachments.types.handover_record': 'Átadás-átvételi jegyzőkönyv',
     'attachments.types.pos_slip': 'Kártyaterminál-bizonylat',
+    'attachments.types.proforma': 'Díjbekérő',
     'attachments.types.other': 'Egyéb',
   },
   rendered: {
@@ -252,6 +256,7 @@ const de: Copy = {
     'attachments.types.delivery_note': 'Lieferschein',
     'attachments.types.handover_record': 'Abnahmeprotokoll',
     'attachments.types.pos_slip': 'Kartenterminal-Beleg',
+    'attachments.types.proforma': 'Proformarechnung',
     'attachments.types.other': 'Sonstiges',
   },
   rendered: {

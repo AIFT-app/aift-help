@@ -13,6 +13,7 @@ A melléklet olyan alátámasztó dokumentum, amely egy számlához tartozik, de
 | **Szállítólevél** | A leszállított áru, átvételkor aláírva |
 | **Átadás-átvételi jegyzőkönyv** | Egy elkészült munka átadása és átvétele |
 | **Kártyaterminál-bizonylat** | A kártyaterminál bizonylata, amely csak a fizetést igazolja |
+| **Díjbekérő** | Fizetési felhívás a számla előtt; nem számla, és nem könyvelendő |
 | **Egyéb** | Minden más bizonylat, amely igazolja a számla szerinti munkát vagy szállítást |
 
 A kártyaterminál-bizonylat és a nyugta nem ugyanaz. Az a bolti vagy éttermi nyugta, amelyen ÁFA szerepel, továbbra is számla jellegű bizonylatként kerül feldolgozásra, ugyanúgy, mint egy számla. Csak az a bizonylat melléklet, amely pusztán a kártyás fizetést igazolja.
@@ -70,13 +71,27 @@ A szállítók gyakran ugyanabban az e-mailben küldik a számlát és az alát�
 - **Az e-mailben több számla van:** semmi nem kapcsolódik automatikusan, mert nem tudható, melyik dokumentum melyik számlához tartozik. A mellékletek a **Dokumentumok** oldalon várakoznak, és az ugyanabból az e-mailből érkezett számlákat a rendszer javaslatként kínálja fel. Egy kattintással a megfelelő számlához kapcsolhatja a mellékletet.
 - **Az e-mailben nincs számla**, csak alátámasztó dokumentumok: ezek is a **Dokumentumok** oldalon várakoznak.
 
+A díjbekérő akkor sem lesz számla, ha egyedül érkezik. Automatikusan csak akkor kapcsolódik az e-mail egyetlen számlájához, ha a partner is ugyanaz.
+
 Az emlékeztetők, feljegyzések, értekezleti jegyzőkönyvek, levelek, ajánlatok és megállapodások akkor sem mellékletek, ha ugyanabban az e-mailben érkeznek, mint a számla: ezek a **Dokumentumok** oldalon az **Egyéb** alatt (vagy **Szerződés**ként) jelennek meg. Egy jegyzőkönyv csak akkor melléklet, ha átadást vagy átvételt rögzít.
 
 Az e-mailben küldött Excel-, Word- és CSV-fájlokat is megőrizzük mellékletként. Ha ugyanaz a fájl ismét megérkezik e-mailben, a megismételt példány a **Dokumentumok** oldal **Duplikátumok** szűrőjébe kerül. A szokásos e-mail-korlátok érvényesek.
 
 ## Nem kapcsolt mellékletek
 
-A **Dokumentumok** oldalon a **Nem kapcsolt mellékletek** szűrő minden olyan mellékletet felsorol, amely még egyetlen számlához sem kapcsolódik, a típusával és azzal, honnan érkezett (az e-mail feladója és tárgya, vagy feltöltés). Innen számlához kapcsolhatja, elfogadhat egy javasolt számlát, beállíthatja a típusát vagy archiválhatja. A Dokumentumok oldalt mindenki megnyithatja, aki látja a munkaterület rekordjait, ügyféloldalon is, így bárki megtalálja itt a leválasztott mellékletet; lásd: [Dokumentumok](/documents).
+A **Dokumentumok** oldalon a **Nem kapcsolt mellékletek** szűrő minden olyan mellékletet felsorol, amely még egyetlen számlához sem kapcsolódik, a típusával és azzal, honnan érkezett (az e-mail feladója és tárgya, vagy feltöltés). Innen számlához kapcsolhatja, elfogadhat egy illő számlát, beállíthatja a típusát, archiválhatja, vagy ha mégis számla, a **⋯** menü **Feldolgozás számlaként** pontjával feldolgozhatja. A Dokumentumok oldalt mindenki megnyithatja, aki látja a munkaterület rekordjait, ügyféloldalon is, így bárki megtalálja itt a leválasztott mellékletet; lásd: [Dokumentumok](/documents).
+
+Az **Illő számla** alatt legfeljebb 3 számla áll, és mindegyik mellett ott az ok, hogy miért illik:
+
+- **a számlán szerepel**: a számla kiírja a dokumentum számát, például „a DB-118 számú díjbekérő alapján”.
+- **a dokumentumon szerepel a száma**: a dokumentum nevezi meg a számlát.
+- **azonos partner és összeg**, közeli dátummal.
+- **ugyanaz az e-mail**: együtt érkeztek.
+- **azonos partner, közeli dátum**: csak teljesítésigazolásnál, munkaidő-kimutatásnál, szállítólevélnél és átadás-átvételi jegyzőkönyvnél, és csak akkor, ha egyetlen ilyen számla van.
+
+A rendszer csak felkínálja a számlát; a kapcsolásról Ön dönt. Ha a számla később érkezik meg, akkor jelenik meg itt. Ugyanez a javaslat a számla **Mellékletek** fülén is ott van, **Kapcsolás** és **Nem ehhez tartozik** gombbal; amit elutasít, azt ennél a dokumentumnál többé nem kínáljuk fel.
+
+A szerződést is számlához kapcsolhatja, a dokumentum oldalán a **Kapcsolás számlához** gombbal. A szerződés közben a **Szerződések** között marad.
 
 ## Egy melléklet, több számla
 

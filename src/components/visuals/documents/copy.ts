@@ -34,6 +34,8 @@ export type UiKey = (typeof UI_KEYS)[number]
 export const FILTERS = ['all', 'contracts', 'other', 'review', 'duplicates', 'attachments'] as const
 export const ACTIVE_FILTER = 'all'
 export const DUPLICATE_COUNT = 1
+/** Rows on the Needs review filter: the one contract with status Review. */
+export const REVIEW_COUNT = 1
 
 /**
  * Five fictional rows, each carrying one of the article's corrections.

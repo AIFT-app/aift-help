@@ -56,7 +56,10 @@ Sobald ein Upload beginnt, erscheint in der **unteren rechten Ecke** ein Fenster
 | **Datei wird auf weitere Rechnungen geprüft…** | Die erste Rechnung ist gelesen, und die Datei enthält offenbar weitere. Sie wird ein zweites Mal gelesen. Siehe [Mehrere Rechnungen in einer Datei](#mehrere-rechnungen-in-einer-datei). |
 | **Extrahiert, dazu N weitere Rechnungen aus dieser Datei** | Die Datei enthielt mehr als eine Rechnung, und jede ist jetzt eine eigene Rechnung. Die weiteren Rechnungen erscheinen auch als eigene Zeilen. |
 | **Das sieht nach einem Kontoauszug aus, nicht nach einer Rechnung.** | Die Datei ist ein Kontoauszug. Sie wurde zurückgestellt, und **Als Kontoauszug importieren** verschiebt sie zu den Kontoauszügen. Siehe [Wenn die Datei keine Rechnung ist](#wenn-die-datei-keine-rechnung-ist). |
-| **Verarbeitet; keine Rechnung, sondern: …** | Die Datei ist keine Rechnung (etwa ein Vertrag oder eine Zahlungsmitteilung), wurde aber wie gewohnt verarbeitet. |
+| **Proformarechnung, keine Rechnung. Eine Rechnung passt dazu.** | Die Datei ist keine Rechnung, und wir haben eine passende Rechnung gefunden. **Verknüpfen** hängt sie mit einem Klick an diese Rechnung an. Passen 2 oder 3 Rechnungen, heißt die Schaltfläche **Rechnung auswählen**. |
+| **Lieferschein, keine Rechnung. Zu den nicht verknüpften Anhängen verschoben.** | Die Datei ist keine Rechnung, und noch passt keine Rechnung dazu. Sie wartet auf der Seite **Dokumente**. Ein Vertrag kommt zu den **Verträgen**. |
+| **Verknüpft mit …** | Sie haben das Dokument soeben mit der genannten Rechnung verknüpft. |
+| **Verarbeitet; keine Rechnung, sondern: …** | Die Datei ist keine Rechnung (etwa eine Zahlungsmitteilung), wurde aber wie gewohnt verarbeitet. |
 | **Fertig · N Transaktionen (M zusammengeführt)** | Ein Kontoauszug ist fertig. Klicken Sie auf die Zeile, um ihn zu öffnen. |
 | **Fertig mit Fehlern · Details prüfen** | Ein Kontoauszug ist fertig geworden, einzelne Seiten aber nicht, oder seine Zahlen gehen nicht auf. Öffnen Sie ihn, um zu sehen, was. |
 | **Bereits hochgeladen: …** | Genau diese Datei liegt bereits im Arbeitsbereich. Die Zeile nennt das Original mit seiner Rechnungsnummer (oder seinem Dateinamen, solange es keine hat). Klicken Sie auf die Zeile, um es zu öffnen. |
@@ -65,7 +68,7 @@ Sobald ein Upload beginnt, erscheint in der **unteren rechten Ecke** ein Fenster
 
 ### Einklappen und Schließen
 
-Solange noch etwas läuft, lässt der nach unten zeigende Pfeil in der Kopfzeile (**Upload-Warteschlange einklappen**) das Fenster zu einer Pille schrumpfen; klicken Sie auf die Pille, um es wieder zu öffnen. Sobald jede Zeile fertig ist, klappt das Fenster nach etwa acht Sekunden von selbst ein, und ein **×** erscheint, um es zu schließen.
+Solange noch etwas läuft, lässt der nach unten zeigende Pfeil in der Kopfzeile (**Upload-Warteschlange einklappen**) das Fenster zu einer Pille schrumpfen; klicken Sie auf die Pille, um es wieder zu öffnen. Sobald jede Zeile fertig ist und keine auf Ihre Entscheidung wartet, klappt das Fenster nach etwa acht Sekunden von selbst ein, und ein **×** erscheint, um es zu schließen. Bietet eine Zeile eine Verknüpfung, einen Import oder eine Aufteilung an, bleibt das Fenster offen, und die Kopfzeile sagt, wie viele Zeilen auf Ihre Entscheidung warten. Schließen Sie es dann, geht nichts verloren: Das Dokument ist bereits abgelegt.
 
 ### Die Seite verlassen
 
@@ -139,9 +142,16 @@ Eine Rechnung pro Datei bleibt am schnellsten: kein zweites Lesen und keine zus�
 Beim Lesen einer hochgeladenen Datei sagt die KI auch, wenn die Datei keine Rechnung ist.
 
 - **Ein Kontoauszug.** Daraus wird keine Rechnung: er wird zurückgestellt (archiviert), steht also nicht in den Aufgaben, der Buchhaltung oder den Exporten, und Sie werden gefragt, was damit geschehen soll. Die Upload-Zeile und die Rechnungsseite bieten **Als Kontoauszug importieren** an; damit kommt die Datei zu den [Kontoauszügen](/bank-statement-upload) und wird dort wie gewohnt importiert. Enthält das PDF die Auszüge mehrerer Bankkonten oder ist es ein Foto, gibt es keine Schaltfläche: laden Sie den Auszug dann kontoweise als PDF im Tab Kontoauszüge hoch.
-- **Alles andere, was keine Rechnung ist** (ein Vertrag, eine Zahlungsmitteilung, eine Prämienmahnung, eine Saldenbestätigung, ein Barabhebungsbeleg): es wird wie gewohnt als Rechnung verarbeitet, und die Rechnungsseite zeigt einen gelben Hinweis: **Keine Rechnung, sondern: …**. Muss es nicht gebucht werden, archivieren Sie es.
+- **Proformarechnung, Leistungsnachweis, Stundenzettel, Lieferschein, Abnahmeprotokoll, Kartenterminal-Beleg.** Daraus wird keine Rechnung: Sie kommen als Rechnungsanhang zu den **Dokumenten**. Passt eine Rechnung dazu, bietet die Upload-Zeile die Verknüpfung an; passt keine, warten sie unter [Nicht verknüpfte Anhänge](/invoice-attachments#nicht-verknüpfte-anhänge). Von selbst wird nichts verknüpft.
+- **Vertrag.** Er kommt auf der Seite **Dokumente** unter den Filter **Verträge**. Passt eine Rechnung dazu, können Sie ihn verknüpfen.
+- **Saldenbestätigung und Barabhebungsbeleg.** Sie kommen auf der Seite **Dokumente** unter den Filter **Andere**.
+- **Alles andere, was keine Rechnung ist** (eine Zahlungsmitteilung, eine Prämienmahnung): Es wird wie gewohnt als Rechnung verarbeitet, und die Rechnungsseite zeigt einen gelben Hinweis: **Keine Rechnung, sondern: …**. Muss es nicht gebucht werden, archivieren Sie es.
 
-Hat sich die KI geirrt und ist eine zurückgestellte Datei doch eine Rechnung, liest **Als Rechnung verarbeiten** auf der Rechnungsseite sie erneut, diesmal als Rechnung, und stellt sie nie wieder zurück.
+Eine Proformarechnung ist eine Zahlungsaufforderung und kein Buchungsbeleg, und aus ihr lässt sich keine Vorsteuer abziehen. Deshalb steht sie nicht bei den Rechnungen: In die Bücher kommt die Rechnung, die dazu ausgestellt wird. Haben Sie eine Proformarechnung bereits bezahlt, bleibt die Banktransaktion ohne Beleg, bis die Rechnung eintrifft.
+
+Hat sich die KI geirrt und ist eine zurückgestellte Datei doch eine Rechnung, liest **Als Rechnung verarbeiten** sie erneut, diesmal als Rechnung, und stellt sie nie wieder zurück. Die Schaltfläche steht auf der Seite des Dokuments, im Menü **⋯** eines nicht verknüpften Anhangs und auf der Seite des zurückgestellten Datensatzes. Sie sieht, wer Rechnungen bearbeiten darf.
+
+Ist es umgekehrt und eine als Rechnung gelesene Datei ist keine, wählen Sie im Menü **⋯** der Rechnung **Keine Rechnung, zu den Dokumenten verschieben**: siehe [Rechnungen](/invoices#wenn-die-rechnung-keine-rechnung-ist).
 
 ## ZIP-Archive
 
