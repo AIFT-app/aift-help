@@ -13,6 +13,7 @@ Ein Anhang ist ein Nachweisdokument, das zu einer Rechnung gehört, aber selbst 
 | **Lieferschein** | Die gelieferte Ware, bei Empfang unterschrieben |
 | **Abnahmeprotokoll** | Übergabe und Abnahme einer fertigen Arbeit |
 | **Kartenterminal-Beleg** | Der Beleg eines Kartenterminals, der nur eine Zahlung nachweist |
+| **Proformarechnung** | Eine Zahlungsaufforderung vor der Rechnung; sie ist keine Rechnung und wird nicht gebucht |
 | **Sonstiges** | Jeder andere Nachweis, dass die Leistung oder Lieferung der Rechnung erbracht wurde |
 
 Ein Kartenterminal-Beleg und ein Kassenbon sind nicht dasselbe. Ein Kassenbon aus einem Geschäft oder Restaurant, der die Umsatzsteuer ausweist, wird weiterhin als rechnungsartiger Beleg behandelt und wie eine Rechnung verarbeitet. Nur ein Beleg, der lediglich die Kartenzahlung nachweist, ist ein Anhang.
@@ -70,13 +71,27 @@ Lieferanten schicken die Rechnung und ihre Nachweise oft in derselben E-Mail. We
 - **Die E-Mail enthält mehrere Rechnungen:** Nichts wird automatisch verknüpft, weil sich nicht sagen lässt, welches Dokument zu welcher Rechnung gehört. Die Anhänge warten auf der Seite **Dokumente**, und die Rechnungen aus derselben E-Mail werden als Vorschläge angeboten. Ein Klick verknüpft den Anhang mit der richtigen Rechnung.
 - **Die E-Mail enthält keine Rechnung**, nur Nachweisdokumente: Diese warten ebenfalls auf der Seite **Dokumente**.
 
+Eine Proformarechnung wird auch dann nicht zur Rechnung, wenn sie allein ankommt. Automatisch mit der einzigen Rechnung der E-Mail verknüpft wird sie nur, wenn der Partner derselbe ist.
+
 Aktennotizen, Vermerke, Besprechungsprotokolle, Briefe, Angebote und Vereinbarungen sind keine Anhänge, auch wenn sie in derselben E-Mail wie eine Rechnung kommen: Sie erscheinen auf der Seite **Dokumente** unter **Andere** (oder als **Vertrag**). Ein Protokoll ist nur dann ein Anhang, wenn es eine Übergabe oder Abnahme festhält.
 
 Per E-Mail geschickte Excel-, Word- und CSV-Dateien werden ebenfalls als Anhänge aufbewahrt. Kommt dieselbe Datei erneut per E-Mail, landet die Wiederholung im Filter **Duplikate** der Seite **Dokumente**. Es gelten die üblichen Grenzen für E-Mails.
 
 ## Nicht verknüpfte Anhänge
 
-Auf der Seite **Dokumente** listet der Filter **Nicht verknüpfte Anhänge** jeden Anhang, der noch mit keiner Rechnung verknüpft ist, mit seinem Typ und seiner Herkunft (Absender und Betreff der E-Mail oder ein Upload). Von dort aus können Sie ihn mit einer Rechnung verknüpfen, eine vorgeschlagene Rechnung übernehmen, seinen Typ setzen oder ihn archivieren. Die Seite Dokumente öffnet jeder, der die Datensätze des Arbeitsbereichs sehen darf, auch auf Mandantenseite, sodass ein gelöster Anhang hier zu finden ist; siehe [Dokumente](/documents).
+Auf der Seite **Dokumente** listet der Filter **Nicht verknüpfte Anhänge** jeden Anhang, der noch mit keiner Rechnung verknüpft ist, mit seinem Typ und seiner Herkunft (Absender und Betreff der E-Mail oder ein Upload). Von dort aus können Sie ihn mit einer Rechnung verknüpfen, eine passende Rechnung übernehmen, seinen Typ setzen, ihn archivieren oder ihn, wenn er doch eine Rechnung ist, im Menü **⋯** mit **Als Rechnung verarbeiten** verarbeiten lassen. Die Seite Dokumente öffnet jeder, der die Datensätze des Arbeitsbereichs sehen darf, auch auf Mandantenseite, sodass ein gelöster Anhang hier zu finden ist; siehe [Dokumente](/documents).
+
+Unter **Passende Rechnung** stehen höchstens 3 Rechnungen, jede mit dem Grund, warum sie passt:
+
+- **steht auf der Rechnung**: Die Rechnung nennt die Nummer des Dokuments, zum Beispiel „auf Grundlage der Proformarechnung DB-118“.
+- **ihre Nummer steht auf dem Dokument**: Das Dokument nennt die Rechnung.
+- **gleicher Partner und Betrag**, mit nahem Datum.
+- **dieselbe E-Mail**: Sie kamen zusammen an.
+- **gleicher Partner, nahes Datum**: nur bei Leistungsnachweis, Stundenzettel, Lieferschein und Abnahmeprotokoll, und nur, wenn es genau eine solche Rechnung gibt.
+
+Die App bietet die Rechnung nur an; über die Verknüpfung entscheiden Sie. Trifft die Rechnung später ein, erscheint sie dann hier. Derselbe Vorschlag steht im Tab **Anhänge** der Rechnung, mit **Verknüpfen** und **Gehört nicht dazu**; einen abgelehnten Vorschlag zeigen wir bei diesem Dokument nicht wieder.
+
+Auch einen Vertrag können Sie mit einer Rechnung verknüpfen, auf der Seite des Dokuments. Der Vertrag bleibt dabei unter **Verträge**.
 
 ## Ein Anhang, mehrere Rechnungen
 

@@ -57,13 +57,13 @@ Forwarding the same file twice costs nothing: the second copy is recognised by i
 1. The email arrives and a row appears in the **Inbox**, with the sender first and an envelope icon.
 2. Each attachment is classified: invoice, receipt, credit note, bank statement, contract, supporting document, or something else.
 3. **Invoices, receipts and credit notes** go into extraction and appear on the **Invoices** page like any other upload. A shop or restaurant receipt that states VAT counts as a receipt here.
-4. **Supporting documents** (a performance certificate, a timesheet, a delivery note, a handover record, or a card-terminal slip that only proves a payment) are never turned into invoices. They become invoice attachments: see [below](#invoices-and-their-supporting-documents).
-5. **A bank statement is not extracted this way.** It waits on the email's page in the Inbox, marked **Awaiting extractor**, and it appears in no queue and carries no badge, so nothing will remind you. Upload it on the **Bank transactions** page instead: see [Uploading Bank Statements](/bank-statement-upload).
-6. **A contract or anything unrecognised** goes to the **Documents** page, which is accountant-side only. It does not appear under Needs review.
+4. **Supporting documents** (a proforma invoice, a performance certificate, a timesheet, a delivery note, a handover record, or a card-terminal slip that only proves a payment) are never turned into invoices. They become invoice attachments: see [below](#invoices-and-their-supporting-documents).
+5. **A bank statement waits for import.** You find it on the email's page in the Inbox and on the **Documents** page, marked **Waiting for import**. In both places **Import as bank statement** moves it to [Bank statements](/bank-statement-upload). It is not imported on its own. For accountants, the count on the **Needs review** filter shows that there is one.
+6. **A contract or anything unrecognised** goes to the **Documents** page. It does not appear under Needs review.
 7. **Anything classified with low confidence** is flagged under **Needs review**, whether or not it also went on to extraction.
 
 <TriageDestinationsFigure>
-Five destinations. The first two are the ones people expect; the third and fourth are where forwarded documents go quiet.
+Five destinations. The first two are the ones people expect; the third waits for your click, and the fourth is where forwarded documents go quiet.
 </TriageDestinationsFigure>
 
 Nothing is ever sent back to the sender: no reply, no bounce, no confirmation, for success or failure. The only way to know an email arrived is to look at the Inbox.

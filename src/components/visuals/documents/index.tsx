@@ -43,7 +43,7 @@ import { DocumentKindGlyph } from '../DocumentKindGlyph'
 import { Button } from '@/components/catalyst/button'
 import { Heading } from '@/components/catalyst/heading'
 import { AppScreen, Figure, Pin } from '../kit'
-import { ACTIVE_FILTER, DUPLICATE_COUNT, FILTERS, ROWS, documentsCopy } from './copy'
+import { ACTIVE_FILTER, DUPLICATE_COUNT, FILTERS, REVIEW_COUNT, ROWS, documentsCopy } from './copy'
 
 const SCREEN_MIN_WIDTH = 760
 
@@ -104,9 +104,9 @@ export function DocumentsListFigure({
                     }
                   >
                     {ui[`documents.filter.${f}` as keyof typeof ui]}
-                    {f === 'duplicates' && DUPLICATE_COUNT > 0 && (
+                    {(f === 'duplicates' || f === 'review') && (
                       <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-400/15 dark:text-amber-300">
-                        {DUPLICATE_COUNT}
+                        {f === 'review' ? REVIEW_COUNT : DUPLICATE_COUNT}
                       </span>
                     )}
                     {f === 'duplicates' ? <Pin n={2} at="right" cancel="-ml-2" /> : null}
@@ -134,7 +134,7 @@ export function DocumentsListFigure({
                     const pin = PIN_ON_ROW[d.internalId]
                     return (
                       <li key={d.internalId}>
-                        <a className="grid grid-cols-[1fr_56px_72px] items-center gap-3 p-4">
+                        <a className="grid grid-cols-[1fr_56px_104px] items-center gap-3 p-4">
                           <div className="flex min-w-0 items-center gap-3">
                           <DocumentKindGlyph kind={d.kind} label={ui[`document_kind.${d.kind}`]} size={20} className="text-zinc-400 dark:text-zinc-500" />
                           <div className="min-w-0 flex-1">
@@ -166,7 +166,7 @@ export function DocumentsListFigure({
                             {isDup ? (
                               <Badge color="amber">{ui['documents.duplicate_label']}</Badge>
                             ) : (
-                              <Badge color={STATUS_COLOR[d.status]}>
+                              <Badge color={STATUS_COLOR[d.status]} className="whitespace-nowrap">
                                 {ui[`documents.status.${d.status}` as keyof typeof ui]}
                               </Badge>
                             )}
