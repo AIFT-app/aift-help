@@ -23,8 +23,9 @@ A **Küldés saját címről** szakasz a csatlakoztatás után. A számok az al�
 
 1. A csatlakoztatott címe, mellette: **Csatlakoztatva**. Alatta a csatlakoztatás napja.
 2. **Lecsatlakoztatás**, lásd lent, a Lecsatlakoztatás résznél.
-3. **Név a leveleken**: ezt a nevet látják az ügyfelei a leveleiben, lásd lent.
-4. **Aláírás a levelek végén**: a neve és az irodája az üzenetei alatt, lásd lent.
+3. **Feladó neve**: ezt a nevet látják az ügyfelei a levelei feladójaként, lásd lent.
+4. **Az iroda neve a név mellett**: kerüljön-e az iroda neve zárójelben a neve után. Alatta látja, hogyan jelenik meg a feladó, lásd lent.
+5. **Aláírás a levelek végén**: a neve és az irodája a levelei alján, lásd lent.
 
 Az engedély **csak levélküldésre** szól. Az AIFT a postafiókjában semmit nem tud elolvasni, keresni vagy törölni, és a névjegyeit sem látja.
 
@@ -34,18 +35,19 @@ Egy csatlakoztatás minden olyan munkaterületre érvényes, ahol Ön a könyvel
 
 A Google Workspace rendszergazdája korlátozhatja, hogy a domain felhasználói mely alkalmazásokat csatlakoztathatják. Ilyenkor a Google az engedélykérő oldal helyett a saját hibaoldalát mutatja, és Ön nem jut vissza az AIFT-be. Kérje meg a rendszergazdát, hogy a Google Felügyeleti konzolban, a Biztonság beállításainak API-vezérlői között engedélyezze az **AI Finance Team** alkalmazást, majd próbálja újra.
 
-## A név a leveleken és az aláírás
+## A feladó neve és az aláírás
 
-A csatlakoztatás után a szakaszban a **Név a leveleken** mező és az **Aláírás a levelek végén** kapcsoló is megjelenik, saját **Mentés** gombbal.
+A csatlakoztatás után a szakaszban a **Feladó neve** mező, valamint **Az iroda neve a név mellett** és az **Aláírás a levelek végén** kapcsoló is megjelenik, saját **Mentés** gombbal.
 
-- A **Név a leveleken** a profiljában szereplő névvel indul. Írja át, ha az ügyfelei más alakban ismerik a nevét. Az iroda nevét az AIFT teszi mellé zárójelben, munkaterületenként, például **Kovács Anna (Mérleg Könyvelőiroda)**. Ha üresen menti, újra a profilja neve lesz a név.
+- A **Feladó neve** a profiljában szereplő névvel indul. Írja át, ha az ügyfelei más alakban ismerik a nevét. Ha üresen menti, újra a profilja neve lesz a név.
+- **Az iroda neve a név mellett** alapesetben be van kapcsolva: az AIFT ilyenkor zárójelben a neve után teszi annak az irodának a nevét, amelyikhez a munkaterület tartozik, például **Kovács Anna (Mérleg Könyvelőiroda)**. Ha kikapcsolja, a feladó csak a neve lesz. A kapcsoló alatti sor mutatja, hogyan látják az ügyfelei. Ha több irodához tartozik, ott az iroda neve helyett „az iroda neve” áll, mert az iroda munkaterületenként más.
 - Ez a név áll minden levélen, amelyet az ügyfelei Öntől kapnak: az üzenetekről és a hiányzó bizonylatokról szóló e-mailekben, akár a saját címéről mennek, akár az AI Finance Team címéről.
 - Csak betű, szám, szóköz és kötőjel lehet benne. Más írásjelet a levelezőrendszerek nem fogadnak el a feladó nevében, amikor az e-mail az AI Finance Team címéről megy.
-- Az **Aláírás a levelek végén** a saját címéről menő e-mailben az utolsó üzenet után két sorban kiírja a nevét és az irodáját. Alapesetben be van kapcsolva. A Gmailben beállított aláírását a Google nem teszi hozzá azokhoz az e-mailekhez, amelyeket az AIFT a fiókjából küld.
+- Az **Aláírás a levelek végén** a saját címéről menő e-mail alján, az utolsó üzenet után két sorban kiírja a nevét és az irodáját. Az iroda neve az aláírásban akkor is ott áll, ha a feladó mellől kikapcsolta. Alapesetben be van kapcsolva. A Gmailben beállított aláírását a Google nem teszi hozzá azokhoz az e-mailekhez, amelyeket az AIFT a fiókjából küld.
 
 ## Mit kap az ügyfele
 
-- **Feladó:** a **Név a leveleken**, zárójelben az iroda neve, és a csatlakoztatott címe.
+- **Feladó:** a **Feladó neve**, zárójelben az iroda neve (ha **Az iroda neve a név mellett** be van kapcsolva), és a csatlakoztatott címe.
 - **A szöveg:** az Ön üzenete, szó szerint. Az utolsó üzenet után az aláírása áll, ha az **Aláírás a levelek végén** be van kapcsolva. Alatta, elkülönítve áll egy sor a rekord és a munkaterület nevével, egy hivatkozás a beszélgetésre, és egy rövid lábléc arról, hogy a levél az AI Finance Team rendszeréből ment, az e-mailek kikapcsolására szolgáló hivatkozással.
 - **Egy beszélgetés a postafiókjában.** Az ugyanarról az AIFT-beszélgetésről szóló e-mailek egy tárggyal érkeznek és egy csoportba kerülnek, bármelyik címről mentek.
 - **Egy ügyfél e-mail-cím** (fiók nélküli ügyfél, lásd [Fiók nélküli ügyfelek](/messages#fiók-nélküli-ügyfelek)) ugyanezt az e-mailt kapja, de a beszélgetésre mutató hivatkozás és az e-mailek kikapcsolására szolgáló hivatkozás nélkül. Helyettük egy sor arra kéri, hogy válaszoljon a levélre, a lábléc pedig megnevezi az irodáját.
