@@ -85,7 +85,7 @@ If a settlement would replace pairings that already exist, the group says **Brea
 
 Committing also clears any pending match **suggestions** that name the records it allocated. Confirmed matches are never removed this way.
 
-**In the RLB export, a settled transaction is written per leg.** A payment carrying two or more allocations produces one row per allocation, each naming its own settlement document, plus a row for any unallocated remainder, so the rows still add up to the amount on the bank statement. A credit-note leg books on the opposite side. A payment with a single allocation exports as one row, as before.
+**In the RLB export, a settled transaction is written per leg.** A payment carrying two or more allocations produces one row per allocation, each naming its own settlement document, plus a row for any unallocated remainder, so the rows still add up to the amount on the bank statement. A credit-note leg books on the opposite side. A payment with a single allocation exports as one row. The exception is a foreign-currency invoice, whose exchange difference goes on a row of its own (see [Ledger](/ledger)).
 
 ## Changing Your Mind
 
