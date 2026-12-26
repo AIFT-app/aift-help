@@ -56,7 +56,10 @@ Amint egy feltöltés elindul, a **jobb alsó sarokban** megjelenik egy panel, f
 | **További számlák keresése a fájlban…** | Az első számlát már kiolvastuk, és a fájl alapján több is lehet benne. A rendszer még egyszer elolvassa. Lásd: [Több számla egy fájlban](#több-számla-egy-fájlban). |
 | **Kinyerve, és még N számla ebből a fájlból** | A fájlban több számla volt, és mindegyik külön számla lett. A további számlák saját sorként is megjelennek. |
 | **Ez bankkivonatnak tűnik, nem számla.** | A fájl bankkivonat. Félretettük, és az **Importálás bankkivonatként** gombbal a Bankkivonatok közé teheti. Lásd: [Ha a fájl nem számla](#ha-a-fájl-nem-számla). |
-| **Feldolgozva; nem számla, hanem …** | A fájl nem számla (például szerződés vagy fizetési értesítő), de a szokásos módon feldolgoztuk. |
+| **Díjbekérő, nem számla. Egy számla illik hozzá.** | A fájl nem számla, és találtunk hozzá illő számlát. A **Kapcsolás** gomb egy kattintással ahhoz a számlához teszi mellékletként. Ha 2 vagy 3 számla illik hozzá, a gomb neve **Számla kiválasztása**. |
+| **Szállítólevél, nem számla. A Nem kapcsolt mellékletek közé került.** | A fájl nem számla, és még nincs hozzá illő számla. A **Dokumentumok** oldalon várakozik. A szerződés a **Szerződések** közé kerül. |
+| **Kapcsolva ehhez: …** | A dokumentumot az imént a megnevezett számlához kapcsolta. |
+| **Feldolgozva; nem számla, hanem …** | A fájl nem számla (például fizetési értesítő), de a szokásos módon feldolgoztuk. |
 | **Kész · N tranzakció (M egyesítve)** | Egy kivonat elkészült. Kattintson a sorra a megnyitásához. |
 | **Kész hibákkal · részletek megtekintése** | A kivonat elkészült, de néhány oldala nem, vagy nem egyeznek a számai. Nyissa meg, hogy lássa, mi a gond. |
 | **Már fent van: …** | Pontosan ez a fájl már a munkaterületen van. A sor megnevezi az eredetit a számlaszámával (vagy a fájlnevével, amíg nincs számlaszáma). Kattintson a sorra a megnyitásához. |
@@ -65,7 +68,7 @@ Amint egy feltöltés elindul, a **jobb alsó sarokban** megjelenik egy panel, f
 
 ### Összecsukás és elvetés
 
-Amíg bármi fut, a fejléc lefelé mutató nyilával (**Feltöltési sor összecsukása**) pirulává zsugoríthatja a panelt; a pirulára kattintva újra kinyithatja. Miután minden sor befejeződött, a panel körülbelül nyolc másodperc múlva magától összecsukódik, és megjelenik egy **×**, amellyel elvetheti.
+Amíg bármi fut, a fejléc lefelé mutató nyilával (**Feltöltési sor összecsukása**) pirulává zsugoríthatja a panelt; a pirulára kattintva újra kinyithatja. Miután minden sor befejeződött, és egyik sem vár az Ön döntésére, a panel körülbelül nyolc másodperc múlva magától összecsukódik, és megjelenik egy **×**, amellyel elvetheti. Ha egy sor kapcsolást, importálást vagy szétbontást kínál, a panel nyitva marad, és a fejléce megmondja, hány sor vár döntésre. Ha ilyenkor bezárja, semmi nem vész el: a dokumentum már a helyén van.
 
 ### Az oldal elhagyása
 
@@ -139,9 +142,16 @@ Továbbra is az a leggyorsabb, ha egy fájlban egy számla van: nincs második k
 Az AI a kiolvasáskor azt is megmondja, ha a feltöltött fájl nem számla.
 
 - **Bankkivonat.** Nem lesz belőle számla: félretesszük (archiváljuk), így nem kerül a teendők, a könyvelés és az exportok közé, és megkérdezzük, mi legyen vele. A feltöltési sor és a számla oldala felkínálja az **Importálás bankkivonatként** gombot, amely a fájlt a [Bankkivonatok](/bank-statement-upload) közé teszi, ahol a szokásos módon importálódik. Ha a PDF több bankszámla kivonatát tartalmazza, vagy fotó, gomb nincs: ilyenkor a kivonatot számlánként, PDF-ként töltse fel a Bankkivonatok fülön.
-- **Minden más, ami nem számla** (szerződés, fizetési értesítő, díjfizetési felszólítás, egyenlegközlő, készpénzfelvételi bizonylat): a szokásos módon számlaként dolgozzuk fel, a számla oldalán pedig sárga jelzés áll: **Nem számla, hanem …**. Ha nem kell könyvelni, archiválja.
+- **Díjbekérő, teljesítésigazolás, munkaidő-kimutatás, szállítólevél, átadás-átvételi jegyzőkönyv, kártyaterminál-bizonylat.** Nem lesz belőlük számla: a **Dokumentumok** közé kerülnek, számlamellékletként. Ha van hozzájuk illő számla, a feltöltési sor felkínálja a kapcsolást; ha nincs, a [Nem kapcsolt mellékletek](/invoice-attachments#nem-kapcsolt-mellékletek) között várakoznak. Magától egyik sem kapcsolódik: arról Ön dönt.
+- **Szerződés.** A **Dokumentumok** oldal **Szerződések** szűrője alá kerül. Ha illik hozzá számla, ahhoz kapcsolhatja.
+- **Egyenlegközlő és készpénzfelvételi bizonylat.** A **Dokumentumok** oldal **Egyéb** szűrője alá kerül.
+- **Minden más, ami nem számla** (fizetési értesítő, díjfizetési felszólítás): a szokásos módon számlaként dolgozzuk fel, a számla oldalán pedig sárga jelzés áll: **Nem számla, hanem …**. Ha nem kell könyvelni, archiválja.
 
-Ha az AI tévedett, és a félretett fájl mégis számla, a számla oldalán a **Feldolgozás számlaként** gomb újra kiolvassa, ezúttal számlaként, és többé nem teszi félre.
+A díjbekérő fizetési felhívás, nem számviteli bizonylat, és áfát sem lehet levonni belőle. Ezért nincs a számlák között: a könyvelésbe a róla kiállított számla kerül. Ha egy díjbekérőt már kifizetett, a banki tétel bizonylat nélkül marad, amíg a számla meg nem érkezik.
+
+Ha az AI tévedett, és a félretett fájl mégis számla, a **Feldolgozás számlaként** gomb újra kiolvassa, ezúttal számlaként, és többé nem teszi félre. A gomb a dokumentum oldalán, a nem kapcsolt melléklet **⋯** menüjében és a félretett rekord oldalán is ott van. Az látja, aki számlát szerkeszthet.
+
+Ha fordítva tévedett, és egy számlaként beolvasott fájl nem számla, a számla **⋯** menüjében válassza a **Nem számla, áthelyezés a Dokumentumok közé** pontot: lásd [Számlák](/invoices#ha-a-számla-nem-számla).
 
 ## ZIP-archívumok
 

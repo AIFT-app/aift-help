@@ -4,9 +4,9 @@
 
 ## What Lands Here, And What Does Not
 
-This page holds **contracts**, **other** documents, **invoice attachments** (timesheets, certificates, delivery notes and the like), and anything the first pass could not place at all.
+This page holds **contracts**, **other** documents, **invoice attachments** (proforma invoices, timesheets, certificates, delivery notes and the like), and anything the first pass could not place at all.
 
-Everything classified as an **invoice**, a **receipt**, a **credit note** or a **bank statement** goes elsewhere and never appears here. Invoices and receipts go to [Invoices](/invoices), a bank statement waits to be uploaded on **Bank transactions** (see [Uploading Bank Statements](/bank-statement-upload)), and anything arriving by email shows up in the Inbox first (see [Forwarding Documents by Email](/email-forwarding)).
+Everything classified as an **invoice**, a **receipt**, a **credit note** or a **bank statement** goes elsewhere. There is one exception: a bank statement that arrived by email or was uploaded here is listed until you import it. Invoices and receipts go to [Invoices](/invoices), a bank statement goes to **Bank transactions** once it is imported (see [Uploading Bank Statements](/bank-statement-upload)), and anything arriving by email shows up in the Inbox first (see [Forwarding Documents by Email](/email-forwarding)).
 
 So an empty Documents page does not mean nothing arrived. It means nothing arrived that was not a financial record.
 
@@ -41,7 +41,7 @@ The Documents list with five documents. The numbers match the list below. The do
 </DocumentsListFigure>
 
 1. **Upload**, beside the heading. The only other way in is email.
-2. **Duplicates** carries a count, and only when there are some. **Unlinked attachments** does the same.
+2. **Duplicates** carries a count, and only when there are some. **Unlinked attachments** and **Needs review** do the same.
 3. **The finer label in the document's own words.** This chart of accounts is not a contract, so the grey line under its summary opens with what the AI called it, untranslated, whatever your interface language is.
 4. **A duplicate is filed here**, under the kind of the original, with the line naming what it duplicates in place of the summary.
 5. **A PDF holding several documents** keeps the **Processing** badge for good. Nothing further happens to it.
@@ -50,7 +50,7 @@ This first pass is deliberately shallow. It reads the opening of the document to
 
 ## Finding Things
 
-The filters are **All**, **Contracts**, **Other**, **Needs review**, **Duplicates**, **Unlinked attachments** and **Archived**; **Needs review** is shown to accountants only, and **Archived** lists what has been archived, with the reason, who did it and when, and a **Restore** on each row. **Duplicates** and **Unlinked attachments** carry a count badge, and only when there are some. An attachment that is linked to an invoice is listed under **All**; an attachment e-mailed a second time is listed under **Duplicates**.
+The filters are **All**, **Contracts**, **Other**, **Needs review**, **Duplicates**, **Unlinked attachments** and **Archived**; **Needs review** is shown to accountants only, and **Archived** lists what has been archived, with the reason, who did it and when, and a **Restore** on each row. **Duplicates**, **Unlinked attachments** and **Needs review** carry a count badge, and only when there are some. An attachment that is linked to an invoice is listed under **All**; an attachment e-mailed a second time is listed under **Duplicates**.
 
 There is no search, no sorting and no paging: the list is everything in the workspace, newest first, in one go. And the empty state says the same sentence whichever filter you are on, so "no documents yet" on the Duplicates filter usually means no duplicates, not no documents.
 
@@ -58,14 +58,15 @@ There is no search, no sorting and no paging: the list is everything in the work
 |--------|---------------|
 | **Ready** | Classified, with a summary |
 | **Review** | The first pass was not confident enough; check the type yourself |
+| **Waiting for import** | A bank statement you have not imported yet. **Import as bank statement** in its row moves it to [Bank statements](/bank-statement-upload) |
 | **Processing** | Still being read, **or** stuck: see below |
 | **Failed** | The file could not be read, for example an encrypted PDF |
 
 **Processing** is the catch-all, and one case never leaves it. A PDF holding several documents scanned together is rejected rather than read, and it keeps the **Processing** badge for good. If something has sat there since the day it arrived, that is what happened: split it into one document per item and send the pieces.
 
-Supporting documents such as timesheets, performance certificates and delivery notes are recognised as invoice attachments and never processed as invoices. Those not yet linked to an invoice wait under the **Unlinked attachments** filter, where you can link them.
+Supporting documents such as proforma invoices, timesheets, performance certificates and delivery notes are recognised as invoice attachments and never processed as invoices. Those not yet linked to an invoice wait under the **Unlinked attachments** filter, where you can link them. Those uploaded on the **Invoices** page come here too.
 
-If triage filed a timesheet or a delivery note under **Other**, use **Mark as attachment** on its row: choose the type, and the document becomes an invoice attachment waiting under **Unlinked attachments**. It works only on a document that is no longer being read, and not on one that has already become an invoice. Opening an attachment here shows its details and a download; you link, retype or archive it on its invoice or in the tray. See [Invoice Attachments](/invoice-attachments).
+If triage filed a timesheet or a delivery note under **Other**, use **Mark as attachment** on its row: choose the type, and the document becomes an invoice attachment waiting under **Unlinked attachments**. It works only on a document that is no longer being read, and not on one that has already become an invoice. Opening an attachment here lets you link it, download it or process it as an invoice; you change its type or archive it on its invoice or in the tray. See [Invoice Attachments](/invoice-attachments).
 
 ## Working With One Document
 
@@ -74,13 +75,16 @@ Open a document to see its summary, type, language, file and source.
 **A PDF is previewed beside them; a JPG or PNG is not.** For an image you get a link to open the file instead, which is worth knowing given the upload dialog invites you to send images.
 
 - **Download** or open the original file.
-- **Change its type**, using the dropdown in the footer. If something landed here that is really an invoice, a bank statement or a receipt, this sends it where it belongs, and it leaves this page. It also teaches the app: the sender's domain is nudged towards that type for next time.
-- **Archive**, with a reason, for anything not worth keeping in view. The document moves to the **Archived** filter, where its row shows the reason, who archived it and when, and offers **Restore**; restoring puts it back exactly where it was.
+- **Link to invoice**, on a contract or an attachment. When an invoice fits, it is offered at the top of the page.
+- **Process as invoice**, when the document is an invoice after all. The file is read as an invoice and leaves this page. A document linked to an invoice has no such button.
+- **Import as bank statement**, on a statement waiting for import. When the file holds several bank accounts, or is not a PDF, a sentence says what to do instead.
+- **Change its type**, in the **⋯** menu. If something landed here that is really an invoice, a bank statement or a receipt, this sends it where it belongs, and it leaves this page. It also teaches the app: the sender's domain is nudged towards that type for next time.
+- **Archive**, in the **⋯** menu, with a reason, for anything not worth keeping in view. The document moves to the **Archived** filter, where its row shows the reason, who archived it and when, and offers **Restore**; restoring puts it back exactly where it was.
 - **Not a duplicate**, on a copy, which restores it to **Needs review** and un-flags any invoice that was created from it.
 
 One of those is worth a warning.
 
-**Changing the type only re-runs the reading for a document that is still in the first pass.** From **Failed**, or from a document already finished, it changes the label and removes the document from this page without sending it anywhere. A Failed contract that is really an invoice therefore needs re-uploading, not reclassifying.
+**Changing the type only re-runs the reading for a document that is still in the first pass.** From **Failed**, or from a document already finished, it changes the label and removes the document from this page without sending it anywhere. If such a document is really an invoice, use **Process as invoice**, not the type change.
 
 ### Why the same file shows up as a duplicate
 
@@ -104,7 +108,7 @@ Afterwards, the document lists what came from it under **Produced from this**, s
 
 ## What This Page Does Not Touch
 
-Nothing here feeds the period-closing checklist or Mission Control. The closing checks do look at arriving paperwork, but only at invoices, receipts, credit notes and bank statements, which are exactly the kinds this page excludes. A backlog of unread contracts can never hold a month open.
+Nothing here feeds the period-closing checklist or Mission Control. The closing checks do look at arriving paperwork, but only at invoices, receipts, credit notes and bank statements, which are the kinds that do not belong here. A bank statement waiting for import is not counted by that check: the count on the **Needs review** filter is what tells you about it. A backlog of unread contracts can never hold a month open.
 
 ## Related Articles
 

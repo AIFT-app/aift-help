@@ -13,6 +13,7 @@ An attachment is a supporting document that belongs to an invoice but is not an 
 | **Delivery note** | The goods delivered, signed on receipt |
 | **Handover record** | The handover and acceptance of a finished job |
 | **Card-terminal slip** | The slip from a card terminal that only proves a payment |
+| **Proforma invoice** | A request for payment before the invoice; it is not an invoice and is not booked |
 | **Other** | Any other evidence that the invoice's work or goods were delivered |
 
 A card-terminal slip and a receipt are not the same thing. A shop or restaurant receipt that states VAT is still handled as an invoice-type document and processed like an invoice. Only a slip that merely proves the card payment is an attachment.
@@ -70,13 +71,27 @@ Suppliers often send the invoice and its supporting documents in the same email.
 - **The email contains several invoices:** nothing is linked automatically, because it cannot be known which document belongs to which invoice. The attachments wait on the **Documents** page, and the invoices from the same email are offered as suggestions. One click links the attachment to the right invoice.
 - **The email contains no invoice**, only supporting documents: they wait on the **Documents** page too.
 
+A proforma invoice does not become an invoice even when it arrives alone. It is linked automatically to the only invoice in the email only when the partner is the same.
+
 Memos, notes, meeting minutes, letters, offers and agreements are not attachments, even when they arrive in the same email as an invoice: they appear on the **Documents** page under **Other** (or as a **Contract**). A record counts as an attachment only when it records a handover or an acceptance.
 
 Excel, Word and CSV files sent by email are kept as attachments as well. When the same file arrives again by email, the repeat goes to the **Duplicates** filter of the **Documents** page. The usual email limits apply.
 
 ## Unlinked attachments
 
-On the **Documents** page, the **Unlinked attachments** filter lists every attachment that is not linked to any invoice yet, with its type and where it came from (the sender and subject of the email, or an upload). From there you can link it to an invoice, accept a suggested invoice, set its type or archive it. Everyone who can see the workspace's records opens the Documents page, client-side members too, so an attachment unlinked by anyone can be found here; see [Documents](/documents).
+On the **Documents** page, the **Unlinked attachments** filter lists every attachment that is not linked to any invoice yet, with its type and where it came from (the sender and subject of the email, or an upload). From there you can link it to an invoice, accept a fitting invoice, set its type, archive it, or, when it is an invoice after all, choose **Process as invoice** in its **⋯** menu. Everyone who can see the workspace's records opens the Documents page, client-side members too, so an attachment unlinked by anyone can be found here; see [Documents](/documents).
+
+**Fitting invoice** lists at most 3 invoices, each with the reason it fits:
+
+- **printed on the invoice**: the invoice states the document's number, for example "based on proforma DB-118".
+- **its number is on the document**: the document names the invoice.
+- **same partner and amount**, with a close date.
+- **same email**: they arrived together.
+- **same partner, close date**: only for a performance certificate, timesheet, delivery note or handover record, and only when there is exactly one such invoice.
+
+The app only offers the invoice; you decide whether to link it. An invoice that arrives later shows up here then. The same suggestion is on the invoice's **Attachments** tab, with **Link** and **Does not belong here**; a suggestion you reject is not offered again for that document.
+
+You can link a contract to an invoice too, with **Link to invoice** on the document's page. The contract stays under **Contracts**.
 
 ## One attachment, several invoices
 

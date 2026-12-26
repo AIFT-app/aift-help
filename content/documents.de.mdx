@@ -4,9 +4,9 @@ Unter **Dokumente** haben Verträge, Rechnungsanhänge und sonstige Unterlagen i
 
 ## Was hier landet und was nicht
 
-Diese Seite enthält **Verträge**, **Andere**, **Rechnungsanhänge** (Stundenzettel, Leistungsnachweise, Lieferscheine und Ähnliches) und alles, was der erste Durchgang überhaupt nicht einordnen konnte.
+Diese Seite enthält **Verträge**, **Andere**, **Rechnungsanhänge** (Proformarechnungen, Stundenzettel, Leistungsnachweise, Lieferscheine und Ähnliches) und alles, was der erste Durchgang überhaupt nicht einordnen konnte.
 
-Alles, was als **Rechnung**, **Beleg**, **Gutschrift** oder **Kontoauszug** klassifiziert wird, geht anderswohin und erscheint hier nie. Rechnungen und Belege gehen zu [Rechnungen](/invoices), ein Kontoauszug wartet auf der Seite **Banktransaktionen** darauf, hochgeladen zu werden (siehe [Kontoauszüge hochladen](/bank-statement-upload)), und was per E-Mail eintrifft, erscheint zuerst im **Posteingang** (siehe [Dokumente per E-Mail weiterleiten](/email-forwarding)).
+Alles, was als **Rechnung**, **Beleg**, **Gutschrift** oder **Kontoauszug** klassifiziert wird, geht anderswohin. Es gibt eine Ausnahme: Ein Kontoauszug, der per E-Mail kam oder hier hochgeladen wurde, steht hier, bis Sie ihn importieren. Rechnungen und Belege gehen zu [Rechnungen](/invoices), ein Kontoauszug nach dem Import auf die Seite **Banktransaktionen** (siehe [Kontoauszüge hochladen](/bank-statement-upload)), und was per E-Mail eintrifft, erscheint zuerst im **Posteingang** (siehe [Dokumente per E-Mail weiterleiten](/email-forwarding)).
 
 Ist die Seite Dokumente leer, bedeutet das also nicht, dass nichts eingetroffen ist. Es bedeutet, dass nichts eingetroffen ist, das kein Finanzbeleg war.
 
@@ -41,7 +41,7 @@ Die Dokumentenliste mit fünf Dokumenten. Die Nummern entsprechen der Liste daru
 </DocumentsListFigure>
 
 1. **Hochladen**, neben der Überschrift. Der einzige andere Weg hierher ist die E-Mail.
-2. **Duplikate** trägt eine Anzahl, und nur, wenn es welche gibt. **Nicht verknüpfte Anhänge** ebenso.
+2. **Duplikate** trägt eine Anzahl, und nur, wenn es welche gibt. **Nicht verknüpfte Anhänge** und **Zu prüfen** ebenso.
 3. **Die feinere Bezeichnung in den Worten des Dokuments.** Dieser Kontenrahmen ist kein Vertrag, also beginnt die graue Zeile unter seiner Zusammenfassung damit, wie die KI ihn genannt hat, unübersetzt, welche Oberflächensprache Sie auch gewählt haben.
 4. **Ein Duplikat bleibt hier**, unter der Art des Originals, und an der Stelle der Zusammenfassung steht die Zeile, die nennt, wovon es ein Duplikat ist.
 5. **Ein PDF mit mehreren Dokumenten** behält das Kennzeichen **Verarbeitung** dauerhaft. Weiter passiert damit nichts.
@@ -50,7 +50,7 @@ Dieser erste Durchgang ist bewusst flach. Er liest den Anfang des Dokuments, um 
 
 ## Etwas wiederfinden
 
-Die Filter sind **Alle**, **Verträge**, **Andere**, **Zu prüfen**, **Duplikate**, **Nicht verknüpfte Anhänge** und **Archiviert**; **Zu prüfen** sieht nur die Buchhaltung, und **Archiviert** listet die archivierten Dokumente mit Begründung, wer sie wann archiviert hat und einem **Wiederherstellen** in jeder Zeile. **Duplikate** und **Nicht verknüpfte Anhänge** tragen eine Zahl, und nur, wenn es welche gibt. Ein mit einer Rechnung verknüpfter Anhang steht unter **Alle**, ein zum zweiten Mal per E-Mail geschickter Anhang unter **Duplikate**.
+Die Filter sind **Alle**, **Verträge**, **Andere**, **Zu prüfen**, **Duplikate**, **Nicht verknüpfte Anhänge** und **Archiviert**; **Zu prüfen** sieht nur die Buchhaltung, und **Archiviert** listet die archivierten Dokumente mit Begründung, wer sie wann archiviert hat und einem **Wiederherstellen** in jeder Zeile. **Duplikate**, **Nicht verknüpfte Anhänge** und **Zu prüfen** tragen eine Zahl, und nur, wenn es welche gibt. Ein mit einer Rechnung verknüpfter Anhang steht unter **Alle**, ein zum zweiten Mal per E-Mail geschickter Anhang unter **Duplikate**.
 
 Es gibt keine Suche, keine Sortierung und kein Blättern: Die Liste ist alles im Arbeitsbereich, das Neueste zuerst, auf einmal. Und der leere Zustand sagt denselben Satz, auf welchem Filter Sie auch stehen, „Noch keine Dokumente“ auf dem Filter Duplikate heißt also meist, dass es keine Duplikate gibt, und nicht, dass es keine Dokumente gibt.
 
@@ -58,14 +58,15 @@ Es gibt keine Suche, keine Sortierung und kein Blättern: Die Liste ist alles im
 |--------|-----------|
 | **Bereit** | Klassifiziert, mit Zusammenfassung |
 | **Prüfen** | Der erste Durchgang war nicht sicher genug; prüfen Sie den Typ selbst |
+| **Wartet auf Import** | Ein Kontoauszug, den Sie noch nicht importiert haben. **Als Kontoauszug importieren** in seiner Zeile verschiebt ihn zu den [Kontoauszügen](/bank-statement-upload) |
 | **Verarbeitung** | Wird noch gelesen, **oder** hängt: siehe unten |
 | **Fehlgeschlagen** | Die Datei war nicht lesbar, etwa ein verschlüsseltes PDF |
 
 **Verarbeitung** ist der Sammelstatus, und es gibt einen Fall, der ihn nie verlässt. Ein PDF, in dem mehrere Dokumente zusammen eingescannt sind, wird abgewiesen statt gelesen, und es behält das Abzeichen **Verarbeitung** für immer. Steht etwas seit dem Tag seiner Ankunft dort, ist genau das passiert: Teilen Sie es in ein Dokument je Vorgang auf und senden Sie die Teile.
 
-Nachweisdokumente wie Stundenzettel, Leistungsnachweise und Lieferscheine werden als Rechnungsanhänge erkannt und nie als Rechnung verarbeitet. Solche, die noch mit keiner Rechnung verknüpft sind, warten unter dem Filter **Nicht verknüpfte Anhänge**, wo Sie sie verknüpfen können.
+Nachweisdokumente wie Proformarechnungen, Stundenzettel, Leistungsnachweise und Lieferscheine werden als Rechnungsanhänge erkannt und nie als Rechnung verarbeitet. Solche, die noch mit keiner Rechnung verknüpft sind, warten unter dem Filter **Nicht verknüpfte Anhänge**, wo Sie sie verknüpfen können. Hierher kommen auch jene, die Sie auf der Seite **Rechnungen** hochgeladen haben.
 
-Hat die Einordnung einen Stundenzettel oder Lieferschein unter **Andere** abgelegt, nutzen Sie in seiner Zeile **Als Anhang markieren**: Wählen Sie den Typ, und das Dokument wird ein Rechnungsanhang, der unter **Nicht verknüpfte Anhänge** wartet. Das geht nur bei einem Dokument, dessen Einlesen abgeschlossen ist und aus dem noch keine Rechnung wurde. Öffnen Sie hier einen Anhang, sehen Sie seine Angaben und einen Download; verknüpfen, Typ ändern oder archivieren können Sie ihn an der Rechnung oder in der Ablage. Siehe [Rechnungsanhänge](/invoice-attachments).
+Hat die Einordnung einen Stundenzettel oder Lieferschein unter **Andere** abgelegt, nutzen Sie in seiner Zeile **Als Anhang markieren**: Wählen Sie den Typ, und das Dokument wird ein Rechnungsanhang, der unter **Nicht verknüpfte Anhänge** wartet. Das geht nur bei einem Dokument, dessen Einlesen abgeschlossen ist und aus dem noch keine Rechnung wurde. Öffnen Sie hier einen Anhang, können Sie ihn verknüpfen, herunterladen oder als Rechnung verarbeiten; den Typ ändern oder ihn archivieren können Sie an der Rechnung oder in der Ablage. Siehe [Rechnungsanhänge](/invoice-attachments).
 
 ## Mit einem Dokument arbeiten
 
@@ -74,13 +75,16 @@ Hat die Einordnung einen Stundenzettel oder Lieferschein unter **Andere** abgele
 **Ein PDF wird daneben in einer Vorschau gezeigt, ein JPG oder PNG nicht.** Bei einem Bild bekommen Sie stattdessen einen Link, um die Datei zu öffnen, was zu wissen lohnt, da der Upload-Dialog Sie ja einlädt, Bilder zu senden.
 
 - **Herunterladen**, oder die Originaldatei öffnen.
-- **Seinen Typ ändern**, über die Auswahlliste in der Fußzeile. Ist hier etwas gelandet, das in Wahrheit eine Rechnung, ein Kontoauszug oder ein Beleg ist, geht es damit dorthin, wo es hingehört, und verlässt diese Seite. Es bringt der App außerdem etwas bei: Die Domain des Absenders wird für das nächste Mal in Richtung dieses Typs geschoben.
-- **Archivieren**, mit Begründung, für alles, was nicht im Blick bleiben muss. Das Dokument wandert unter den Filter **Archiviert**, wo seine Zeile die Begründung zeigt und wer es wann archiviert hat, mit **Wiederherstellen**; das Wiederherstellen setzt es genau dorthin zurück, wo es war.
+- **Mit Rechnung verknüpfen**, bei einem Vertrag oder Anhang. Passt eine Rechnung, wird sie oben auf der Seite angeboten.
+- **Als Rechnung verarbeiten**, wenn das Dokument doch eine Rechnung ist. Die Datei wird als Rechnung gelesen und verlässt diese Seite. Ein mit einer Rechnung verknüpftes Dokument hat diese Schaltfläche nicht.
+- **Als Kontoauszug importieren**, bei einem Auszug, der auf den Import wartet. Enthält die Datei mehrere Bankkonten oder ist sie kein PDF, sagt stattdessen ein Satz, was zu tun ist.
+- **Seinen Typ ändern**, im Menü **⋯**. Ist hier etwas gelandet, das in Wahrheit eine Rechnung, ein Kontoauszug oder ein Beleg ist, geht es damit dorthin, wo es hingehört, und verlässt diese Seite. Es bringt der App außerdem etwas bei: Die Domain des Absenders wird für das nächste Mal in Richtung dieses Typs geschoben.
+- **Archivieren**, im Menü **⋯**, mit Begründung, für alles, was nicht im Blick bleiben muss. Das Dokument wandert unter den Filter **Archiviert**, wo seine Zeile die Begründung zeigt und wer es wann archiviert hat, mit **Wiederherstellen**; das Wiederherstellen setzt es genau dorthin zurück, wo es war.
 - **Kein Duplikat**, bei einer Kopie, was sie zurück nach **Zu prüfen** holt und die Markierung an jeder Rechnung aufhebt, die aus ihr entstanden ist.
 
 Eine davon verdient eine Warnung.
 
-**Den Typ zu ändern startet das Lesen nur bei einem Dokument neu, das noch im ersten Durchgang steckt.** Aus **Fehlgeschlagen**, oder bei einem schon fertigen Dokument, ändert es die Bezeichnung und nimmt das Dokument von dieser Seite, ohne es irgendwohin zu schicken. Ein fehlgeschlagener Vertrag, der in Wahrheit eine Rechnung ist, muss deshalb neu hochgeladen und nicht neu klassifiziert werden.
+**Den Typ zu ändern startet das Lesen nur bei einem Dokument neu, das noch im ersten Durchgang steckt.** Aus **Fehlgeschlagen**, oder bei einem schon fertigen Dokument, ändert es die Bezeichnung und nimmt das Dokument von dieser Seite, ohne es irgendwohin zu schicken. Ist ein solches Dokument in Wahrheit eine Rechnung, nutzen Sie **Als Rechnung verarbeiten**, nicht die Typänderung.
 
 ### Warum dieselbe Datei als Duplikat auftaucht
 
@@ -104,7 +108,7 @@ Danach zeigt das Dokument unter **Daraus entstanden**, was aus ihm hervorgegange
 
 ## Was diese Seite nicht berührt
 
-Von hier fließt nichts in die Checkliste zum Periodenabschluss oder ins **Cockpit**. Die Abschlussprüfungen schauen zwar auf eingehende Unterlagen, aber nur auf Rechnungen, Belege, Gutschriften und Kontoauszüge, also genau auf die Arten, die diese Seite ausschließt. Ein Rückstau ungelesener Verträge kann einen Monat niemals offen halten.
+Von hier fließt nichts in die Checkliste zum Periodenabschluss oder ins **Cockpit**. Die Abschlussprüfungen schauen zwar auf eingehende Unterlagen, aber nur auf Rechnungen, Belege, Gutschriften und Kontoauszüge, also auf die Arten, die nicht hierher gehören. Einen Kontoauszug, der auf den Import wartet, zählt diese Prüfung nicht: Auf ihn weist die Zahl am Filter **Zu prüfen** hin. Ein Rückstau ungelesener Verträge kann einen Monat niemals offen halten.
 
 ## Verwandte Artikel
 

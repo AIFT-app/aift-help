@@ -56,7 +56,10 @@ A panel appears in the **bottom-right corner** as soon as an upload starts, with
 | **Checking the file for more invoices…** | The first invoice is read, and the file looks like it holds more. It is being read once more. See [Several invoices in one file](#several-invoices-in-one-file). |
 | **Extracted, plus N more invoices from this file** | The file held more than one invoice, and each one is now its own invoice. The extra invoices also show as rows of their own. |
 | **This looks like a bank statement, not an invoice.** | The file is a bank statement. It was set aside, and **Import as bank statement** moves it to Bank statements. See [When the file is not an invoice](#when-the-file-is-not-an-invoice). |
-| **Processed; not an invoice: …** | The file is not an invoice (a contract or a payment notice, for example), but it was processed as usual. |
+| **Proforma invoice, not an invoice. One invoice fits it.** | The file is not an invoice, and we found an invoice it fits. The **Link to** button attaches it to that invoice in one click. When 2 or 3 invoices fit, the button is **Choose an invoice**. |
+| **Delivery note, not an invoice. Moved to Unlinked attachments.** | The file is not an invoice, and no invoice fits it yet. It waits on the **Documents** page. A contract goes to **Contracts**. |
+| **Linked to …** | You have just linked the document to the named invoice. |
+| **Processed; not an invoice: …** | The file is not an invoice (a payment notice, for example), but it was processed as usual. |
 | **Done · N transactions (M merged)** | A statement is done. Click the row to open it. |
 | **Done with errors · see detail** | A statement finished, but some pages did not, or its figures do not add up. Open it to see which. |
 | **Already uploaded: …** | This exact file is already in the workspace. The row names the original by its invoice number (or its file name, while it has none). Click the row to open it. |
@@ -65,7 +68,7 @@ A panel appears in the **bottom-right corner** as soon as an upload starts, with
 
 ### Collapsing and dismissing
 
-While anything is still running, the down arrow in the header (**Collapse upload queue**) shrinks the panel to a pill; click the pill to open it again. Once every row has finished, the panel collapses on its own after about eight seconds, and an **×** appears to dismiss it.
+While anything is still running, the down arrow in the header (**Collapse upload queue**) shrinks the panel to a pill; click the pill to open it again. Once every row has finished and none is waiting for your decision, the panel collapses on its own after about eight seconds, and an **×** appears to dismiss it. When a row offers a link, an import or a split, the panel stays open and its header says how many rows need your decision. Closing it then loses nothing: the document is already stored.
 
 ### Leaving the page
 
@@ -139,9 +142,16 @@ One invoice per file is still the quickest: it needs no second reading and no ex
 When the AI reads an uploaded file, it also says when the file is not an invoice.
 
 - **A bank statement.** It does not become an invoice: it is set aside (archived), so it is not in the to-dos, the bookkeeping or the exports, and you are asked what to do with it. The upload row and the invoice page offer **Import as bank statement**, which moves the file to [Bank statements](/bank-statement-upload), where it is imported as usual. When the PDF holds the statements of several bank accounts, or it is a photo, there is no button: upload the statement one account at a time, as a PDF, on the Bank statements tab.
-- **Anything else that is not an invoice** (a contract, a payment notice, a premium reminder, a balance statement, a cash withdrawal slip): it is processed as an invoice as usual, and the invoice page shows an amber notice: **Not an invoice: …**. If it does not need to be booked, archive it.
+- **A proforma invoice, performance certificate, timesheet, delivery note, handover record or card-terminal slip.** It does not become an invoice: it goes to **Documents** as an invoice attachment. When an invoice fits it, the upload row offers to link it; when none does, it waits under [Unlinked attachments](/invoice-attachments#unlinked-attachments). Nothing is linked on its own.
+- **A contract.** It goes under the **Contracts** filter on **Documents**. When an invoice fits it, you can link it.
+- **A balance statement or a cash withdrawal slip.** It goes under the **Other** filter on **Documents**.
+- **Anything else that is not an invoice** (a payment notice, a premium reminder): it is processed as an invoice as usual, and the invoice page shows an amber notice: **Not an invoice: …**. If it does not need to be booked, archive it.
 
-If the AI got it wrong and a set-aside file is an invoice after all, **Process as invoice** on the invoice page reads it again, this time as an invoice, and never sets it aside again.
+A proforma invoice is a request for payment, not an accounting document, and no VAT can be deducted from it. That is why it is not among the invoices: the invoice issued for it goes into the books. If you have already paid a proforma, the bank transaction stays without a document until the invoice arrives.
+
+If the AI got it wrong and a set-aside file is an invoice after all, **Process as invoice** reads it again, this time as an invoice, and never sets it aside again. The button is on the document's page, in the **⋯** menu of an unlinked attachment and on the page of the set-aside record. People who can edit invoices see it.
+
+If it went the other way, and a file read as an invoice is not one, choose **Not an invoice, move to Documents** in the invoice's **⋯** menu: see [Invoices](/invoices#when-the-invoice-is-not-an-invoice).
 
 ## ZIP Archives
 
