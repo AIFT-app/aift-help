@@ -12,7 +12,8 @@
 //                                   needs_reconnect row (amber notice, amber
 //                                   badge, Re-authorize), no workspace exception
 //   account/profile/LetterIdentityForm.tsx
-//                                   the name on letters and the signature
+//                                   the sender name, the office switch and
+//                                   the signature
 //                                   switch under the row, in both states
 //                                   (letters UX review 2026-12-20)
 //   _components/SubjectCommentsPanel.tsx
@@ -50,7 +51,7 @@ import { Input } from '@/components/catalyst/input'
 import { Switch, SwitchField } from '@/components/catalyst/switch'
 import { Text } from '@/components/catalyst/text'
 import { AppScreen, Figure, Pin } from '../kit'
-import { ADDRESS, CONNECTED_ON, LETTER_NAME, ownMailboxCopy } from './copy'
+import { ADDRESS, CONNECTED_ON, LETTER_NAME, OFFICE_NAME, ownMailboxCopy } from './copy'
 
 type FigureProps = { locale: Locale; children?: React.ReactNode }
 
@@ -112,8 +113,21 @@ function MailboxScreen({ locale, revoked }: { locale: Locale; revoked: boolean }
                     </Field>
                     <SwitchField>
                       <Label>
-                        {ui['settings.mailbox.letter_signature_label']}
+                        {ui['settings.mailbox.letter_office_label']}
                         {!revoked && <Pin n={4} at="right" cancel="" />}
+                      </Label>
+                      <Description>
+                        {ui['settings.mailbox.letter_office_preview'].replace(
+                          '{preview}',
+                          `${LETTER_NAME[locale]} (${OFFICE_NAME[locale]})`,
+                        )}
+                      </Description>
+                      <Switch name="letter_from_office" defaultChecked />
+                    </SwitchField>
+                    <SwitchField>
+                      <Label>
+                        {ui['settings.mailbox.letter_signature_label']}
+                        {!revoked && <Pin n={5} at="right" cancel="" />}
                       </Label>
                       <Description>{ui['settings.mailbox.letter_signature_help']}</Description>
                       <Switch name="letter_signature" defaultChecked />
