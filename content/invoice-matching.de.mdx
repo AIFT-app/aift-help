@@ -349,6 +349,29 @@ Im Tab **Zuordnung & Zahlung** der Rechnung bietet das Menü neben dem Zahlungss
 
 Eine Rechnung, deren Zahlungsart laut Dokument oder NAV-Daten Barzahlung ist, wird automatisch als **Bar** geschlossen, es sei denn, ihr Partner hat eine feste Zahlungsart (siehe [Die Zahlungsart eines Partners festlegen](/fixed-payment-method)).
 
+### Eine als Bar markierte Rechnung, die mit Karte bezahlt wurde
+
+Manche Lieferanten stellen eine Rechnung als Barzahlung aus, obwohl mit Karte bezahlt wurde. Deutet eine als Bar markierte Lieferantenrechnung auf eine Kartenzahlung hin, erhält sie die Aufgabe **Vermutlich Kartenzahlung**, und oben im Tab **Zuordnung & Zahlung** steht, was darauf hindeutet:
+
+- **Bankkonto**: eine nicht zugeordnete Kartenbelastung mit dem Betrag der Rechnung (bei Forint mit bis zu 10 HUF Abweichung), gebucht vom Tag vor dem Rechnungsdatum bis 10 Tage danach.
+- **Auf dem Dokument**: ein Kartenbeleg, der beim Auslesen der Rechnung vermerkt wurde. Der Vermerk wird vollständig angezeigt, so sehen Sie auch, wenn der Beleg über einen anderen Betrag lautet.
+
+AI Finance Team ändert nichts von selbst. Sie wählen:
+
+| Antwort | Was passiert |
+|---|---|
+| **Firmenkarte** | Die Zahlungsart wird **Karte**, die Rechnung wird der Bankbuchung zugeordnet und ist **Bezahlt**. Passen zwei Bankbuchungen, wählen Sie zuerst die richtige. Ohne Bankbuchung bleibt die Rechnung **Offen**, bis die Belastung eintrifft |
+| **Private Karte** | Die Zahlungsart wird **Karte**, und die Rechnung wird mit der Begründung „Mit privater Karte bezahlt“ abgeschlossen, weil auf dem Firmenkonto keine Belastung eintreffen wird |
+| **War bar** | Die Rechnung bleibt bar, und die Frage erscheint bei ihr nicht wieder |
+
+Für die Antwort benötigen Sie die Berechtigung „Rechnungen bearbeiten“, für die Zuordnung der Bankbuchung zusätzlich **Zuordnung verwalten**. Wurde die Rechnung bereits an die Buchhaltungssoftware übergeben, weist die Karte darauf hin: Sie muss auch dort korrigiert werden.
+
+Kommt das bei einem Partner regelmäßig vor, verhindert eine [feste Zahlungsart](/fixed-payment-method) es bei künftigen Rechnungen.
+
+### Warum diese Zahlungsart
+
+Hat jemand die Zahlungsart von Hand festgelegt, steht unter dem Zahlungsstatus, was sie ursprünglich war, wer sie geändert hat und wann. Bei einer Antwort auf die Frage oben steht dort auch die Begründung, zum Beispiel **Kartenbelastung auf dem Bankkonto**. Für eine Änderung über das Menü wird keine Begründung verlangt. Dasselbe steht im Tab **Verlauf**, zusammen mit dem Abschließen, dem erneuten Öffnen und dem Markieren als Bar.
+
 ## Eine Rechnung ohne Ausgleich abschließen
 
 Wird eine offene Lieferantenrechnung nicht über AI Finance Team bezahlt, typischerweise weil Sie sie von Hand im Onlinebanking überwiesen haben, schließen Sie sie ab, bevor die Bankdaten eintreffen, damit sie in keine Zahlungsdatei gelangt. Öffnen Sie im Tab **Zuordnung & Zahlung** der Rechnung das Menü neben dem Zahlungsstatus, wählen Sie **Als abgeschlossen markieren**, geben Sie die Begründung ein (Pflicht, höchstens 500 Zeichen) und klicken Sie auf **Abschließen**.
