@@ -171,12 +171,13 @@ A könyvelési füleken sárga jelzés figyelmeztet, ha az időszakban van még 
 
 #### Amit az RLB nem tud beolvasni
 
-A keresősáv felett az oldal vagy zölden azt írja, **Exportálásra kész**, vagy sárgán azt, hány tételt kell javítani, **Áttekintés és javítás** hivatkozással. A szám ötféle hibát ad össze:
+A keresősáv felett az oldal vagy zölden azt írja, **Exportálásra kész**, vagy sárgán azt, hány tételt kell javítani, **Áttekintés és javítás** hivatkozással. A szám hatféle hibát ad össze:
 
 - főkönyvi szám nélküli tételsor: a számlának nincs tételsora, a tételsornak nincs kategóriája, vagy a kategóriájának nincs **Kódja**;
 - **Nincs szükség számlára** jelölésű banki tranzakció, amelynek nincs kategóriája, vagy a kategóriájának nincs **Kódja**;
 - devizás számla, amelynek még nincs HUF árfolyama;
 - számla, amelynek tételsoraiban az áfa nem adja ki a számla áfaösszegét;
+- számla, amelynek van ÁFA-kód nélküli tételsora;
 - számla, amelynek a partnere nincs hitelesítve.
 
 Az **Áttekintés és javítás** egy panelt nyit, amely felsorolja őket, és a legtöbbjük ott helyben javítható.
@@ -192,9 +193,13 @@ A **Javítás exportálás előtt** panel a helyben javítható négy hibafajtá
 5. Számla, amelynek tételsor-áfája nem egyezik az összesítővel: az **Áfa újraszámítása a kulcsból** minden tételsor áfáját a kulcsából számolja újra.
 6. Az **Exportálás most** akkor működik, ha már nem maradt semmi. Addig az **Exportálás** menüből exportáljon.
 
-Az ötödik hibafajta, a **Számlák · nem hitelesített partner** szakasz csak akkor jelenik meg, ha van ilyen számla. Az RLB-fájl a partner nevét és adószámát csak hitelesített partnerből veszi, ezért ezek a számlák üres partnernévvel és adószám nélkül kerülnének a fájlba. Ezt nem a panelben javítja: a **Partnerek megnyitása** a Partnerek oldalra visz, ahol az **Összes partner ellenőrzése** egyszerre hitelesíti őket, a **Számla megnyitása** pedig a számlára, ahol a **Partner hitelesítése** egyet. Részletek: [Partnerek kezelése](/partners). Hitelesítés után a számla eltűnik a szakaszból.
+A másik két hibafajta szakasza csak akkor jelenik meg, ha van ilyen számla, és egyiket sem a panelben javítja.
 
-A javított sor azonnal eltűnik a listából. Minden szakasz legfeljebb 100 sort mutat, és jelzi, ha több van; a többi a javítások után jön. A panel soha nem állítja meg az exportot: ha maradt javítandó, az **Exportálás** figyelmeztet, hogy ezek nem importálódnak hibátlanul, és rákérdez, mielőtt folytatja. A nem hitelesített partnerű számlákra külön kérdez rá.
+**Számlák · hiányzó ÁFA-kód**: az RLB-fájl a bevallási sort (az áfabevallás sorának számát) a tételsor ÁFA-kódjából veszi, ezért a kód nélküli tételsor üres bevallási sorral kerül a fájlba. Egy 27%-os beszerzési sorhoz az RLB ilyenkor magától a 66-os bevallási sort választja, vagyis levonható áfaként könyveli, és az RLB-ben nem látszik, hogy ezt senki nem döntötte el. A szakasz számlánként felsorolja az érintett tételsorokat, legfeljebb az első ötöt. A **Számla megnyitása** a számla **Tételek & ÁFA** lapjára visz, ahol kiválasztja a kódot. A **Hiányos ÁFA-kódú számlák megnyitása** a számlalistát nyitja meg az időszak ilyen számláival. Ha a cégnél még nincs ÁFA-kód, a hivatkozás az **ÁFA-kódok** oldalra visz: előbb ott vegye fel őket. Részletek: [ÁFA-kódok a számlákon](/vat-codes-on-invoices). Ha a számla minden tételsorának van kódja, eltűnik a szakaszból.
+
+**Számlák · nem hitelesített partner**: az RLB-fájl a partner nevét és adószámát csak hitelesített partnerből veszi, ezért ezek a számlák üres partnernévvel és adószám nélkül kerülnének a fájlba. A **Partnerek megnyitása** a Partnerek oldalra visz, ahol az **Összes partner ellenőrzése** egyszerre hitelesíti őket, a **Számla megnyitása** pedig a számlára, ahol a **Partner hitelesítése** egyet. Részletek: [Partnerek kezelése](/partners). Hitelesítés után a számla eltűnik a szakaszból.
+
+A javított sor azonnal eltűnik a listából. Minden szakasz legfeljebb 100 sort mutat, és jelzi, ha több van; a többi a javítások után jön. A panel soha nem állítja meg az exportot: ha maradt javítandó, az **Exportálás** figyelmeztet, hogy ezek nem importálódnak hibátlanul, és rákérdez, mielőtt folytatja. Az ÁFA-kód nélküli számlák is beleszámítanak, kivéve, ha **Csak bank** fájlt kér. A nem hitelesített partnerű számlákra külön kérdez rá.
 
 #### Az ellenszámlák
 

@@ -171,12 +171,13 @@ On the posting tabs, an amber notice says when the period has producers not yet 
 
 #### Fixing what RLB cannot import
 
-Above the search bar the page says either **Ready to export** in green, or, in amber, how many items need fixing, with **Review & fix**. The count adds up five kinds of problem:
+Above the search bar the page says either **Ready to export** in green, or, in amber, how many items need fixing, with **Review & fix**. The count adds up six kinds of problem:
 
 - an invoice line with no GL account: the invoice has no line items, the line has no category, or its category has no **Code**;
 - a bank transaction marked **No invoice needed** whose category is missing or has no **Code**;
 - a foreign-currency invoice with no HUF rate yet;
 - an invoice whose line VAT does not add up to its VAT total;
+- an invoice with a line that has no VAT code;
 - an invoice whose partner is not verified.
 
 **Review & fix** opens a panel listing them, where most can be fixed on the spot.
@@ -192,9 +193,13 @@ The **Fix before export** panel with one of each of the four kinds fixed on the 
 5. An invoice whose line VAT does not match its total: **Recompute VAT from rate** sets each line's VAT from its rate.
 6. **Export now** works once nothing is left. Until then, export from the **Export** menu instead.
 
-The fifth kind, the **Invoices · unverified partner** section, appears only when there is such an invoice. The RLB file takes the partner name and tax number from verified partners only, so these invoices would go into the file with an empty partner name and no tax number. You do not fix this in the panel: **Open Partners** takes you to the Partners page, where **Verify all partners** verifies them together, and **Open invoice** to the invoice, where **Verify partner** does one. See [Managing partners](/partners). Once verified, the invoice leaves the section.
+The sections of the other two kinds appear only when there is such an invoice, and you fix neither of them in the panel.
 
-A fixed row leaves the list at once. Each section shows up to 100 rows and says so when there are more; the rest come in as you fix these. The panel never stops an export: with items left, **Export** warns that they will not import cleanly and asks before it goes ahead. It asks separately about invoices whose partner is not verified.
+**Invoices · missing VAT code**: the RLB file takes the return line (the line number of the VAT return) from the line's VAT code, so a line without a code goes into the file with an empty return line. For a 27% purchase line RLB then fills in return line 66 by itself, so it books the VAT as deductible, and nothing in RLB shows that nobody decided it. The section names the affected lines of each invoice, up to the first five. **Open invoice** takes you to the invoice's **Lines & VAT** tab, where you choose the code. **Open invoices with incomplete VAT codes** opens the invoice list with the period's invoices of this kind. If the company has no VAT codes yet, the link goes to the **VAT codes** page instead: add them there first. See [VAT codes on invoices](/vat-codes-on-invoices). Once every line of the invoice has a code, it leaves the section.
+
+**Invoices · unverified partner**: the RLB file takes the partner name and tax number from verified partners only, so these invoices would go into the file with an empty partner name and no tax number. **Open Partners** takes you to the Partners page, where **Verify all partners** verifies them together, and **Open invoice** to the invoice, where **Verify partner** does one. See [Managing partners](/partners). Once verified, the invoice leaves the section.
+
+A fixed row leaves the list at once. Each section shows up to 100 rows and says so when there are more; the rest come in as you fix these. The panel never stops an export: with items left, **Export** warns that they will not import cleanly and asks before it goes ahead. Invoices without a VAT code count there too, unless you ask for a **Bank only** file. It asks separately about invoices whose partner is not verified.
 
 #### The counter accounts
 
