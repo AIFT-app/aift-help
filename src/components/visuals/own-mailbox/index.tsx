@@ -82,20 +82,22 @@ function MailboxScreen({ locale, revoked }: { locale: Locale; revoked: boolean }
               <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3">
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm/6 font-medium text-zinc-950 dark:text-white">
+                    {/* Pins 1 and 2 stay out of the space between the badge and the
+                        button: it shrinks to 16px before the row wraps. */}
+                    <Pin n={1} at="left" cancel="-mr-2" />
                     <span className="break-all">{ADDRESS}</span>
                     <Badge color={revoked ? 'amber' : 'lime'}>
                       {revoked
                         ? ui['master_data.bank_accounts.connection_card.status_revoked']
                         : ui['settings.mailbox.connected']}
                     </Badge>
-                    <Pin n={1} at="right" cancel="-ml-2" />
                   </p>
                   <p className={MUTED}>{ui['settings.twoFactor.set_up_on'].replace('{date}', CONNECTED_ON)}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <Pin n={2} at="left" cancel="-mr-3" />
                   {revoked && <Button>{ui['master_data.bank_accounts.connection_card.reauthorize']}</Button>}
                   <Button outline>{ui['master_data.bank_accounts.connection_card.disconnect']}</Button>
+                  <Pin n={2} at="right" cancel="-ml-3" />
                 </div>
               </li>
             </ul>
