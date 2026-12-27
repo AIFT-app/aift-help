@@ -22,7 +22,7 @@ Die richtige Zahlungsart behebt alle drei auf einmal. Es gibt keinen zusätzlich
 
 Verwenden Sie sie, wenn die Falschangabe **bei diesem Partner durchgängig** ist: Jede seiner Rechnungen nennt Barzahlung, und jede Zahlung an ihn steht auf dem Kontoauszug. Das ist meist eine Eigenheit der Kasse oder der Rechnungssoftware des Lieferanten und nicht der Fehler einer Person.
 
-Für einen Einzelfall **nicht** verwenden. Hat ein sonst per Überweisung bezahlter Partner einmal Bargeld erhalten, oder umgekehrt, korrigieren Sie stattdessen diese eine Rechnung: siehe [Bereits vorhandene Rechnungen korrigieren](#bereits-vorhandene-rechnungen-korrigieren).
+Für einen Einzelfall **nicht** verwenden. Hat ein sonst per Überweisung bezahlter Partner einmal Bargeld erhalten, oder umgekehrt, korrigieren Sie stattdessen diese eine Rechnung: siehe [Bereits vorhandene Rechnungen korrigieren](#bereits-vorhandene-rechnungen-korrigieren). Deutet eine als Bar markierte Rechnung auf eine Kartenzahlung hin, fragt AI Finance Team von selbst nach: siehe [Eine als Bar markierte Rechnung, die mit Karte bezahlt wurde](/invoice-matching#eine-als-bar-markierte-rechnung-die-mit-karte-bezahlt-wurde).
 
 > **Es funktioniert auch in die andere Richtung.** Nennen die Rechnungen eines Partners *Überweisung*, zahlen Sie ihn aber immer aus der Kasse, setzen Sie die Zahlungsart auf **Bar**: Dann werden seine Rechnungen bei Eingang geschlossen, statt auf eine Bankzahlung zu warten, die nie kommt. Das automatische Schließen wird durch diese Funktion nicht abgeschaltet, sondern nur umgelenkt.
 
@@ -81,7 +81,7 @@ Wählen Sie eine andere Zahlungsart als bar, wird eine automatisch als bar abges
 
 Eine wieder geöffnete Rechnung geht zurück in den Abgleich. Liegt die Banktransaktion bereits im System, finden die beiden in der Regel innerhalb einer Minute zueinander, entweder als fertige Zuordnung oder als Vorschlag, den Sie bestätigen, je nachdem, wie sicher die Zuordnung ist.
 
-Eine auf der Rechnung gewählte Zahlungsart trägt den Hinweis **manuell festgelegt** und ist für diese Rechnung endgültig: Weder die feste Zahlungsart des Partners noch eine spätere Aktualisierung aus NAV ändert sie. Jede Änderung erscheint im Reiter **Verlauf** der Rechnung.
+Unter einer auf der Rechnung gewählten Zahlungsart steht, was sie ursprünglich war, wer sie geändert hat und wann, und die Wahl ist für diese Rechnung endgültig: Weder die feste Zahlungsart des Partners noch eine spätere Aktualisierung aus NAV ändert sie. Jede Änderung erscheint im Reiter **Verlauf** der Rechnung.
 
 Für das Wählen der Zahlungsart wie für das Wiederöffnen brauchen Sie die Berechtigung „Rechnungen bearbeiten“, eine andere als für das Setzen der Regel.
 
@@ -89,7 +89,7 @@ Hat ein Partner mehr als eine Handvoll feststeckender Rechnungen, setzen Sie zue
 
 ## Was Sie danach sehen
 
-Auf einer Rechnung, bei der die Regel gegriffen hat, zeigt der Reiter **Zuordnung & Zahlung** die von Ihnen gesetzte Zahlungsart, daneben einen Hinweis, dass sie aus der festen Zahlungsart des Partners stammt. Dieser Hinweis steht dort, damit die Zahlungsart nicht wie ein Fehler wirkt: Bei einer NAV-Rechnung kann dort durchaus **Karte** stehen, während der Beleg selbst Barzahlung nennt. Wählt später jemand auf dieser Rechnung von Hand eine andere Zahlungsart, wechselt der Hinweis zu **manuell festgelegt**, und diese Wahl hat Vorrang vor der Regel.
+Auf einer Rechnung, bei der die Regel gegriffen hat, zeigt der Reiter **Zuordnung & Zahlung** die von Ihnen gesetzte Zahlungsart, daneben einen Hinweis, dass sie aus der festen Zahlungsart des Partners stammt. Dieser Hinweis steht dort, damit die Zahlungsart nicht wie ein Fehler wirkt: Bei einer NAV-Rechnung kann dort durchaus **Karte** stehen, während der Beleg selbst Barzahlung nennt. Wählt später jemand auf dieser Rechnung von Hand eine andere Zahlungsart, steht statt des Hinweises dort, wer sie geändert hat und wann, und diese Wahl hat Vorrang vor der Regel.
 
 Die Bezeichnungen auf der Rechnung sind kürzer als die in der Auswahlliste beim Partner, die als **Bankkarte** gesetzte Regel liest sich auf der Rechnung also als **Karte**. Gemeint ist dasselbe.
 

@@ -349,6 +349,29 @@ A számla **Párosítás & fizetés** fülén a fizetési állapot melletti men�
 
 Ha egy számla fizetési módja készpénz, akár a dokumentumon, akár a NAV-adatokban, automatikusan **Készpénzes** állapotba kerül, kivéve ha a partnerének rögzített fizetési módja van (lásd: [A partner fizetési módjának rögzítése](/fixed-payment-method)).
 
+### Készpénzes számla, amelyet kártyával fizettek
+
+Egyes szállítók készpénzesként állítják ki a bankkártyával fizetett számlát is. Ha egy készpénzes szállítói számla kártyás fizetésre utal, **Kártyás fizetésre utal** teendőt kap, a **Párosítás & fizetés** fül tetején pedig megjelenik, hogy mi utal rá:
+
+- **Bankszámla**: olyan párosítatlan kártyás terhelés, amelynek az összege megegyezik a számláéval (forintnál 10 Ft eltérésig), és a számla kelte előtti naptól a kelte utáni 10. napig könyvelték.
+- **A dokumentumon**: a számla kiolvasásakor feljegyzett kártyás bizonylat. A feljegyzés teljes szövege látszik, így az is, ha a bizonylat más összegről szól.
+
+Az AI Finance Team magától semmit nem módosít. Ön választ:
+
+| Válasz | Mi történik |
+|---|---|
+| **Céges kártya** | A fizetési mód **Kártya** lesz, és a számla a banki tétellel párosítva **Fizetve** állapotba kerül. Ha két banki tétel is illik hozzá, előbb válassza ki a megfelelőt. Ha nincs banki tétel, a számla **Nyitott** marad, amíg a terhelés meg nem érkezik |
+| **Magánkártya** | A fizetési mód **Kártya** lesz, a számla pedig lezárul „Magánkártyával fizették” indoklással, mert a cég bankszámláján nem lesz hozzá terhelés |
+| **Készpénz volt** | A számla készpénzes marad, és ez a kérdés többet nem jelenik meg rajta |
+
+A válaszhoz a „Számlák szerkesztése” jogosultság kell, a banki tétel párosításához a **Párosítás kezelése** is. Ha a számlát már átadták a könyvelőprogramnak, a kártya erre figyelmeztet: ott is javítani kell.
+
+Ha ugyanannál a partnernél ez rendszeres, a [rögzített fizetési mód](/fixed-payment-method) a jövőbeli számláknál megelőzi.
+
+### Miért ez a fizetési mód
+
+Ha a fizetési módot valaki kézzel állította be, a fizetési állapot alatt látszik, mi volt eredetileg, ki módosította és mikor. A fenti kérdésre adott válasznál az indoklás is, például **kártyás terhelés a bankszámlán**. A menüből végzett módosításhoz nem kérünk indoklást. Ugyanez az **Előzmények** fülön is szerepel, a lezárással, az újranyitással és a készpénzes jelöléssel együtt.
+
 ## Kiegyenlítést nem igénylő számla lezárása
 
 Ha egy nyitott szállítói számlát nem az AI Finance Teamen keresztül fizet ki, jellemzően mert kézzel utalta a netbankban, zárja le, mielőtt a banki adat megérkezik, így nem kerülhet utalási fájlba. A számla **Párosítás & fizetés** fülén nyissa meg a fizetési állapot melletti menüt, válassza a **Megjelölés lezártként** pontot, írja be az indoklást (kötelező, legfeljebb 500 karakter), és kattintson a **Lezárás** gombra.
