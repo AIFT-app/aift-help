@@ -66,7 +66,7 @@ Beides entscheidet die **Basisrolle** des Mitglieds (die Systemrolle, auf der ei
 Was die umfassenderen Berechtigungen abdecken:
 
 - **Eigene Kategorien bearbeiten**: eine [eigene Kategorie](/custom-categories) an einer Rechnungsposition oder einer Banktransaktion setzen und auf der Seite der Liste für einen Partner festlegen. Wer die Rechnung oder die Banktransaktion bearbeiten darf, kann sie auch ohne diese Berechtigung setzen. Für die Listen selbst braucht es „Stammdaten bearbeiten“.
-- **Stammdaten bearbeiten**: Partner, Kategorien, Transaktionstypen, die USt-Einrichtung, eigene Kategorielisten und die Buchungs-Standardwerte.
+- **Stammdaten bearbeiten**: Partner, Kategorien, Transaktionstypen, die USt-Einrichtung, eigene Kategorielisten und die Buchungs-Standardwerte sowie das Anlegen eines [Unternehmens](/master-data-entities).
 - **Arbeitsbereich-Einstellungen bearbeiten**: Name des Arbeitsbereichs, Nummerierung, Währung, KI- und Dateneinstellungen.
 - **Personendaten der Urproduzenten**: die aus [Ankaufsbelegen](/invoices) gelesenen Daten der Urproduzenten (TAJ-Nummer, Geburtsdaten, Name der Mutter, Registernummern), auf der Partnerseite und im Reiter Urproduzenten der [RLB-Seite des Hauptbuchs](/ledger). Für den Export ist zusätzlich „Buchhaltungsexporte ausführen“ nötig, zum Bearbeiten „Stammdaten bearbeiten“. Diese Berechtigung erscheint im Rollen-Editor, in den Details einer Rolle und auf der Zugriffsseite eines Mitglieds nur in einem Arbeitsbereich, der einen Ankaufsbeleg enthält. Ihr Wert bleibt erhalten, auch wenn sie nicht erscheint.
 - **Verbindungen verwalten**: die E-Mail-Adresse des Arbeitsbereichs für eingehende Dokumente und die Business-Central-Verbindung.
@@ -127,7 +127,7 @@ Ohne sie lädt ein Mitglied Dokumente hoch und sieht nur seine eigenen, nicht di
 - **Freigaben:** die Rechnungen, die ihm zur Freigabe zugewiesen sind; diese kann es öffnen, freigeben oder ablehnen.
 - **Posteingang:** die selbst eingesandten E-Mails und die Unterhaltungen zu den eigenen Dokumenten oder solche, in denen es geschrieben hat.
 
-Berichte, Exporte und die Zahlungsdatei erscheinen nicht in seinem Menü, und das Dashboard zeigt die eigenen Uploads und die wartenden Freigaben.
+Berichte, Dokumente, Exporte und die Zahlungsdatei erscheinen nicht in seinem Menü, und das Dashboard zeigt die eigenen Uploads und die wartenden Freigaben.
 
 Mitgliedern der Kanzlei kann sie nicht entzogen werden. Sie zeigt **Für die Kanzlei immer aktiv**: Wer in der Kanzlei die Buchhaltung nicht sehen kann, hat im Arbeitsbereich nichts zu tun.
 
@@ -155,10 +155,10 @@ Diese Tabellen zeigen die **Voreinstellungen** der fünf Systemrollen; eine eige
 | Posteingang | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Posteingang ▸ Verlauf | ✓ | ✓ |  |  |  |
 | Fehlende Belege | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Dokumente | ✓ | ✓ |  |  |  |
+| Dokumente | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Stammdaten, Einstellungen | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-**Freigaben** erscheint für Mitglieder mit „Rechnungen zur Zahlung freigeben“ oder „Freigaben verwalten“, **Zahlungsdatei** für Mitglieder mit „Zahlungsdatei exportieren“. **Fehlende Belege** erscheint nur, wo diese Funktion für den Arbeitsbereich aktiviert ist (siehe [Fehlende Belege](/documents-needed)). Unter **Stammdaten** sehen mandantenseitige Mitglieder Unternehmen, Bankkonten, Buchhaltungskategorien und Eigene Kategorien; Partner, Banktransaktionstypen, USt-Gruppen und die USt-Einrichtung (USt.-Codes) gibt es nur für die Kanzleiseite.
+**Freigaben** erscheint für Mitglieder mit „Rechnungen zur Zahlung freigeben“ oder „Freigaben verwalten“, **Zahlungsdatei** für Mitglieder mit „Zahlungsdatei exportieren“. **Fehlende Belege** erscheint nur, wo diese Funktion für den Arbeitsbereich aktiviert ist (siehe [Fehlende Belege](/documents-needed)). **Dokumente** erscheint für Mitglieder mit „Rechnungen und Banktransaktionen ansehen“. Unter **Stammdaten** sehen mandantenseitige Mitglieder Unternehmen, Bankkonten, Buchhaltungskategorien und Eigene Kategorien; Partner, Banktransaktionstypen, USt-Gruppen und die USt-Einrichtung (USt.-Codes) gibt es nur für die Kanzleiseite.
 
 ### Einstellungen → Teamverwaltung
 

@@ -59,7 +59,7 @@ Forwarding the same file twice costs nothing: the second copy is recognised by i
 3. **Invoices, receipts and credit notes** go into extraction and appear on the **Invoices** page like any other upload. A shop or restaurant receipt that states VAT counts as a receipt here.
 4. **Supporting documents** (a performance certificate, a timesheet, a delivery note, a handover record, or a card-terminal slip that only proves a payment) are never turned into invoices. They become invoice attachments: see [below](#invoices-and-their-supporting-documents).
 5. **A bank statement is not extracted this way.** It waits on the email's page in the Inbox, marked **Awaiting extractor**, and it appears in no queue and carries no badge, so nothing will remind you. Upload it on the **Bank transactions** page instead: see [Uploading Bank Statements](/bank-statement-upload).
-6. **A contract or anything unrecognised** goes to the **Documents** page, which is accountant-side only. It does not appear under Needs review.
+6. **A contract or anything unrecognised** goes to the **Documents** page, which every member who can view the records can open, client members included. It does not appear under Needs review.
 7. **Anything classified with low confidence** is flagged under **Needs review**, whether or not it also went on to extraction.
 
 <TriageDestinationsFigure>
@@ -119,7 +119,7 @@ Open an email's row to see its attachments and the body.
 
 - **An attachment could not be saved.** The count turns amber with a banner saying so. Upload that file manually from the Invoices page. Accountants can also download the raw email to see exactly what arrived.
 - **A PDF held several documents.** It is flagged **Multi-document** and nothing is extracted from it. Split it into one document per invoice and forward the pieces.
-- **The app was not sure what a file was.** It lands under **Needs review** with its best guess. Open it and use the reclassify control to set the right type: **Invoice**, **Bank statement**, **Receipt**, **Credit note**, **Contract** or **Other**. Any member can do this, and correcting it teaches the app for that sender's domain.
+- **The app was not sure what a file was.** It lands under **Needs review** with its best guess. Open it and use the reclassify control to set the right type: **Invoice**, **Bank statement**, **Receipt**, **Credit note**, **Contract** or **Other**. This needs the "Edit invoices" permission, which accountants hold by default and client members cannot be given. Correcting it teaches the app for that sender's domain.
 - **A file could not be read.** It shows **Failed** with the reason in plain words, for example a password-protected PDF or an unsupported file type. Fix the file, then forward or upload it again.
 
 ## Tips

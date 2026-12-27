@@ -59,7 +59,7 @@ Dieselbe Datei zweimal weiterzuleiten kostet nichts: Die zweite Kopie wird an ih
 3. **Rechnungen, Belege und Gutschriften** gehen in die Extraktion und erscheinen auf der Seite **Rechnungen** wie jeder andere Upload. Ein Kassenbon aus einem Geschäft oder Restaurant, der die Umsatzsteuer ausweist, zählt hier als Beleg.
 4. **Nachweisdokumente** (ein Leistungsnachweis, ein Stundenzettel, ein Lieferschein, ein Abnahmeprotokoll oder ein Kartenterminal-Beleg, der nur eine Zahlung nachweist) werden nie zu Rechnungen. Sie werden zu Rechnungsanhängen: siehe [unten](#rechnungen-und-ihre-nachweisdokumente).
 5. **Ein Kontoauszug wird auf diesem Weg nicht extrahiert.** Er wartet im Posteingang auf der Seite der E-Mail, mit der Markierung **Wartet auf Extraktor**, er taucht in keiner Warteschlange auf und trägt kein Abzeichen, es wird Sie also nichts daran erinnern. Laden Sie ihn stattdessen auf der Seite **Banktransaktionen** hoch: siehe [Kontoauszüge hochladen](/bank-statement-upload).
-6. **Ein Vertrag oder etwas Unerkanntes** geht auf die Seite **Dokumente**, die es nur auf der Buchhalterseite gibt. Unter Prüfung erforderlich erscheint er nicht.
+6. **Ein Vertrag oder etwas Unerkanntes** geht auf die Seite **Dokumente**, die jedes Mitglied öffnen kann, das die Datensätze ansehen darf, auch auf Mandantenseite. Unter Prüfung erforderlich erscheint er nicht.
 7. **Alles, was mit geringer Konfidenz klassifiziert wurde**, wird unter **Prüfung erforderlich** markiert, gleich ob es danach noch in die Extraktion ging oder nicht.
 
 <TriageDestinationsFigure>
@@ -119,7 +119,7 @@ Um sie zu sehen, ist die Berechtigung „Rechnungen und Banktransaktionen ansehe
 
 - **Ein Anhang konnte nicht gespeichert werden.** Die Anzahl färbt sich bernsteinfarben, und ein Banner weist darauf hin. Laden Sie diese Datei manuell über die Seite Rechnungen hoch. Buchhalter können zusätzlich die Roh-E-Mail herunterladen, um genau zu sehen, was eingetroffen ist.
 - **Ein PDF enthielt mehrere Dokumente.** Es wird als **Mehrere Dokumente** markiert, und es wird nichts daraus extrahiert. Teilen Sie es in ein Dokument pro Rechnung auf und leiten Sie die Teile weiter.
-- **Die App war sich bei einer Datei nicht sicher.** Sie landet mit der besten Vermutung unter **Prüfung erforderlich**. Öffnen Sie sie und setzen Sie über die Neuklassifizierung den richtigen Typ: **Rechnung**, **Kontoauszug**, **Beleg**, **Gutschrift**, **Vertrag** oder **Sonstiges**. Das kann jedes Mitglied tun, und die Korrektur bringt der App etwas für die Domain dieses Absenders bei.
+- **Die App war sich bei einer Datei nicht sicher.** Sie landet mit der besten Vermutung unter **Prüfung erforderlich**. Öffnen Sie sie und setzen Sie über die Neuklassifizierung den richtigen Typ: **Rechnung**, **Kontoauszug**, **Beleg**, **Gutschrift**, **Vertrag** oder **Sonstiges**. Dafür ist die Berechtigung „Rechnungen bearbeiten“ nötig, die Buchhalter standardmäßig haben und die Mandantenmitglieder nicht erhalten können. Die Korrektur bringt der App etwas für die Domain dieses Absenders bei.
 - **Eine Datei konnte nicht gelesen werden.** Sie zeigt **Fehlgeschlagen** mit dem Grund in klaren Worten, etwa ein passwortgeschütztes PDF oder ein nicht unterstützter Dateityp. Korrigieren Sie die Datei und leiten Sie sie erneut weiter oder laden Sie sie hoch.
 
 ## Tipps

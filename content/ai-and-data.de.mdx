@@ -49,9 +49,11 @@ Die Seite beginnt mit **Verarbeitungsregion**. Ganz oben stehen die Zeilen **KI-
 
 Die Einstellung **Verarbeitete Rechnungen** (Eingangs- und Ausgangsrechnungen oder nur Eingangsrechnungen) finden Sie unter **Einstellungen ▸ Buchungs-Standardwerte**, unter **Buchhaltungssoftware**.
 
-### Zwei Dinge, die bei jeder Einstellung außerhalb der EU laufen können
+### Die Bedeutungssuche läuft bei jeder Einstellung in der EU
 
-**Bedeutungssuche.** Die Funktion, die Datensätze nach Bedeutung statt nach Stichwort findet, nutzt einen Embedding-Anbieter in den Vereinigten Staaten. Er erhält nur eine kurze, von der KI verfasste Zusammenfassung oder Ihren Suchbegriff, niemals ein Dokument. Laut Verzeichnis speichert dieser Anbieter nichts und trainiert mit nichts.
+Die Funktion, die Datensätze nach Bedeutung statt nach Stichwort findet, nutzt Modelle von Voyage AI über einen EU-Endpunkt, unabhängig von der Region, auf die der Arbeitsbereich eingestellt ist. Der Anbieter ist ein US-Unternehmen, verarbeitet wird der Text aber in der EU. Er erhält nur eine kurze, von der KI verfasste Zusammenfassung oder Ihren Suchbegriff, niemals ein Dokument. Laut Verzeichnis speichert er nichts und trainiert mit nichts.
+
+### Eine Sache, die bei jeder Einstellung außerhalb der EU laufen kann
 
 **Ein Schritt, dessen Modell in der EU noch nicht verfügbar ist.** Braucht ein Verarbeitungsschritt ein Modell ohne EU-Bereitstellung, läuft er in den USA. Das ist im Verzeichnis und in der Datenschutzerklärung offengelegt. Heute betreffen die einzigen Schritte in dieser Lage unsere eigenen internen Engineering-Daten und berühren nie Kundendokumente.
 
@@ -66,7 +68,7 @@ Jeder Anbieter unten wird vom laufenden Produkt aufgerufen. Das [Verzeichnis der
 | | Anbieter | Was er sieht |
 |---|---|---|
 | Infrastruktur | Supabase (Datenbank und Dateispeicher), Vercel (die App selbst) | Alles, was Sie speichern; App-Verkehr |
-| KI | AWS Bedrock oder Anthropic, je nach Ihrer Einstellung; Voyage AI für die Bedeutungssuche | Dokumente und extrahierte Daten; nur kurze Zusammenfassungen |
+| KI | AWS Bedrock oder Anthropic, je nach Ihrer Einstellung; Voyage AI für die Bedeutungssuche, über einen EU-Endpunkt | Dokumente und extrahierte Daten; nur kurze Zusammenfassungen |
 | Bank und Steuern | GoCardless (Open Banking), WellData / cegadatapi.hu (ungarisches Firmenregister) | Kontodaten und Umsatzlisten; Steuernummern und Namen von Lieferanten |
 | E-Mail | Mailgun (eingehende Weiterleitung), Resend (ausgehende Benachrichtigungen) | Ganze eingehende E-Mails mit Anhängen, für einige Tage; Empfänger und Nachrichtentext |
 | Abrechnung und Sicherheit | Stripe, Cloudflare Turnstile | Rechnungskontaktdaten; Bot-Prüfungen bei der Anmeldung |
