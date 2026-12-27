@@ -67,7 +67,7 @@ Der erste Satz folgt der obigen Einstellung und ist das, was Ihr Buchhaltungssys
 
 ## Wegen fehlender USt-Codes zurückgehaltene Rechnungen
 
-Der **Hauptbuch**-Export lässt jede Rechnung weg, die eine Zeile ohne USt-Code hat, denn sie würde als unverbuchbares Fragment importiert. **RLB und Hessyn nicht**: sie liefern eine nicht codierte Rechnung mit einer leeren Zelle für die Erklärungszeile aus.
+Der **Hauptbuch**-Export lässt jede Rechnung weg, die eine Zeile ohne USt-Code hat, denn sie würde als unverbuchbares Fragment importiert. **RLB und Hessyn nicht**: sie liefern eine nicht codierte Rechnung mit einer leeren Zelle für die Erklärungszeile aus. Die Seite **RLB** listet diese Rechnungen vor dem Export im Fenster **Vor dem Export beheben** auf, denn bei einer Einkaufsposition mit 27% trägt RLB dann von selbst die Zeile 66 ein. Siehe [Hauptbuch](/ledger). Die Seite Hessyn warnt nicht davor.
 
 Die Datei wird trotzdem heruntergeladen. Eine Zeile unter den Filtern des Hauptbuchs sagt Ihnen, wie viele Rechnungen weggelassen werden, schon vor dem Export. Nach dem Export sagt sie auch, wie viele Rechnungen die Datei enthält. Der Link **Prüfen & beheben** öffnet die Rechnungsliste mit genau diesen Rechnungen. Auch die Datei listet sie auf, auf ihrem letzten Blatt **Excluded Invoices** (im CSV-Paket `excluded_invoices.csv`).
 

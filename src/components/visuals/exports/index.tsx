@@ -102,7 +102,7 @@ function RecordHeader({
   chip: React.ReactNode
 }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
       <div className="min-w-0">
         <div className="flex min-w-0 items-baseline gap-1.5">
           <span className="truncate font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
@@ -114,7 +114,7 @@ function RecordHeader({
         </div>
         <div className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">{meta}</div>
       </div>
-      <div className="ml-auto flex items-center gap-2">
+      <div className="flex items-center gap-2 sm:ml-auto">
         <span className="whitespace-nowrap text-xs font-semibold tabular-nums text-zinc-700 dark:text-zinc-300">{amount}</span>
         {chip}
       </div>

@@ -172,12 +172,13 @@ Auf den Buchungsreitern weist ein gelber Hinweis darauf hin, wenn der Zeitraum E
 
 #### Was RLB nicht einlesen kann
 
-Über der Suchleiste zeigt die Seite entweder grün **Bereit zum Export** oder gelb, wie viele Einträge zu beheben sind, mit **Prüfen & beheben**. Die Zahl fasst fünf Arten von Problemen zusammen:
+Über der Suchleiste zeigt die Seite entweder grün **Bereit zum Export** oder gelb, wie viele Einträge zu beheben sind, mit **Prüfen & beheben**. Die Zahl fasst sechs Arten von Problemen zusammen:
 
 - eine Rechnungsposition ohne Sachkonto: Die Rechnung hat keine Positionen, die Position hat keine Kategorie, oder ihre Kategorie hat keinen **Code**;
 - eine als **Keine Rechnung nötig** markierte Banktransaktion, deren Kategorie fehlt oder keinen **Code** hat;
 - eine Fremdwährungsrechnung noch ohne HUF-Kurs;
 - eine Rechnung, deren Positions-USt. nicht ihre USt.-Summe ergibt;
+- eine Rechnung mit einer Position ohne USt-Code;
 - eine Rechnung, deren Partner nicht verifiziert ist.
 
 **Prüfen & beheben** öffnet ein Fenster, das sie auflistet, und die meisten lassen sich dort direkt beheben.
@@ -193,9 +194,13 @@ Das Fenster **Vor dem Export beheben** mit je einem der vier Probleme, die sich 
 5. Eine Rechnung, deren Positions-USt. nicht zur Summe passt: **USt. aus Satz neu berechnen** setzt die USt. jeder Position aus ihrem Satz.
 6. **Jetzt exportieren** funktioniert, sobald nichts mehr übrig ist. Bis dahin exportieren Sie über das Menü **Exportieren**.
 
-Die fünfte Art, der Abschnitt **Rechnungen · nicht verifizierter Partner**, erscheint nur, wenn es eine solche Rechnung gibt. Die RLB-Datei übernimmt Partnername und Steuernummer nur von verifizierten Partnern, deshalb kämen diese Rechnungen mit leerem Partnernamen und ohne Steuernummer in die Datei. Das beheben Sie nicht im Fenster: **Partner öffnen** führt zur Seite Partner, wo **Alle Partner verifizieren** sie gemeinsam verifiziert, und **Rechnung öffnen** zur Rechnung, wo **Partner verifizieren** einen verifiziert. Siehe [Partner verwalten](/partners). Nach dem Verifizieren verschwindet die Rechnung aus dem Abschnitt.
+Die Abschnitte der beiden anderen Arten erscheinen nur, wenn es eine solche Rechnung gibt, und keine davon beheben Sie im Fenster.
 
-Eine behobene Zeile verschwindet sofort aus der Liste. Jeder Abschnitt zeigt bis zu 100 Zeilen und sagt es, wenn es mehr gibt; der Rest folgt, während Sie diese beheben. Das Fenster hält einen Export nie auf: Sind noch Einträge übrig, warnt **Exportieren**, dass sie nicht sauber importiert werden, und fragt nach, bevor es weitermacht. Nach Rechnungen mit nicht verifiziertem Partner fragt es gesondert.
+**Rechnungen · fehlender USt-Code**: Die RLB-Datei übernimmt die Erklärungszeile (die Zeilennummer der USt.-Erklärung) aus dem USt-Code der Position, deshalb kommt eine Position ohne Code mit leerer Erklärungszeile in die Datei. Bei einer Einkaufsposition mit 27% trägt RLB dann von selbst die Zeile 66 ein, bucht die USt. also als abziehbare Vorsteuer, und in RLB ist nicht zu sehen, dass das niemand entschieden hat. Der Abschnitt nennt je Rechnung die betroffenen Positionen, höchstens die ersten fünf. **Rechnung öffnen** führt zum Reiter **Positionen & USt.** der Rechnung, wo Sie den Code wählen. **Rechnungen mit unvollständigen USt-Codes öffnen** öffnet die Rechnungsliste mit diesen Rechnungen des Zeitraums. Hat das Unternehmen noch keine USt-Codes, führt der Link stattdessen zur Seite **USt-Codes**: Legen Sie sie zuerst dort an. Siehe [USt-Codes auf Rechnungen](/vat-codes-on-invoices). Sobald jede Position der Rechnung einen Code hat, verschwindet sie aus dem Abschnitt.
+
+**Rechnungen · nicht verifizierter Partner**: Die RLB-Datei übernimmt Partnername und Steuernummer nur von verifizierten Partnern, deshalb kämen diese Rechnungen mit leerem Partnernamen und ohne Steuernummer in die Datei. **Partner öffnen** führt zur Seite Partner, wo **Alle Partner verifizieren** sie gemeinsam verifiziert, und **Rechnung öffnen** zur Rechnung, wo **Partner verifizieren** einen verifiziert. Siehe [Partner verwalten](/partners). Nach dem Verifizieren verschwindet die Rechnung aus dem Abschnitt.
+
+Eine behobene Zeile verschwindet sofort aus der Liste. Jeder Abschnitt zeigt bis zu 100 Zeilen und sagt es, wenn es mehr gibt; der Rest folgt, während Sie diese beheben. Das Fenster hält einen Export nie auf: Sind noch Einträge übrig, warnt **Exportieren**, dass sie nicht sauber importiert werden, und fragt nach, bevor es weitermacht. Rechnungen ohne USt-Code zählen dort mit, außer bei einer Datei **Nur Bank**. Nach Rechnungen mit nicht verifiziertem Partner fragt es gesondert.
 
 Daneben kann ein eigener gelber Hinweis stehen: wie viele Zeilen von Umbuchungen zwischen eigenen Konten im Zeitraum auf einer anderen als der erwarteten Kategorie liegen. **Ansehen** öffnet eine Liste der Zeilen mit der aktuellen und der erwarteten Kategorie; die Kategorie legen Sie fest, indem Sie die Zeile öffnen. Die RLB-Datei verwendet den **Code** der Kategorie als Gegenkonto, deshalb gleicht sich eine Umbuchung nur aus, wenn ihre beiden Seiten auf derselben Kategorie liegen. Diese Zahl gehört nicht zu den zu behebenden Einträgen und hält den Export nicht auf. Zur Regel siehe [Transaktionstypen und „keine Rechnung nötig“](/transaction-types).
 
