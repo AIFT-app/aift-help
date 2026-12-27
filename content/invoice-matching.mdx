@@ -349,6 +349,29 @@ On the invoice's **Matching & payment** tab, the menu next to the payment status
 
 An invoice whose payment method is cash, on the document or in the NAV data, is closed as **Cash** automatically, unless its partner has a fixed payment method (see [Fixing a partner's payment method](/fixed-payment-method)).
 
+### A cash invoice that was paid by card
+
+Some suppliers issue an invoice as cash even when it was paid by card. When a supplier invoice marked as cash looks paid by card, it gets the **Looks paid by card** to-do, and the top of its **Matching & payment** tab shows what points to it:
+
+- **Bank account**: an unmatched card debit whose amount equals the invoice's (within 10 HUF for forint invoices), booked from the day before the issue date to 10 days after it.
+- **On the document**: a card slip noted when the invoice was read. The whole note is shown, so you also see when the slip is for another amount.
+
+AI Finance Team changes nothing by itself. You choose:
+
+| Answer | What happens |
+|---|---|
+| **Company card** | The payment method becomes **Card**, and the invoice is matched with the bank transaction and becomes **Paid**. When two bank transactions fit, choose the right one first. With no bank transaction, the invoice stays **Open** until the debit arrives |
+| **Private card** | The payment method becomes **Card**, and the invoice is closed with the reason "Paid with a private card", because no debit will arrive on the company's account |
+| **It was cash** | The invoice stays cash, and the question does not come back on it |
+
+Answering needs the "Edit invoices" permission, and matching the bank transaction also needs **Manage matching**. If the invoice was already handed over to the accounting software, the card says so: it has to be corrected there too.
+
+When this keeps happening with one partner, a [fixed payment method](/fixed-payment-method) prevents it on future invoices.
+
+### Why the payment method is what it is
+
+When someone set the payment method by hand, the lines under the payment status show what it was originally, who changed it and when. For an answer to the question above they also show the reason, for example **card debit on the bank account**. A change made from the menu asks for no reason. The **History** tab shows the same, together with closing, reopening and marking as cash.
+
 ## Closing an invoice that needs no settlement
 
 When an open supplier invoice will not be paid through AI Finance Team, typically because you transferred it by hand in the netbank, close it before its bank data arrives, so it cannot end up in a payment file. On the invoice's **Matching & payment** tab, open the menu next to the payment status, choose **Mark as closed**, write the reason (it is required, up to 500 characters) and click **Close**.

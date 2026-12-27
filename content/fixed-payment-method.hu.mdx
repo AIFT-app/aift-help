@@ -22,7 +22,7 @@ A valódi fizetési mód beállítása mindhármat egyszerre orvosolja. Nincs k�
 
 Akkor használja, ha a téves jelölés **következetes az adott partnernél**: a partner minden számlája készpénzt ír, és minden neki teljesített fizetés ott van a bankszámlakivonaton. Ez jellemzően a szállító pénztárgépének vagy számlázóprogramjának a sajátossága, nem pedig bárkinek a hibája.
 
-Egyszeri esetre **ne** használja. Ha egy egyébként átutalással fizetett partnernél egyetlen alkalommal készpénzzel fizetett, vagy fordítva, inkább azt az egy számlát javítsa: lásd [A már meglévő számlák javítása](#a-már-meglévő-számlák-javítása).
+Egyszeri esetre **ne** használja. Ha egy egyébként átutalással fizetett partnernél egyetlen alkalommal készpénzzel fizetett, vagy fordítva, inkább azt az egy számlát javítsa: lásd [A már meglévő számlák javítása](#a-már-meglévő-számlák-javítása). Ha egy készpénzes számla kártyás fizetésre utal, az AI Finance Team magától is megkérdezi, ez mi volt: lásd [Készpénzes számla, amelyet kártyával fizettek](/invoice-matching#készpénzes-számla-amelyet-kártyával-fizettek).
 
 > **Fordított irányban is működik.** Ha egy partner számlái *átutalást* írnak, de Ön mindig a házipénztárból fizet, állítsa a fizetési módot **Készpénz** értékre, és a számlái beérkezéskor lezárulnak ahelyett, hogy egy soha meg nem érkező banki kifizetésre várnának. Ez a funkció nem kapcsolja ki az automatikus lezárást, csak átirányítja.
 
@@ -80,7 +80,7 @@ Ha nem készpénzes módot választ, az automatikusan készpénzesként lezárt 
 
 A számla újranyitása visszateszi azt a párosításba. Ha a banki tranzakció már a rendszerben van, a kettő jellemzően egy percen belül egymásra talál, vagy kész párosításként, vagy megerősítésre váró javaslatként, attól függően, mennyire biztos a találat.
 
-A számlán kiválasztott fizetési mód mellett a **kézzel beállítva** felirat jelenik meg, és az adott számlára nézve végleges: sem a partner rögzített fizetési módja, sem a számla későbbi NAV-frissítése nem módosítja. Minden változtatás megjelenik a számla **Előzmények** fülén.
+A számlán kiválasztott fizetési mód alatt megjelenik, mi volt eredetileg, ki módosította és mikor, és a választás az adott számlára nézve végleges: sem a partner rögzített fizetési módja, sem a számla későbbi NAV-frissítése nem módosítja. Minden változtatás megjelenik a számla **Előzmények** fülén.
 
 A fizetési mód kiválasztásához és az újranyitáshoz is a „Számlák szerkesztése” jogosultság kell, ami más, mint a szabály beállításához szükséges.
 
@@ -88,7 +88,7 @@ Ha egy partnernél néhánynál több ragadt számla van, először a rögzítet
 
 ## Mit fog látni utána
 
-Azon a számlán, ahol a szabály érvényesült, a **Párosítás & fizetés** fülön a beállított fizetési mód jelenik meg, mellette egy megjegyzéssel, amely szerint az a partner rögzített fizetési módjából származik. Ez azért van ott, hogy a fizetési mód ne tűnjön hibának: egy NAV-os számlánál könnyen előfordulhat, hogy **Kártya** szerepel ott, miközben maga a dokumentum készpénzt ír. Ha később valaki kézzel más fizetési módot választ az adott számlán, a megjegyzés **kézzel beállítva** feliratra vált, és ez a választás erősebb a szabálynál.
+Azon a számlán, ahol a szabály érvényesült, a **Párosítás & fizetés** fülön a beállított fizetési mód jelenik meg, mellette egy megjegyzéssel, amely szerint az a partner rögzített fizetési módjából származik. Ez azért van ott, hogy a fizetési mód ne tűnjön hibának: egy NAV-os számlánál könnyen előfordulhat, hogy **Kártya** szerepel ott, miközben maga a dokumentum készpénzt ír. Ha később valaki kézzel más fizetési módot választ az adott számlán, a megjegyzés helyett az látszik, ki módosította és mikor, és ez a választás erősebb a szabálynál.
 
 A számla saját címkéi rövidebbek, mint a partner legördülő listájában szereplők, így a **Bankkártya** értékkel beállított szabály a számlán **Kártya** néven olvasható. Ugyanarról van szó.
 
