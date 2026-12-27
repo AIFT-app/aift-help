@@ -49,9 +49,11 @@ Az oldal a **Feldolgozási régió** szakasszal kezdődik. Legfelül az **AI-mod
 
 A **Feldolgozott számlák** beállítás (bejövő és kimenő számlák, vagy csak bejövők) a **Beállítások ▸ Könyvelési alapértelmezések** oldalon van, a **Könyvelőprogram** alatt.
 
-### Két dolog, ami bármelyik beállítás mellett futhat az EU-n kívül
+### A jelentés szerinti keresés minden beállítás mellett az EU-ban fut
 
-**Jelentés szerinti keresés.** Az a funkció, amely nem kulcsszó, hanem értelem szerint talál meg rekordokat, egy egyesült államokbeli beágyazás-szolgáltatót használ. Ez kizárólag egy rövid, AI által írt összefoglalót vagy az Ön keresőkifejezését kapja meg, dokumentumot soha. A nyilvántartás szerint ez a szolgáltató semmit nem őriz meg és semmin nem tanul.
+Az a funkció, amely nem kulcsszó, hanem értelem szerint talál meg rekordokat, a Voyage AI modelljeit használja egy uniós végponton, bármelyik régió van is beállítva a munkaterületen. A szolgáltató egyesült államokbeli cég, a szöveget azonban az EU-ban dolgozza fel. Kizárólag egy rövid, AI által írt összefoglalót vagy az Ön keresőkifejezését kapja meg, dokumentumot soha. A nyilvántartás szerint semmit nem őriz meg és semmin nem tanul.
+
+### Egy dolog, ami bármelyik beállítás mellett futhat az EU-n kívül
 
 **Olyan lépés, amelynek a modellje még nem érhető el az EU-ban.** Ha egy feldolgozási lépéshez olyan modell kell, amelynek nincs EU-s telepítése, az a lépés az Egyesült Államokban fut. Ezt a nyilvántartás és az Adatkezelési tájékoztató közzéteszi. Ma az egyedüli ilyen helyzetben lévő lépések a saját belső mérnöki adatainkat kezelik, és soha nem érintenek ügyféldokumentumot.
 
@@ -66,7 +68,7 @@ Az alábbi szolgáltatók mindegyikét a működő termék hívja meg. A kötele
 | | Szolgáltató | Mit lát |
 |---|---|---|
 | Infrastruktúra | Supabase (adatbázis és fájltároló), Vercel (maga az alkalmazás) | Mindent, amit tárol; az alkalmazás forgalmát |
-| AI | AWS Bedrock vagy Anthropic, a beállítása szerint; Voyage AI a jelentés szerinti kereséshez | Dokumentumokat és kinyert adatokat; csak rövid összefoglalókat |
+| AI | AWS Bedrock vagy Anthropic, a beállítása szerint; Voyage AI a jelentés szerinti kereséshez, uniós végponton | Dokumentumokat és kinyert adatokat; csak rövid összefoglalókat |
 | Bank és adó | GoCardless (nyílt bankolás), WellData / cegadatapi.hu (magyar cégnyilvántartás) | Számlaadatokat és tranzakciós listákat; szállítói adószámokat és neveket |
 | E-mail | Mailgun (beérkező továbbítás), Resend (kimenő értesítések) | Teljes beérkező e-maileket csatolmányokkal, néhány napig; címzetteket és üzenetszöveget |
 | Számlázás és biztonság | Stripe, Cloudflare Turnstile | Számlázási kapcsolattartási adatokat; bejelentkezési botellenőrzéseket |

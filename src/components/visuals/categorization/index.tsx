@@ -3,7 +3,7 @@
 // Not an app screen: the app never shows the two taxonomies' thresholds
 // together, and four numbers in prose do not survive a reading. The bands are
 // the real ones (aift-api _shared/categorization-threshold.ts and
-// _shared/categorize-line-items.ts, origin/main 2026-09-23).
+// _shared/categorize-line-items.ts, origin/main 2026-12-27).
 //
 // The aift-web files this figure copies, one `mirrors:` line each. aift-web
 // scripts/help-impact.mjs reads them to flag this figure when one changes;

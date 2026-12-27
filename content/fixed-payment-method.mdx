@@ -49,11 +49,12 @@ Setting it needs the "Edit master data" permission, and the partner pages are ac
 
 Leaving it on **None** means no rule: the invoice's own payment method is used, exactly as before.
 
-### Three things that quietly switch it off
+### Two things that quietly switch it off
 
 - **The partner must be verified**, and the invoice's counterparty must be linked to it. An invoice whose counterparty was never linked never picks the rule up.
 - **Archiving the partner makes the rule inert.** The value is kept and comes back if you restore the partner.
-- **Merging loses it.** A merge carries the tax number, country, address, aliases and name patterns to the surviving partner, but not the fixed payment method, and then archives the one that held it. Set it again on the survivor.
+
+**Merging partners keeps it.** If the partner that stays has no fixed payment method, it takes over the other partner's. If the two have different ones, the merge dialog asks which to keep. A method the remaining partner takes over applies to invoices that arrive after the merge. See [Merging partners](/partners#merging-partners).
 
 It also has no direction filter: it applies to your **sales** invoices to that partner exactly as it does to purchase invoices.
 
