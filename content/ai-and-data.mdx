@@ -49,9 +49,11 @@ The page starts with **Processing region**. At the top are the **AI model** and 
 
 The **Invoices processed** setting (purchase and sales invoices, or purchases only) is at **Settings ▸ Ledger defaults**, under **Accounting software**.
 
-### Two things that can run outside the EU on any setting
+### Semantic search runs in the EU on every setting
 
-**Semantic search.** The feature that finds records by meaning rather than keyword uses an embedding provider in the United States. It receives only a short AI-written summary or your search phrase, never a document. Per the register that provider keeps nothing and trains on nothing.
+The feature that finds records by meaning rather than keyword uses Voyage AI models on an EU endpoint, whichever region the workspace is set to. The provider is a US company, but the text is processed in the EU. It receives only a short AI-written summary or your search phrase, never a document. Per the register it keeps nothing and trains on nothing.
+
+### One thing that can run outside the EU on any setting
 
 **A step whose model is not available in the EU yet.** If a processing step needs a model that has no EU deployment, it runs in the US. This is disclosed in the register and the Privacy Notice. Today the only steps in that position handle our own internal engineering data and never touch customer documents.
 
@@ -66,7 +68,7 @@ Every provider below is called by the running product. The [Sub-processor Regist
 | | Provider | What it sees |
 |---|---|---|
 | Infrastructure | Supabase (database and file storage), Vercel (the app itself) | Everything you store; app traffic |
-| AI | AWS Bedrock or Anthropic, per your setting; Voyage AI for semantic search | Documents and extracted data; short summaries only |
+| AI | AWS Bedrock or Anthropic, per your setting; Voyage AI for semantic search, on an EU endpoint | Documents and extracted data; short summaries only |
 | Banking and tax | GoCardless (open banking), WellData / cegadatapi.hu (Hungarian company register) | Account details and transaction feeds; supplier tax numbers and names |
 | Email | Mailgun (inbound forwarding), Resend (outbound notifications) | Whole incoming emails with attachments, for a few days; recipients and message text |
 | Billing and security | Stripe, Cloudflare Turnstile | Billing contact details; sign-in bot checks |

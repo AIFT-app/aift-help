@@ -54,7 +54,7 @@ const en: Copy = {
     { kind: 'Classified with low confidence', dest: 'Needs review', note: 'Flagged for a person, whether or not it also went to extraction.', tone: 'wait' },
   ],
   footnote: 'Nothing is ever sent back to the sender, for success or failure.',
-  alt: 'A table of the five places a forwarded attachment can land: Invoices, the invoice Attachments tab or Unlinked attachments for supporting documents, parked as Awaiting extractor, the accountant-side Documents page, or flagged under Needs review.',
+  alt: 'A table of the five places a forwarded attachment can land: Invoices, the invoice Attachments tab or Unlinked attachments for supporting documents, parked as Awaiting extractor, the Documents page, or flagged under Needs review.',
 }
 
 const hu: Copy = {
@@ -78,7 +78,7 @@ const hu: Copy = {
     { kind: 'Alacsony magabiztossággal besorolva', dest: 'Áttekintés szükséges', note: 'Emberi döntésre jelölve, akkor is, ha kinyerésre is ment.', tone: 'wait' },
   ],
   footnote: 'A feladó soha nem kap visszajelzést, sem sikerről, sem hibáról.',
-  alt: 'Táblázat az öt helyről, ahová egy továbbított melléklet kerülhet: Számlák, alátámasztó dokumentumként a számla Mellékletek füle vagy a Nem kapcsolt mellékletek, Kinyerőre vár állapotban félretéve, a könyvelői Dokumentumok oldal, vagy az Áttekintés szükséges alá jelölve.',
+  alt: 'Táblázat az öt helyről, ahová egy továbbított melléklet kerülhet: Számlák, alátámasztó dokumentumként a számla Mellékletek füle vagy a Nem kapcsolt mellékletek, Kinyerőre vár állapotban félretéve, a Dokumentumok oldal, vagy az Áttekintés szükséges alá jelölve.',
 }
 
 const de: Copy = {
@@ -102,7 +102,7 @@ const de: Copy = {
     { kind: 'Mit geringer Sicherheit klassifiziert', dest: 'Prüfung erforderlich', note: 'Für eine Person markiert, auch wenn es zusätzlich extrahiert wurde.', tone: 'wait' },
   ],
   footnote: 'An den Absender geht nie eine Rückmeldung, weder bei Erfolg noch bei Fehlern.',
-  alt: 'Eine Tabelle der fünf Orte, an denen ein weitergeleiteter Anhang landen kann: Rechnungen, als Nachweisdokument der Reiter Anhänge der Rechnung oder Nicht verknüpfte Anhänge, geparkt als Wartet auf Extraktor, die kanzleiseitige Seite Dokumente, oder markiert unter Prüfung erforderlich.',
+  alt: 'Eine Tabelle der fünf Orte, an denen ein weitergeleiteter Anhang landen kann: Rechnungen, als Nachweisdokument der Reiter Anhänge der Rechnung oder Nicht verknüpfte Anhänge, geparkt als Wartet auf Extraktor, die Seite Dokumente, oder markiert unter Prüfung erforderlich.',
 }
 
 export const intakeCopy: Record<Locale, Copy> = { en, hu, de }
