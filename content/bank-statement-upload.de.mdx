@@ -39,13 +39,15 @@ Sind die Zeilen geschrieben, übernimmt dieselbe Strecke, die auch Open-Banking-
 
 Eine Auszugszeile, die genau **einer** Transaktion entspricht, die Sie auf diesem Konto bereits haben, mit gleichem Buchungsdatum und gleichem Betrag, wird **in diese zusammengeführt** statt zusätzlich angelegt. Sie erhalten eine Transaktion, die beide Quellen trägt, und genau das wollen Sie, wenn Open Banking die Bewegung schon eingebracht hat. Sagt die Beschreibung oder der Verwendungszweck des Auszugs mehr als der Bank-Feed, behält die Transaktion den vollständigeren Text, ergänzt um die Wörter, die nur der Auszug hat. Die Kategorie, die die Transaktion schon hat, bleibt unverändert.
 
-Deshalb liest sich die Spalte **Transaktionen** als Verhältnis, zum Beispiel `24 / 26`: sechsundzwanzig Zeilen wurden extrahiert, vierundzwanzig wurden zu neuen Transaktionen, und zwei gingen in bereits vorhandenen Transaktionen auf.
+Die Spalte **Transaktionen** zeigt das für jeden Auszug: wie viele Zeilen er hat und was aus ihnen wurde. **26 Zeilen** mit **24 neu, 2 schon vorhanden** darunter bedeutet, dass vierundzwanzig zu neuen Transaktionen wurden und zwei in bereits vorhandenen Transaktionen aufgingen. Hat Open Banking schon alles eingebracht, steht dort **alle schon vorhanden**: Es fehlt nichts, und nichts wurde doppelt angelegt.
+
+Darunter können zwei bernsteinfarbene Zeilen stehen. **3 Zeilen ausgelassen** bedeutet, dass aus drei Zeilen keine Transaktion wurde: Öffnen Sie den Auszug und vergleichen Sie ihn mit dem PDF. **2 Duplikate** zählt die Transaktionen des Auszugs, die als Duplikat markiert sind.
 
 Wo die Zusammenführung mehrdeutig wäre, wird nichts zusammengeführt. Zwei Zeilen am selben Tag über denselben Betrag, oder zwei vorhandene Transaktionen, die beide passen, werden alle eingefügt. Prüfen Sie diese von Hand.
 
 ## Der Reiter Kontoauszüge
 
-Der Reiter **Kontoauszüge** auf der Seite Banktransaktionen listet jeden Upload auf: die Datei, den Zeitraum, das Konto, das Transaktionsverhältnis, die Zahl der Duplikate, den Status mit seinen Aktionen und den Zeitpunkt des Uploads. Während ein Auszug extrahiert wird, zeigt das Verhältnis stattdessen den Seitenfortschritt, mit einem Balken.
+Der Reiter **Kontoauszüge** auf der Seite Banktransaktionen listet jeden Upload auf: die Datei, den Zeitraum, das Konto, die Zeilen und was aus ihnen wurde, den Status mit seinen Aktionen und den Zeitpunkt des Uploads. Während ein Auszug extrahiert wird, zeigt die Spalte stattdessen den Seitenfortschritt, mit einem Balken.
 
 <StatementsTabFigure>
 Vier Auszüge: einer ist fertig, einer liest noch Seiten, einer hat kein Bankkonto gefunden und wartet auf **Import abschließen**, und einer hat noch nicht begonnen.

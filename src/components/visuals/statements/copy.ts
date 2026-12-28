@@ -10,7 +10,6 @@ export const UI_KEYS = [
   'transactions.statements.header_period',
   'transactions.statements.header_account',
   'transactions.statements.header_transactions',
-  'transactions.statements.header_duplicates',
   'transactions.statements.header_status_actions',
   'transactions.statements.header_uploaded',
   'transactions.statements.status_completed',
@@ -18,7 +17,10 @@ export const UI_KEYS = [
   'transactions.statements.status_failed',
   'transactions.statements.status_pending',
   'transactions.statements.pages_progress',
-  'transactions.statements.transactions_ratio',
+  'transactions.statements.rows_total',
+  'transactions.statements.rows_new',
+  'transactions.statements.rows_present',
+  'transactions.statements.rows_not_imported',
   'transactions.statements.unmatched_with_number',
   'transactions.statements.needs_bank_account_with_number',
   'transactions.statements.complete_import',
@@ -37,7 +39,9 @@ type Copy = {
   rendered: {
     periodAug: string
     periodJul: string
-    ratio: string
+    rows: string
+    rowsOutcome: string
+    rowsFailed: string
     pages: string
     unmatched: string
     needsAccount: string
@@ -70,7 +74,6 @@ const en: Copy = {
     'transactions.statements.header_period': "Period",
     'transactions.statements.header_account': "Account",
     'transactions.statements.header_transactions': "Transactions",
-    'transactions.statements.header_duplicates': "Duplicates",
     'transactions.statements.header_status_actions': "Status / Actions",
     'transactions.statements.header_uploaded': "Uploaded",
     'transactions.statements.status_completed': "Completed",
@@ -78,7 +81,10 @@ const en: Copy = {
     'transactions.statements.status_failed': "Failed",
     'transactions.statements.status_pending': "Pending",
     'transactions.statements.pages_progress': "{processed} / {total} pages",
-    'transactions.statements.transactions_ratio': "{inserted} / {extracted}",
+    'transactions.statements.rows_total': "{count, plural, one {# row} other {# rows}}",
+    'transactions.statements.rows_new': "{count} new",
+    'transactions.statements.rows_present': "{count} already there",
+    'transactions.statements.rows_not_imported': "not imported yet",
     'transactions.statements.unmatched_with_number': "{number}: unmatched",
     'transactions.statements.needs_bank_account_with_number': "No bank account found for {number}. Add the account to the company: the import completes when you save it.",
     'transactions.statements.complete_import': "Complete import",
@@ -92,7 +98,9 @@ const en: Copy = {
   rendered: {
     "periodAug": "2026-08-01 – 2026-08-31",
     "periodJul": "2026-07-01 – 2026-07-31",
-    "ratio": "24 / 26",
+    "rows": "26 rows",
+    "rowsOutcome": "24 new, 2 already there",
+    "rowsFailed": "41 rows",
     "pages": "3 / 12 pages",
     "unmatched": "99999999-11111111-22222222: unmatched",
     "needsAccount": "No bank account found for 99999999-11111111-22222222. Add the account to the company: the import completes when you save it.",
@@ -101,7 +109,7 @@ const en: Copy = {
     "uploadedFailed": "2 days ago",
     "uploadedPending": "Today"
   },
-  help: { alt: "The Statements tab: four uploaded bank statements in a table, one completed with a 24 of 26 transactions ratio, one extracting with page progress, one failed with no bank account found and a Complete import link, and one pending with Extract, Assign account and Dismiss." },
+  help: { alt: "The Statements tab: four uploaded bank statements in a table, one completed with 26 rows, 24 new and 2 already there, one extracting with page progress, one failed with no bank account found and a Complete import link, and one pending with Extract, Assign account and Dismiss." },
 }
 
 const hu: Copy = {
@@ -110,7 +118,6 @@ const hu: Copy = {
     'transactions.statements.header_period': "Időszak",
     'transactions.statements.header_account': "Számla",
     'transactions.statements.header_transactions': "Tranzakciók",
-    'transactions.statements.header_duplicates': "Duplikációk",
     'transactions.statements.header_status_actions': "Állapot / Műveletek",
     'transactions.statements.header_uploaded': "Feltöltve",
     'transactions.statements.status_completed': "Kész",
@@ -118,7 +125,10 @@ const hu: Copy = {
     'transactions.statements.status_failed': "Sikertelen",
     'transactions.statements.status_pending': "Függőben",
     'transactions.statements.pages_progress': "{processed} / {total} oldal",
-    'transactions.statements.transactions_ratio': "{inserted} / {extracted}",
+    'transactions.statements.rows_total': "{count} sor",
+    'transactions.statements.rows_new': "{count} új",
+    'transactions.statements.rows_present': "{count} már benn volt",
+    'transactions.statements.rows_not_imported': "még nincs importálva",
     'transactions.statements.unmatched_with_number': "{number}: nem párosított",
     'transactions.statements.needs_bank_account_with_number': "Nincs bankszámla ehhez: {number}. Vedd fel a bankszámlát a céghez: mentéskor az importálás magától befejeződik.",
     'transactions.statements.complete_import': "Importálás befejezése",
@@ -132,7 +142,9 @@ const hu: Copy = {
   rendered: {
     "periodAug": "2026-08-01 – 2026-08-31",
     "periodJul": "2026-07-01 – 2026-07-31",
-    "ratio": "24 / 26",
+    "rows": "26 sor",
+    "rowsOutcome": "24 új, 2 már benn volt",
+    "rowsFailed": "41 sor",
     "pages": "3 / 12 oldal",
     "unmatched": "99999999-11111111-22222222: nem párosított",
     "needsAccount": "Nincs bankszámla ehhez: 99999999-11111111-22222222. Vedd fel a bankszámlát a céghez: mentéskor az importálás magától befejeződik.",
@@ -141,7 +153,7 @@ const hu: Copy = {
     "uploadedFailed": "2 napja",
     "uploadedPending": "Ma"
   },
-  help: { alt: "A Bankkivonatok fül: négy feltöltött bankkivonat egy táblázatban, az egyik kész 26-ból 24 tranzakcióval, az egyik kinyerés alatt oldaljelzővel, az egyik sikertelen, mert nincs hozzá bankszámla, és Importálás befejezése hivatkozással, az egyik pedig függőben, Kinyerés, Számla hozzárendelése és Elvetés gombokkal." },
+  help: { alt: "A Bankkivonatok fül: négy feltöltött bankkivonat egy táblázatban, az egyik kész 26 sorral, amelyből 24 új és 2 már benn volt, az egyik kinyerés alatt oldaljelzővel, az egyik sikertelen, mert nincs hozzá bankszámla, és Importálás befejezése hivatkozással, az egyik pedig függőben, Kinyerés, Számla hozzárendelése és Elvetés gombokkal." },
 }
 
 const de: Copy = {
@@ -150,7 +162,6 @@ const de: Copy = {
     'transactions.statements.header_period': "Zeitraum",
     'transactions.statements.header_account': "Konto",
     'transactions.statements.header_transactions': "Transaktionen",
-    'transactions.statements.header_duplicates': "Duplikate",
     'transactions.statements.header_status_actions': "Status / Aktionen",
     'transactions.statements.header_uploaded': "Hochgeladen",
     'transactions.statements.status_completed': "Abgeschlossen",
@@ -158,7 +169,10 @@ const de: Copy = {
     'transactions.statements.status_failed': "Fehlgeschlagen",
     'transactions.statements.status_pending': "Ausstehend",
     'transactions.statements.pages_progress': "{processed} / {total} Seiten",
-    'transactions.statements.transactions_ratio': "{inserted} / {extracted}",
+    'transactions.statements.rows_total': "{count, plural, one {# Zeile} other {# Zeilen}}",
+    'transactions.statements.rows_new': "{count} neu",
+    'transactions.statements.rows_present': "{count} schon vorhanden",
+    'transactions.statements.rows_not_imported': "noch nicht importiert",
     'transactions.statements.unmatched_with_number': "{number}: nicht zugeordnet",
     'transactions.statements.needs_bank_account_with_number': "Kein Bankkonto für {number} gefunden. Legen Sie das Konto beim Unternehmen an: der Import wird beim Speichern abgeschlossen.",
     'transactions.statements.complete_import': "Import abschließen",
@@ -172,7 +186,9 @@ const de: Copy = {
   rendered: {
     "periodAug": "2026-08-01 – 2026-08-31",
     "periodJul": "2026-07-01 – 2026-07-31",
-    "ratio": "24 / 26",
+    "rows": "26 Zeilen",
+    "rowsOutcome": "24 neu, 2 schon vorhanden",
+    "rowsFailed": "41 Zeilen",
     "pages": "3 / 12 Seiten",
     "unmatched": "99999999-11111111-22222222: nicht zugeordnet",
     "needsAccount": "Kein Bankkonto für 99999999-11111111-22222222 gefunden. Legen Sie das Konto beim Unternehmen an: der Import wird beim Speichern abgeschlossen.",
@@ -181,7 +197,7 @@ const de: Copy = {
     "uploadedFailed": "vor 2 Tagen",
     "uploadedPending": "Heute"
   },
-  help: { alt: "Der Reiter Kontoauszüge: vier hochgeladene Kontoauszüge in einer Tabelle, einer abgeschlossen mit 24 von 26 Transaktionen, einer in Extraktion mit Seitenfortschritt, einer fehlgeschlagen ohne gefundenes Bankkonto und mit dem Link Import abschließen, und einer ausstehend mit Extrahieren, Konto zuweisen und Verwerfen." },
+  help: { alt: "Der Reiter Kontoauszüge: vier hochgeladene Kontoauszüge in einer Tabelle, einer abgeschlossen mit 26 Zeilen, 24 neu und 2 schon vorhanden, einer in Extraktion mit Seitenfortschritt, einer fehlgeschlagen ohne gefundenes Bankkonto und mit dem Link Import abschließen, und einer ausstehend mit Extrahieren, Konto zuweisen und Verwerfen." },
 }
 
 export const statementsCopy: Record<Locale, Copy> = { en, hu, de }
