@@ -3,7 +3,7 @@
 // Rebuilt 1:1 from aift-web (origin/main, 2026-09-23), class for class:
 //   StatementsTab  src/app/(app)/workspaces/[workspaceId]/transactions/
 //                  _components/StatementsTab.tsx
-// Four rows carry most of the article: the transactions ratio, page progress,
+// Four rows carry most of the article: the rows and their outcome, page progress,
 // the failed-with-no-account row and its Complete import link, and a pending
 // row with its three actions. Labels come from ./copy.ts; the statements are
 // fictional.
@@ -56,28 +56,27 @@ export function StatementsTabFigure({ locale, children }: FigureProps) {
                     <th className={TH}>{k('header_period')}</th>
                     <th className={TH}>{k('header_account')}</th>
                     <th className={TH_RIGHT}>{k('header_transactions')}</th>
-                    <th className={TH_RIGHT}>{k('header_duplicates')}</th>
                     <th className={TH}>{k('header_status_actions')}</th>
                     <th className={TH}>{k('header_uploaded')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
-                  {/* Completed: the ratio is the whole point of this row. */}
+                  {/* Completed: the rows and their outcome are the point of this row. */}
                   <tr className="cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
                     <td className="px-4 py-3">
                       <span className="font-medium text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400">
                         {FILES.completed}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">{r.periodAug}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-zinc-600 dark:text-zinc-400">{r.periodAug}</td>
                     <td className="px-4 py-3">
                       <span className="text-zinc-600 dark:text-zinc-400">{ACCOUNTS.completed}</span>
                     </td>
                     <td className="px-4 py-3 text-right text-zinc-700 dark:text-zinc-300">
-                      <span>{r.ratio}</span>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <span className="text-zinc-400">&mdash;</span>
+                      <span className="block whitespace-nowrap tabular-nums">
+                        <span className="block">{r.rows}</span>
+                        <span className="block text-xs text-zinc-500 dark:text-zinc-400">{r.rowsOutcome}</span>
+                      </span>
                     </td>
                     <td className="px-4 py-3">
                       <Badge color="green">{k('status_completed')}</Badge>
@@ -87,14 +86,14 @@ export function StatementsTabFigure({ locale, children }: FigureProps) {
                     </td>
                   </tr>
 
-                  {/* Extracting: page progress replaces the ratio. */}
+                  {/* Extracting: page progress replaces the rows. */}
                   <tr className="cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
                     <td className="px-4 py-3">
                       <span className="font-medium text-zinc-900 hover:text-blue-600 dark:text-zinc-100 dark:hover:text-blue-400">
                         {FILES.extracting}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">&mdash;</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-zinc-600 dark:text-zinc-400">&mdash;</td>
                     <td className="px-4 py-3">
                       <span className="text-zinc-600 dark:text-zinc-400">{ACCOUNTS.extracting}</span>
                     </td>
@@ -108,9 +107,6 @@ export function StatementsTabFigure({ locale, children }: FigureProps) {
                           />
                         </div>
                       </div>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <span className="text-zinc-400">&mdash;</span>
                     </td>
                     <td className="px-4 py-3">
                       <Badge color="blue">{k('status_extracting')}</Badge>
@@ -127,7 +123,7 @@ export function StatementsTabFigure({ locale, children }: FigureProps) {
                         {FILES.failed}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">{r.periodJul}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-zinc-600 dark:text-zinc-400">{r.periodJul}</td>
                     <td className="px-4 py-3">
                       <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
                         <span className="text-sm" aria-hidden="true">
@@ -137,10 +133,10 @@ export function StatementsTabFigure({ locale, children }: FigureProps) {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right text-zinc-700 dark:text-zinc-300">
-                      <span>0 / 41</span>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <span className="text-zinc-400">&mdash;</span>
+                      <span className="block whitespace-nowrap tabular-nums">
+                        <span className="block">{r.rowsFailed}</span>
+                        <span className="block text-xs text-zinc-500 dark:text-zinc-400">{k('rows_not_imported')}</span>
+                      </span>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-col items-start gap-1">
@@ -165,7 +161,7 @@ export function StatementsTabFigure({ locale, children }: FigureProps) {
                         {FILES.pending}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">&mdash;</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-zinc-600 dark:text-zinc-400">&mdash;</td>
                     <td className="px-4 py-3">
                       <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
                         <span className="text-sm" aria-hidden="true">
@@ -175,9 +171,6 @@ export function StatementsTabFigure({ locale, children }: FigureProps) {
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right text-zinc-700 dark:text-zinc-300">
-                      <span className="text-zinc-400">&mdash;</span>
-                    </td>
-                    <td className="px-4 py-3 text-right">
                       <span className="text-zinc-400">&mdash;</span>
                     </td>
                     <td className="px-4 py-3">

@@ -39,13 +39,15 @@ When the rows are written, the same pipeline that handles open-banking transacti
 
 A statement line that exactly matches **one** transaction you already have in that account, same booking date and same amount, is **merged into it** rather than added. You end up with one transaction carrying both sources, which is what you want when open banking already brought the movement in. If the statement's description or reference says more than the bank feed's, the transaction keeps the fuller text, with the words only the statement has added to it. The category the transaction already has stays as it is.
 
-That is why the **Transactions** column reads as a ratio, for example `24 / 26`: twenty-six lines were extracted, twenty-four became new transactions, and two folded into transactions that were already there.
+The **Transactions** column shows this for each statement: how many rows it has, and what became of them. **26 rows** with **24 new, 2 already there** under it means that twenty-four became new transactions and two were merged into transactions you already had. When open banking brought in everything first, it says **all already there**: nothing is missing, and nothing was added twice.
+
+Two amber lines can follow. **3 rows left out** means that no transaction was made from three rows: open the statement and compare it with the PDF. **2 duplicates** counts the statement's transactions that are marked as a duplicate.
 
 Where the fold would be ambiguous, nothing is folded. Two lines on the same day for the same amount, or two existing transactions that both match, are all inserted. Check those by eye.
 
 ## The Statements Tab
 
-The **Statements** tab on the Bank transactions page lists every upload: the file, the period, the account, the transactions ratio, the duplicate count, the status with its actions, and when it was uploaded. While a statement is extracting the ratio shows page progress instead, with a bar.
+The **Statements** tab on the Bank transactions page lists every upload: the file, the period, the account, the rows and what became of them, the status with its actions, and when it was uploaded. While a statement is extracting the column shows page progress instead, with a bar.
 
 <StatementsTabFigure>
 Four statements: one finished, one still reading pages, one that found no bank account and is waiting for **Complete import**, and one that has not started.
