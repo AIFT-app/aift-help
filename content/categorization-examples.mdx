@@ -26,6 +26,7 @@ This is the part worth understanding, because there are two very different outco
 These conditions govern the direct route:
 
 - **On an invoice, it has to be the same partner.** The invoice's partner is the example's, or, where the example has no recorded partner, the partner's name is the same (ignoring case, accents and spaces). On an invoice without a partner the direct route is refused, and on a similar line of another partner the example only goes to the AI. Bank transactions do not have this condition.
+- **On an invoice, not when the company has booked it two ways.** If two examples of the company fit the line and name different categories, neither books it. The AI gets both and decides.
 
 The other two apply to captured examples only:
 
@@ -34,7 +35,7 @@ The other two apply to captured examples only:
 
 Outside those bounds the example is **demoted, not discarded**: it still rides the prompt as a hint.
 
-> **A hand-added example has no amount range at all, so within its partner it books unconditionally, at any amount and in any currency.** That is the sharp edge of pre-loading examples for a new client. It is often what you want, but it is stronger than what a captured example does.
+> **A hand-added example has no amount range at all, so within its partner it books at any amount and in any currency, unless another example that fits the line names a different category.** That is the sharp edge of pre-loading examples for a new client. It is often what you want, but it is stronger than what a captured example does.
 
 ## When One Workspace Books Several Companies
 
@@ -88,9 +89,9 @@ That number does not mean the same thing everywhere. On transaction-type and VAT
 
 A hand-added example starts with a weight of three, deliberately above the noise floor of a single organic correction. The weight decides its place in the list and for the AI, but it is not a correction, so it is not shown as a number. A line is **Manual** as soon as a person added or changed any of its examples.
 
-You can search by partner or description, filter by category, and filter by source. **Filter by partner** narrows to one partner's examples, and **Superseded only** shows the examples a newer correction replaced. When the workspace has two or more companies you can also pick a company: the list then shows what the AI uses for it, its own examples first, then the **Every company** ones. The list is ordered by how often an example has been seen, except that examples superseded in the last 30 days come first.
+You can search by partner or description, filter by category, and filter by source. **Filter by partner** narrows to one partner's examples, and **Superseded only** shows the examples a newer correction replaced (see below). When the workspace has two or more companies you can also pick a company: the list then shows what the AI uses for it, its own examples first, then the **Every company** ones. The list is ordered by how often an example has been seen, except that examples superseded in the last 30 days come first.
 
-**Superseded.** When a person corrects a line and the correction contradicts an earlier example of the same partner, the same company and similar text, the earlier example is marked **Superseded**, with "Newer example: …" naming the category and date. A superseded example is no longer given to the AI and never books by itself. The lines it had booked are marked for review; see [When a correction contradicts an earlier one](/categorization).
+**Superseded.** Earlier, a correction that contradicted an older example replaced it. Those older examples still read **Superseded**, with "Newer example: …" naming the category and date, are not given to the AI and never book by themselves. New corrections no longer replace an example: both stay in use, and the AI decides between them. See [When a correction contradicts an earlier one](/categorization).
 
 ## Adding, Editing And Removing By Hand
 
