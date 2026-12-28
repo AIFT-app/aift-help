@@ -26,6 +26,7 @@ Ezt érdemes megérteni, mert két nagyon különböző kimenet van.
 A közvetlen útvonalat ezek a feltételek szabályozzák:
 
 - **Számlán ugyanannak a partnernek kell lennie.** A számla partnere egyezik a példáéval, vagy ha a példánál nincs rögzített partner, a partner neve egyezik (kis- és nagybetűtől, ékezettől és szóközöktől függetlenül). Partner nélküli számlán a közvetlen útvonal elmarad, más partner hasonló tételénél a példa csak az AI elé kerül. A banki tranzakciókra ez a feltétel nem vonatkozik.
+- **Számlán akkor sem, ha a cég kétféleképpen könyvelte.** Ha a cég két példája is illik a tételre, de más kategóriát mond, egyik sem könyveli le. Az AI mindkettőt megkapja, és ő dönt.
 
 A másik kettő csak a rögzített példákra vonatkozik:
 
@@ -34,7 +35,7 @@ A másik kettő csak a rögzített példákra vonatkozik:
 
 Ezeken a határokon kívül a példát a rendszer **lefokozza, nem dobja el**: jelzésként továbbra is az AI elé kerül.
 
-> **A kézzel felvett példának egyáltalán nincs összegsávja, ezért a partnerén belül feltétel nélkül könyvel, bármilyen összegnél és bármilyen pénznemben.** Ez az éles széle annak, amikor egy új ügyfélhez előre felvesz példákat. Gyakran éppen ezt szeretné, de erősebb annál, amit egy rögzített példa tesz.
+> **A kézzel felvett példának egyáltalán nincs összegsávja, ezért a partnerén belül bármilyen összegnél és bármilyen pénznemben könyvel, kivéve, ha a tételre illő másik példa más kategóriát mond.** Ez az éles széle annak, amikor egy új ügyfélhez előre felvesz példákat. Gyakran éppen ezt szeretné, de erősebb annál, amit egy rögzített példa tesz.
 
 ## Ha egy munkaterületen több cég van
 
@@ -88,9 +89,9 @@ Ez a szám nem mindenhol ugyanazt jelenti. A tranzakciótípus- és az ÁFA-pél
 
 A kézzel felvett példa hármas súllyal indul, szándékosan az egyetlen szerves javítás zajszintje fölött. A súly a listában és az AI számára elfoglalt helyét dönti el, de nem javítás, ezért számként nem jelenik meg. Egy sor **Kézi**, amint valaki felvette vagy módosította bármelyik példáját.
 
-Kereshet partner vagy leírás szerint, szűrhet kategóriára és forrásra. A **Szűrés partnerre** egy partner példáira szűkít, a **Csak felülírtak** pedig azokat a példákat mutatja, amelyeket egy újabb javítás felülírt. Ha a munkaterületen két vagy több cég van, cégre is szűrhet: a lista ilyenkor azt mutatja, amit az AI annál a cégnél használ, előbb a cég saját példáit, utána a **Minden cég** példákat. A lista aszerint van sorrendben, milyen gyakran fordult elő egy példa, de az elmúlt 30 napban felülírt példák elöl állnak.
+Kereshet partner vagy leírás szerint, szűrhet kategóriára és forrásra. A **Szűrés partnerre** egy partner példáira szűkít, a **Csak felülírtak** pedig azokat a példákat mutatja, amelyeket korábban egy újabb javítás felülírt (lásd lent). Ha a munkaterületen két vagy több cég van, cégre is szűrhet: a lista ilyenkor azt mutatja, amit az AI annál a cégnél használ, előbb a cég saját példáit, utána a **Minden cég** példákat. A lista aszerint van sorrendben, milyen gyakran fordult elő egy példa, de az elmúlt 30 napban felülírt példák elöl állnak.
 
-**Felülírva.** Ha valaki javít egy tételt, és a javítás ellentmond ugyanannak a partnernek, ugyanannak a cégnek egy korábbi, hasonló szövegű példájának, a korábbi példa **Felülírva** jelölést kap, és mellette „Újabb példa: …” mutatja a kategóriát és a dátumot. A felülírt példát az AI többé nem kapja meg, és magától sem könyvel vele. Azokat a tételeket, amelyeket ezzel könyvelt, a rendszer felülvizsgálatra jelöli; lásd [Ha egy javítás ellentmond egy korábbinak](/categorization).
+**Felülírva.** Korábban az a javítás, amely ellentmondott egy régebbi példának, felülírta azt. Ezeken a régebbi példákon továbbra is **Felülírva** jelölés áll, mellettük „Újabb példa: …” mutatja a kategóriát és a dátumot; az AI nem kapja meg őket, és magától sem könyvel velük. Az új javítások már nem írnak felül példát: mindkettő érvényben marad, és az AI dönt közöttük. Lásd [Ha egy javítás ellentmond egy korábbinak](/categorization).
 
 ## Felvétel, szerkesztés és törlés kézzel
 
