@@ -6,7 +6,7 @@ AI Finance Team hat vier Exportziele, und **sie behandeln die USt nicht gleich.*
 |---|---|---|---|---|
 | Einstellung zur Nichtabziehbarkeit greift | **ja** | nein, rechnet sie immer ein | nicht zutreffend, nur Ausgangsrechnungen | nein |
 | Rechnungen mit unvollständiger USt werden zurückgehalten | **ja** | nein | nein | nein |
-| Der USt-Code in der Datei | Ihrer, genau wie angelegt | Ihrer, aber bei zwei Pseudo-Codes geleert, dazu ein aus dem Satz abgeleiteter RLB-Code | von AI Finance Team abgeleitet, nicht Ihrer | Business Centrals eigener Code |
+| Der USt-Code in der Datei | Ihrer, genau wie angelegt | Ihrer, dazu ein aus dem Satz abgeleiteter RLB-Code; bei zwei Pseudo-Codes ist Ihrer leer, bei einem vollständig nicht abziehbaren Einkauf sind es beide | von AI Finance Team abgeleitet, nicht Ihrer | Business Centrals eigener Code |
 
 ## Was der Hauptbuch-Export enthält
 
@@ -28,7 +28,7 @@ Es gibt ein Flag namens **VAT Consistent**, und es bedeutet das Gegenteil dessen
 
 Der **Hauptbuch**-Export schreibt Ihren Code genau so, wie Sie ihn angelegt haben. Die anderen nicht:
 
-- **RLB** leert zwei Pseudo-Codes. Wenn Ihre Tabelle `NL` oder `-` verwendet, um „vollständig nicht abziehbar“ oder „nicht in der Erklärung“ auszudrücken, kommt die Zelle der Erklärungszeile **leer** heraus. Daneben schreibt RLB seinen eigenen, aus dem Satz abgeleiteten Code, und das ist eine RLB-Paketnummer und nichts aus Ihrer Tabelle.
+- **RLB** leert zwei Pseudo-Codes. Wenn Ihre Tabelle `NL` oder `-` verwendet, um „vollständig nicht abziehbar“ oder „nicht in der Erklärung“ auszudrücken, kommt die Zelle der Erklärungszeile **leer** heraus. Daneben schreibt RLB seinen eigenen, aus dem Satz abgeleiteten Code, und das ist eine RLB-Paketnummer und nichts aus Ihrer Tabelle. Bei einer vollständig nicht abziehbaren Einkaufsposition sind beide Zellen leer, egal welchen Code die Position hat: RLB weist die ganze Rechnung ab, wenn eine Position den Code eines steuerpflichtigen Satzes trägt, aber keine abziehbare USt.
 - **HessynKettős** liest Ihre Codes nie. Es leitet seinen eigenen aus dem Satz-Element ab: steuerfrei, kleinunternehmerbefreit, Reverse Charge, grenzüberschreitende Leistung oder der reine Satz.
 - **Business Central** sendet einen Code aus seiner eigenen gespiegelten Zuordnung.
 
