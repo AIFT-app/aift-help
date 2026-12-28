@@ -6,7 +6,7 @@ Az AI Finance Teamnek négy exportcélja van, és **nem egyformán kezelik az Á
 |---|---|---|---|---|
 | A le nem vonhatóság beállítása érvényes | **igen** | nem, mindig beforgatja | nem értelmezett, csak kimenő számlák | nem |
 | A hiányos ÁFA-kódú számlákat visszatartja | **igen** | nem | nem | nem |
-| Az ÁFA-kód a fájlban | az Öné, ahogyan megírta | az Öné, de két pszeudokódnál kiürítve, mellette egy kulcsból származtatott RLB-kód | az AI Finance Team származtatja, nem az Öné | a Business Central saját kódja |
+| Az ÁFA-kód a fájlban | az Öné, ahogyan megírta | az Öné, mellette egy kulcsból származtatott RLB-kód; két pszeudokódnál az Öné üres, teljesen le nem vonható beszerzésnél mindkettő | az AI Finance Team származtatja, nem az Öné | a Business Central saját kódja |
 
 ## Mit tartalmaz a Főkönyv export
 
@@ -28,7 +28,7 @@ Van egy **VAT Consistent** nevű jelző, és az ellenkezőjét jelenti annak, am
 
 A **Főkönyv** export pontosan úgy írja ki a kódját, ahogyan Ön megírta. A többi nem:
 
-- Az **RLB** két pszeudokódot kiürít. Ha a táblája az `NL` vagy a `-` kódot használja arra, hogy „teljesen le nem vonható” vagy „nem szerepel a bevallásban”, akkor a bevallási sor cellája **üresen** jön ki. Emellé beírja a saját, kulcsból származtatott kódját is, ami RLB-csomagszám, nem pedig bármi a táblájából.
+- Az **RLB** két pszeudokódot kiürít. Ha a táblája az `NL` vagy a `-` kódot használja arra, hogy „teljesen le nem vonható” vagy „nem szerepel a bevallásban”, akkor a bevallási sor cellája **üresen** jön ki. Emellé beírja a saját, kulcsból származtatott kódját is, ami RLB-csomagszám, nem pedig bármi a táblájából. A teljesen le nem vonható beszerzési sornál mindkét cella üres, bármilyen kód van a soron: az RLB az egész számlát visszadobja, ha egy soron adóköteles kulcs kódja áll, de nincs mellette levonható ÁFA.
 - A **HessynKettős** soha nem olvassa be a kódjait. A sajátját a kulcselemből származtatja: mentes, alanyi adómentes, fordított adózás, határon átnyúló szolgáltatás, vagy maga a kulcs.
 - A **Business Central** a saját tükrözött leképezéséből küld kódot.
 

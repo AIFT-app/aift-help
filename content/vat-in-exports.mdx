@@ -6,7 +6,7 @@ AI Finance Team has four export destinations, and **they do not treat VAT the sa
 |---|---|---|---|---|
 | Non-deductibility setting applies | **yes** | no, it always folds it in | not applicable, sales only | no |
 | Incomplete-VAT invoices held back | **yes** | no | no | no |
-| The VAT code in the file | yours, as you wrote it | yours, but blanked for two pseudo-codes, plus a rate-derived RLB code | derived by AI Finance Team, not yours | Business Central's own code |
+| The VAT code in the file | yours, as you wrote it | yours, plus a rate-derived RLB code; blanked for two pseudo-codes, and both blanked for a fully non-deductible purchase | derived by AI Finance Team, not yours | Business Central's own code |
 
 ## What The Ledger Export Contains
 
@@ -28,7 +28,7 @@ Over 50 000 rows the export asks you to confirm; over 200 000 it refuses and ask
 
 The Ledger export prints your code exactly as you authored it. The others do not:
 
-- **RLB** blanks two pseudo-codes. If your table uses `NL` or `-` to mean "fully non-deductible" or "not on the return", the return-line cell comes out **empty**. It also writes its own rate-derived code alongside, which is an RLB package number rather than anything from your table.
+- **RLB** blanks two pseudo-codes. If your table uses `NL` or `-` to mean "fully non-deductible" or "not on the return", the return-line cell comes out **empty**. It also writes its own rate-derived code alongside, which is an RLB package number rather than anything from your table. On a fully non-deductible purchase line both cells are empty, whatever code the line has: RLB refuses the whole invoice when a line has a taxed rate's code but no deductible VAT.
 - **HessynKettős** never reads your codes. It derives its own from the rate element: exempt, small-business exempt, reverse charge, cross-border service, or the plain rate.
 - **Business Central** sends a code from its own mirrored mapping.
 
