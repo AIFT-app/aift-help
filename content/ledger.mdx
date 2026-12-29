@@ -144,7 +144,9 @@ How the rows are booked:
 
 **Nothing is skipped because it was exported before.** Export the same period twice and the same rows come out twice, so keep track of what the office has already imported; **Recent exports** helps. Invoices RLB already receives straight from NAV can be left out: under **More filters**, set **NAV / OSA invoices** to **Exclude**. Bank lines that pay them still refer to them.
 
-**Import the same file into RLB twice, one run after the other.** The first run books the invoices, the second books the bank lines that settle them: RLB can only book a settlement against an invoice that is already booked. The second run skips the invoices it already booked. This is how RLB works, and RLB's support recommends it.
+**Load two files into RLB, in this order: invoices first, then the bank.** First export an **Invoice only** file and book it in RLB. Then export a **Bank only** file for the same period and book that too. RLB can only book a settlement against an invoice that is already booked, so the invoices have to come first. The two files have the same name, so load the first one before you download the second.
+
+**Do not load the mixed file twice.** When a partner is not in RLB yet and the file has both an invoice and a bank line for it, RLB can create the partner under two codes. On the second run it then does not recognise the invoice it already booked, and books it again. If you loaded a mixed file twice before, look in RLB's **Összes napló** list for a document number that appears twice.
 
 **A foreign-currency settlement has to be linked to its invoice in RLB.** From a file, RLB can only settle a HUF invoice with a HUF bank row. It books the payment of a foreign-currency invoice, and a matched row of a foreign-currency bank account, but the invoice stays open until you link the two. In RLB's **Pénztár/Bank napló** list, select the bank entry, press **Vevő/szállító kiegyenlítés**, pick the invoice, then **Tovább**. The invoice number is in the bank entry's note. There is no amount to type, and the exchange difference is already booked.
 
