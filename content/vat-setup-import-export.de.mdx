@@ -101,12 +101,13 @@ Das Systemelement übernimmt den Namen der Vorlagenzeile, eine zweite Zeile ents
 
 Zwei Fälle sind Fehler und blockieren den Import: zwei Vorlagenzeilen, die auf demselben Systemelement landen würden, und eine Spalte Systemelement, die etwas nennt, das kein Systemelement ist. Enthält eine Datei die eigene Zeile des Systemelements und eine andere Schreibweise davon, ist das kein Fehler: Die Zeile des Systemelements zählt, die andere Zeile bleibt beim Import außen vor, und die USt-Codes, die auf sie verweisen, gehen auf das Systemelement. So sieht der eigene Export eines Arbeitsbereichs aus, wenn dort beide Zeilen vorhanden sind.
 
-Die Vorschau warnt vor vier Dingen, und keines davon hält den Import auf:
+Die Vorschau warnt vor fünf Dingen, und keines davon hält den Import auf:
 
 - **Eine neue Partnergruppe, ein 0%-Satz oder eine Berechnungsmethode, die die Liste nicht kennt.** Keine Position erhält sie von selbst, nur wenn jemand sie von Hand setzt. Die Vorschau zeigt, wie viele USt-Codes der Datei darauf aufbauen.
 - **Ein Systemelement, das kein aktiver Code verwendet.** Positionen von NAV, die es erhalten, bleiben ohne Code.
 - **Ein Doppelgänger eines Systemelements**, also eine vorhandene Zeile, deren Code eine andere Schreibweise eines Systemelements ist. Der Import führt sie nicht zusammen. Importieren Sie den eigenen Export des Arbeitsbereichs erneut, wandern seine Codes auf das Systemelement.
 - **Eine NAV-Zuordnung, die die Verarbeitung nicht lesen kann.** Ein solcher Code findet keine NAV-Position. Siehe [USt-Stammdaten](/vat-master-data).
+- **Ein Buchhaltungscode, der nicht die richtige Erklärungszeile ist.** Erscheint nur, wenn die Firma in RLB bucht. Siehe [USt-Stammdaten](/vat-master-data).
 
 Die letzten drei erscheinen auch außerhalb eines Imports auf **Stammdaten → USt-Codes**, solange sie bestehen.
 
