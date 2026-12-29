@@ -32,22 +32,24 @@ Ha a munkaterületen legalább két cég van, több kulcsot is menthet. Mindegyi
 1. A **Számlázz.hu** résznél nyomja meg az **Összekapcsolás** gombot, ha pedig már van mentett kulcs, az **Új kulcs hozzáadása** gombot.
 2. Másolja be a kulcsot a **Számla Agent kulcs** mezőbe.
 3. A **Melyik cégek számláihoz?** résznél válasszon:
-   - Ha minden cég ugyanazzal a kulccsal számláz, hagyja bejelölve a **Minden cég, amelynek nincs saját kulcsa** négyzetet. Ez a később felvett cégekre is érvényes.
-   - Ha a kulcs csak néhány cégé, vegye ki a jelölést, és jelölje be ezeket a cégeket.
+   - Ha minden cég ugyanazzal a kulccsal számláz, válassza a **Minden cég, amelynek nincs saját kulcsa** lehetőséget. Ez a később felvett cégekre is érvényes.
+   - Ha a kulcs csak néhány cégé, válassza a **Csak a kiválasztott cégek** lehetőséget, és jelölje be ezeket a cégeket.
 4. Nyomja meg a **Kulcs tesztelése és mentése** gombot.
 
 Mindkettő egyszerre is működik: egy közös kulcs mellett egyes cégeknek lehet saját kulcsuk. Ilyenkor a cég a saját kulcsát használja.
 
-A cégeket később a **Módosítás** gombbal változtathatja meg, ehhez a kulcsot nem kell újra beírni. Ha olyan céget jelöl be, amelyik eddig másik kulcsot használt, a cég átkerül ehhez a kulcshoz, és az AI Finance Team újra rákérdez azokra a számláira, amelyeket a régi kulcs nem talált. Azokat a cégeket, amelyekhez egyik kulcs sem tartozik, az oldal **Még nincs kulcsa** felirattal sorolja fel.
+A cégeket később a **Módosítás** gombbal változtathatja meg, ehhez a kulcsot nem kell újra beírni. Ha olyan céget jelöl be, amelyik eddig másik kulcsot használt, a cég átkerül ehhez a kulcshoz, és az AI Finance Team újra rákérdez azokra a számláira, amelyeket a régi kulcs nem talált. Azokat a cégeket, amelyeknek sem a Számlázz.hu-ban, sem a Billingóban nincs kulcsa, az oldal teteje sorolja fel: **Egyik programban sincs még kulcsa**.
+
+Ha egy cégnek [Billingo-kulcsa](/billingo) van, a közös Számlázz.hu-kulcs erre a cégre nem vonatkozik. Ha a cég mindkét programban számlázott, például mert programot váltott, jelölje be egy Számlázz.hu-kulcsnál is. Ilyenkor az AI Finance Team mindkettőben keresi a számláit.
 
 Két Számlázz.hu-fiókban előfordulhat ugyanaz a számlaszám. Ezért ha a munkaterületen több cég van, az AI Finance Team összeveti a PDF végösszegét a számláéval. Ha a kettő eltér, a PDF nem kerül a számlára, és a számla a **Sikertelen** számok között jelenik meg.
 
 ## Mit lát
 
 - **A számlán:** a PDF megjelenik a **Dokumentum** fülön, a számlalistán eltűnik a **Nincs PDF** címke, a számla előzményeiben pedig ez áll: „Számla PDF letöltve a Számlázz.hu-ból”.
-- **A beállítások oldalon:** négy szám a kimenő számlákról, több kulcs esetén kulcsonként: **Letöltve**, **Várakozik**, **Nincs meg a Számlázz.hu-ban** és **Sikertelen**. Ha egyetlen kimenő számláról sem hiányzik a PDF, az oldal ezt írja ki a számok helyett.
+- **A beállítások oldalon:** négy szám a kimenő számlákról: **Letöltve**, **Várakozik**, **Nincs meg a Számlázz.hu-ban** és **Sikertelen**. Több cég esetén ezek kulcsonként szerepelnek, és csak az látszik, amelyik nem nulla. Ha egyetlen kimenő számláról sem hiányzik a PDF, az oldal ezt írja ki a számok helyett.
 
-A **Nincs meg a Számlázz.hu-ban** azt jelenti, hogy a Számlázz.hu-ban nincs ilyen számú számla. Ezeket valószínűleg más programmal vagy kézzel állították ki. A PDF-et csatolja a számlán: lásd [Számlák kezelése](/invoices).
+A **Nincs meg a Számlázz.hu-ban** azt jelenti, hogy a Számlázz.hu-ban nincs ilyen számú számla. Ezeket valószínűleg más programmal vagy kézzel állították ki. A feliratra kattintva a számlalista pontosan ezeket a számlákat mutatja. A PDF-et csatolja a számlán: lásd [Számlák kezelése](/invoices).
 
 ## Ha a kulcs nem működik többé
 

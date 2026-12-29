@@ -32,22 +32,24 @@ If the workspace has at least two companies, you can save more than one key. For
 1. Under **Számlázz.hu**, press **Connect**, or **Add another key** if a key is already saved.
 2. Paste the key into **Számla Agent key**.
 3. Under **For which companies' invoices?**, choose:
-   - If every company issues its invoices with the same key, leave **Every company without a key of its own** ticked. This covers companies added later too.
-   - If the key belongs to some of the companies only, untick it and tick those companies.
+   - If every company issues its invoices with the same key, choose **Every company without a key of its own**. This covers companies added later too.
+   - If the key belongs to some of the companies only, choose **Only the companies I choose** and tick those companies.
 4. Press **Test and save key**.
 
 The two work together: next to a shared key, some companies can have their own. Such a company uses its own key.
 
-To change the companies later, press **Edit**. You do not need to type the key again. If you tick a company that used another key until now, it moves to this key, and AI Finance Team asks again about the invoices the old key did not find. Companies that no key serves are listed on the page after **No key yet**.
+To change the companies later, press **Edit**. You do not need to type the key again. If you tick a company that used another key until now, it moves to this key, and AI Finance Team asks again about the invoices the old key did not find. Companies that have no key in Számlázz.hu or in Billingo are listed at the top of the page after **No key yet in either program**.
+
+If a company has a [Billingo key](/billingo), the shared Számlázz.hu key does not apply to it. If the company has issued invoices in both programs, for example because it changed programs, tick it for a Számlázz.hu key too. AI Finance Team then looks for its invoices in both.
 
 Two Számlázz.hu accounts can contain the same invoice number. So in a workspace with several companies, AI Finance Team compares the total of the PDF with the total of the invoice. If they differ, the PDF is not attached and the invoice is counted under **Failed**.
 
 ## What you see
 
 - **On the invoice:** the PDF appears on the **Document** tab, the **No PDF** label disappears from the invoice list, and the invoice's history shows "Invoice PDF downloaded from Számlázz.hu".
-- **On the settings page:** four counts for your outgoing invoices, per key if you have several: **Downloaded**, **Waiting**, **Not in Számlázz.hu** and **Failed**. If no outgoing invoice is missing its PDF, the page says so instead of the counts.
+- **On the settings page:** four counts for your outgoing invoices: **Downloaded**, **Waiting**, **Not in Számlázz.hu** and **Failed**. With several companies they are shown per key, and only those that are not zero. If no outgoing invoice is missing its PDF, the page says so instead of the counts.
 
-**Not in Számlázz.hu** means Számlázz.hu has no invoice with that number. Those invoices were most likely issued with another program, or by hand. Attach their PDF on the invoice yourself: see [Working with Invoices](/invoices).
+**Not in Számlázz.hu** means Számlázz.hu has no invoice with that number. Those invoices were most likely issued with another program, or by hand. Click the label to open exactly these invoices in the invoice list. Attach their PDF on the invoice yourself: see [Working with Invoices](/invoices).
 
 ## When the key stops working
 
