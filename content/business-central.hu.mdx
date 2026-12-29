@@ -2,13 +2,13 @@
 
 Az AI Finance Team összekapcsolható a Microsoft Dynamics 365 Business Centrallal: párosítja az Ön cégeit a Business Centralban lévőkkel, lemásolja a törzsadataikat, és rekordokat tud ott létrehozni: a partnereit szállítókartonként, a számláit és banki tételeit piszkozatként, valamint mértékegységeket.
 
-**Mindenekelőtt be kell kapcsolnunk a Business Centralt a munkaterületen.** Alapértelmezés szerint ki van kapcsolva, és amíg ki van kapcsolva, a menü egyáltalán nincs ott. Szóljon nekünk, és bekapcsoljuk.
+**A kapcsolatot Ön állítja be.** Nyissa meg az **Exportok** oldalt, és a **Business Central** csempén válassza a **Kapcsolat beállítása** lehetőséget. Ha már elkezdte, vagy ha a Business Central a munkaterület könyvelőprogramja, a **Beállítások → Business Central kapcsolat** alatt is megtalálja.
 
 ## Mit olvasunk ki, és mit írunk be
 
 Az AI Finance Team **kiolvassa** a Business Centralban lévő cégeket, és minden párosított cégnél a főkönyvi számait, áfa- és könyvelési csoportjait, mennyiségi egységeit, pénznemeit, bankszámláit, fizetési módjait és fizetési feltételeit, dimenzióit és dimenzióértékeit, valamint a szállítóit és a vevőit. **Egyenleget nem olvasunk.** Bizonylatot és főkönyvi tételt csak egy-egy konkrét kérdés megválaszolásához olvasunk: mi lett egy általunk létrehozott számlával vagy naplósorral (piszkozat maradt, lekönyvelték, vagy már nincs ott); egy banki kifizetés számlája le van-e már könyvelve, és nyitott-e még a Business Centralban; a hibakereső ellenőrzéseknél pedig azt, milyen vevők és kimenő számlák vannak, milyen beszerzési jóváírások vannak és hol tartanak az Ön jóváíró számlái, hol tartja a piszkozat az áfa dátumát, és milyen mezőket ad a Business Central.
 
-Az AI Finance Team az alábbi rekordokat **írja be**, és mindegyik egy második kapcsoló mögött van, amelyet csak mi tudunk bekapcsolni:
+Az AI Finance Team az alábbi rekordokat **írja be**, és mindegyiket csak akkor, ha egy arra jogosult felhasználó megnyomja a gombját:
 
 - egy **szállítókarton**, az Ön egyik partneréből;
 - egy **bejövő számla**, az Ön egyik itteni bejövő számlájából;
@@ -35,7 +35,7 @@ A két jóváhagyás, és az az állapot, amelyben a kapcsolat a kettő között
 
 A másodikat nem lehet automatizálni: a Business Central nem kínál hozzá felületet, tehát egy embernek kézzel kell elvégeznie. A jóváhagyás önmagában olyan kapcsolatot hagy hátra, amely minden kérést elutasít, az AI Finance Team ezért különbözteti meg a két állapotot.
 
-Nyissa meg a **Beállítások → Business Central kapcsolat** oldalt, és kattintson a **Kapcsolat beállítása** gombra.
+Nyissa meg az **Exportok** oldalt, és a **Business Central** csempén válassza a **Kapcsolat beállítása** lehetőséget. A megnyíló oldalon kattintson a **Kapcsolat beállítása** gombra.
 
 ### 1. lépés: küldje el a jóváhagyó linket
 
@@ -191,7 +191,7 @@ Egy számlán a partner ÁFA-csoportja ebben a sorrendben dől el: amit valaki a
 
 A **Törzsadatok → Business Central → Feladás** oldal a partnereiből szállítókartonokat hoz létre a Business Centralban. Ez az egyik hely, ahol az AI Finance Team az Ön könyvelőrendszerébe ír; a többi a számlák feladása (a PDF-jükkel együtt), a banki tételek feladása és a mértékegységek felvétele, lentebb. Ehhez három dolog kell:
 
-- az írás bekapcsolása a munkaterületen, amit csak mi tudunk megtenni;
+- élő kapcsolat, amelyet az ügyfél saját Microsoft-rendszergazdája hagyott jóvá;
 - a „Feladás a könyvelőprogramba” jogosultság, ami alapból a Könyvelő adminé;
 - **könyvelési csoportok minden párosított céghez**, amelyeket a képernyő először bekér, és a saját szállítókartonjaiból előre kitölt.
 

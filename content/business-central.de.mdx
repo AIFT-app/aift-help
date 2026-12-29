@@ -2,13 +2,13 @@
 
 AI Finance Team verbindet sich mit Microsoft Dynamics 365 Business Central: Es ordnet Ihre Unternehmen den Firmen in Business Central zu, kopiert deren Stammdaten und kann dort Datensätze anlegen: Ihre Partner als Kreditorenstammsätze, Ihre Rechnungen und Bankbuchungen als Entwürfe sowie Mengeneinheiten.
 
-**Zuallererst müssen wir Business Central für den Arbeitsbereich einschalten.** Es ist standardmäßig aus, und solange es aus ist, gibt es das Menü gar nicht. Sagen Sie uns Bescheid, dann schalten wir es ein.
+**Die Verbindung richten Sie selbst ein.** Öffnen Sie **Exporte** und wählen Sie auf der Kachel **Business Central** die Option **Verbindung einrichten**. Sobald Sie begonnen haben oder wenn Business Central die Buchhaltungssoftware des Arbeitsbereichs ist, finden Sie sie auch unter **Einstellungen → Business Central Verbindung**.
 
 ## Was gelesen und was geschrieben wird
 
 AI Finance Team **liest** die Firmen in Ihrem Business Central und zu jeder zugeordneten Firma deren Sachkonten, MwSt.- und Buchungsgruppen, Mengeneinheiten, Währungen, Bankkonten, Zahlungsformen und Zahlungsbedingungen, Dimensionen und Dimensionswerte sowie Kreditoren und Debitoren. **Es werden keine Salden gelesen.** Belege und Sachposten werden nur gelesen, um eine bestimmte Frage zu beantworten: was aus einer von uns angelegten Rechnung oder Buch.-Blattzeile geworden ist (noch Entwurf, gebucht oder nicht mehr da); ob die Rechnung, die eine Bankzahlung begleicht, in Business Central gebucht und noch offen ist; und in den Prüfungen der Fehlersuche, welche Debitoren und Ausgangsrechnungen es gibt, welche Einkaufsgutschriften es gibt und wo Ihre Gutschriften stehen, wo ein Entwurf sein MwSt.-Datum führt und welche Felder Business Central bereitstellt.
 
-AI Finance Team **schreibt** diese Arten von Datensatz, alle hinter einem zweiten Schalter, den nur wir einschalten können:
+AI Finance Team **schreibt** diese Arten von Datensatz, jeweils nur, wenn eine berechtigte Person die zugehörige Schaltfläche drückt:
 
 - einen **Kreditorenstammsatz**, angelegt aus einem Ihrer Partner;
 - eine **Einkaufsrechnung**, angelegt aus einer Ihrer Eingangsrechnungen;
@@ -35,7 +35,7 @@ Die beiden Genehmigungen und der Zustand, in dem die Verbindung dazwischen verha
 
 Der zweite Schritt lässt sich nicht automatisieren: Business Central bietet keine Schnittstelle dafür, eine Person muss ihn also manuell ausführen. Die Genehmigung allein führt zu einer Verbindung, die jede Anfrage ablehnt. Deshalb unterscheidet AI Finance Team die beiden Zustände.
 
-Öffnen Sie **Einstellungen → Business Central Verbindung** und klicken Sie auf **Verbindung einrichten**.
+Öffnen Sie **Exporte** und wählen Sie auf der Kachel **Business Central** die Option **Verbindung einrichten**. Klicken Sie auf der Seite, die sich öffnet, auf **Verbindung einrichten**.
 
 ### Schritt 1: den Genehmigungslink senden
 
@@ -191,7 +191,7 @@ Auf einer Rechnung entscheidet sich die Partner-USt-Gruppe in dieser Reihenfolge
 
 **Stammdaten → Business Central → Übertragen** legt aus Ihren Partnern Kreditorenstammsätze in Business Central an. Das ist eine der Stellen, an denen AI Finance Team in Ihr Buchhaltungssystem schreibt; die anderen sind das Übergeben von Rechnungen (mit ihrem PDF) und von Bankbuchungen sowie das Anlegen von Mengeneinheiten, weiter unten. Dafür braucht es dreierlei:
 
-- die Schreibseite für den Arbeitsbereich eingeschaltet, was nur wir tun können;
+- eine funktionierende Verbindung, genehmigt von der Microsoft-Administration des Mandanten;
 - die Berechtigung „In das Buchhaltungssystem übertragen“, die der Buchhalter-Admin standardmäßig hat;
 - **Buchungsgruppen für jede zugeordnete Firma**, die der Bildschirm zuerst abfragt und aus Ihren eigenen Kreditorenstammsätzen vorbelegt.
 
