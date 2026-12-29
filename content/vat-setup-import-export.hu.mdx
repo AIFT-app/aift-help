@@ -101,12 +101,13 @@ A rendszerelem megkapja a sablonsor nevét, második sor nem jön létre, és az
 
 Két eset hiba, és az importot blokkolja: ha két sablonsor ugyanarra a rendszerelemre kerülne, és ha a Rendszerelem oszlopban olyan érték áll, amely nem rendszerelem. Ha a fájlban a rendszerelem saját sora és annak egy másik írásmódja is szerepel, az nem hiba: a rendszerelem sora számít, a másik sor kimarad az importból, a rá hivatkozó ÁFA-kódok pedig a rendszerelemre kerülnek. Egy munkaterület saját exportja ilyen, ha ott mindkét sor megvan.
 
-Az előnézet négy dologra figyelmeztet, és egyik sem akadályozza az importot:
+Az előnézet öt dologra figyelmeztet, és egyik sem akadályozza az importot:
 
 - **Új partnercsoport, 0%-os kulcs vagy számítási mód, amelyet a lista nem ismer.** Ilyet sor magától nem kap, csak ha valaki kézzel ráteszi. Az előnézet megmutatja, hány ÁFA-kód épül rá a fájlban.
 - **Rendszerelem, amelyet egy aktív kód sem használ.** A NAV-ból érkező sorok, amelyek ezt kapják, kód nélkül maradnak.
 - **Egy rendszerelem ikre**, vagyis olyan meglévő sor, amelynek a kódja egy rendszerelem másik írásmódja. Az import nem vonja össze őket. Ha a munkaterület saját exportját visszaimportálja, a kódok átkerülnek a rendszerelemre.
 - **NAV megfeleltetés, amelyet a feldolgozó nem tud értelmezni.** Az ilyen kód NAV-sorra nem talál rá. Lásd az [ÁFA-törzsadatok](/vat-master-data) cikket.
+- **Könyvelési kód, amely nem a megfelelő bevallási sor.** Csak akkor látszik, ha a cég RLB-ben könyvel. Lásd az [ÁFA-törzsadatok](/vat-master-data) cikket.
 
 Az utolsó három a **Törzsadatok → ÁFA-kódok** oldalon importálás nélkül is látszik, amíg fennáll.
 
