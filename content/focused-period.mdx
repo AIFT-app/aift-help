@@ -30,16 +30,15 @@ So if you have never touched the switch, look at July's Closing and then open In
 | **Bank transactions** | Yes |
 | **Home** | The **To do** and **Invoices and payables** sections yes, **Sources** and **Closing** no |
 | **Matching** | The **Overview** tab, and on the **Matches** tab the **Approved** section only |
-| **Ledger** and **RLB export** | Yes |
-| **HessynKettős** and **Business Central** exports | **No** - they keep their own date picker, set to all time |
+| Every export page: **Ledger**, **RLB**, **Business Central**, **HessynKettős**, **IMA**, **Kontír.NET**, **Profit**, **SMARTBooks** | Yes |
 | **Reports** | No - a report has its own range |
 | Master data, settings | No date to filter |
 
-Two entries there are worth reading twice, because the sidebar switch does not tell you about either.
+One entry there is worth reading twice, because the sidebar switch does not tell you about it. For the export pages it helps to know where each starts without focus.
 
 **On Matching, the pending queue is never narrowed.** The **Overview** tab follows the period, and on the **Matches** tab only the approved section does. The pending suggestion queue at the top of the page is deliberately never filtered: it is your action queue, and a July invoice may legitimately settle against an August payment. So the count at the top does not shrink when you focus a month. The one exception is the **Open** link of the Closing check **No pending match suggestions**: it narrows the pending list to that month's suggestions, says so in a label above the list, and **Clear filter** brings the full list back.
 
-**Two of the four export pages ignore the period entirely.** The Ledger and the RLB export follow it. **HessynKettős** and **Business Central** each keep their own date control, which starts at all time - yet the switch still says **Filtering this page** while you are on them. Set the range on the page itself there, and do not trust the switch.
+**Every export page follows the period.** With focus on, the **Ledger**, **RLB**, **Business Central**, **HessynKettős**, **IMA**, **Kontír.NET**, **Profit** and **SMARTBooks** pages show the items of the focused period, and export or send those. The date control is a label there. Without focus each page starts at its own default: the Ledger and RLB at the last 30 days, Kontír.NET, Profit and SMARTBooks at the previous calendar month, Business Central, HessynKettős and IMA at **All time**. What you pick there goes into the browser's address bar, so it survives a reload and the browser's **Back** button. Clicking the menu item again opens the page at its default. One exception: the **Bank statements** card on the SMARTBooks page keeps its own month picker.
 
 On Invoices and Bank transactions the page title carries the period as well, so a narrowed list never looks like the whole picture. Matching and the export pages have no such title, which is where a narrowed list is easiest to misread.
 
@@ -82,7 +81,7 @@ The switch always reports what focus is doing on the page you are looking at.
 | This page uses its own dates | The visible date fields on the page are the truth: the settlement workbench and the cash pool report. |
 | Set from this page | Shown on Closing, which sets the period rather than being filtered by it. |
 
-Take **Filtering this page** as a claim about the page's main list, not a guarantee about everything on it. On Matching it covers the **Overview** tab and the approved section. On the Matching **Partners** tab and on the HessynKettős and Business Central export pages it is simply wrong today.
+Take **Filtering this page** as a claim about the page's main list, not a guarantee about everything on it. On Matching it covers the **Overview** tab and the approved section. On the Matching **Partners** tab it is simply wrong today.
 
 ## The panel
 

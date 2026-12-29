@@ -94,33 +94,34 @@ A fájl neve az exportált időszakra utal.
 
 ## További exportok
 
-Az **Exportok** menüben a Főkönyv mellett még hat oldal van. Mindegyik egyetlen könyvelőprogramnak szól:
+Az **Exportok** menüben a Főkönyv mellett még hét oldal van. Mindegyik egyetlen könyvelőprogramnak szól:
 
 | Oldal | Mit küld | Hová |
 |---|---|---|
 | **RLB** | kimenő és bejövő számlákat és banki mozgásokat, egy CSV fájlban | az iroda RLB-60 programjába |
 | **HessynKettős** | csak a kimenő számlákat, egy CSV fájlban | a HessynKettősbe, a Számlázz.hu importján át |
+| **IMA** | csak bejövő számlákat, a helyesbítő számlákkal együtt, egyenként, a partnerrel és a számla dokumentumával | az iroda IMA programjába, az IMA API-ján át |
 | **Business Central** | a bejövő számlákat piszkozatként, a banki tételeket könyveletlen naplósorként, közvetlenül beírva | az ügyfél Business Centraljába |
 | **Profit** | kimenő és bejövő számlákat és banki tételeket, DBF fájlokban egy ZIP csomagban | az iroda Eurosoft PROFIT programjába, az EDI fogadásán át |
 | **Kontír.NET** | kimenő és bejövő számlákat és banki tételeket, XML fájlokban egy ZIP csomagban | az iroda Infotéka Kontír.NET programjába, az XML állomány betöltésén át |
 | **SMARTBooks** | bejövő számlákat, és ha bekapcsolja, kimenő számlákat, egyenként | az iroda SMARTBooks programjába, amelyben a Claude-ban futó SMARTBooks segéd tölti ki őket |
 
-Mind a hathoz ugyanaz a **„Könyvelési exportok futtatása”** jogosultság kell, mint a Főkönyvhöz, és az ügyféloldali felhasználók nem látják őket. A fájlok a felület nyelvétől függetlenül magyar, mert az őket beolvasó programok ezt várják. A Business Central csak a csatlakoztatása után jelenik meg, és saját cikke van: [Business Central](/business-central). A SMARTBooks csak olyan munkaterületen jelenik meg, amelynek Könyvelőprogramja a SMARTBooks.
+Mind a héthez ugyanaz a **„Könyvelési exportok futtatása”** jogosultság kell, mint a Főkönyvhöz, és az ügyféloldali felhasználók nem látják őket. A fájlok a felület nyelvétől függetlenül magyar, mert az őket beolvasó programok ezt várják. A Business Central csak a csatlakoztatása után jelenik meg, és saját cikke van: [Business Central](/business-central). A SMARTBooks csak olyan munkaterületen jelenik meg, amelynek Könyvelőprogramja a SMARTBooks. Az IMA csak olyan munkaterületen jelenik meg, amelynek Könyvelőprogramja az IMA.
 
 ### A könyvelőprogram és az átadás
 
-A **Beállítások → Könyvelési alapértelmezések → Könyvelőprogram** alatt adja meg, melyik programba adja át a munkaterület a számláit: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central** vagy **SMARTBooks**. Munkaterületenként egyet, mert egy munkaterület egy ügyfél. Üresen is hagyhatja, ilyenkor az alábbiak közül semmi nem jelenik meg, és az exportok a régi módon működnek. Amikor először választ programot, a párbeszédablak mentés előtt megmondja, hány számla jelenik meg **Átadandóként**.
+A **Beállítások → Könyvelési alapértelmezések → Könyvelőprogram** alatt adja meg, melyik programba adja át a munkaterület a számláit: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central**, **SMARTBooks** vagy **IMA**. Munkaterületenként egyet, mert egy munkaterület egy ügyfél. Üresen is hagyhatja, ilyenkor az alábbiak közül semmi nem jelenik meg, és az exportok a régi módon működnek. Amikor először választ programot, a párbeszédablak mentés előtt megmondja, hány számla jelenik meg **Átadandóként**.
 
-Beállított programnál a számla minden átadást megjegyez: minden RLB, Profit és Kontír.NET exportot (egy időszak újbóli exportját is), minden HessynKettős fájlt, minden Business Central feladást, és minden SMARTBooks számlát, amikor a SMARTBooks jelzi, hogy kitöltötték. A számlalistán ekkor megjelenik az **Átadandó a könyvelőprogramnak** teendő, a **Munkafolyamat** szűrőben pedig az **Átadás** csoport:
+Beállított programnál a számla minden átadást megjegyez: minden RLB, Profit és Kontír.NET exportot (egy időszak újbóli exportját is), minden HessynKettős fájlt, minden Business Central feladást, minden SMARTBooks számlát, amikor a SMARTBooks jelzi, hogy kitöltötték, és minden IMA-ba elküldött számlát. A számlalistán ekkor megjelenik az **Átadandó a könyvelőprogramnak** teendő, a **Munkafolyamat** szűrőben pedig az **Átadás** csoport:
 
 | Érték | Jelentése |
 |---|---|
 | **Átadandó** | Bekapcsolt könyvelési jóváhagyásnál: könyvelésre jóváhagyva, és a jóváhagyás óta nem adták át. Kikapcsoltnál: minden tételsora kódolt, és még nem adták át, vagy azóta módosult |
 | **Átadva** | Átadták, és azóta nem módosult |
 | **Átadás után módosult** | Az utolsó átadás után megváltozott az összeg, egy dátum, a partner vagy egy tételsor kategóriája vagy ÁFA-kódja, ezért újra át kell adni |
-| **Visszaigazolva** | A program visszajelezte a könyvelést: az RLB, amikor az OSA-nyilvántartása összeköti a számlát és naplósorszámot ad neki, a Business Central, amikor egy újraküldés lekönyvelve találja a bizonylatot, a SMARTBooks, amikor a segéd által beolvasott adatexportban a számla Könyvelt. A HessynKettős, a Profit és a Kontír.NET soha nem igazol vissza |
+| **Visszaigazolva** | A program visszajelezte a könyvelést: az RLB, amikor az OSA-nyilvántartása összeköti a számlát és naplósorszámot ad neki, a Business Central, amikor egy újraküldés lekönyvelve találja a bizonylatot, a SMARTBooks, amikor a segéd által beolvasott adatexportban a számla Könyvelt. A HessynKettős, a Profit, a Kontír.NET és az IMA soha nem igazol vissza |
 
-Az AI Finance Team azt tudja, mit adott át, azt nem, mi van lekönyvelve, ezért egyetlen számla sem „Könyvelve”. A Business Central az AI Finance Teamtől csak bejövő számlát kap, a HessynKettős fájlba pedig csak kimenő kerül. A másik irányú számla ott is Átadandó, amíg kézzel átadottnak nem jelöli, vagy Nem könyvelendőként félre nem teszi (lásd lent). A számla **Jóváhagyások** kártyája mutatja az utolsó átadást, azt, hogy módosult-e azóta, és a visszaigazolást a bizonyítékával.
+Az AI Finance Team azt tudja, mit adott át, azt nem, mi van lekönyvelve, ezért egyetlen számla sem „Könyvelve”. A Business Central és az IMA az AI Finance Teamtől csak bejövő számlát kap, a HessynKettős fájlba pedig csak kimenő kerül. A másik irányú számla ott is Átadandó, amíg kézzel átadottnak nem jelöli, vagy Nem könyvelendőként félre nem teszi (lásd lent). A számla **Jóváhagyások** kártyája mutatja az utolsó átadást, azt, hogy módosult-e azóta, és a visszaigazolást a bizonyítékával.
 
 A más úton átadott számlát a saját oldalán veheti le a listáról: a **Teendők elfogadása** alatt jelölje be a **Kézzel átadva** sort, ha szeretné, írjon megjegyzést, és fogadja el; ehhez a **„Könyvelési exportok futtatása”** jogosultság kell. Az előzményekben megjelenik. Bekapcsolt könyvelési jóváhagyásnál a **Nem könyvelendő** döntés is leveszi a számlát a listáról, bármi az indoka: **Már könyvelve**, ha a számlát kézzel lekönyvelték a könyvelőprogramban, **Eladási számla**, ha kimenő számla, amelyet nem innen könyvelnek, például egy Business Central munkaterület kimenő számlája. Lásd: [Iktatási és könyvelési jóváhagyás](/filing-and-bookkeeping-approval#nem-könyvelendő-ellenőrizve-de-nem-könyvelve). A nyilvántartás indulása előtti átadásokat az exportok előzményeiből olvassuk ki, a HessynKettősnél azonban csak 2026. október 12-től; a korábbiakat ugyanígy veheti le.
 
@@ -221,7 +222,7 @@ A HessynKettős oldal egy export után. A számok az alábbi listának felelnek 
 </HessynExportFigure>
 
 1. **Főkönyvi számlák**: a vevő gyűjtőszámla és a fizetendő áfa számla, amelyre a HessynKettős könyvel. Amíg itt nem menti őket, az RLB oldal vevő- és fizetendőáfa-számláját veszi át (ha azok sincsenek megadva, 311 és 467). Az egyes tételsorok árbevétel-számlája a kategóriájuk **Kódja**.
-2. A dátumtartomány, a számla kiállítási dátuma szerint, majd a **CSV export**. A tartomány kezdetben **Teljes időszak**, és nem követi a [fókuszált időszakot](/focused-period). A fájl neve `hessyn_kettos_<tól>_<ig>.csv`.
+2. A dátumtartomány, a számla kiállítási dátuma szerint, majd a **CSV export**. A tartomány kezdetben **Teljes időszak**. Bekapcsolt [fókuszált időszaknál](/focused-period) az oldal azt követi. A fájl neve `hessyn_kettos_<tól>_<ig>.csv`.
 3. Mi került a fájlba, és sárgával, mi nem.
 
 Néhány számla kimarad, és az oldal minden export után megmondja, hány:
@@ -389,6 +390,33 @@ A fájl tételei:
 
 Ha a fájlt Ön tölti le, a SMARTBooksban importálja, nézze át az előnézetet, és nyomja meg a **Mentés** gombot: a Mentés lekönyveli a kivonatot. Ha a SMARTBooks AutoBankkal is behúzza ugyanennek a számlának a tételeit, minden tétel kétszer kerül be: egy számlához csak az egyiket használja.
 
+### IMA
+
+Az **IMA** oldal a kész bejövő számlákat és helyesbítő számláikat küldi az IMA (In mid Air ERP) programba, az IMA API-ján át. Kimenő számla nem megy. Ellenőrizni és könyvelni az IMA-ban kell. A feladást munkaterületenként, kérésre mi kapcsoljuk be. Addig az oldal a listákat mutatja, és kiírja, hogy a feladás még nincs bekapcsolva.
+
+**Beállítások → IMA.** Egyszer három adatot ad meg. Az **API-kulcsot** az IMA ügyfélszolgálata küldi meg a licenc kapcsolattartójának, kérésre. Ez nem azonos az IMA programban megadott licenckulccsal. Titkosítva tároljuk, és nem jelenik meg újra. Az **IMA felhasználónév** mezőbe külön, csak ehhez a céghez tartozó felhasználót javasolunk. A **Cégkód** az IMA Cégek menüjében látható. A **Kapcsolat tesztelése és mentése** beolvassa a cég főkönyvi számait és ÁFA kulcsait az IMA-ból. Ha az IMA elutasítja az adatokat, semmi nem mentődik. A mentett kapcsolat egy sorban látszik a felhasználóval és a cégkóddal, az **Adatok módosítása** újra megnyitja a mezőket. Az iroda egy másik munkaterületén az oldal felajánlja: **Az iroda mentett API-kulcsát használom**. Így a kulcsot irodánként egyszer kell beírni. Az ajánlat csak annak jelenik meg, aki azon a munkaterületen is küldhet a könyvelőprogramba, ahol a kulcs már el van mentve. A **Listák frissítése** újra beolvassa a listákat és a cég szállító partnereit. A **Kapcsolat bontása** ennek a munkaterületnek a tárolt kulcsát törli. A már elküldött számlák az IMA-ban maradnak.
+
+**Felkészültség.** A beállítások oldal e blokkja megszámolja, hány költségkategória **Kódja** szerepel a cég IMA számlatükrében, és hány használt bejövő ÁFA-kódnak van IMA ÁFA kulcsa. Felsorolja a hiányzókat, mindegyiknél hivatkozással oda, ahol megadhatja, és azokat a partnerkártyákat, amelyeket az AI Finance Team hozott létre az IMA-ban. IMA-s munkaterületen a kategória **Kód** mezője és az ÁFA-kód **Könyvelési kód** mezője az IMA saját értékeit kínálja, kód vagy név szerint kereshetően. A **Kézzel írom be** sima mezőre vált.
+
+**ÁFA-kódok.** Az IMA-ban adókulcsonként egy ÁFA kulcs van, például a **27%** termékre és szolgáltatásra egyaránt. Az AI Finance Team ezekre külön ÁFA-kódot tart. Ezért amikor a könyvelőprogramot IMA-ra állítja, a munkaterületen az AIFT-kódok lesznek az egyediek (**Beállítások → ÁFA-beállítások**, **AIFT belső ÁFA-kódok használata**), és több ÁFA-kód is kaphatja ugyanazt az IMA ÁFA kulcsot. Ha a munkaterületen van olyan aktív ÁFA-kód, amelynek nincs AIFT-kódja, a kapcsoló nem változik, és Ön kapcsolhatja be.
+
+**Feladás.** Az oldal kezdetben **Teljes időszak** beállítással nyílik, vagyis minden még fel nem adott számlát mutat. Bekapcsolt [fókuszált időszaknál](/focused-period) azt követi. Az oldalon négy fül van, és az időszak minden számlája pontosan az egyiken szerepel. A **Küldhető** fülön az oldal megnyitásakor minden számla ki van jelölve. A sor elején lévő nyíl kinyitja a számla tételsorait a főkönyvi számmal, az IMA ÁFA kulccsal és a nettó összeggel. A **Feladás az IMA-ba** először egy ablakot nyit: hány számla megy, mekkora a bruttó összegük pénznemenként, milyen keltezések között, és hány új partner jön létre az IMA-ban. Az AI Finance Team nem tud számlát törölni vagy visszavonni az IMA-ból, ezért itt még meggondolhatja. A **Feladás** gomb után a küldés a háttérben megy, egy feladásban legfeljebb 500 számlával. Az oldalt bezárhatja, a feladás nem áll le. A fülek felett egy blokk mutatja, hol tart és ki indította, a jobb alsó sarokban lévő **Feltöltések** panel pedig a munkaterület minden oldalán. A **Leállítás** után az éppen küldött számla még befejeződik, a többi a **Küldhető** fülön marad. A feladás magától megáll, ha az IMA egymás után három számlára nem válaszol, vagy ha nem fogadja el a kapcsolat adatait. Egy munkaterületen egyszerre egy feladás futhat. Feladás közben az AI Finance Team beolvassa a cég szállító partnereit az IMA-ból, és a számla szállítóját adószám alapján keresi meg köztük. A név csak akkor dönt, ha több partnernek azonos az adószáma, vagy ha a szállítónak nincs adószáma. Ha a szállító nincs az IMA-ban, a sor már feladás előtt jelzi: **Új partner az IMA-ban**, és az AI Finance Team felveszi partnerként, szállító típussal. A feladás végén a blokk **A feladás eredménye** címmel a fülek felett marad a munkaterület minden felhasználójának, amíg valaki a **Bezárás** gombbal el nem teszi. Megszámolja, hány számla ment el, hányat utasított el az IMA, hányról nem jött válasz, és hány nem ment el, az okkal együtt. Név szerint mutatja azokat a számlákat, amelyekkel teendő van, és felsorolja a felvett partnereket. Az így felvett partner könyvelési csoportját az IMA választja ki, ezért könyvelés előtt nézze meg az IMA-ban. Minden sor viszi a főkönyvi számát és az IMA ÁFA kulcsát. A számla dokumentuma csatolva megy (PDF, JPEG, PNG, TIFF vagy WebP, legfeljebb 10 MB). A számlák könyveletlenül érkeznek. Az IMA-ban itt várnak: Számlázás → Számla rögzítés → Szállítói számla rögzítés.
+
+| Fül | Mi van rajta |
+|---|---|
+| **Küldhető** | Az elküldhető számlák |
+| **Javítandó** | Valami az AI Finance Teamben megállítja a számlát. Okonként egy kártya, hivatkozással oda, ahol rendezheti, és a hozzá tartozó számlákkal |
+| **Elakadt** | Az IMA elutasította a számlát, vagy a küldésre nem jött válasz |
+| **Elküldve** | Az IMA elfogadta. A sor mutatja, ki és mikor küldte. A számla innentől **Átadva** |
+
+**Javítandó.** A főkönyvi szám a kategória **Kódja**. Az IMA ÁFA kulcsot a **Törzsadatok → ÁFA-kódok** oldalon, az ÁFA-kód **Könyvelési kód** mezőjében adja meg, pontosan úgy, ahogy az IMA-ban szerepel. Az AI Finance Team mindkettőt összeveti a cég IMA-listáival, és megnevezi a kategóriát vagy az ÁFA-kódot, amelyet az IMA nem ismerne. Így tesz akkor is, ha a főkönyvi szám az IMA-ban gyűjtőszámla. Az IMA-ban soha nem hoz létre főkönyvi számlát vagy ÁFA kulcsot. Partnert csak akkor vesz fel, ha a szállító címében van irányítószám, város és utca, mert az IMA cím nélküli partnerre nem fogad számlát. Ha valamelyik hiányzik, a számla az **Új szállító hiányos címmel** kártyán vár: egészítse ki a címet a partner oldalán, vagy vegye fel a partnert az IMA-ban, és nyomja meg a **Listák frissítése** gombot. A két okból megálló számla két kártyán szerepel. A **Tételsor kategória nélkül** kártya **Javítás** gombja oldalsó panelt nyit: soronként választ kategóriát, és a választás azonnal mentődik. Az a kategória, amelynek a Kódja nincs a cég IMA számlatükrében, a listában nem választható.
+
+**Elakadt.** Az elutasított számla sora egy mondatban megmondja az okot, alatta az IMA saját üzenete áll. Az IMA-ban ilyenkor nem jött létre számla. Rendezze az okot, és nyomja meg az **Újraküldés** gombot. Az IMA akkor is elutasítja a számlát, ha ettől a partnertől már van nála ilyen számú számla, például kézzel rögzítve, és másodikat nem hoz létre. Nézze meg az IMA-ban, és ha ugyanaz a számla, nyomja meg a **Már bent van az IMA-ban** gombot: a számla átkerül az **Elküldve** fülre. Ha a küldésre nem jött válasz, az **Ellenőrzés az IMA-ban** újra elküldi ugyanazt a kérést. Ha a számla bent van, az IMA ezt jelzi, ha nincs, most létrejön, így nem duplázódhat. A válasz nélkül maradt küldést az AI Finance Team feladás közben egyszer magától megismétli, így a számla csak akkor kerül ide, ha másodszor sem jött válasz. Ha inkább maga nézi meg az IMA-ban, jelölje a soron: **Megvan az IMA-ban** vagy **Nincs az IMA-ban**.
+
+Az IMA nem jelzi vissza a könyvelést, ezért itt nincs **Visszaigazolva**.
+
+**Részben le nem vonható áfa.** Az IMA számlasorán nincs mező a százaléknak, ezért az AI Finance Team megjegyzésként írja a számlára, és a **Küldhető** fülön a sor mutatja a százalékot. Könyvelés előtt ellenőrizze az IMA-ban a levonható részt.
+
 ## Tippek
 
 - **Először a dátumtartományt szélesítse ki.** A „hol vannak az adataim” pillanatok többsége a 30 napos alapértelmezés.
@@ -400,6 +428,6 @@ Ha a fájlt Ön tölti le, a SMARTBooksban importálja, nézze át az előnézet
 
 - [Jelentések](/reports) - mentett, kategóriaalapú összesítések, szemben a Főkönyv eseti böngészésével
 - [ÁFA az exportokban](/vat-in-exports) - miért maradhat ki egy számla az exportból
-- [Business Central](/business-central) - a harmadik export, közvetlenül az ügyfél Business Centraljába
+- [Business Central](/business-central) - export közvetlenül az ügyfél Business Centraljába
 - [Számlák kezelése](/invoices)
 - [Számlák párosítása](/invoice-matching)
