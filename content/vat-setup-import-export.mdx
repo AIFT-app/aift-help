@@ -101,12 +101,13 @@ The system element takes the template row's name, no second row is created, and 
 
 Two cases are errors and block the import: two template rows that would land on the same system element, and a System element column that names something that is not a system element. A file that carries the system element's own row and another spelling of it is not an error: the system element's row counts, the other row is left out of the import, and the VAT codes that refer to it go onto the system element. A workspace's own export looks like that when both rows exist there.
 
-The preview warns about four things, and none of them stops the import:
+The preview warns about five things, and none of them stops the import:
 
 - **A new partner group, 0% rate or calculation method the list does not know.** No line gets it by itself, only when a person puts it there. The preview shows how many VAT codes in the file are built on it.
 - **A system element no active code uses.** Lines from NAV that receive it stay without a code.
 - **A twin of a system element**, an existing row whose code is another spelling of a system element. The import does not merge them. Re-importing the workspace's own export moves its codes onto the system element.
 - **A NAV mapping the processor cannot read.** Such a code finds no NAV line. See [VAT master data](/vat-master-data).
+- **An accounting code that is not the right VAT return line.** Shown only when the company books in RLB. See [VAT master data](/vat-master-data).
 
 The last three also show on **Master data → VAT codes** outside an import, for as long as they hold.
 
