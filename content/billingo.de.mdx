@@ -24,10 +24,22 @@ Wenn Ihr Unternehmen Számlázz.hu nutzt, siehe [Rechnungs-PDFs aus Számlázz.h
 
 Nach dem Speichern beginnt sofort der Download für jede Ausgangsrechnung, die noch kein PDF hat. Rechnungen, die später aus NAV kommen, folgen von selbst. Die Downloads laufen nacheinander, und Billingo begrenzt die Anfragen pro Minute, daher können einige hundert Rechnungen länger dauern.
 
+## Mehrere Unternehmen, mehrere Schlüssel
+
+Ein Billingo-Konto gehört zu einem Unternehmen. Hat der Arbeitsbereich mindestens zwei Unternehmen, speichern Sie für jedes den eigenen Schlüssel.
+
+1. Klicken Sie bei **Billingo** auf **Verbinden** oder, wenn schon ein Schlüssel gespeichert ist, auf **Weiteren Schlüssel hinzufügen**.
+2. Fügen Sie den Schlüssel in **API-Schlüssel (V3)** ein und klicken Sie auf **Schlüssel testen und speichern**.
+3. Das Unternehmen müssen Sie nicht auswählen: AI Finance Team erkennt an der Steuernummer des Billingo-Kontos, wem der Schlüssel gehört. Lässt es sich so nicht feststellen, erscheint die Liste **Zu welchem Unternehmen gehört der Schlüssel?**. Das kann bei einer USt-Gruppe vorkommen, wenn im Konto die Steuernummer der Gruppe steht. Wählen Sie das Unternehmen aus und klicken Sie erneut auf die Schaltfläche.
+
+AI Finance Team nutzt einen Schlüssel nur für die Rechnungen des eigenen Unternehmens. Rechnungen zweier Unternehmen mit derselben Nummer werden so nicht verwechselt. Hat ein Unternehmen schon einen Schlüssel, ersetzt der neue den alten.
+
+In einem Arbeitsbereich können einige Unternehmen Billingo und andere Számlázz.hu nutzen: Speichern Sie den Schlüssel jeweils bei dem Programm, das das Unternehmen verwendet. Siehe [Rechnungs-PDFs aus Számlázz.hu](/szamlazz-hu).
+
 ## Was Sie sehen
 
 - **An der Rechnung:** Das PDF erscheint im Reiter **Dokument**, in der Rechnungsliste verschwindet die Markierung **Kein PDF**, und der Verlauf der Rechnung zeigt „Rechnungs-PDF aus Billingo heruntergeladen“.
-- **Auf der Einstellungsseite:** vier Zahlen zu Ihren Ausgangsrechnungen: **Heruntergeladen**, **Wartet**, **Nicht in Billingo** und **Fehlgeschlagen**. Fehlt keiner Ausgangsrechnung das PDF, steht das dort statt der Zahlen.
+- **Auf der Einstellungsseite:** vier Zahlen zu Ihren Ausgangsrechnungen: **Heruntergeladen**, **Wartet**, **Nicht in Billingo** und **Fehlgeschlagen**. Bei mehreren Unternehmen stehen sie je Schlüssel, und nur die, die nicht null sind. Fehlt keiner Ausgangsrechnung das PDF, steht das dort statt der Zahlen.
 
 **Nicht in Billingo** bedeutet, dass Billingo keine Rechnung mit dieser Nummer kennt. Diese Rechnungen wurden vermutlich mit einem anderen Programm oder von Hand ausgestellt. Hängen Sie ihr PDF an der Rechnung selbst an: siehe [Arbeiten mit Rechnungen](/invoices).
 
@@ -36,8 +48,8 @@ Nach dem Speichern beginnt sofort der Download für jede Ausgangsrechnung, die n
 - **Schlüssel abgelehnt:** Billingo akzeptiert den Schlüssel nicht mehr, zum Beispiel weil er gelöscht wurde. Erstellen Sie in Billingo einen neuen Schlüssel.
 - **Kein API-Abonnement:** Das Zusatzmodul des Billingo-Kontos ist abgelaufen. Verlängern Sie es in Billingo.
 
-Speichern Sie den Schlüssel danach dort mit **Schlüssel ersetzen**. Beim Speichern fragt AI Finance Team auch die Rechnungen erneut an, die vorher nicht gefunden wurden.
+Speichern Sie den Schlüssel danach dort mit **Schlüssel ersetzen**. Bei mehreren Schlüsseln stoppen die Downloads nur für das Unternehmen des abgelehnten Schlüssels. Beim Speichern fragt AI Finance Team auch die Rechnungen erneut an, die vorher nicht gefunden wurden.
 
 ## Verbindung trennen
 
-**Verbindung trennen** löscht den gespeicherten Schlüssel, und es werden keine PDFs mehr heruntergeladen. Bereits heruntergeladene PDFs bleiben an den Rechnungen. Löschen Sie den Schlüssel auch in Billingo, wenn Sie ihn nicht mehr verwenden.
+**Verbindung trennen** löscht den gespeicherten Schlüssel, und es werden keine PDFs mehr heruntergeladen. Bei mehreren Schlüsseln wird nur der gewählte gelöscht, die anderen funktionieren weiter. Bereits heruntergeladene PDFs bleiben an den Rechnungen. Löschen Sie den Schlüssel auch in Billingo, wenn Sie ihn nicht mehr verwenden.

@@ -24,10 +24,22 @@ Ha a cége a Számlázz.hu-t használja, lásd: [Számla PDF-ek a Számlázz.hu-
 
 Mentés után azonnal elindul a letöltés minden olyan kimenő számlához, amelynek még nincs PDF-je. A később a NAV-ból érkező számlák maguktól követik. A letöltések egyenként futnak, és a Billingo korlátozza a percenkénti kérések számát, így néhány száz számla hosszabb ideig is eltarthat.
 
+## Több cég, több kulcs
+
+Egy Billingo-fiók egy cégé. Ha a munkaterületen legalább két cég van, minden cégnek a saját kulcsát mentse el.
+
+1. A **Billingo** résznél nyomja meg az **Összekapcsolás** gombot, ha pedig már van mentett kulcs, az **Új kulcs hozzáadása** gombot.
+2. Másolja be a kulcsot az **API-kulcs (V3)** mezőbe, és nyomja meg a **Kulcs tesztelése és mentése** gombot.
+3. A céget nem kell kiválasztania: az AI Finance Team a Billingo-fiók adószámából állapítja meg, melyik cégé a kulcs. Ha ez nem dönthető el, megjelenik a **Melyik cégé a kulcs?** lista. Ez például áfacsoportnál fordulhat elő, ha a fiókban a csoport adószáma szerepel. Válassza ki a céget, és nyomja meg újra a gombot.
+
+Az AI Finance Team egy kulccsal csak a saját cégének számláit kérdezi le. Így két cég azonos számú számlái nem keverednek össze. Ha egy cégnek már van kulcsa, az új kulcs a régi helyére kerül.
+
+Egy munkaterületen egyes cégek a Billingóban, mások a Számlázz.hu-ban is számlázhatnak: mindegyiknek ott adja meg a kulcsát, ahol számláz. Lásd: [Számla PDF-ek a Számlázz.hu-ból](/szamlazz-hu).
+
 ## Mit lát
 
 - **A számlán:** a PDF megjelenik a **Dokumentum** fülön, a számlalistán eltűnik a **Nincs PDF** címke, a számla előzményeiben pedig ez áll: „Számla PDF letöltve a Billingóból”.
-- **A beállítások oldalon:** négy szám a kimenő számlákról: **Letöltve**, **Várakozik**, **Nincs meg a Billingóban** és **Sikertelen**. Ha egyetlen kimenő számláról sem hiányzik a PDF, az oldal ezt írja ki a számok helyett.
+- **A beállítások oldalon:** négy szám a kimenő számlákról: **Letöltve**, **Várakozik**, **Nincs meg a Billingóban** és **Sikertelen**. Több cég esetén ezek kulcsonként szerepelnek, és csak az látszik, amelyik nem nulla. Ha egyetlen kimenő számláról sem hiányzik a PDF, az oldal ezt írja ki a számok helyett.
 
 A **Nincs meg a Billingóban** azt jelenti, hogy a Billingóban nincs ilyen számú számla. Ezeket valószínűleg más programmal vagy kézzel állították ki. A PDF-et csatolja a számlán: lásd [Számlák kezelése](/invoices).
 
@@ -36,8 +48,8 @@ A **Nincs meg a Billingóban** azt jelenti, hogy a Billingóban nincs ilyen szá
 - **Hibás kulcs:** a Billingo már nem fogadja el a kulcsot, például mert törölték. Hozzon létre új kulcsot a Billingóban.
 - **Nincs API-előfizetés:** a Billingo-fiók kiegészítője lejárt. Újítsa meg a Billingóban.
 
-Ezután mentse el a kulcsot ugyanitt a **Kulcs cseréje** gombbal. Mentéskor az AI Finance Team azokra a számlákra is újra rákérdez, amelyeket korábban nem talált.
+Ezután mentse el a kulcsot ugyanitt a **Kulcs cseréje** gombbal. Több kulcsnál csak a hibás kulcs cégénél áll le a letöltés. Mentéskor az AI Finance Team azokra a számlákra is újra rákérdez, amelyeket korábban nem talált.
 
 ## Kapcsolat bontása
 
-A **Kapcsolat bontása** törli a mentett kulcsot, és több PDF nem töltődik le. A már letöltött PDF-ek a számlákon maradnak. Ha már nem használja, a kulcsot a Billingóban is törölje.
+A **Kapcsolat bontása** törli a mentett kulcsot, és több PDF nem töltődik le. Több kulcs esetén csak a kiválasztott kulcs törlődik, a többi tovább működik. A már letöltött PDF-ek a számlákon maradnak. Ha már nem használja, a kulcsot a Billingóban is törölje.
