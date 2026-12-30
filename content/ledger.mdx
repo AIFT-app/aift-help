@@ -419,6 +419,8 @@ The **IMA** page sends ready supplier invoices and their corrective invoices int
 
 IMA does not report the booking back, so there is no **Confirmed** here.
 
+**Filing number.** A sent invoice gets its AIFT id as its filing number (iktatószám) in IMA, for example AH2-INV-2026-0295. IMA does not post an invoice without a filing number, so you do not have to type one. The supplier's own invoice number travels unchanged in its own field. If the office files invoices in IMA under its own numbering, switch off **Send the AIFT id as the filing number** under **Settings → Numbering**. The invoice then arrives without a filing number, and you enter one in IMA before posting. The switch applies to invoices sent afterwards. The filing number of an invoice already sent does not change.
+
 **Partly non-deductible VAT.** IMA's invoice line has no field for the percent, so AI Finance Team writes it as a comment on the invoice, and the row on **Ready** shows the percent. Check the deductible share in IMA before you post.
 
 ## Tips
@@ -448,6 +450,7 @@ IMA does not report the booking back, so there is no **Confirmed** here.
   mirrors: src/app/(app)/workspaces/[workspaceId]/exports/ima/_components/ImaTabs.tsx
   mirrors: src/app/(app)/workspaces/[workspaceId]/exports/ima/_components/ImaParts.tsx
   mirrors: src/app/(app)/workspaces/[workspaceId]/exports/ima/view.ts
+  mirrors: src/components/workspace/ImaNumberingSettings.tsx
   mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaConnectionSettings.tsx
   mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaListsStatus.tsx
   mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaReadiness.tsx
