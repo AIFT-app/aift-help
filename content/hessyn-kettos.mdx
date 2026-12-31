@@ -1,0 +1,25 @@
+# HessynKettős
+
+The **HessynKettős** page writes your outgoing sales invoices as the Számlázz.hu CSV that HessynKettős imports. It has no tabs and no filters, only the accounts and a date range.
+
+<HessynExportFigure>
+The HessynKettős page after an export. The numbers match the list below. The counts are examples.
+</HessynExportFigure>
+
+1. **GL accounts**: the customer control account and the sales VAT account HessynKettős books against. Until you save them here, they are copied from the RLB settings' customer and sales VAT accounts (311 and 467 if those were never set). Each line's revenue account is its category's **Code**.
+2. The date range, on the invoice's issue date, then **Export CSV**. The range starts at **All time**. With a [focused period](/focused-period) on, the page follows it. The file is named `hessyn_kettos_<from>_<to>.csv`.
+3. What went into the file, and in amber what did not.
+
+## What is left out
+
+Some invoices are left out, and the page says how many after each export:
+
+- **cash invoices**: this version exports transfer invoices only;
+- **corrective (helyesbítő) invoices**: book these by hand in HessynKettős.
+
+A line whose category has no **Code** still goes in, and HessynKettős books it to the journal's default account; the page counts those too. Duplicates, archived invoices and invoices set aside as Not to be booked never go in. Every invoice in the file gets an entry in its **History**, but nothing stops you exporting it again. One export takes at most 50,000 invoices.
+
+## Related
+
+- [Exports and handover](/exports): the Exports page, the Accounting software setting and the handover states
+- [Ledger](/ledger): browsing, filtering and exporting invoices and bank transactions

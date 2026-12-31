@@ -1,0 +1,25 @@
+# HessynKettős
+
+A **HessynKettős** oldal a kimenő számláit abban a Számlázz.hu CSV formában írja ki, amelyet a HessynKettős beolvas. Nincsenek fülei és szűrői, csak a főkönyvi számlák és egy dátumtartomány.
+
+<HessynExportFigure>
+A HessynKettős oldal egy export után. A számok az alábbi listának felelnek meg. A darabszámok példák.
+</HessynExportFigure>
+
+1. **Főkönyvi számlák**: a vevő gyűjtőszámla és a fizetendő áfa számla, amelyre a HessynKettős könyvel. Amíg itt nem menti őket, az RLB beállítások vevő- és fizetendőáfa-számláját veszi át (ha azok sincsenek megadva, 311 és 467). Az egyes tételsorok árbevétel-számlája a kategóriájuk **Kódja**.
+2. A dátumtartomány, a számla kiállítási dátuma szerint, majd a **CSV export**. A tartomány kezdetben **Teljes időszak**. Bekapcsolt [fókuszált időszaknál](/focused-period) az oldal azt követi. A fájl neve `hessyn_kettos_<tól>_<ig>.csv`.
+3. Mi került a fájlba, és sárgával, mi nem.
+
+## Ami kimarad
+
+Néhány számla kimarad, és az oldal minden export után megmondja, hány:
+
+- **a készpénzes számlák**: ez a verzió csak az átutalásos számlákat exportálja;
+- **a helyesbítő számlák**: ezeket kézzel könyvelje a HessynKettősben.
+
+Az a tételsor, amelynek kategóriájának nincs **Kódja**, bekerül, és a HessynKettős a napló alapértelmezett számlájára könyveli; ezeket is megszámolja az oldal. Duplikátum, archivált és Nem könyvelendőként félretett számla soha nem kerül bele. A fájlba került minden számla előzményeiben megjelenik egy bejegyzés, de semmi nem akadályozza meg, hogy újra exportálja. Egy export legfeljebb 50 000 számlát vesz fel.
+
+## Kapcsolódó cikkek
+
+- [Exportok és átadás](/exports): az Exportok oldal, a Könyvelőprogram beállítás és az átadás állapotai
+- [Főkönyv](/ledger): a számlák és a banki tranzakciók böngészése, szűrése és exportja

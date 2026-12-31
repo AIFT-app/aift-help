@@ -1,0 +1,122 @@
+# RLB
+
+Die Seite **RLB** ist das Hauptbuch, eingeschränkt auf das, was das Büro in RLB-60 bucht: dieselbe Leiste **Frag das Hauptbuch**, dieselbe Filterleiste und dieselben Chips und die ersten drei Reiter (**Rechnungsköpfe**, **Rechnungspositionen**, **Banktransaktionen**), mit denselben Vorgaben (die letzten 30 Tage, der Datumstyp des Arbeitsbereichs). **Was die Reiter zeigen, steht in der Datei**: Der Export übernimmt genau die Filter, die Sie gesetzt haben. Die Seite [Monatsabschluss](/closing) führt mit **RLB-Export für diesen Zeitraum →** für ihren Monat hierher.
+
+## Die Schritte in Kürze
+
+1. **Einstellungen.** Passen Sie unter **Einstellungen → RLB** die Sachkonten an den Kontenplan des Büros an. Das ist einmal nötig.
+2. **Prüfen.** Stellen Sie auf der Seite **RLB** den Zeitraum ein und beheben Sie, was die Seite gelb meldet.
+3. **Rechnungen.** Exportieren Sie eine Datei **Nur Rechnungen** und lesen Sie sie in RLB ein.
+4. **Bank.** Exportieren Sie für denselben Zeitraum eine Datei **Nur Bank** und lesen Sie auch diese ein.
+5. **Fremdwährung.** Verknüpfen Sie die Ausgleiche in Fremdwährung in RLB mit ihren Rechnungen.
+
+## RLB-Einstellungen
+
+Die Einstellungen der RLB-Datei stehen unter **Einstellungen → RLB**. Der Menüpunkt erscheint, wenn RLB das Buchhaltungsprogramm des Arbeitsbereichs ist. Der Link **RLB-Einstellungen** neben dem Titel der RLB-Exportseite führt in jedem Arbeitsbereich dorthin. Die Seite hat drei Teile, jeder mit eigener Schaltfläche **Speichern**.
+
+**Bankzeilen.** Der Schalter **Partnername bei Bankzeilen „Keine Rechnung nötig“** ist standardmäßig eingeschaltet. Die Datei enthält dann auch bei diesen Zeilen den Partnernamen, und wenn RLB ihn nicht kennt, kann es ihn als neuen Partner anlegen. Schalten Sie ihn aus, wenn Sie zum Beispiel Löhne, Steuern und Bankgebühren ohne Partner buchen möchten. Name und Steuernummer sind dann in der Datei leer, die Beschreibung der Transaktion bleibt. Der Partner der Transaktion in AI Finance Team ändert sich nicht.
+
+Der Name bleibt immer, wenn der **Code** der Transaktionskategorie mit 31 oder 45 beginnt oder dem hier angegebenen Kunden- oder Lieferantenkonto entspricht. Diese Konten stimmt das Büro je Partner ab. Ohne Namen bucht RLB die Zeile ohne Hinweis, und später ist nicht zu sehen, zu wem sie gehört.
+
+**Laden Sie dieselbe Bankdatei bei ausgeschaltetem Namen nur einmal.** RLB erkennt eine bereits gebuchte Zeile mit Namen. Eine ohne Namen erkennt es nicht und bucht sie erneut. Käme also eine Zeile ohne Namen in die Datei, die schon in einem früheren RLB-Export war, nennt **Exportieren** zuerst die Anzahl und fragt nach. AI Finance Team weiß, was es exportiert hat, aber nicht, ob die Datei geladen wurde. Wenn Sie die Zeilen bereits geladen haben, wählen Sie einen anderen Zeitraum.
+
+**Sachkonten.** Neun Kontonummern in vier Gruppen: **Kunde (Forderung)**, **Lieferant (Verbindlichkeit)**, **Bankkonto**, **Kasse**, **USt. (Ausgang)**, **Vorsteuer (Eingang)**, **Verrechnungskonto Reverse Charge**, **Kursverlust** und **Kursgewinn**. Sie beginnen bei 311, 4541, 3841, 3811, 467, 466, 369, 8762 und 9762; tragen Sie den Kontenplan des Büros ein und drücken Sie **Speichern**. **Kasse** wird gespeichert, aber der Export verwendet es heute nicht.
+
+Bei mehr als einem Bankkonto wird **Bankkonto (Standard)** zu einer Schaltfläche, etwa *2 Konten · 2 Sachkonten*, die **Bankkonten → Sachkonto** öffnet: Geben Sie jedem Konto eine eigene Nummer, oder lassen Sie das Feld leer, um den Standard zu verwenden.
+
+**Erklärungszeilen für Reverse-Charge-Einkäufe.** Dieser Teil erscheint, wenn der Arbeitsbereich einen USt-Code für Reverse-Charge-Einkäufe hat. Er enthält eine Zeile je USt-Code. **Zeile geschuldet** ist der **Buchhaltungscode** des USt-Codes, den Sie unter **Stammdaten → USt-Codes** festlegen. In **Zeile Vorsteuer** tragen Sie die Erklärungszeile der Vorsteuer ein, höchstens drei Buchstaben oder Ziffern. Die Liste zeigt, bei wie vielen USt-Codes die Vorsteuerzeile noch fehlt. Bei diesen kommt die Vorsteuerzeile ohne Erklärungszeile in die Datei, und Sie ergänzen sie in RLB. Ist die eingetragene Vorsteuerzeile nicht das Gegenstück zur geschuldeten Zeile, erscheint unter dem Feld die richtige. Das Gegenstück zu `18` ist zum Beispiel `67`. `NL` wird angenommen.
+
+## Was RLB nicht einlesen kann
+
+Über der Suchleiste zeigt die Seite entweder grün **Bereit zum Export** oder gelb, wie viele Einträge zu beheben sind, mit **Prüfen & beheben**. Die Zahl fasst sechs Arten von Problemen zusammen:
+
+- eine Rechnungsposition ohne Sachkonto: Die Rechnung hat keine Positionen, die Position hat keine Kategorie, oder ihre Kategorie hat keinen **Code**;
+- eine als **Keine Rechnung nötig** markierte Banktransaktion, deren Kategorie fehlt oder keinen **Code** hat;
+- eine Fremdwährungsrechnung noch ohne HUF-Kurs;
+- eine Rechnung, deren Positions-USt. nicht ihre USt.-Summe ergibt;
+- eine Rechnung mit einer Position ohne USt-Code;
+- eine Rechnung, deren Partner nicht verifiziert ist.
+
+**Prüfen & beheben** öffnet ein Fenster, das sie auflistet, und die meisten lassen sich dort direkt beheben.
+
+<RlbFixPanelFigure>
+Das Fenster **Vor dem Export beheben** mit je einem der vier Probleme, die sich dort direkt beheben lassen. Die Nummern entsprechen der Liste darunter. Die Unternehmen und Beträge sind Beispiele.
+</RlbFixPanelFigure>
+
+1. Wie viele schon behoben sind und wie viele noch übrig sind.
+2. Eine Rechnungsposition ohne Sachkonto. Wählen Sie eine Kategorie mit **Code**, oder geben Sie über den Link der aktuellen Kategorie der Position einen.
+3. Eine als **Keine Rechnung nötig** markierte Banktransaktion: Wählen Sie eine Transaktionskategorie mit **Code**.
+4. Eine Fremdwährungsrechnung ohne HUF-Kurs. Solange **Kurs ausstehend** dasteht, kommt der Kurs von selbst; Sie können ihn auch eintragen und **Speichern**.
+5. Eine Rechnung, deren Positions-USt. nicht zur Summe passt: **USt. aus Satz neu berechnen** setzt die USt. jeder Position aus ihrem Satz.
+6. **Jetzt exportieren** funktioniert, sobald nichts mehr übrig ist. Bis dahin exportieren Sie über das Menü **Exportieren**.
+
+Die Abschnitte der beiden anderen Arten erscheinen nur, wenn es eine solche Rechnung gibt, und keine davon beheben Sie im Fenster.
+
+**Rechnungen · fehlender USt-Code**: Die RLB-Datei übernimmt die Erklärungszeile (die Zeilennummer der USt.-Erklärung) aus dem USt-Code der Position, deshalb kommt eine Position ohne Code mit leerer Erklärungszeile in die Datei. Bei einer Einkaufsposition mit 27% trägt RLB dann von selbst die Zeile 66 ein, bucht die USt. also als abziehbare Vorsteuer, und in RLB ist nicht zu sehen, dass das niemand entschieden hat. Der Abschnitt nennt je Rechnung die betroffenen Positionen, höchstens die ersten fünf. **Rechnung öffnen** führt zum Reiter **Positionen & USt.** der Rechnung, wo Sie den Code wählen. **Rechnungen mit unvollständigen USt-Codes öffnen** öffnet die Rechnungsliste mit diesen Rechnungen des Zeitraums. Hat das Unternehmen noch keine USt-Codes, führt der Link stattdessen zur Seite **USt-Codes**: Legen Sie sie zuerst dort an. Siehe [USt-Codes auf Rechnungen](/vat-codes-on-invoices). Sobald jede Position der Rechnung einen Code hat, verschwindet sie aus dem Abschnitt.
+
+**Rechnungen · nicht verifizierter Partner**: Die RLB-Datei übernimmt Partnername und Steuernummer nur von verifizierten Partnern, deshalb kämen diese Rechnungen mit leerem Partnernamen und ohne Steuernummer in die Datei. **Partner öffnen** führt zur Seite Partner, wo **Alle Partner verifizieren** sie gemeinsam verifiziert, und **Rechnung öffnen** zur Rechnung, wo **Partner verifizieren** einen verifiziert. Siehe [Partner verwalten](/partners). Nach dem Verifizieren verschwindet die Rechnung aus dem Abschnitt.
+
+Eine behobene Zeile verschwindet sofort aus der Liste. Jeder Abschnitt zeigt bis zu 100 Zeilen und sagt es, wenn es mehr gibt; der Rest folgt, während Sie diese beheben. Das Fenster hält einen Export nie auf: Sind noch Einträge übrig, warnt **Exportieren**, dass sie nicht sauber importiert werden, und fragt nach, bevor es weitermacht. Rechnungen ohne USt-Code zählen dort mit, außer bei einer Datei **Nur Bank**. Nach Rechnungen mit nicht verifiziertem Partner fragt es gesondert.
+
+Daneben kann ein eigener gelber Hinweis stehen: wie viele Zeilen von Umbuchungen zwischen eigenen Konten im Zeitraum auf einer anderen als der erwarteten Kategorie liegen. **Ansehen** öffnet eine Liste der Zeilen mit der aktuellen und der erwarteten Kategorie; die Kategorie legen Sie fest, indem Sie die Zeile öffnen. Die RLB-Datei verwendet den **Code** der Kategorie als Gegenkonto, deshalb gleicht sich eine Umbuchung nur aus, wenn ihre beiden Seiten auf derselben Kategorie liegen. Diese Zahl gehört nicht zu den zu behebenden Einträgen und hält den Export nicht auf. Zur Regel siehe [Transaktionstypen und „keine Rechnung nötig“](/transaction-types).
+
+Ein weiterer gelber Hinweis zeigt, bei wie vielen USt-Codes die Erklärungszeile falsch ist, also der **Buchhaltungscode**. **Ansehen** nennt je Code den Fehler und, wenn es eindeutig ist, die passende Zeile. Ein Klick auf den Namen des Codes öffnet ihn zur Bearbeitung. Auch diese Zahl gehört nicht zu den zu behebenden Einträgen und hält den Export nicht auf. Zur Regel siehe [USt-Stammdaten](/vat-master-data).
+
+Ein dritter gelber Hinweis zeigt, bei wie vielen Reverse-Charge-USt-Codes die Erklärungszeile der Vorsteuer fehlt. Er zählt nur Codes, die bereits auf einer Rechnung stehen. **Angeben** führt zur Einstellung. Auch dieser Hinweis hält den Export nicht auf.
+
+## Exportieren
+
+**Exportieren** neben dem Seitentitel fragt, was in die Datei kommt: **Gemischt (Bank + Rechnungen)**, **Nur Bank** oder **Nur Rechnungen**. Sie erhalten eine TÖBBSOROS-CSV-Datei, in Windows-1250 kodiert, wie RLB es erwartet, mit dem Namen `rlb_tobbsoros_<von>_<bis>.csv`. Es gelten die Grenzen des Hauptbuchs, gezählt mit einem Eintrag je Rechnung und je Banktransaktion: über 50.000 werden Sie um Bestätigung gebeten, über 200.000 wird der Export abgelehnt. **Letzte Exporte** unten auf der Seite listet die letzten zehn Dateien mit Zeitraum und Anzahl der Einträge.
+
+**Nichts wird ausgelassen, weil es schon einmal exportiert wurde.** Exportieren Sie denselben Zeitraum zweimal, kommen dieselben Zeilen zweimal heraus; halten Sie also fest, was das Büro bereits eingelesen hat, **Letzte Exporte** hilft dabei. Rechnungen, die RLB direkt von der NAV erhält, lassen sich weglassen: Stellen Sie unter **Weitere Filter** den Filter **NAV- / OSA-Rechnungen** auf **Ausschließen**. Bankzeilen, die sie bezahlen, verweisen weiterhin auf sie.
+
+## Einlesen in RLB
+
+**Lesen Sie zwei Dateien in RLB ein, in dieser Reihenfolge: zuerst die Rechnungen, dann die Bank.** Exportieren Sie zuerst eine Datei **Nur Rechnungen** und buchen Sie sie in RLB. Exportieren Sie danach für denselben Zeitraum eine Datei **Nur Bank** und buchen Sie auch diese. RLB kann einen Ausgleich nur gegen eine bereits gebuchte Rechnung buchen, deshalb müssen die Rechnungen zuerst kommen. Beide Dateien haben denselben Namen, lesen Sie also die erste ein, bevor Sie die zweite herunterladen.
+
+**Lesen Sie die gemischte Datei nicht zweimal ein.** Ist ein Partner noch nicht in RLB und enthält die Datei sowohl eine Rechnung als auch eine Bankzeile für ihn, kann RLB ihn unter zwei Partnercodes anlegen. Beim zweiten Lauf erkennt RLB die bereits gebuchte Rechnung dann nicht und bucht sie noch einmal. Haben Sie früher eine gemischte Datei zweimal eingelesen, prüfen Sie in der RLB-Liste **Összes napló**, ob eine Belegnummer doppelt vorkommt.
+
+**Der Eröffnungssaldo eines Fremdwährungskontos muss vor dem ersten Einlesen in RLB stehen.** Bringt eine Zahlung den Fremdwährungssaldo unter null, bucht RLB diese Zeile noch, die folgenden Zeilen des Kontos aber nicht mehr. Deshalb ist die Datei nach Datum geordnet, und innerhalb eines Tages stehen die Geldeingänge vorn.
+
+**Barrechnungen kommen mit der Zahlungsart „készpénz” (bar) in die Datei**, alle anderen mit „átutalás” (Überweisung). Wenn Sie beim Einlesen **Kp.-s számlák autom. kiegyenlítése** ankreuzen und daneben das Hauptbuchkonto der Kasse angeben (zum Beispiel 3811), gleicht RLB die Barrechnungen sofort gegen die Kasse aus. Bar bezahlte Ankaufsbelege brauchen das, um in die 08-Erklärung der Erzeuger zu kommen, denn RLB nimmt dort nur bezahlte Belege auf.
+
+## Ausgleich in Fremdwährung in RLB
+
+**Ein Ausgleich in Fremdwährung muss in RLB mit der Rechnung verknüpft werden.** Aus einer Datei kann RLB nur eine HUF-Rechnung mit einer HUF-Bankzeile ausgleichen. Die Zahlung einer Fremdwährungsrechnung und eine zugeordnete Zeile eines Fremdwährungskontos bucht es, die Rechnung bleibt aber offen, bis Sie beide verknüpfen. Markieren Sie in RLB in der Liste **Pénztár/Bank napló** die Bankbuchung, drücken Sie **Vevő/szállító kiegyenlítés**, wählen Sie die Rechnung und dann **Tovább**. Die Rechnungsnummer steht in der Bemerkung der Bankbuchung. Ein Betrag ist nicht einzugeben, und die Kursdifferenz ist bereits gebucht.
+
+**In zwei Fällen verlangt RLB die Kursdifferenz beim Verknüpfen:** wenn die Rechnung von einem Fremdwährungskonto bezahlt wurde und wenn die Abweichung über 10 % liegt. Geld, das von einem Fremdwährungskonto abgeht, bewertet RLB mit dem eigenen Durchschnittskurs dieses Kontos, deshalb kann nur RLB die Differenz berechnen. Buchen Sie den angezeigten Betrag in **Vegyes napló** und verknüpfen Sie diese Buchung mit **Utólagos összepontozás** mit der Rechnung. Markieren Sie dann die Rechnung in **Pénzügyi nyilvántartás** und drücken Sie **Kiegyenlítés beállítása**, **Teljes kiegyenlítés** und **Mentés**, damit ist sie geschlossen. Bei einer Abweichung über 10 % prüfen Sie zuerst die Zuordnung und den Rechnungsbetrag. Eine HUF-Rechnung lässt RLB nicht mit einer Fremdwährungsbuchung der Bank verknüpfen; gleichen Sie sie in **Pénzügyi nyilvántartás** aus.
+
+## Erzeuger
+
+Hat der Arbeitsbereich Ankaufsbelege, gibt es auf der Seite einen vierten Reiter, **Urproduzenten**. Er listet die Erzeuger, deren Belege mit den eingestellten Filtern in die Buchungsdatei gehen, mit ihren persönlichen Daten (siehe [Ankaufsbelege](/invoices)). Auf diesem Reiter heißt die Schaltfläche neben dem Seitentitel **Partnerdatei exportieren**: Sie liefert eine CSV-Datei, die in RLB unter **Alapadatok › Törzsadatok importálása csv-ből** als Partner eingelesen wird. Die Datei enthält genau die Erzeuger, die die Tabelle zeigt. AI Finance Team speichert die Datei nicht, weil sie Sozialversicherungsnummern enthält; es hält nur fest, wer wann exportiert wurde.
+
+**Lesen Sie in RLB den Partnerstamm vor der Buchungsdatei ein.** Kommt die Buchungsdatei zuerst, legt RLB den Partner des Belegs ohne die persönlichen Daten an.
+
+Der Filter über der Tabelle zeigt die Erzeuger nach Zustand:
+
+- **Neu**: noch in keinem Partnerexport. Standardmäßig ausgewählt.
+- **Zu prüfen**: eine gelbe Zeile unter dem Namen nennt das Problem: falsche Prüfziffer der Sozialversicherungsnummer, das Geburtsdatum passt nicht zum Datum in der Steueridentifikationsnummer, zwei Belege nennen verschiedene Daten, oder es fehlt etwas, das die NAV auf Blatt M der 08-Erklärung verlangt: Geburtsname, Name der Mutter, Geburtsort und -datum, Sozialversicherungsnummer, Geschlecht, Staatsangehörigkeit, die **Tätigkeitskennung** des Urproduzenten oder die **Steuer-ID** des Partners. Viele Belege nennen die Tätigkeitskennung nicht, sie wird von Hand eingetragen. Der Export läuft trotzdem.
+- **Manuell aktualisieren**: schon exportiert, seitdem geändert. Der RLB-Import aktualisiert einen bestehenden Partner nie, ändern Sie diese also in RLB. Auf diesem Filter ist die Export-Schaltfläche aus.
+- **Exportiert** und **Alle**.
+
+Ein Klick auf eine Zeile öffnet ein Seitenpanel mit allen Daten des Erzeugers. Neben jedem Feld steht seine Herkunft: **vom Beleg**, **manuell**, **vorgeschlagen** oder **Standard**. Ein von Hand eingegebener Wert bleibt bei jedem erneuten Lesen erhalten. Das **Geschlecht** steht selten auf dem Beleg und wird aus dem Vornamen vorgeschlagen, bis jemand es bestätigt. Die **Staatsangehörigkeit** ist bei einer gültigen ungarischen Steueridentifikationsnummer standardmäßig HU. **Belege erneut lesen** liest die Belege des Erzeugers noch einmal.
+
+Auf den Buchungsreitern weist ein gelber Hinweis darauf hin, wenn der Zeitraum Erzeuger hat, die noch nicht in den Partnerstamm exportiert wurden. Auch er hält den Buchungsexport nicht auf.
+
+## Wie die Zeilen gebucht werden
+
+- **Eine Rechnung** bucht Erlös oder Aufwand auf den **Code** der Kategorie jeder Position, USt. und Kunden- oder Lieferantenseite auf die Gegenkonten unter **Einstellungen → RLB**. Positionen werden nach Kategorie, Steuersatz und Reverse Charge gruppiert. Eine Fremdwährungsrechnung enthält ihre eigenen Beträge und die HUF-Beträge, zu ihrem HUF-Buchungskurs (siehe [Mehrwährung & Wechselkurse](/currency-exchange)).
+- **Bei einer Einkaufsposition mit nicht abziehbarer Steuer** gehört diese Steuer zum Aufwand. Ist nichts davon abziehbar, geht der Bruttobetrag der Position auf ihr Aufwandskonto, und die Zeile hat keinen RLB-Steuercode (áfakód) und keine Erklärungszeile. RLB bucht sie so und lässt sie aus der USt.-Erklärung heraus. Ist ein Teil abziehbar, steht dieser Teil als Steuer in der Zeile und der Rest im Nettobetrag.
+- **Ein Reverse-Charge-Einkauf** (innergemeinschaftlicher Erwerb, inländisches Reverse Charge, eine im Ausland bezogene Leistung) kommt in zwei Teilen in die Datei. Die Lieferantenzeile enthält den Nettobetrag, ohne Steuer. Eine Umbuchung nach der Rechnung bucht die Steuer gegen das **Verrechnungskonto Reverse Charge**: eine Zeile die geschuldete Steuer auf **USt. (Ausgang)**, eine Zeile die Vorsteuer auf **Vorsteuer (Eingang)**. Das Verrechnungskonto gleicht sich dadurch aus. Die Erklärungszeile der geschuldeten Steuer ist der **Buchhaltungscode** des USt-Codes, die der Vorsteuer die Zeile, die Sie unter **Einstellungen → RLB** angeben. Ist ein Teil der Steuer nicht abziehbar, geht er in einer dritten Zeile auf das Aufwandskonto der Position.
+- **Eine einer Rechnung zugeordnete Banktransaktion** bucht gegen das Kunden- oder Lieferantenkonto, mit der Rechnungsnummer als Verweis und dem Partnernamen der Rechnung. Eine Zahlung, die mehrere Rechnungen ausgleicht, schreibt eine Zeile je Rechnung und eine Zeile für einen Rest (siehe [Partnersalden ausgleichen](/settlement)).
+- **Die Zahlung einer Fremdwährungsrechnung** kommt mit dem gebuchten HUF-Wert der Rechnung in die Datei, zusammen mit dem gezahlten Fremdwährungsbetrag und dem Kurs der Rechnung. Der Unterschied zwischen dem HUF-Betrag auf dem Bankkonto und dem HUF-Wert der Rechnung ist eine eigene Buchung mit derselben Belegnummer, auf dem Konto **Kursverlust** oder **Kursgewinn**. Beide Buchungen ergeben zusammen die Bankbewegung. Ist der Unterschied größer als 10 % des Rechnungswerts, teilt die Datei nicht auf: Der ganze Betrag geht auf das Partnerkonto, weil bei einer solchen Abweichung die Zuordnung oder der Rechnungsbetrag zu prüfen ist. Auch eine Zahlung, die von einem Fremdwährungskonto abgeht, ist eine einzige Buchung, ohne Differenz.
+- **Eine Zeile eines Fremdwährungskontos** enthält neben dem HUF-Betrag den Fremdwährungsbetrag, die Währung und den Kurs, sodass sich in RLB auch der Fremdwährungssaldo des Kontos bewegt.
+- **Eine als Keine Rechnung nötig markierte Transaktion** bucht auf den **Code** ihrer Transaktionskategorie, mit dem Namen des Partners der Transaktion. Den Namen können Sie ausschalten, siehe [RLB-Einstellungen](#rlb-einstellungen).
+- **Eine nicht zugeordnete Transaktion** bucht als Akontozahlung: Geldeingang auf das Kundenkonto, Geldausgang auf das Lieferantenkonto.
+
+## Verwandte Artikel
+
+- [Exporte und Übergabe](/exports): die Seite Exporte, die Einstellung Buchhaltungssoftware und die Stände der Übergabe
+- [Hauptbuch](/ledger): Rechnungen und Banktransaktionen durchsehen, filtern und exportieren
+- [USt.-Codes auf Rechnungen](/vat-codes-on-invoices)
+- [USt in Exporten](/vat-in-exports): warum eine Rechnung aus einem Export wegfallen kann

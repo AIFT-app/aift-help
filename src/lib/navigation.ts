@@ -329,9 +329,9 @@ export const navGroups: NavGroup[] = [
     id: 'reports-and-exports',
     title: { en: 'Reports & Exports', hu: 'Jelentések és exportok', de: 'Berichte & Exporte' },
     description: {
-      en: 'Reports, the Ledger, monthly closing, Business Central, and AI assistants that read your books.',
-      hu: 'Jelentések, a Főkönyv, a havi zárás, a Business Central, és a könyveket olvasó AI-asszisztensek.',
-      de: 'Berichte, das Hauptbuch, der Monatsabschluss, Business Central und KI-Assistenten, die Ihre Bücher lesen.',
+      en: 'Reports, the Ledger, monthly closing, and AI assistants that read your books.',
+      hu: 'Jelentések, a Főkönyv, a havi zárás, és a könyveket olvasó AI-asszisztensek.',
+      de: 'Berichte, das Hauptbuch, der Monatsabschluss und KI-Assistenten, die Ihre Bücher lesen.',
     },
     items: [
       // "Riportok" is the help centre's term. The app's own sidebar says "Jelentések"
@@ -341,6 +341,24 @@ export const navGroups: NavGroup[] = [
       { slug: 'ledger', title: { en: 'Ledger', hu: 'Főkönyv', de: 'Hauptbuch' } },
       // closing-ux-rework-2: the Closing page (labels from aift-web closing.*).
       { slug: 'closing', title: { en: 'Monthly Closing', hu: 'Havi zárás', de: 'Monatsabschluss' } },
+      { slug: 'mcp', title: { en: 'AI Assistants (MCP)', hu: 'AI-asszisztensek (MCP)', de: 'KI-Assistenten (MCP)' } },
+      // workspace-claude-skills: a custom Claude skill, downloaded from Settings > AI and data.
+      { slug: 'claude-skills', title: { en: 'Custom Claude Skills', hu: 'Egyedi Claude-skill', de: 'Individuelle Claude-Skills' } },
+    ],
+  },
+  {
+    // help-accounting-program-articles: one article per accounting program, each
+    // from its settings to loading the file. They were sections of `ledger` until
+    // then. The order follows the app's Exports menu (alphabetical).
+    id: 'accounting-programs',
+    title: { en: 'Accounting Programs', hu: 'Könyvelőprogramok', de: 'Buchhaltungsprogramme' },
+    description: {
+      en: 'Handing invoices and bank lines over to RLB, Kontír.NET, Eurosoft Profit, SMARTBooks, IMA, HessynKettős and Business Central.',
+      hu: 'A számlák és a banki tételek átadása az RLB, a Kontír.NET, az Eurosoft Profit, a SMARTBooks, az IMA, a HessynKettős és a Business Central programnak.',
+      de: 'Rechnungen und Bankbuchungen an RLB, Kontír.NET, Eurosoft Profit, SMARTBooks, IMA, HessynKettős und Business Central übergeben.',
+    },
+    items: [
+      { slug: 'exports', title: { en: 'Exports & Handover', hu: 'Exportok és átadás', de: 'Exporte & Übergabe' } },
       {
         slug: 'business-central',
         title: {
@@ -349,9 +367,12 @@ export const navGroups: NavGroup[] = [
           de: 'Business Central',
         },
       },
-      { slug: 'mcp', title: { en: 'AI Assistants (MCP)', hu: 'AI-asszisztensek (MCP)', de: 'KI-Assistenten (MCP)' } },
-      // workspace-claude-skills: a custom Claude skill, downloaded from Settings > AI and data.
-      { slug: 'claude-skills', title: { en: 'Custom Claude Skills', hu: 'Egyedi Claude-skill', de: 'Individuelle Claude-Skills' } },
+      { slug: 'hessyn-kettos', title: { en: 'HessynKettős', hu: 'HessynKettős', de: 'HessynKettős' } },
+      { slug: 'ima', title: { en: 'IMA', hu: 'IMA', de: 'IMA' } },
+      { slug: 'kontir', title: { en: 'Infotéka Kontír.NET', hu: 'Infotéka Kontír.NET', de: 'Infotéka Kontír.NET' } },
+      { slug: 'profit', title: { en: 'Eurosoft Profit', hu: 'Eurosoft Profit', de: 'Eurosoft Profit' } },
+      { slug: 'rlb', title: { en: 'RLB', hu: 'RLB', de: 'RLB' } },
+      { slug: 'smartbooks', title: { en: 'SMARTBooks', hu: 'SMARTBooks', de: 'SMARTBooks' } },
     ],
   },
   {

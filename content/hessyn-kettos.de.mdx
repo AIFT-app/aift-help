@@ -1,0 +1,25 @@
+# HessynKettős
+
+Die Seite **HessynKettős** schreibt Ihre ausgehenden Rechnungen als die Számlázz.hu-CSV, die HessynKettős einliest. Sie hat keine Reiter und keine Filter, nur die Sachkonten und einen Zeitraum.
+
+<HessynExportFigure>
+Die Seite HessynKettős nach einem Export. Die Nummern entsprechen der Liste darunter. Die Anzahlen sind Beispiele.
+</HessynExportFigure>
+
+1. **Sachkonten**: das Debitoren-Sammelkonto und das Umsatzsteuerkonto, auf die HessynKettős bucht. Bis Sie sie hier speichern, werden das Kunden- und das USt.-Konto der RLB-Einstellungen übernommen (311 und 467, wenn diese nie gesetzt wurden). Das Erlöskonto jeder Position ist der **Code** ihrer Kategorie.
+2. Der Zeitraum, nach dem Rechnungsdatum, dann **CSV exportieren**. Der Zeitraum beginnt bei **Gesamter Zeitraum**. Mit eingeschaltetem [fokussiertem Zeitraum](/focused-period) folgt die Seite diesem. Die Datei heißt `hessyn_kettos_<von>_<bis>.csv`.
+3. Was in die Datei kam, und gelb, was nicht.
+
+## Was ausgelassen wird
+
+Einige Rechnungen bleiben draußen, und die Seite sagt nach jedem Export, wie viele:
+
+- **Barrechnungen**: Diese Version exportiert nur Überweisungsrechnungen;
+- **Korrekturrechnungen (helyesbítő)**: Buchen Sie diese von Hand in HessynKettős.
+
+Eine Position, deren Kategorie keinen **Code** hat, kommt trotzdem hinein, und HessynKettős bucht sie auf das Standardkonto des Journals; auch diese zählt die Seite. Duplikate, archivierte Rechnungen und mit Nicht zu buchen beiseitegelegte Rechnungen kommen nie hinein. Jede Rechnung in der Datei erhält einen Eintrag in ihrem Verlauf, aber nichts hindert Sie, sie erneut zu exportieren. Ein Export nimmt höchstens 50.000 Rechnungen auf.
+
+## Verwandte Artikel
+
+- [Exporte und Übergabe](/exports): die Seite Exporte, die Einstellung Buchhaltungssoftware und die Stände der Übergabe
+- [Hauptbuch](/ledger): Rechnungen und Banktransaktionen durchsehen, filtern und exportieren

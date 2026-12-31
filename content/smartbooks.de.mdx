@@ -1,0 +1,147 @@
+# SMARTBooks
+
+SMARTBooks kann keine Datei laden, und kein anderes Programm kann ihm Daten senden. Deshalb erzeugt die Seite **SMARTBooks** keine Datei: Sie stellt die Rechnungen in eine Warteschlange, und der SMARTBooks-Assistent in Claude erfasst sie in SMARTBooks, wo sie im Status **Új** (neu) darauf warten, dass Sie sie buchen. Weder AI Finance Team noch der Assistent bucht oder schließt etwas in SMARTBooks ab.
+
+## Die Schritte in Kürze
+
+1. **Freischalten.** Bitten Sie uns, die SMARTBooks-Übergabe für den Arbeitsbereich freizuschalten.
+2. **Der Assistent.** Laden Sie den SMARTBooks-Assistenten unten auf der Seite **Einstellungen → SMARTBooks** herunter (siehe [Individuelle Claude-Skills](/claude-skills)).
+3. **Übergabe.** Markieren Sie auf der Seite **SMARTBooks** die Rechnungen und klicken Sie auf **Übergeben**. Die erste Übergabe verknüpft das Unternehmen mit seinem SMARTBooks-Unternehmen.
+4. **Ausfüllen.** Bitten Sie den Assistenten in Claude, die wartenden Rechnungen auszufüllen.
+5. **Buchen.** Prüfen und buchen Sie in SMARTBooks die Rechnungen im Status **Új**.
+6. **Bank.** Übergeben Sie nach dem Abschluss des Monats dessen Kontoauszug über die Karte **Kontoauszüge**.
+
+## Einstellungen
+
+Jedes Unternehmen des Arbeitsbereichs verbindet sich mit seinem eigenen SMARTBooks-Unternehmen, und zwar mit seiner ersten **Übergabe**. Ab dann holt der Assistent die übergebenen Rechnungen des Unternehmens über den AI-Finance-Team-Connector in Ihrem Namen (siehe [Individuelle Claude-Skills](/claude-skills)). Es gibt keinen Schlüssel zu kopieren.
+
+### Einstellungen → SMARTBooks
+
+Diese Seite zeigt je Unternehmen eine Zeile mit dem Stand der Übergabe: **Läuft** (und seit wann), **Noch nichts übergeben** oder **Gestoppt** (und seit wann).
+
+- Bei einem laufenden Unternehmen lassen sich mit **Auch Ausgangsrechnungen übergeben** auch Ausgangsrechnungen übergeben, getrennt von den Eingangsrechnungen. Standardmäßig ist es ausgeschaltet.
+- **SMARTBooks erhält keine Rechnungen von der NAV** ist für ein Unternehmen, dessen NAV-Verbindung in SMARTBooks ausgeschaltet ist: Der Assistent erfasst dann jede übergebene Rechnung als neue Rechnung, auch Korrektur- und Stornorechnungen und die übergebenen Ausgangsrechnungen, siehe unten. Auch das ist standardmäßig aus. Schalten Sie es nur ein, wenn SMARTBooks für dieses Unternehmen wirklich nichts von der NAV erhält, sonst kommen die Rechnungen doppelt hinein.
+- **Stoppen** beendet nach Ihrer Bestätigung die Übergabe des Unternehmens: AI Finance Team übergibt keine Rechnungen mehr, und der Assistent erhält keine neuen. Bereits übergebene Rechnungen bleiben in SMARTBooks. Bei einem gestoppten Unternehmen ist **Übergeben** gesperrt, und die Karte **Rechnungen** nennt, seit wann die Übergabe gestoppt ist, mit einem Link auf diese Seite.
+- **Neu starten** startet die Übergabe des Unternehmens hier wieder.
+- Unten auf der Seite, im Abschnitt **SMARTBooks-Assistent**, laden Sie die neueste Version des Assistenten herunter.
+
+Der Menüpunkt erscheint nur in einem Arbeitsbereich, dessen Buchhaltungssoftware SMARTBooks ist. Sonst öffnen Sie die Seite über die Links auf der Exportseite **SMARTBooks**. Benutzer auf Mandantenseite sehen sie nicht. Für Übergabe, Stoppen und Neustart brauchen Sie die Berechtigung **„In das Buchhaltungssystem übertragen“**.
+
+### Mehrere Unternehmen in einem Arbeitsbereich
+
+Bei zwei oder mehr aktiven Unternehmen wählen Sie oben auf der Seite unter **Unternehmen**. Voreingestellt ist **Alle Unternehmen**: Die Liste zeigt die Rechnungen aller Unternehmen, jede mit dem Namen ihres Unternehmens, und unter der Zusammenfassung dieselben Zahlen je Unternehmen. **Übergeben** übergibt die markierten Rechnungen Unternehmen für Unternehmen, jedes in sein eigenes SMARTBooks-Unternehmen. Wird ein Unternehmen ausgelassen, nennt die Seite es und den Grund, und die Rechnungen der anderen Unternehmen gehen trotzdem. Die Rechnungen eines gestoppten Unternehmens lassen sich dort nicht markieren.
+
+Eine Rechnung ohne Unternehmen erscheint einmal, mit **Ohne Unternehmen** gekennzeichnet, und lässt sich erst übergeben, wenn sie ein Unternehmen hat.
+
+Auf der Karte **Kontoauszüge** sind die Bankkonten aller Unternehmen wählbar, mit dem Namen des Unternehmens, und der Monat geht an das Unternehmen des Kontos. **Frühere Übergaben** zeigt ebenfalls die Übergaben aller Unternehmen, mit dem Namen des Unternehmens. Wählen Sie ein Unternehmen, gelten **Übergeben** und die Liste nur für dieses.
+
+## Rechnungen übergeben
+
+1. **Übergabe**: Wählen Sie den Zeitraum und seine Datumsbasis, bei eingeschalteten Ausgangsrechnungen auch die Richtung. Die Seite listet jede Rechnung des Zeitraums mit ihrem Status. **Übergeben** übergibt nur die markierten Rechnungen. Das Kästchen in der Kopfzeile markiert jede Rechnung mit dem Status **Übergabebereit** und **Unklar, ob angekommen**. Eine Rechnung mit **Abgelehnt** markieren Sie einzeln, nachdem Sie sie behoben haben. Die Schaltfläche zeigt die Zahl der markierten Rechnungen. Eine Übergabe trägt je Unternehmen höchstens 100 Rechnungen, der Rest geht mit der nächsten Übergabe. AI Finance Team schaltet die SMARTBooks-Übergabe je Mandanten-Arbeitsbereich ein. Bis dahin sagt die Seite das, und **Übergeben** ist gesperrt.
+2. **Frühere Übergaben**: Der Link **Frühere Übergaben** auf beiden Karten öffnet **Exporte → SMARTBooks → Frühere Übergaben**, von der Karte **Rechnungen** auf dem Reiter **Rechnungen**, von der Karte **Kontoauszüge** auf dem Reiter **Kontoauszüge**. Auf dem Reiter **Rechnungen** ist jede Übergabe eine Zeile, nach Tagen gruppiert: die Uhrzeit, wer übergeben hat, wie viele Rechnungen, und wo diese Rechnungen jetzt stehen (in SMARTBooks, warten auf den Assistenten, abgelehnt, unklar, ob angekommen, storniert oder gelöscht). Ein Klick auf eine Zeile zeigt ihre Rechnungen mit Status, Registriernummer und Ablehnungsgrund.
+3. **Aktualisieren** liest, was SMARTBooks seit der letzten Aktualisierung gemeldet hat. Wartet eine Rechnung länger als einen Tag auf den Assistenten, nennt die Seite, wie viele warten und seit wann: Bitten Sie den Assistenten in Claude, die wartenden Rechnungen auszufüllen.
+
+Der Assistent kann nur eine Rechnung ausfüllen, die in SMARTBooks bereits in der Liste **Szállító számla** im Status **Új** steht. Erfasst SMARTBooks NAV-Rechnungen nicht automatisch, warten sie unter **Pénzügy → Adatfeldolgozó központ** als „Feldolgozásra vár“. Verarbeiten Sie sie dort vor der Übergabe, sonst lehnt der Assistent sie ab und nennt diesen Grund in der Zeile.
+
+### Die Status auf der Seite
+
+| Status | Bedeutung |
+|---|---|
+| **Übergabebereit** | Kann übergeben werden |
+| **Unvollständig** | Etwas aus der Tabelle oben fehlt |
+| **Wartet auf den Assistenten** | In der Warteschlange. Der Assistent hat sie noch nicht erfasst |
+| **In SMARTBooks, nicht gebucht** | Der Assistent hat sie erfasst, sie wartet in SMARTBooks im Status Új. Ab jetzt gilt die Rechnung als übergeben. Steht in der Zeile außerdem **War schon in SMARTBooks, der Assistent hat sie nicht noch einmal erfasst**, hat der Assistent die Rechnung nicht angelegt, weil sie schon da war |
+| **Gebucht**, **Abgeschlossen**, **Storniert**, **In SMARTBooks gelöscht** | Was SMARTBooks seitdem über die Rechnung gemeldet hat. Der Assistent liest am Ende jedes Laufs den Datenexport (adatexport) von SMARTBooks, sobald Sie ihn eingerichtet haben (siehe [Individuelle Claude-Skills](/claude-skills)). Bei Abgeschlossen und Gebucht steht auch die Registriernummer (iktatószám). Eine gebuchte Rechnung ist im Filter **Übergabe** **Vom Programm bestätigt** |
+| **Abgelehnt** | SMARTBooks oder der Assistent hat sie nicht angenommen. Der Grund steht in der Zeile. Beheben Sie ihn und übergeben Sie erneut. Hat der Assistent sie abgelehnt, weil die Rechnung in SMARTBooks bereits gebucht und daher nicht bearbeitbar ist, wird sie **Abgeschlossen** oder **Gebucht** mit ihrer Registriernummer, sobald der Assistent den Datenexport (adatexport) von SMARTBooks gelesen hat. Jede andere abgelehnte Rechnung bleibt Abgelehnt |
+| **Unklar, ob angekommen** | Die Übergabe bekam keine Antwort. Übergeben Sie erneut: was schon da ist, kommt nicht doppelt an |
+
+### Was eine Rechnung aufhält
+
+| Grund in der Zeile | Was zu tun ist |
+|---|---|
+| Position ohne Sachkonto | Geben Sie der Kategorie der Position einen **Code**: Der Code ist das Sachkonto in SMARTBooks |
+| Position ohne SMARTBooks-Steuercode | Tragen Sie unter **Stammdaten → USt.-Codes** den Code im Feld **Buchhaltungscode** des USt.-Codes genau so ein, wie SMARTBooks ihn zeigt, zum Beispiel 27%. Solange es eine solche Position gibt, nennt die Seite diesen Pfad auch unter der Übersichtszeile über der Liste |
+| Kategorie oder USt-Code einer Position gehört zur anderen Richtung | Wählen Sie auf der Position eine Kategorie oder einen USt-Code, der zur Richtung passt, oder akzeptieren Sie die Aufgabe auf der Seite der Rechnung (siehe [Arbeiten mit Rechnungen](/invoices#kategorie-oder-ust-code-der-anderen-richtung)) |
+| Kein HUF-Wechselkurs | Tragen Sie den Kurs auf der Fremdwährungsrechnung ein |
+| Keine Rechnungsnummer, kein Partner, kein Rechnungsdatum, kein Leistungsdatum, keine Summen oder keine Positionen | Vervollständigen Sie die Rechnung |
+| Reine Steuerposition auf einer Ausgangsrechnung | Eine SMARTBooks-Ausgangsrechnung hat keine solche Zeile. Erfassen Sie sie von Hand |
+| Keinem Unternehmen zugeordnet | Nur bei zwei oder mehr Unternehmen: Ordnen Sie der Rechnung ihr Unternehmen zu, dann steht sie in der Liste dieses Unternehmens |
+
+## Was der Assistent selbst erfasst
+
+Die Rechnung eines ausländischen Lieferanten kommt nie über NAV in SMARTBooks an. Eine solche Eingangsrechnung erfasst der Assistent selbst im Bildschirm **Új szállító számla**, im Status **Új**. Kennt SMARTBooks den Partner noch nicht, legt er zuerst den Partner an. Vor dem Erfassen sucht er die Rechnung über ihre Nummer, und hat jemand sie schon erfasst, füllt er diese aus. Den HUF-Kurs trägt er aus AI Finance Team ein. Vor der ersten solchen Rechnung fragt er, welches **Termék** auf die Zeilen kommt und in welche **Szállító csoport** der neue Partner gehört. Belege (Quittungen) sowie ausländische Korrektur- und Stornorechnungen erfasst er nicht.
+
+Ist **SMARTBooks erhält keine Rechnungen von der NAV** eingeschaltet, erfasst der Assistent jede normale Eingangsrechnung dieses Unternehmens auf dieselbe Weise, auch die ungarischen.
+
+- Einen ungarischen Partner sucht er in SMARTBooks über die Steuernummer, nie über den Namen, und legt ihn mit seiner Steuernummer nur an, wenn SMARTBooks keinen hat; vor dem ersten solchen Partner fragt er, in welche **Szállító csoport** ungarische Partner gehören. Ein Partner ohne Steuernummer in AI Finance Team wird abgelehnt: Tragen Sie die Steuernummer nach und übergeben Sie die Rechnung erneut.
+- Wartet die Rechnung im **Adatfeldolgozó központ** von SMARTBooks, erhält SMARTBooks sie doch von der NAV, daher erfasst der Assistent sie nicht noch einmal und lehnt sie ab: Prüfen Sie dann die NAV-Verbindung des Unternehmens in SMARTBooks.
+- Führt AI Finance Team den Partner mit Ist-Versteuerung (pénzforgalmi), setzt der Assistent auf der Rechnung den Haken **Pénzforgalmi**.
+- SMARTBooks speichert eine von Hand erfasste Forint-Rechnung in ganzen Forint. Hat eine Forint-Rechnung Fillér im Netto oder in der Umsatzsteuer, erfasst der Assistent sie, wenn die gerundeten Beträge von SMARTBooks um weniger als 1 Ft abweichen, und führt diese Rechnungen am Ende des Laufs mit beiden Beträgen auf. Hat der Bruttobetrag Fillér oder beträgt die Abweichung 1 Ft oder mehr, lehnt der Assistent die Rechnung ab: Erfassen Sie sie von Hand in SMARTBooks.
+- Bevor er etwas anlegt, sucht der Assistent jedes Sachkonto der Rechnung im SMARTBooks-Kontenplan (**Számlatükör**). Fehlt eine, lehnt er die Rechnung ab und legt auch keinen Partner an. Dasselbe gilt, wenn die Nummer in SMARTBooks ein Sammelkonto (**Gyűjtő**) ist, denn ein solches Konto kann nicht in einer Rechnungszeile stehen: Ändern Sie in AI Finance Team den **Code** der Kategorie auf ein bebuchbares Unterkonto und senden Sie die Rechnung erneut.
+- Der USt.-Code einer Zeile muss in der Umsatzsteuerliste von SMARTBooks genau so stehen wie im Feld **Buchhaltungscode** des USt.-Codes in AI Finance Team. Ein SMARTBooks-Code, der nur gleich beginnt, zählt nicht, und der Assistent lehnt die Rechnung ab. Ist der USt.-Code einer Zeile ein Prozentsatz und ihr Steuerbetrag nicht dieser Prozentsatz vom Netto (zum Beispiel 27% bei 0 Steuer), lehnt der Assistent die Rechnung ab, bevor er etwas anlegt: Korrigieren Sie den USt.-Code oder die Beträge der Zeile und übergeben Sie die Rechnung erneut.
+- Ein Partner, den der Assistent für eine danach abgelehnte Rechnung angelegt hat, bleibt in SMARTBooks und wird bei der erneuten Übergabe verwendet.
+- Hat die Rechnung in AI Finance Team kein Fälligkeitsdatum, trägt der Assistent das Rechnungsdatum in **Esedékesség** ein. Hat sie keine Zahlungsart, bleibt die Voreinstellung von SMARTBooks. Am Ende des Laufs führt er beide Arten auf, damit Sie sie vor dem Buchen prüfen können.
+
+### Was schon da ist, erfasst der Assistent nicht noch einmal
+
+Vor jedem Erfassen sucht er die Rechnung in SMARTBooks über Nummer, Partner, Datum und Bruttobetrag. Findet er sie, legt er keine neue an. Ist die gefundene Rechnung noch im Status **Új**, trägt er Sachkonto und USt.-Code ihrer Zeilen ein. Ist sie bereits abgeschlossen oder gebucht, verändert er sie nicht. Auf der Seite steht dann in der Zeile der Rechnung: **War schon in SMARTBooks, der Assistent hat sie nicht noch einmal erfasst.** Am Ende des Laufs führt der Assistent diese Rechnungen getrennt auf. Hat SMARTBooks eine Rechnung mit derselben Nummer, aber anderem Partner, Datum oder Betrag, lehnt der Assistent die Rechnung ab und verändert keine von beiden: Vergleichen Sie die zwei selbst.
+
+### Korrektur- und Stornorechnungen
+
+Der Assistent erfasst auch diese, mit ihren Beträgen samt Vorzeichen, und verknüpft sie auf einer Eingangsrechnung im Feld **Kapcsolódó bizonylat** mit der ursprünglichen Rechnung (**Érvénytelenítés** oder **Helyesbítés**). Dafür muss die ursprüngliche Rechnung in SMARTBooks stehen. Fehlt sie, lehnt der Assistent die Rechnung mit diesem Grund ab: Die ursprüngliche Rechnung ist nicht in SMARTBooks. Übergeben Sie zuerst die ursprüngliche Rechnung, danach die Korrekturrechnung erneut.
+
+### Ausgangsrechnungen
+
+Ist auch **Auch Ausgangsrechnungen übergeben** eingeschaltet, fragt der Assistent einmal vor der ersten Ausgangsrechnung des Unternehmens: Kommen die Ausgangsrechnungen des Unternehmens auch auf anderem Weg in SMARTBooks an, zum Beispiel aus Számlázz.hu, aus NAV Online Számla oder weil Sie sie in SMARTBooks ausstellen. Ihre Antwort merkt er sich je Unternehmen.
+
+- Bei Ja erfasst der Assistent für dieses Unternehmen keine Ausgangsrechnung neu und füllt nur die bereits vorhandenen aus.
+- Bei Nein erfasst er die Ausgangsrechnung mit der Schaltfläche **Új kézi számla** der Liste **Vevő számla**, unter der eigenen Nummer der Rechnung, im Status **Új számla**. Den Kunden sucht er über die Steuernummer, und vor dem ersten neuen Kunden fragt er, in welche **Vevő csoport** der Kunde gehört.
+
+Die manuelle Kundenrechnung von SMARTBooks hat kein Feld **Kapcsolódó bizonylat**, daher erfasst der Assistent eine Korrektur- oder Stornorechnung im Ausgang ohne Verknüpfung mit der ursprünglichen Rechnung und führt sie am Ende des Laufs auf: Diese ordnen Sie der ursprünglichen Rechnung selbst zu.
+
+### Abgleich der Codes
+
+Bevor er für ein solches Unternehmen die erste Rechnung erfasst, vergleicht der Assistent die Sachkonten und USt.-Codes, die das Unternehmen in AI Finance Team verwendet, mit dem Kontenplan (**Számlatükör**) und der Liste **ÁFA kódok** von SMARTBooks. Er liest nur und ändert nichts.
+
+Er führt jede Abweichung auf, zuerst die auf den Rechnungen der letzten 90 Tage: ein Sachkonto, das in SMARTBooks fehlt oder dort ein Sammelkonto ist, ein Sachkonto mit anderem Namen, einen USt.-Code, der in der Liste von SMARTBooks fehlt, eine Kategorie ohne **Code** und einen USt.-Code, dessen **Buchhaltungscode** leer oder nur ein Bindestrich ist.
+
+Jede Abweichung wird in AI Finance Team behoben, im **Code** der Kategorie oder im **Buchhaltungscode** des USt.-Codes. Der Assistent legt in SMARTBooks nie ein Sachkonto oder einen USt.-Code an. Sie entscheiden, ob Sie mit den Abweichungen weitermachen: Der Assistent lehnt die betroffenen Rechnungen ab, und nach der Korrektur können Sie sie erneut übergeben.
+
+## Kontoauszüge
+
+Unten auf der Seite stellt die Karte **Kontoauszüge** die Buchungen eines Bankkontos für einen Kalendermonat in der Form des Kontoauszugsimports von SMARTBooks zusammen (xlsx). Wählen Sie das **Bankkonto** und den **Monat** (einen der 13 Monate vor dem laufenden) und geben Sie die **Auszugsnummer** vom Auszug der Bank ein. Lassen Sie sie leer, trägt die Datei den Monat als Auszugsnummer, zum Beispiel 2026/11 (im Feld grau angezeigt), weil SMARTBooks keinen Auszug ohne Nummer importiert. **Anfangssaldo** und **Endsaldo** werden von der Bank übernommen, wo AI Finance Team einen Wert von ihr hat:
+
+- **Anfangssaldo:** aus einem hochgeladenen Kontoauszug, der am 1. beginnt. Sonst der Endsaldo des bereits übergebenen Vormonats desselben Kontos.
+- **Endsaldo:** aus einem hochgeladenen Kontoauszug, der am letzten Tag endet. Sonst, bei einem über GoCardless synchronisierten Konto, aus dem Saldo, den die Bank einmal täglich meldet: dem ersten am oder nach dem letzten Tag des Monats (höchstens 10 Tage später), über die Bankbuchungen danach auf das Monatsende zurückgerechnet.
+
+**Anfangssaldo**, **Endsaldo** und **Auszugsnummer** stehen in einer Zeile. Eine Zeile unter jedem Saldo nennt seine Herkunft und zeigt **Von Hand eingegeben**, sobald Sie ihn ändern. Wo kein Wert vorliegt, etwa beim Anfangssaldo des ersten Monats eines Kontos, tragen Sie ihn vom Monatsauszug der Bank ein. AI Finance Team rechnet nie beide Salden aus den eigenen Buchungen: dann stimmten sie immer überein, und die Prüfung unten fände keine fehlende Buchung.
+
+Ein aus einem späteren Saldo zurückgerechneter Endsaldo ist nur so genau wie die Buchungen nach dem Monatsende. Zeigt die Karte eine Abweichung, obwohl die Buchungen dieses Monats stimmen, fehlt nach dem Monatsende eine Buchung oder ist doppelt: tragen Sie den Endsaldo dann vom Monatsauszug der Bank ein. Wenn der Kontoauszug der Bank eintrifft, vergleichen Sie seinen Endsaldo mit dem übergebenen.
+
+Die Karte zeigt dann die **Summe der Buchungen** und **Anfangssaldo und Buchungen** und meldet entweder **Stimmt mit dem Endsaldo überein** oder die **Abweichung vom Endsaldo**. Eine Abweichung bedeutet, dass eine Bankbuchung dieses Monats in AI Finance Team fehlt oder doppelt ist. Bei einer Abweichung sind beide Schaltflächen gesperrt, denn SMARTBooks speichert keinen Auszug, dessen berechneter Endsaldo vom erwarteten abweicht. Ist eine Schaltfläche gesperrt, sagt eine Zeile darunter, warum, zum Beispiel dass der Endsaldo fehlt. Die Datei enthält immer den Endsaldo der Bank, den Sie auf der Karte sehen.
+
+Bei übereinstimmenden Salden haben Sie zwei Schaltflächen:
+
+- **Übergeben**: überlässt den Monat dem SMARTBooks-Assistenten, wie bei den Rechnungen. Bei seinem nächsten Lauf lädt der Assistent die Datei in SMARTBooks im Bildschirm **Bankszámlakivonat importálása** als **Excel fájl**, führt **Kipontozás újrafuttatása** (Zuordnung neu ausführen) aus und hält bei der Vorschau an. Sie prüfen die Vorschau und drücken **Mentés**.
+- **Herunterladen (xlsx)**: lädt die Datei herunter, und Sie importieren sie selbst in SMARTBooks.
+
+Nach beiden Schaltflächen nennt die Karte, wie viele Buchungen einer Rechnung zugeordnet sind, wie viele auf ein Sachkonto gehen, wie viele mehrere Rechnungen bezahlen und wie viele ohne Zuordnung bleiben.
+
+Unter den Schaltflächen zeigt die Karte die letzte Übergabe des gewählten Monats des gewählten Kontos: ihren Status (**Wartet auf den Assistenten**, **Der Assistent arbeitet daran**, **Geladen, wartet auf Mentés** oder **Fehlgeschlagen**), die Uhrzeit und die Meldung des Assistenten. **Geladen, wartet auf Mentés** ist gelb, denn der Auszug liegt dann nur in der Vorschau von SMARTBooks: **Mentés** drücken Sie selbst. Einen noch wartenden Monat nehmen Sie mit **Zurückziehen** zurück. Jede Kontoauszug-Übergabe des Unternehmens, für alle Konten, steht auf dem Reiter **Kontoauszüge** von **Frühere Übergaben** (die letzten 24).
+
+Der Auszug geht monatlich und nach dem Monatsabschluss, weil SMARTBooks je Bank für einen Zeitraum einen Bankbeleg führt und keinen Auszug annimmt, der früher liegt als der letzte: Übergeben Sie die Monate der Reihe nach. Außerdem ordnet SMARTBooks nur Rechnungen zu, die in SMARTBooks **Lezárt** (abgeschlossen) sind. Übergeben Sie den Monat also, wenn seine Rechnungen dort abgeschlossen sind.
+
+Die Buchungen in der Datei:
+
+- Eine Buchung, die genau einer Rechnung zugeordnet ist, trägt deren Nummer als Verwendungszweck, sodass SMARTBooks sie beim Import der abgeschlossenen Rechnung zuordnet.
+- Eine Buchung, die mehrere Rechnungen bezahlt, behält den Text der Bank: SMARTBooks ordnet je Zeile nur eine Rechnungsnummer zu, ordnen Sie diese von Hand zu. Nach dem Übergeben oder Herunterladen nennt die Karte ihre Anzahl.
+- Eine kategorisierte Buchung ohne Rechnung erhält den Buchungsgrund „Főkönyvre könyvelés“ und als Sachkonto den **Code** der Kategorie.
+
+Laden Sie die Datei selbst herunter, importieren Sie sie in SMARTBooks, prüfen Sie die Vorschau und drücken Sie **Mentés**: Mentés bucht den Auszug. Holt SMARTBooks die Buchungen desselben Kontos auch mit AutoBank, kommt jede Buchung doppelt hinein: Nutzen Sie für ein Konto nur einen der beiden Wege.
+
+## Verwandte Artikel
+
+- [Exporte und Übergabe](/exports): die Seite Exporte, die Einstellung Buchhaltungssoftware und die Stände der Übergabe
+- [Hauptbuch](/ledger): Rechnungen und Banktransaktionen durchsehen, filtern und exportieren
+- [Individuelle Claude-Skills](/claude-skills): den SMARTBooks-Assistenten herunterladen und einrichten
+- [USt.-Codes auf Rechnungen](/vat-codes-on-invoices)
