@@ -38,6 +38,8 @@
 // mirrors: src/app/(app)/workspaces/[workspaceId]/exports/hessyn-kettos/_components/HessynGlAccountsCard.tsx
 // mirrors: src/app/(app)/workspaces/[workspaceId]/exports/hessyn-kettos/page.tsx
 // mirrors: src/app/(app)/workspaces/[workspaceId]/exports/rlb/_components/RlbFixBeforeExportPanel.tsx
+// mirrors: src/components/ExportPageTitle.tsx
+// mirrors: src/components/ProgramIcon.tsx
 // mirrors: src/components/category/CategoryCombobox.tsx
 // mirrors: src/components/date-range/date-range-filter.tsx
 
@@ -48,6 +50,7 @@ import { Heading, Subheading } from '@/components/catalyst/heading'
 import { Input } from '@/components/catalyst/input'
 import { Text } from '@/components/catalyst/text'
 import { AppScreen, Figure, Pin } from '../kit'
+import { ProgramTitleIcon } from '../program-icon'
 import { ClosedCategoryPicker } from './ClosedCategoryPicker'
 import { FIX_RECORDS, HESSYN_ACCOUNTS, fixCopy, hessynCopy } from './copy'
 
@@ -335,8 +338,12 @@ function HessynScreen({ locale }: { locale: Locale }) {
   return (
     <div className="bg-white p-6">
       <div className="mx-auto max-w-screen-lg px-4 py-8">
-        <Heading>{c.title}</Heading>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{c.subtitle}</p>
+        {/* ExportPageTitle */}
+        <div className="flex items-center gap-2.5">
+          <ProgramTitleIcon program="hessyn" />
+          <Heading className="min-w-0 self-baseline">{c.title}</Heading>
+        </div>
+        <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">{c.subtitle}</p>
 
         <Divider className="my-6" />
 

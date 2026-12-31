@@ -145,7 +145,7 @@ export const HESSYN_ACCOUNTS = ['311', '467'] as const
 
 export const hessynCopy: Record<Locale, HessynCopy> = {
   en: {
-    title: 'HessynKettős export',
+    title: 'HessynKettős',
     subtitle: 'Export outbound sales invoices as a Számlázz.hu CSV that HessynKettős imports.',
     glTitle: 'GL accounts',
     glHint: "The customer control and sales-VAT accounts HessynKettős books against. The per-line revenue account comes from each category's Code.",
@@ -164,7 +164,7 @@ export const hessynCopy: Record<Locale, HessynCopy> = {
     alt: 'The HessynKettős export page: GL accounts with the customer control account 311 and the sales VAT account 467, then Generate export with the date range set to All time and Export CSV. Under it the last export: 64 lines across 23 invoices, and in amber that 1 corrective invoice and 2 cash invoices were left out and 3 lines had no revenue GL code.',
   },
   hu: {
-    title: 'HessynKettős export',
+    title: 'HessynKettős',
     subtitle: 'Kimenő számlák exportálása Számlázz.hu CSV formátumban, amelyet a HessynKettős beolvas.',
     glTitle: 'Főkönyvi számlák',
     glHint: 'A vevő gyűjtő- és a fizetendő áfa főkönyvi számla, amelyre a HessynKettős könyvel. A tételsor árbevétel-számláját a kategória Kódja adja.',
@@ -183,7 +183,7 @@ export const hessynCopy: Record<Locale, HessynCopy> = {
     alt: 'A HessynKettős export oldal: Főkönyvi számlák 311-es vevő és 467-es fizetendő áfa számlával, alatta Export készítése, Teljes időszak dátumtartománnyal és CSV export gombbal. Alatta az utolsó export: 64 tételsor 23 számlából, és sárgával, hogy 1 helyesbítő és 2 készpénzes számla kimaradt, 3 tételsornak pedig nincs árbevétel főkönyvi kódja.',
   },
   de: {
-    title: 'HessynKettős-Export',
+    title: 'HessynKettős',
     subtitle: 'Ausgehende Rechnungen als Számlázz.hu-CSV exportieren, die HessynKettős importiert.',
     glTitle: 'Sachkonten',
     glHint: 'Das Debitoren-Sammelkonto und das Umsatzsteuerkonto, auf die HessynKettős bucht. Das Erlöskonto je Position stammt aus dem Code der Kategorie.',
