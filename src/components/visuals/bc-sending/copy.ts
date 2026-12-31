@@ -16,7 +16,7 @@
 import type { Locale } from '@/lib/i18n'
 
 export const UI_KEYS = [
-  "bc_export_readiness.page_title",
+  "nav.exports.business_central",
   "bc_export_readiness.page_subtitle",
   "bc_export_readiness.all_companies",
   "bc_export_readiness.company_filter",
@@ -89,7 +89,7 @@ export type UiKey = (typeof UI_KEYS)[number]
 export const UI: Record<Locale, Record<UiKey, string>> = {
 
   en: {
-    "bc_export_readiness.page_title": "Business Central export",
+    "nav.exports.business_central": "Business Central",
     "bc_export_readiness.page_subtitle": "Shows how many supplier invoices can go to Business Central now, and what holds the rest back.",
     "bc_export_readiness.all_companies": "All companies",
     "bc_export_readiness.company_filter": "Company",
@@ -157,7 +157,7 @@ export const UI: Record<Locale, Record<UiKey, string>> = {
   },
 
   hu: {
-    "bc_export_readiness.page_title": "Business Central feladás",
+    "nav.exports.business_central": "Business Central",
     "bc_export_readiness.page_subtitle": "Megmutatja, hány bejövő számla mehet most a Business Centralba, és mi akasztja meg a többit.",
     "bc_export_readiness.all_companies": "Minden cég",
     "bc_export_readiness.company_filter": "Cég",
@@ -225,7 +225,7 @@ export const UI: Record<Locale, Record<UiKey, string>> = {
   },
 
   de: {
-    "bc_export_readiness.page_title": "Business Central: Übergabe",
+    "nav.exports.business_central": "Business Central",
     "bc_export_readiness.page_subtitle": "Zeigt, wie viele Eingangsrechnungen jetzt nach Business Central gehen können und was die übrigen aufhält.",
     "bc_export_readiness.all_companies": "Alle Firmen",
     "bc_export_readiness.company_filter": "Firma",
@@ -532,13 +532,13 @@ export const ALT: Record<Locale, { page: string; run: string }> = {
   },
   hu: {
     page:
-      'A Business Central feladás oldal Számlák füle: a címsorban a Minden feladása gomb, a Számlák és a Banki tételek fül, 214 időszaki számlából 2 feladható, a feladódoboz két kijelölt számlával és a Rendezés sorral, alatta a Mi akasztja meg a többit lista öt okkal, amelyek közül az egyik lenyitva mutatja a két számláját.',
+      'A Business Central exportoldal Számlák füle: a címsorban a Minden feladása gomb, a Számlák és a Banki tételek fül, 214 időszaki számlából 2 feladható, a feladódoboz két kijelölt számlával és a Rendezés sorral, alatta a Mi akasztja meg a többit lista öt okkal, amelyek közül az egyik lenyitva mutatja a két számláját.',
     run:
       'A feladódoboz egy hat számlás feladás után: három létrejött, egy nem sikerült, egy hiányos piszkozat, egy nem tudjuk, az utóbbi hármon az okkal, a sikertelen számla pedig újra ott van lent a feladható számlák között.',
   },
   de: {
     page:
-      'Die Seite Business Central: Übergabe im Reiter Rechnungen: Alles übergeben in der Titelzeile, die Reiter Rechnungen und Bankbuchungen, 2 übergabebereite von 214 Rechnungen im Zeitraum, das Übergabefeld mit zwei angehakten Rechnungen und der Zeile Klären, darunter die Liste Was die übrigen aufhält mit fünf Gründen, einer davon mit seinen zwei Rechnungen aufgeklappt.',
+      'Die Exportseite Business Central im Reiter Rechnungen: Alles übergeben in der Titelzeile, die Reiter Rechnungen und Bankbuchungen, 2 übergabebereite von 214 Rechnungen im Zeitraum, das Übergabefeld mit zwei angehakten Rechnungen und der Zeile Klären, darunter die Liste Was die übrigen aufhält mit fünf Gründen, einer davon mit seinen zwei Rechnungen aufgeklappt.',
     run:
       'Das Übergabefeld nach einer Übergabe von sechs Rechnungen: drei angelegt, eine fehlgeschlagen, ein unvollständiger Entwurf, eine unklar, die letzten drei mit ihrem Grund, und die fehlgeschlagene Rechnung wieder in der Liste darunter, bereit zur erneuten Übergabe.',
   },
