@@ -66,7 +66,7 @@ An un-coded line reads **`- missing -`**, and the invoice picks up a **VAT codes
 Two ways forward, and they are not the same thing:
 
 - **The `+ Add` link beside the missing code creates a brand-new VAT code** in your master data for that combination of elements. Use it when the combination is genuinely missing from your table.
-- **To assign a code you already have**, open the row's **Advanced** expander with the arrow at the end of the row and pick it there.
+- **To assign a code you already have**, open the row's **Advanced** expander with the arrow at the end of the row and pick it there. The list shows the codes of the invoice's direction first and the other direction's codes last, under **Other direction**. Those stay choosable, and a line that carries one gets the marker described above.
 
 Two traps worth knowing. An invoice with **no lines at all** reads as complete, because completeness means "no line is missing a code" and there are no lines to check. And **re-extracting a document does not preserve your VAT corrections**: re-extraction deletes the line rows and inserts fresh ones. What is protected is an AI re-run over the existing rows, which leaves anything you set by hand alone.
 
