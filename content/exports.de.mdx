@@ -1,0 +1,49 @@
+# Exporte und die Übergabe an die Buchhaltungssoftware
+
+Dieser Artikel beschreibt die Seite **Exporte**: von wo ein Arbeitsbereich seine Rechnungen und Bankbuchungen an die Buchhaltungssoftware übergibt, wie Sie das Programm festlegen und wie Sie verfolgen, was bereits übergeben wurde. Jedes Programm hat seinen eigenen Artikel, von den Einstellungen bis zum Einlesen.
+
+## Die Seite Exporte
+
+Ein Klick auf **Exporte** öffnet eine Seite mit einer Kachel je Ziel: das Hauptbuch und sieben Buchhaltungsprogramme. Die Kachel nennt, was dorthin geht und wann dieser Arbeitsbereich zuletzt etwas übergeben hat. Die eigene Buchhaltungssoftware des Arbeitsbereichs steht vorn. Jedes Programm hat seine eigene Seite:
+
+| Seite | Was sie sendet | Wohin |
+|---|---|---|
+| [**RLB**](/rlb) | Ausgangs- und Eingangsrechnungen und Bankbewegungen, in einer CSV-Datei | in das RLB-60 des Büros |
+| [**HessynKettős**](/hessyn-kettos) | nur ausgehende Rechnungen, in einer CSV-Datei | in HessynKettős, über dessen Számlázz.hu-Import |
+| [**IMA**](/ima) | Eingangsrechnungen, auch Korrekturrechnungen, und Ausgangsrechnungen ohne Gutschriften, einzeln, jede mit ihrem Partner und ihrem Rechnungsdokument, und Bankbuchungen in die wartenden Bankimporte von IMA | in das IMA der Kanzlei, über die IMA-API |
+| [**Business Central**](/business-central) | Eingangsrechnungen als Entwürfe und Bankzeilen als ungebuchte Erfassungszeilen, direkt geschrieben | in das Business Central des Mandanten |
+| [**Profit**](/profit) | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als DBF-Dateien in einer ZIP-Datei | in das Eurosoft PROFIT der Kanzlei, über den EDI-Empfang |
+| [**Kontír.NET**](/kontir) | Ausgangs- und Eingangsrechnungen sowie Bankbewegungen, als XML-Dateien in einer ZIP-Datei | in das Infotéka Kontír.NET der Kanzlei, über das Laden der XML-Datei |
+| [**SMARTBooks**](/smartbooks) | Eingangsrechnungen, und eingeschaltet auch Ausgangsrechnungen, einzeln | in das SMARTBooks der Kanzlei, wo der SMARTBooks-Assistent in Claude sie erfasst |
+
+Alle sieben brauchen dieselbe Berechtigung **„Buchhaltungsexporte ausführen“** wie das Hauptbuch, und Benutzer auf Mandantenseite sehen sie nicht. Die Dateien sind unabhängig von Ihrer Oberflächensprache ungarisch, weil die Programme, die sie einlesen, das erwarten. Im Menü erscheint Business Central, sobald es verbunden ist, und IMA, sobald es die Buchhaltungssoftware des Arbeitsbereichs ist. Bis dahin nennt ihre Kachel, was fehlt, und führt dorthin. Business Central hat einen eigenen Artikel: [Business Central](/business-central). SMARTBooks öffnet sich in jedem Arbeitsbereich, die Übergabe schalten wir auf Anfrage frei.
+
+## Die Buchhaltungssoftware festlegen
+
+Unter **Einstellungen → Buchungs-Standardwerte → Buchhaltungssoftware** legen Sie fest, an welches Programm dieser Arbeitsbereich seine Rechnungen übergibt: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central**, **SMARTBooks** oder **IMA**. Eines pro Arbeitsbereich, denn ein Arbeitsbereich ist ein Mandant. Das Feld kann leer bleiben; dann erscheint nichts von dem Folgenden, und die Exporte funktionieren wie bisher. Wenn Sie zum ersten Mal ein Programm wählen, sagt der Dialog vor dem Speichern, wie viele Rechnungen als **Zu übergeben** erscheinen werden. Gibt es keine, wird ohne Rückfrage gespeichert.
+
+**Bei den Exporten nur dieses Programm anzeigen.** Mit diesem Schalter unter dem Programm zeigt das Menü allen Mitgliedern des Arbeitsbereichs nur das Hauptbuch und das gewählte Programm, und ein Klick auf **Exporte** öffnet direkt dieses Programm. Bei einem neu gewählten Programm ist er eingeschaltet, Sie können ihn ausschalten. Er blendet nur aus: Frühere Exporte bleiben erhalten, und ein gespeicherter Link zur Seite eines anderen Programms öffnet sich weiterhin.
+
+## Die Stände der Übergabe
+
+Mit festgelegtem Programm merkt sich die Rechnung jede Übergabe: jeden RLB-, Profit- und Kontír.NET-Export (auch den erneuten Export eines Zeitraums), jede HessynKettős-Datei, jede Übergabe an Business Central, jede SMARTBooks-Rechnung, sobald SMARTBooks meldet, dass sie erfasst ist, und jede an IMA übergebene Rechnung. Die Rechnungsliste hat dann die Aufgabe **An die Buchhaltungssoftware zu übergeben** und im Filter **Workflow** die Gruppe **Übergabe**:
+
+| Wert | Bedeutung |
+|---|---|
+| **Zu übergeben** | Mit eingeschalteter Buchungsfreigabe: zur Buchung freigegeben und seit der Freigabe nicht übergeben. Ohne sie: jede Position kontiert und noch nie übergeben oder seitdem geändert |
+| **Übergeben** | Übergeben und seitdem unverändert |
+| **Nach der Übergabe geändert** | Nach der letzten Übergabe haben sich der Betrag, ein Datum, der Partner oder die Kategorie oder der USt-Code einer Position geändert, daher ist sie erneut zu übergeben |
+| **Vom Programm bestätigt** | Das Programm hat die Buchung zurückgemeldet: RLB, wenn sein OSA-Register die Rechnung verknüpft und ihr eine Journalnummer gibt, Business Central, wenn ein erneutes Senden den Beleg gebucht vorfindet, SMARTBooks, wenn der vom Assistenten gelesene Datenexport (adatexport) die Rechnung als gebucht (Könyvelt) zeigt, IMA, wenn eine Aktualisierung des Stands auf dem Reiter **Übergeben** die Rechnung dort gebucht vorfindet. HessynKettős, Profit und Kontír.NET bestätigen nie |
+
+AI Finance Team weiß, was es übergeben hat, nie, was gebucht ist, daher heißt keine Rechnung „gebucht“. Business Central erhält von AI Finance Team nur Eingangsrechnungen, und die HessynKettős-Datei enthält nur Ausgangsrechnungen. Eine Rechnung in die andere Richtung ist dort ebenfalls zu übergeben, bis Sie sie als manuell übergeben markieren oder mit Nicht zu buchen beiseitelegen (siehe unten). Die Karte **Freigaben** der Rechnung zeigt die letzte Übergabe, ob sich die Rechnung seitdem geändert hat, und die Bestätigung mit ihrem Nachweis.
+
+## Von Hand übergebene und nicht zu buchende Rechnungen
+
+Eine auf anderem Weg übergebene Rechnung nehmen Sie auf ihrer Seite von der Liste: Haken Sie unter **Aufgaben akzeptieren** **Manuell übergeben** an, fügen Sie bei Bedarf eine Notiz hinzu und akzeptieren Sie; dafür braucht es die Berechtigung **„Buchhaltungsexporte ausführen“**. Der Verlauf zeigt es. Bei eingeschalteter Buchungsfreigabe nimmt auch eine Entscheidung **Nicht zu buchen** die Rechnung von der Liste, gleich mit welchem Grund: **Bereits gebucht** für eine Rechnung, die im Buchhaltungsprogramm von Hand gebucht wurde, **Ausgangsrechnung** für eine ausgestellte Rechnung, die nicht von hier aus gebucht wird, etwa eine Ausgangsrechnung in einem Business-Central-Arbeitsbereich. Siehe [Erfassungs- und Buchungsfreigabe](/filing-and-bookkeeping-approval#nicht-zu-buchen-geprüft-aber-nicht-gebucht). Übergaben aus der Zeit vor der Aufzeichnung werden aus dem Exportverlauf gelesen, bei HessynKettős aber erst ab dem 12. Oktober 2026; ältere nehmen Sie auf dieselbe Weise von der Liste.
+
+## Verwandte Artikel
+
+- [Hauptbuch](/ledger): Rechnungen und Banktransaktionen durchsehen, filtern und exportieren
+- [Monatsabschluss](/closing)
+- [Ablage- und Buchungsfreigabe](/filing-and-bookkeeping-approval)
+- [USt in Exporten](/vat-in-exports): warum eine Rechnung aus einem Export wegfallen kann

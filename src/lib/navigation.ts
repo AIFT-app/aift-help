@@ -324,9 +324,9 @@ export const navGroups: NavGroup[] = [
     id: 'reports-and-exports',
     title: { en: 'Reports & Exports', hu: 'Jelentések és exportok', de: 'Berichte & Exporte' },
     description: {
-      en: 'Reports, the Ledger, monthly closing, Business Central, and AI assistants that read your books.',
-      hu: 'Jelentések, a Főkönyv, a havi zárás, a Business Central, és a könyveket olvasó AI-asszisztensek.',
-      de: 'Berichte, das Hauptbuch, der Monatsabschluss, Business Central und KI-Assistenten, die Ihre Bücher lesen.',
+      en: 'Reports, the Ledger, monthly closing, the export to each accounting program, and AI assistants that read your books.',
+      hu: 'Jelentések, a Főkönyv, a havi zárás, az export az egyes könyvelőprogramokba, és a könyveket olvasó AI-asszisztensek.',
+      de: 'Berichte, das Hauptbuch, der Monatsabschluss, der Export in jedes Buchhaltungsprogramm und KI-Assistenten, die Ihre Bücher lesen.',
     },
     items: [
       // "Riportok" is the help centre's term. The app's own sidebar says "Jelentések"
@@ -336,6 +336,10 @@ export const navGroups: NavGroup[] = [
       { slug: 'ledger', title: { en: 'Ledger', hu: 'Főkönyv', de: 'Hauptbuch' } },
       // closing-ux-rework-2: the Closing page (labels from aift-web closing.*).
       { slug: 'closing', title: { en: 'Monthly Closing', hu: 'Havi zárás', de: 'Monatsabschluss' } },
+      // help-accounting-program-articles: the Exports page, then one article per accounting
+      // program in the order of the app's Exports menu. They were sections of `ledger` until then.
+      // No group of their own: help-home-and-navigation keeps the sidebar at 5 to 9 groups.
+      { slug: 'exports', title: { en: 'Exports & Handover', hu: 'Exportok és átadás', de: 'Exporte & Übergabe' } },
       {
         slug: 'business-central',
         title: {
@@ -344,6 +348,12 @@ export const navGroups: NavGroup[] = [
           de: 'Business Central',
         },
       },
+      { slug: 'hessyn-kettos', title: { en: 'HessynKettős', hu: 'HessynKettős', de: 'HessynKettős' } },
+      { slug: 'ima', title: { en: 'IMA', hu: 'IMA', de: 'IMA' } },
+      { slug: 'kontir', title: { en: 'Infotéka Kontír.NET', hu: 'Infotéka Kontír.NET', de: 'Infotéka Kontír.NET' } },
+      { slug: 'profit', title: { en: 'Eurosoft Profit', hu: 'Eurosoft Profit', de: 'Eurosoft Profit' } },
+      { slug: 'rlb', title: { en: 'RLB', hu: 'RLB', de: 'RLB' } },
+      { slug: 'smartbooks', title: { en: 'SMARTBooks', hu: 'SMARTBooks', de: 'SMARTBooks' } },
       { slug: 'mcp', title: { en: 'AI Assistants (MCP)', hu: 'AI-asszisztensek (MCP)', de: 'KI-Assistenten (MCP)' } },
       // workspace-claude-skills: a custom Claude skill, downloaded from Settings > AI and data.
       { slug: 'claude-skills', title: { en: 'Custom Claude Skills', hu: 'Egyedi Claude-skill', de: 'Individuelle Claude-Skills' } },

@@ -1,0 +1,120 @@
+# RLB
+
+The **RLB** page is the Ledger narrowed to what the office books in RLB-60: the same **Ask the Ledger** bar, filter strip and chips, and the first three tabs (**Invoice Headers**, **Invoice Lines**, **Bank Transactions**), with the same defaults (the last 30 days, the workspace's date type). **What the tabs show is what the file contains**: the export takes exactly the filters you set. The [monthly closing](/closing) page links here for its month with **RLB export for this period →**.
+
+## The steps in short
+
+1. **Settings.** On **Settings → RLB**, change the GL accounts to the office's chart of accounts. You do this once.
+2. **Check.** On the **RLB** page, set the period and fix what the page marks in amber.
+3. **Invoices.** Export an **Invoice only** file and load it into RLB.
+4. **Bank.** Export a **Bank only** file for the same period and load that too.
+5. **Foreign currency.** Link the foreign-currency settlements to their invoices in RLB.
+
+## RLB settings
+
+The settings of the RLB file are on **Settings → RLB**. The menu item shows when RLB is the workspace's accounting program. The **RLB settings** link next to the title of the RLB export page takes you there in every workspace. The page has three parts, each with its own **Save** button.
+
+**Bank rows.** The switch **Partner name on “No invoice needed” bank rows** is on by default. The file then carries the partner name on these rows too, and if RLB does not know the name, it can add it as a new partner. Switch it off if you want to book, for example, wages, taxes and bank fees without a partner. The name and the tax number are then empty in the file, and the transaction's description stays. The partner of the transaction in AI Finance Team does not change.
+
+The name always stays when the **Code** of the transaction's category starts with 31 or 45, or is the customer or supplier account set here. The office reconciles these accounts partner by partner. Without a name RLB books the row without a word, and later nobody can see whose it is.
+
+**With the name switched off, load the same bank file only once.** RLB recognises a booked row that came with a name. It does not recognise one without a name and books it again. So if a nameless row that was already in an earlier RLB export would go into the file, **Export** first tells you how many there are and asks. AI Finance Team knows what it exported, not whether the file was loaded. If you have already loaded them, choose another period.
+
+**GL accounts.** Nine account numbers in four groups: **Customer (receivable)**, **Supplier (payable)**, **Bank account**, **Cash**, **Sales VAT (output)**, **Purchase VAT (input)**, **Reverse-charge clearing account**, **Exchange loss** and **Exchange gain**. They start at 311, 4541, 3841, 3811, 467, 466, 369, 8762 and 9762; change them to the office's chart and press **Save**. **Cash** is saved but the export does not use it today.
+
+With more than one bank account, **Bank account (default)** becomes a button, for example *2 accounts · 2 GL numbers*, that opens **Bank accounts → GL number**: give each account its own number, or leave it blank to use the default.
+
+**VAT return lines for reverse-charge purchases.** This part shows when the workspace has a reverse-charge purchase VAT code. It has one row per VAT code. The **Payable line** is the VAT code's **Accounting code**, which you set under **Master data → VAT codes**. In **Deductible line**, enter the return line of the deductible VAT, at most three letters or digits. The list shows how many VAT codes still have no deductible line. For those, the deductible VAT line goes into the file without a return line, and you fill it in RLB. When the deductible line you enter is not the pair of the payable line, the right one appears under the field. The pair of `18`, for example, is `67`. The list accepts `NL`.
+
+## Fixing what RLB cannot import
+
+Above the search bar the page says either **Ready to export** in green, or, in amber, how many items need fixing, with **Review & fix**. The count adds up six kinds of problem:
+
+- an invoice line with no GL account: the invoice has no line items, the line has no category, or its category has no **Code**;
+- a bank transaction marked **No invoice needed** whose category is missing or has no **Code**;
+- a foreign-currency invoice with no HUF rate yet;
+- an invoice whose line VAT does not add up to its VAT total;
+- an invoice with a line that has no VAT code;
+- an invoice whose partner is not verified.
+
+**Review & fix** opens a panel listing them, where most can be fixed on the spot.
+
+<RlbFixPanelFigure>
+The **Fix before export** panel with one of each of the four kinds fixed on the spot. The numbers match the list below. The companies and amounts are examples.
+</RlbFixPanelFigure>
+
+1. How many are fixed so far, and how many remain.
+2. An invoice line with no GL account. Pick a category that has a **Code**, or follow the link to give the line's current category one.
+3. A bank transaction marked **No invoice needed**: pick a transaction category with a **Code**.
+4. A foreign-currency invoice with no HUF rate. While it reads **Rate pending** the rate will arrive by itself; you can also type it and **Save**.
+5. An invoice whose line VAT does not match its total: **Recompute VAT from rate** sets each line's VAT from its rate.
+6. **Export now** works once nothing is left. Until then, export from the **Export** menu instead.
+
+The sections of the other two kinds appear only when there is such an invoice, and you fix neither of them in the panel.
+
+**Invoices · missing VAT code**: the RLB file takes the return line (the line number of the VAT return) from the line's VAT code, so a line without a code goes into the file with an empty return line. For a 27% purchase line RLB then fills in return line 66 by itself, so it books the VAT as deductible, and nothing in RLB shows that nobody decided it. The section names the affected lines of each invoice, up to the first five. **Open invoice** takes you to the invoice's **Lines & VAT** tab, where you choose the code. **Open invoices with incomplete VAT codes** opens the invoice list with the period's invoices of this kind. If the company has no VAT codes yet, the link goes to the **VAT codes** page instead: add them there first. See [VAT codes on invoices](/vat-codes-on-invoices). Once every line of the invoice has a code, it leaves the section.
+
+**Invoices · unverified partner**: the RLB file takes the partner name and tax number from verified partners only, so these invoices would go into the file with an empty partner name and no tax number. **Open Partners** takes you to the Partners page, where **Verify all partners** verifies them together, and **Open invoice** to the invoice, where **Verify partner** does one. See [Managing partners](/partners). Once verified, the invoice leaves the section.
+
+A fixed row leaves the list at once. Each section shows up to 100 rows and says so when there are more; the rest come in as you fix these. The panel never stops an export: with items left, **Export** warns that they will not import cleanly and asks before it goes ahead. Invoices without a VAT code count there too, unless you ask for a **Bank only** file. It asks separately about invoices whose partner is not verified.
+
+A separate yellow notice can stand next to it. It shows how many VAT codes have a wrong return line, which is their **Accounting code**. **View** says for each code what is wrong and, when it is clear, which line belongs there. Click the name of a code to open it for editing. This number is not part of the items to fix and does not stop the export. For the rule, see [VAT master data](/vat-master-data).
+
+Another yellow notice shows how many reverse-charge VAT codes have no deductible return line. It counts only codes that are already on an invoice. **Set it** takes you to the setting. This one does not stop the export either.
+
+## Exporting
+
+**Export**, beside the page title, asks what goes in the file: **Mixed (bank + invoices)**, **Bank only** or **Invoice only**. You get one TÖBBSOROS CSV file, encoded in Windows-1250 as RLB expects, named `rlb_tobbsoros_<from>_<to>.csv`. The Ledger's limits apply, counting one item per invoice and one per bank transaction: above 50,000 you are asked to confirm, above 200,000 the export is refused. **Recent exports**, at the bottom of the page, lists the last ten files with their period and item count.
+
+**Nothing is skipped because it was exported before.** Export the same period twice and the same rows come out twice, so keep track of what the office has already imported; **Recent exports** helps. Invoices RLB already receives straight from NAV can be left out: under **More filters**, set **NAV / OSA invoices** to **Exclude**. Bank lines that pay them still refer to them.
+
+## Loading into RLB
+
+**Load two files into RLB, in this order: invoices first, then the bank.** First export an **Invoice only** file and book it in RLB. Then export a **Bank only** file for the same period and book that too. RLB can only book a settlement against an invoice that is already booked, so the invoices have to come first. The two files have the same name, so load the first one before you download the second.
+
+**Do not load the mixed file twice.** When a partner is not in RLB yet and the file has both an invoice and a bank line for it, RLB can create the partner under two codes. On the second run it then does not recognise the invoice it already booked, and books it again. If you loaded a mixed file twice before, look in RLB's **Összes napló** list for a document number that appears twice.
+
+**Have the opening balance of a foreign-currency bank account in RLB before the first import.** If a payment takes the account's foreign balance below zero, RLB still books that entry but refuses the account's later ones. This is why the file runs in date order, with money in first within a day.
+
+**Cash invoices go into the file with the payment method „készpénz” (cash)**, all others with „átutalás” (transfer). If you tick **Kp.-s számlák autom. kiegyenlítése** when importing and enter the cash desk GL account next to it (for example 3811), RLB settles the cash invoices against the cash desk straight away. Purchase tickets paid in cash need this to appear in the producers' 08 return, because RLB only takes paid tickets into it.
+
+## Foreign-currency settlements in RLB
+
+**A foreign-currency settlement has to be linked to its invoice in RLB.** From a file, RLB can only settle a HUF invoice with a HUF bank row. It books the payment of a foreign-currency invoice, and a matched row of a foreign-currency bank account, but the invoice stays open until you link the two. In RLB's **Pénztár/Bank napló** list, select the bank entry, press **Vevő/szállító kiegyenlítés**, pick the invoice, then **Tovább**. The invoice number is in the bank entry's note. There is no amount to type, and the exchange difference is already booked.
+
+**In two cases RLB asks for the exchange difference when you link the two:** when the invoice was paid from a foreign-currency account, and when the gap is above 10%. RLB values money leaving a foreign-currency account at that account's own average rate, so only RLB can work out the difference. Book the amount it shows in **Vegyes napló** and link that entry to the invoice with **Utólagos összepontozás**. Then select the invoice in **Pénzügyi nyilvántartás** and press **Kiegyenlítés beállítása**, **Teljes kiegyenlítés** and **Mentés**, which closes it. With a gap above 10%, check the match and the invoice amount first. RLB does not allow a link between a HUF invoice and a foreign-currency bank entry; settle that invoice in **Pénzügyi nyilvántartás**.
+
+## Producers
+
+When the workspace has purchase tickets, the page has a fourth tab, **Producers**. It lists the producers whose tickets go into the posting file under the current filters, with their personal data (see [Purchase tickets](/invoices)). On this tab the button beside the page title becomes **Export partner file**: it gives a CSV file to import in RLB under **Alapadatok › Törzsadatok importálása csv-ből**, as partners. The file holds exactly the producers the table shows. AI Finance Team does not keep the file, because it contains social security numbers; it only records who was exported and when.
+
+**In RLB, import the partner file before the posting file.** If the posting file comes first, RLB creates the ticket's partner without the personal data.
+
+The filter above the table groups the producers by state:
+
+- **New**: not yet in a partner export. Shown by default.
+- **To check**: an amber line under the name says what is wrong: the social security number's check digit is wrong, the date of birth does not match the date in the tax identification number, two tickets printed different data, or something NAV asks for on the M sheet of the 08 return is missing: birth name, mother's name, place and date of birth, social security number, sex, citizenship, the producer's **Activity ID**, or the partner's **Tax ID**. Many tickets do not print the Activity ID, so it is entered by hand. The export still runs.
+- **Update by hand**: exported before, changed since. RLB's import never updates an existing partner, so change these in RLB. On this filter the export button is off.
+- **Exported** and **All**.
+
+Click a row to open a side panel with all of the producer's data. Each field shows where it came from: **from ticket**, **by hand**, **proposed** or **default**. A value entered by hand survives every re-read. **Sex** is rarely printed, so it is proposed from the first name until someone confirms it. **Citizenship** defaults to HU for a valid Hungarian tax identification number. **Read the tickets again** reads the producer's tickets again.
+
+On the posting tabs, an amber notice says when the period has producers not yet exported to the partner master data. It does not stop the posting export either.
+
+## How the rows are booked
+
+- **An invoice** books its income or expense to the **Code** of each line's category, and its VAT and customer or supplier side to the counter accounts set on **Settings → RLB**. Lines are grouped by category, VAT rate and reverse charge. A foreign-currency invoice carries both its own amounts and the HUF amounts, at its HUF booking rate (see [Multi-Currency & Exchange Rates](/currency-exchange)).
+- **A purchase line with non-deductible VAT** adds that VAT to the expense. If none of the VAT is deductible, the line's gross amount goes to its expense account, and the row has no RLB VAT code (áfakód) and no return line, so RLB books it and leaves it out of the VAT return. If part of it is deductible, the row carries that part as VAT and the rest is in the net amount.
+- **A reverse-charge purchase** (an intra-EU acquisition, a domestic reverse charge, a service bought from abroad) goes into the file in two parts. The supplier line carries the net amount, without VAT. A journal entry after the invoice books the VAT against the **Reverse-charge clearing account**: one line books the payable VAT to **Sales VAT (output)**, one line books the deductible VAT to **Purchase VAT (input)**. The clearing account nets to zero. The payable line's return line is the VAT code's **Accounting code**, the deductible line's is the one you set on **Settings → RLB**. If part of the VAT is not deductible, that part goes on a third line to the invoice line's expense account.
+- **A bank transaction matched to an invoice** books against the customer or supplier account, with the invoice number as its reference and the invoice's partner name. A payment that settles several invoices writes one row per invoice, plus a row for any remainder (see [Settling Partner Balances](/settlement)).
+- **A payment of a foreign-currency invoice** goes into the file at the HUF value the invoice was booked at, with the foreign amount paid and the invoice's rate. The difference between the HUF that moved on the bank account and the invoice's HUF value is a separate entry with the same document number, on the **Exchange loss** or **Exchange gain** account. The two entries add up to the bank movement. If the difference is more than 10% of the invoice's value, the file does not split it: the whole amount goes to the partner's account, because a gap that size means the match or the invoice amount needs checking. A payment that leaves a foreign-currency account is one entry as well, without a difference.
+- **A row of a foreign-currency bank account** carries the foreign amount, the currency and the rate next to the HUF amount, so the account's foreign balance moves in RLB too.
+- **A transaction marked No invoice needed** books to its transaction category's **Code**, with the name of the transaction's partner. You can switch the name off, see [RLB settings](#rlb-settings).
+- **An unmatched transaction** books on account: to the customer account for money in, the supplier account for money out.
+
+## Related
+
+- [Exports and handover](/exports): the Exports page, the Accounting software setting and the handover states
+- [Ledger](/ledger): browsing, filtering and exporting invoices and bank transactions
+- [VAT codes on invoices](/vat-codes-on-invoices)
+- [VAT in exports](/vat-in-exports): why an invoice can be left out of an export

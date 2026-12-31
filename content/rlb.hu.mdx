@@ -1,0 +1,120 @@
+# RLB
+
+Az **RLB** oldal a Főkönyv arra szűkítve, amit az iroda az RLB-60-ban könyvel: ugyanaz a **Kérdezd a Főkönyvet** sáv, szűrősáv és chipek, és az első három fül (**Számla fejlécek**, **Számlatételek**, **Banki tranzakciók**), ugyanazokkal az alapértelmezésekkel (az utolsó 30 nap, a munkaterület dátumtípusa). **Amit a fülek mutatnak, az kerül a fájlba**: az export pontosan a beállított szűrőket veszi át. A [havi zárás](/closing) oldala az adott hónapra ide visz a **RLB export erre az időszakra →** hivatkozással.
+
+## A lépések röviden
+
+1. **Beállítás.** A **Beállítások → RLB** oldalon írja át a főkönyvi számokat az iroda számlatükrére. Ezt egyszer kell megtenni.
+2. **Ellenőrzés.** Az **RLB** oldalon állítsa be az időszakot, és javítsa, amit az oldal sárgán jelez.
+3. **Számlák.** Exportáljon **Csak számlák** fájlt, és olvassa be az RLB-be.
+4. **Bank.** Exportáljon **Csak bank** fájlt ugyanarra az időszakra, és olvassa be azt is.
+5. **Devizás tételek.** A devizás kiegyenlítéseket az RLB-ben kösse össze a számlájukkal.
+
+## RLB beállítások
+
+Az RLB-fájl beállításai a **Beállítások → RLB** oldalon vannak. A menüpont akkor látszik, ha a munkaterület könyvelőprogramja az RLB. Az RLB export oldal címe mellett az **RLB beállítások** hivatkozás minden munkaterületen odavisz. Az oldal három részből áll, és mindegyiknek saját **Mentés** gombja van.
+
+**Banki sorok.** A **Partnernév a „Nem kell számla” banki sorokon** kapcsoló alapból be van kapcsolva. Ilyenkor a fájlban ezeknél a soroknál is szerepel a partner neve, és ha az RLB még nem ismeri, új partnerként veheti fel. Kapcsolja ki, ha például a béreket, az adókat és a bankköltségeket partner nélkül szeretné könyvelni. Ekkor a név és az adószám üres a fájlban, a tranzakció leírása megmarad. Az AI Finance Teamben a tranzakció partnere nem változik.
+
+A név mindig megmarad, ha a tranzakció kategóriájának **Kódja** 31-gyel vagy 45-tel kezdődik, vagy megegyezik az itt megadott vevő- vagy szállítószámlával. Ezeket a számlákat partnerenként egyezteti az iroda. Név nélkül az RLB szó nélkül lekönyveli a tételt, és később nem látszik, kihez tartozik.
+
+**Kikapcsolt névnél ugyanazt a banki fájlt csak egyszer olvassa be.** Az RLB a névvel küldött, már lekönyvelt sort felismeri, a név nélkülit nem, és újra lekönyveli. Ezért ha a fájlba olyan név nélküli sor kerülne, amely már szerepelt korábbi RLB-exportban, az **Exportálás** előbb megmondja, hány ilyen van, és rákérdez. Az AI Finance Team azt tudja, mit exportált, azt nem, hogy a fájlt beolvasták-e. Ha már beolvasta őket, válasszon más időszakot.
+
+**Főkönyvi számok.** Kilenc főkönyvi számot tárol, négy csoportban: **Vevő (követelés)**, **Szállító (kötelezettség)**, **Bankszámla**, **Pénztár**, **Fizetendő áfa**, **Előzetes áfa**, **Fordított áfa technikai számla**, **Árfolyamveszteség** és **Árfolyamnyereség**. Kezdetben 311, 4541, 3841, 3811, 467, 466, 369, 8762 és 9762; írja át őket az iroda számlatükrére, majd nyomja meg a **Mentés** gombot. A **Pénztár** mentődik, de az export ma nem használja.
+
+Ha több bankszámla van, a **Bankszámla (alapértelmezett)** gombbá válik, például *2 számla · 2 főkönyvi szám* felirattal, és a **Bankszámlák → főkönyvi szám** szerkesztőt nyitja: minden számlának saját főkönyvi szám adható, üresen hagyva az alapértelmezettet kapja.
+
+**Fordított adózású beszerzések bevallási sorai.** Ez a rész akkor látszik, ha a munkaterületen van fordított adózású beszerzési ÁFA-kód. ÁFA-kódonként egy sor van benne. A **Fizetendő sor** az ÁFA-kód **Könyvelési kódja**, ezt a **Törzsadatok → ÁFA-kódok** oldalon állíthatja. A **Levonható sor** mezőbe a levonható áfa bevallási sorát írja, legfeljebb három betűt vagy számjegyet. A lista jelzi, hány ÁFA-kódnál hiányzik még a levonható sor. Ilyenkor a levonható áfa sora bevallási sor nélkül kerül a fájlba, és az RLB-ben kell kitölteni. Ha a beírt levonható sor nem a fizetendő sor párja, a mező alatt megjelenik, melyik sor az. A `18` párja például a `67`. A `NL` értéket a lista elfogadja.
+
+## Amit az RLB nem tud beolvasni
+
+A keresősáv felett az oldal vagy zölden azt írja, **Exportálásra kész**, vagy sárgán azt, hány tételt kell javítani, **Áttekintés és javítás** hivatkozással. A szám hatféle hibát ad össze:
+
+- főkönyvi szám nélküli tételsor: a számlának nincs tételsora, a tételsornak nincs kategóriája, vagy a kategóriájának nincs **Kódja**;
+- **Nincs szükség számlára** jelölésű banki tranzakció, amelynek nincs kategóriája, vagy a kategóriájának nincs **Kódja**;
+- devizás számla, amelynek még nincs HUF árfolyama;
+- számla, amelynek tételsoraiban az áfa nem adja ki a számla áfaösszegét;
+- számla, amelynek van ÁFA-kód nélküli tételsora;
+- számla, amelynek a partnere nincs hitelesítve.
+
+Az **Áttekintés és javítás** egy panelt nyit, amely felsorolja őket, és a legtöbbjük ott helyben javítható.
+
+<RlbFixPanelFigure>
+A **Javítás exportálás előtt** panel a helyben javítható négy hibafajtából eggyel. A számok az alábbi listának felelnek meg. A cégek és az összegek példák.
+</RlbFixPanelFigure>
+
+1. Hány tétel van már javítva, és hány van hátra.
+2. Főkönyvi szám nélküli tételsor. Válasszon **Kóddal** rendelkező kategóriát, vagy a hivatkozással adjon kódot a tételsor jelenlegi kategóriájának.
+3. **Nincs szükség számlára** jelölésű banki tranzakció: válasszon **Kóddal** rendelkező tranzakciós kategóriát.
+4. Devizás számla HUF árfolyam nélkül. Amíg **Árfolyam függőben** áll rajta, az árfolyam magától megérkezik; be is írhatja, majd **Mentés**.
+5. Számla, amelynek tételsor-áfája nem egyezik az összesítővel: az **Áfa újraszámítása a kulcsból** minden tételsor áfáját a kulcsából számolja újra.
+6. Az **Exportálás most** akkor működik, ha már nem maradt semmi. Addig az **Exportálás** menüből exportáljon.
+
+A másik két hibafajta szakasza csak akkor jelenik meg, ha van ilyen számla, és egyiket sem a panelben javítja.
+
+**Számlák · hiányzó ÁFA-kód**: az RLB-fájl a bevallási sort (az áfabevallás sorának számát) a tételsor ÁFA-kódjából veszi, ezért a kód nélküli tételsor üres bevallási sorral kerül a fájlba. Egy 27%-os beszerzési sorhoz az RLB ilyenkor magától a 66-os bevallási sort választja, vagyis levonható áfaként könyveli, és az RLB-ben nem látszik, hogy ezt senki nem döntötte el. A szakasz számlánként felsorolja az érintett tételsorokat, legfeljebb az első ötöt. A **Számla megnyitása** a számla **Tételek & ÁFA** lapjára visz, ahol kiválasztja a kódot. A **Hiányos ÁFA-kódú számlák megnyitása** a számlalistát nyitja meg az időszak ilyen számláival. Ha a cégnél még nincs ÁFA-kód, a hivatkozás az **ÁFA-kódok** oldalra visz: előbb ott vegye fel őket. Részletek: [ÁFA-kódok a számlákon](/vat-codes-on-invoices). Ha a számla minden tételsorának van kódja, eltűnik a szakaszból.
+
+**Számlák · nem hitelesített partner**: az RLB-fájl a partner nevét és adószámát csak hitelesített partnerből veszi, ezért ezek a számlák üres partnernévvel és adószám nélkül kerülnének a fájlba. A **Partnerek megnyitása** a Partnerek oldalra visz, ahol az **Összes partner ellenőrzése** egyszerre hitelesíti őket, a **Számla megnyitása** pedig a számlára, ahol a **Partner hitelesítése** egyet. Részletek: [Partnerek kezelése](/partners). Hitelesítés után a számla eltűnik a szakaszból.
+
+A javított sor azonnal eltűnik a listából. Minden szakasz legfeljebb 100 sort mutat, és jelzi, ha több van; a többi a javítások után jön. A panel soha nem állítja meg az exportot: ha maradt javítandó, az **Exportálás** figyelmeztet, hogy ezek nem importálódnak hibátlanul, és rákérdez, mielőtt folytatja. Az ÁFA-kód nélküli számlák is beleszámítanak, kivéve, ha **Csak bank** fájlt kér. A nem hitelesített partnerű számlákra külön kérdez rá.
+
+A sor mellett külön sárga jelzés is állhat. Azt mutatja, hány ÁFA-kódnál nem jó a bevallási sor, vagyis a **Könyvelési kód**. A **Megnézem** kódonként megírja, mi a baj, és ha egyértelmű, melyik sor való oda. A kód nevére kattintva megnyílik a kód szerkesztése. Ez a szám nem része a javítandó tételeknek, és az exportot nem állítja meg. A szabályról lásd: [ÁFA-törzsadatok](/vat-master-data).
+
+Egy másik sárga jelzés azt mutatja, hány fordított adózású ÁFA-kódnál nincs megadva a levonható bevallási sor. Csak azokat a kódokat számolja, amelyek már szerepelnek számlán. A **Megadom** a beállításhoz visz. Ez sem állítja meg az exportot.
+
+## Exportálás
+
+Az oldal címe melletti **Exportálás** megkérdezi, mi kerüljön a fájlba: **Vegyes (bank + számlák)**, **Csak bank** vagy **Csak számlák**. Egyetlen TÖBBSOROS CSV fájlt kap, az RLB által várt Windows-1250 kódolásban, `rlb_tobbsoros_<tól>_<ig>.csv` néven. A Főkönyv korlátai érvényesek, számlánként és banki tranzakciónként egy tétellel számolva: 50 000 felett megerősítést kér, 200 000 felett elutasítja az exportot. Az oldal alján a **Legutóbbi exportok** az utolsó tíz fájlt mutatja, az időszakukkal és a tételszámukkal.
+
+**Semmi sem marad ki azért, mert korábban már exportálták.** Ha ugyanazt az időszakot kétszer exportálja, ugyanazok a sorok kétszer jönnek ki, ezért tartsa számon, mit olvasott már be az iroda; ebben a **Legutóbbi exportok** segít. Azok a számlák, amelyeket az RLB közvetlenül a NAV-tól kap meg, kihagyhatók: a **További szűrők** alatt állítsa a **NAV / OSA számlák** szűrőt **Kihagyás** értékre. Az őket kiegyenlítő banki sorok továbbra is hivatkoznak rájuk.
+
+## Beolvasás az RLB-be
+
+**Az RLB-be két fájlt olvasson be, ebben a sorrendben: előbb a számlákat, utána a bankot.** Exportáljon először **Csak számlák** fájlt, és könyvelje le az RLB-ben. Utána ugyanarra az időszakra exportáljon **Csak bank** fájlt, és könyvelje le azt is. Az RLB csak már lekönyvelt számlához tud kiegyenlítést könyvelni, ezért kell a számláknak elöl lenniük. A két fájl neve azonos, ezért az elsőt olvassa be, mielőtt a másodikat letölti.
+
+**A vegyes fájlt ne olvassa be kétszer.** Ha egy partner még nincs az RLB-ben, és a fájlban számlája és banki tétele is van, az RLB két partnerkódon veheti fel. A második beolvasáskor ilyenkor nem ismeri fel a már lekönyvelt számlát, és újra lekönyveli. Ha korábban kétszer olvasott be vegyes fájlt, az RLB **Összes napló** listájában nézze meg, nem szerepel-e kétszer ugyanaz a bizonylatszám.
+
+**A devizás bankszámla nyitó egyenlege legyen az RLB-ben az első beolvasás előtt.** Ha egy kiadás mínuszba viszi a számla devizaegyenlegét, az RLB azt a tételt még lekönyveli, a számla utána következő tételeit viszont nem. Ezért a fájl időrendben halad, és egy napon belül a bevétel áll elöl.
+
+**A készpénzes számlák „készpénz” fizetési móddal kerülnek a fájlba**, a többi „átutalás” fizetési móddal. Ha beolvasáskor bejelöli a **Kp.-s számlák autom. kiegyenlítése** mezőt, és mellette megadja a pénztár főkönyvi számát (például 3811), az RLB a készpénzes számlákat rögtön ki is egyenlíti a pénztárral szemben. Erre van szükség például ahhoz, hogy a készpénzben kifizetett felvásárlási jegyek bekerüljenek az őstermelői 08-as bevallásba, mert az RLB oda csak a kifizetett jegyeket veszi fel.
+
+## Devizás kiegyenlítés az RLB-ben
+
+**A devizás kiegyenlítést az RLB-ben össze kell kötni a számlával.** Az RLB fájlból csak forintszámlát tud forintos banki tétellel kiegyenlíteni. A devizás számla kifizetését és a devizás bankszámla számlához párosított tételét lekönyveli, de a számla nyitva marad, amíg össze nem köti őket. Az RLB **Pénztár/Bank napló** listájában jelölje ki a banki tételt, nyomja meg a **Vevő/szállító kiegyenlítés** gombot, válassza ki a számlát, majd **Tovább**. A számla száma a banki tétel megjegyzésében áll. Összeget nem kell beírni, és az árfolyam-különbözet már könyvelve van.
+
+**Két esetben az RLB az összekötéskor kéri az árfolyam-különbözetet:** ha a számlát devizás bankszámláról fizették ki, és ha az eltérés 10%-nál nagyobb. A devizás bankszámláról kimenő pénzt az RLB a bankszámla saját átlagárfolyamán értékeli, ezért a különbözetet csak az RLB tudja kiszámolni. A kiírt összeget könyvelje le a **Vegyes naplóban**, és az **Utólagos összepontozás** gombbal kösse a számlához. Ezután a **Pénzügyi nyilvántartásban** jelölje ki a számlát, majd nyomja meg a **Kiegyenlítés beállítása**, a **Teljes kiegyenlítés** és a **Mentés** gombot: ez zárja le a számlát. 10%-nál nagyobb eltérésnél előbb a párosítást és a számla összegét ellenőrizze. Forintszámlát devizás banki tétellel az RLB nem enged összekötni, azt a számlát a **Pénzügyi nyilvántartásban** kell rendezni.
+
+## Őstermelők
+
+Ha a munkaterületen van felvásárlási jegy, az oldalon egy negyedik fül is van, **Őstermelők**. Azokat az őstermelőket mutatja, akiknek a jegyei a beállított szűrőkkel a könyvelési fájlba kerülnek, a személyes adataikkal együtt (lásd [Felvásárlási jegyek](/invoices)). Ezen a fülön az oldal címe melletti gomb **Partnertörzs exportálása** feliratra vált: egy CSV fájlt ad, amelyet az RLB **Alapadatok › Törzsadatok importálása csv-ből** menüpontjában lehet beolvasni, partnerként. A fájlban pontosan a táblázatban látható őstermelők vannak. Az AI Finance Team a fájlt nem tárolja, mert TAJ számokat tartalmaz; csak azt jegyzi fel, kit és mikor exportált.
+
+**Az RLB-ben a partnertörzset a könyvelési fájl előtt olvassa be.** Ha a könyvelési fájl érkezik előbb, az RLB a jegy partnerét a személyes adatai nélkül veszi fel.
+
+A fül felett a szűrő az őstermelőket állapot szerint mutatja:
+
+- **Új**: még nem került partnertörzs exportba. Alapból ez látszik.
+- **Ellenőrizendő**: a név alatt sárgán áll, mi a gond: hibás a TAJ szám ellenőrző számjegye, a születési idő nem egyezik az adóazonosító jelben szereplő dátummal, két jegy mást írt, vagy hiányzik valami, amit a NAV a 08-as bevallás M lapján kér: születési név, anyja neve, születési hely és idő, TAJ szám, neme, állampolgárság, a **Tevékenységazonosító** vagy a partner **Adóazonosító jel** mezője. A tevékenységazonosító sok jegyen nem szerepel, ezt kézzel kell beírni. Az export ettől nem áll le.
+- **Kézzel frissítendő**: már exportálták, de azóta változott egy adata. Az RLB a meglévő partnert importból nem frissíti, ezért ezeket az RLB-ben kell átírni. Ezen a szűrőn az export gomb nem aktív.
+- **Exportálva** és **Mind**.
+
+Egy sorra kattintva oldalpanel nyílik az őstermelő összes adatával. Minden mező mellett látszik, honnan származik: **jegyről**, **kézzel**, **javasolt** vagy **alapérték**. A kézzel beírt érték minden újraolvasás után megmarad. A **Neme** a jegyeken ritkán szerepel, ezért a keresztnévből javasolt érték, amíg valaki meg nem erősíti. Az **Állampolgárság** érvényes magyar adóazonosító jelnél alapból HU. Az **Újraolvasás a jegyekről** az őstermelő jegyeit újra kiolvastatja.
+
+A könyvelési füleken sárga jelzés figyelmeztet, ha az időszakban van még partnertörzsbe nem exportált őstermelő. A könyvelési exportot ez sem állítja meg.
+
+## Hogyan könyvelődnek a sorok
+
+- **Egy számla** a bevételét vagy ráfordítását az egyes tételsorok kategóriájának **Kódjára** könyveli, az áfát és a vevő- vagy szállítóoldalt pedig a **Beállítások → RLB** oldalon megadott ellenszámlákra. A tételsorok kategória, áfakulcs és fordított adózás szerint csoportosulnak. A devizás számla a saját összegeit és a forintösszegeket is viszi, a HUF könyvelési árfolyamán (lásd [Több pénznem és árfolyamok](/currency-exchange)).
+- **Egy nem levonható áfájú beszerzési tételsornál** a nem levonható áfa a ráfordítás része. Ha az áfából semmi nem vonható le, a tételsor bruttó összege kerül a költségszámlájára, a sorban pedig nincs áfakód és nincs bevallási sor. Az RLB így lekönyveli, és kihagyja az áfabevallásból. Ha az áfa egy része levonható, a sorban ez a rész szerepel áfaként, a többi a nettó összegben van.
+- **Egy fordított adózású beszerzés** (közösségi beszerzés, belföldi fordított adózás, külföldről vett szolgáltatás) két részben kerül a fájlba. A szállítói tétel áfa nélkül, a nettó összeggel szerepel. Az áfát a számla után egy vegyes tétel könyveli, a **Fordított áfa technikai számla** ellenében: egy sor a fizetendő áfát a **Fizetendő áfa** számlára, egy sor a levonható áfát az **Előzetes áfa** számlára. A technikai számla így kinullázódik. A fizetendő sor bevallási sora az ÁFA-kód **Könyvelési kódja**, a levonhatóé az, amit a **Beállítások → RLB** oldalon megad. Ha az áfa egy része nem levonható, az egy harmadik sorban a tételsor költségszámlájára kerül.
+- **Egy számlához párosított banki tranzakció** a vevő- vagy szállítói számlával szemben könyvelődik, hivatkozásként a számla számával, a számla partnerének nevével. Egy több számlát kiegyenlítő fizetés számlánként egy sort ír, és egy sort a maradékra (lásd [Folyószámla kiegyenlítése](/settlement)).
+- **Egy devizás számla kifizetése** a számla könyvelt forintértékén kerül a fájlba, a kifizetett devizaösszeggel és a számla árfolyamával. A bankon mozgott forint és a számla forintértéke közötti különbség külön tétel, ugyanazzal a bizonylatszámmal, az **Árfolyamveszteség** vagy az **Árfolyamnyereség** számlán. A két tétel összege a banki mozgás. Ha a különbség nagyobb a számla értékének 10%-ánál, a fájl nem bontja: a teljes összeg a partner számlájára kerül, mert ekkora eltérésnél a párosítást vagy a számla összegét kell ellenőrizni. A devizás bankszámláról kimenő fizetés is egy tétel, különbözet nélkül.
+- **Egy devizás bankszámla tétele** a forintösszeg mellett a devizaösszeget, a pénznemet és az árfolyamot is viszi, így az RLB-ben a számla devizaegyenlege is mozog.
+- **A Nincs szükség számlára jelölésű tranzakció** a tranzakciós kategóriájának **Kódjára** könyvelődik, a tranzakció partnerének nevével. A név kikapcsolható, lásd: [RLB beállítások](#rlb-beállítások).
+- **A párosítatlan tranzakció** folyószámlára könyvelődik: a befolyó pénz a vevői, a kimenő a szállítói számlára.
+
+## Kapcsolódó cikkek
+
+- [Exportok és átadás](/exports): az Exportok oldal, a Könyvelőprogram beállítás és az átadás állapotai
+- [Főkönyv](/ledger): a számlák és a banki tranzakciók böngészése, szűrése és exportja
+- [ÁFA-kódok a számlákon](/vat-codes-on-invoices)
+- [ÁFA az exportokban](/vat-in-exports): miért maradhat ki egy számla az exportból
