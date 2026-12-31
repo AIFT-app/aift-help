@@ -1,0 +1,140 @@
+# IMA
+
+Az **IMA** oldal a kész bejövő számlákat és helyesbítő számláikat küldi az IMA (In mid Air ERP) programba, az IMA API-ján át. Kimenő számla is feladható, a jóváíró és a sztornó számla kivételével (lásd lent, **Kimenő számlák**). A **Bank** fülről a banki tételek is feladhatók. Ellenőrizni és könyvelni az IMA-ban kell. A feladást munkaterületenként, kérésre mi kapcsoljuk be. Addig az oldal a listákat mutatja, és kiírja, hogy a feladás még nincs bekapcsolva.
+
+## A lépések röviden
+
+1. **Bekapcsolás.** Kérje tőlünk az IMA feladás bekapcsolását a munkaterületen.
+2. **Kapcsolat.** A **Beállítások → IMA** oldalon adja meg az API-kulcsot, az IMA felhasználónevet és a cégkódot.
+3. **Felkészültség.** Ugyanott nézze meg, mely kategóriáknak és ÁFA-kódoknak nincs még megfelelője az IMA-ban, és pótolja őket.
+4. **Feladás.** Az **IMA** oldal **Küldhető** fülén nyomja meg a **Feladás az IMA-ba** gombot.
+5. **Javítás.** Rendezze, ami a **Javítandó** és az **Elakadt** fülön áll.
+6. **Könyvelés.** Az IMA-ban ellenőrizze és könyvelje le a számlákat, majd az **Elküldve** fülön frissítse az állapotukat.
+
+## Beállítás
+
+### Beállítások → IMA
+
+Egyszer három adatot ad meg.
+
+- Az **API-kulcsot** az IMA ügyfélszolgálata küldi meg a licenc kapcsolattartójának, kérésre. Ez nem azonos az IMA programban megadott licenckulccsal. Titkosítva tároljuk, és nem jelenik meg újra.
+- Az **IMA felhasználónév** mezőbe külön, csak ehhez a céghez tartozó felhasználót javasolunk.
+- A **Cégkód** az IMA Cégek menüjében látható.
+
+A **Kapcsolat tesztelése és mentése** beolvassa a cég főkönyvi számait és ÁFA kulcsait az IMA-ból. Ha az IMA elutasítja az adatokat, semmi nem mentődik. A mentett kapcsolat egy sorban látszik a felhasználóval és a cégkóddal, az **Adatok módosítása** újra megnyitja a mezőket.
+
+Az iroda egy másik munkaterületén az oldal felajánlja: **Az iroda mentett API-kulcsát használom**. Így a kulcsot irodánként egyszer kell beírni. Az ajánlat csak annak jelenik meg, aki azon a munkaterületen is küldhet a könyvelőprogramba, ahol a kulcs már el van mentve.
+
+A **Listák frissítése** újra beolvassa a listákat és a cég szállító partnereit. A **Kapcsolat bontása** ennek a munkaterületnek a tárolt kulcsát törli. A már elküldött számlák az IMA-ban maradnak.
+
+### Felkészültség
+
+A beállítások oldal e blokkja megszámolja, hány költségkategória **Kódja** szerepel a cég IMA számlatükrében, és hány használt bejövő ÁFA-kódnak van IMA ÁFA kulcsa. A **Kimenő számlák** sor alatt ugyanezt a két számot mutatja a bevételi kategóriákra és a kimenő ÁFA-kódokra. Felsorolja a hiányzókat, mindegyiknél hivatkozással oda, ahol megadhatja, és azokat a partnerkártyákat, amelyeket az AI Finance Team hozott létre az IMA-ban. IMA-s munkaterületen a kategória **Kód** mezője és az ÁFA-kód **Könyvelési kód** mezője az IMA saját értékeit kínálja, kód vagy név szerint kereshetően. A **Kézzel írom be** sima mezőre vált.
+
+### ÁFA-kódok
+
+Az IMA-ban adókulcsonként egy ÁFA kulcs van, például a **27%** termékre és szolgáltatásra egyaránt. Az AI Finance Team ezekre külön ÁFA-kódot tart. Ezért amikor a könyvelőprogramot IMA-ra állítja, a munkaterületen az AIFT-kódok lesznek az egyediek (**Beállítások → ÁFA-beállítások**, **AIFT belső ÁFA-kódok használata**), és több ÁFA-kód is kaphatja ugyanazt az IMA ÁFA kulcsot. Ha a munkaterületen van olyan aktív ÁFA-kód, amelynek nincs AIFT-kódja, a kapcsoló nem változik, és Ön kapcsolhatja be.
+
+### Költséghely és munkaszám
+
+Az IMA minden számlasoron fogad költséghelyet és munkaszámot. A **Beállítások → IMA** oldal **Költséghely és munkaszám** blokkjában adja meg, melyik [egyéni kategórialista](/custom-categories) felel meg nekik. Ettől kezdve az a sor, amelyen van érték ebből a listából, ezzel a költséghellyel vagy munkaszámmal megy az IMA-ba, bejövő és kimenő számlán egyaránt. Az azonosító a kategória **Kódja**, kód nélkül a neve.
+
+Az AI Finance Team csak olyan kódot küld, amely a cég IMA-listájában már megvan, és az IMA írásmódjával küldi. Az IMA az ismeretlen kódból új költséghelyet vagy munkaszámot hozna létre, így egy elírás a könyvelésbe kerülne. A blokk minden kiválasztott lista alatt megírja, hány kategória kódja van meg az IMA-ban, és megnevezi a hiányzókat.
+
+Az ilyen sorú számla a **Javítandó** fülön vár, **A költséghely kódja nincs a cég IMA költséghelyei között** vagy **A munkaszám kódja nincs a cég IMA munkaszámai között** kártyán: vegye fel a kódot az IMA-ban és nyomja meg a **Listák frissítése** gombot, vagy írja át a kategória Kódját. Amíg az IMA két listája nincs beolvasva, az ilyen számlák **Az IMA költséghelyei és munkaszámai még nincsenek beolvasva** kártyán várnak: nyomja meg a **Listák frissítése** gombot.
+
+A **Küldhető** fülön a kinyitott sor minden tétel alatt mutatja a költséghelyet és a munkaszámot. Egy lista csak egy mezőhöz választható. A banki tételek egyiket sem viszik, és a már feladott számla nem változik.
+
+## Számlák feladása
+
+Az oldal kezdetben **Teljes időszak** beállítással nyílik, vagyis minden még fel nem adott számlát mutat. Bekapcsolt [fókuszált időszaknál](/focused-period) azt követi. Az oldalon négy fül van, és az időszak minden számlája pontosan az egyiken szerepel. A **Küldhető** fülön az oldal megnyitásakor minden számla ki van jelölve. A sor elején lévő nyíl kinyitja a számla tételsorait a főkönyvi számmal, az IMA ÁFA kulccsal és a nettó összeggel.
+
+| Fül | Mi van rajta |
+|---|---|
+| **Küldhető** | Az elküldhető számlák |
+| **Javítandó** | Valami az AI Finance Teamben megállítja a számlát. Okonként egy kártya, hivatkozással oda, ahol rendezheti, és a hozzá tartozó számlákkal |
+| **Elakadt** | Az IMA elutasította a számlát, vagy a küldésre nem jött válasz |
+| **Elküldve** | Az IMA elfogadta. A sor mutatja, ki és mikor küldte, a számla IMA azonosítóját, és frissítés után az IMA-beli állapotát. A számla innentől **Átadva** |
+
+A **Feladás az IMA-ba** először egy ablakot nyit: hány számla megy, mekkora a bruttó összegük pénznemenként, milyen keltezések között, és hány új partner jön létre az IMA-ban. Az AI Finance Team nem tud számlát törölni vagy visszavonni az IMA-ból, ezért itt még meggondolhatja.
+
+A **Feladás** gomb után a küldés a háttérben megy, egy feladásban legfeljebb 500 számlával. Az oldalt bezárhatja, a feladás nem áll le. A fülek felett egy blokk mutatja, hol tart és ki indította, a jobb alsó sarokban lévő **Feltöltések** panel pedig a munkaterület minden oldalán. A **Leállítás** után az éppen küldött számla még befejeződik, a többi a **Küldhető** fülön marad. A feladás magától megáll, ha az IMA egymás után három számlára nem válaszol, vagy ha nem fogadja el a kapcsolat adatait. Egy munkaterületen egyszerre egy feladás futhat.
+
+Feladás közben az AI Finance Team beolvassa a cég szállító partnereit az IMA-ból, és a számla szállítóját adószám alapján keresi meg köztük. A név csak akkor dönt, ha több partnernek azonos az adószáma, vagy ha a szállítónak nincs adószáma. Ha a szállító nincs az IMA-ban, a sor már feladás előtt jelzi: **Új partner az IMA-ban**, és az AI Finance Team felveszi partnerként, szállító típussal.
+
+A feladás végén a blokk **A feladás eredménye** címmel a fülek felett marad a munkaterület minden felhasználójának, amíg valaki a **Bezárás** gombbal el nem teszi. Megszámolja, hány számla ment el, hányat utasított el az IMA, hányról nem jött válasz, és hány nem ment el, az okkal együtt. Név szerint mutatja azokat a számlákat, amelyekkel teendő van, és felsorolja a felvett partnereket. Az így felvett partner könyvelési csoportját az IMA választja ki, ezért könyvelés előtt nézze meg az IMA-ban.
+
+Minden sor viszi a főkönyvi számát és az IMA ÁFA kulcsát. A számla dokumentuma csatolva megy (PDF, JPEG, PNG, TIFF vagy WebP, legfeljebb 10 MB). A számlák könyveletlenül érkeznek. Az IMA-ban itt várnak: Számlázás → Számla rögzítés → Szállítói számla rögzítés.
+
+### Javítandó
+
+A főkönyvi szám a kategória **Kódja**. Az IMA ÁFA kulcsot a **Törzsadatok → ÁFA-kódok** oldalon, az ÁFA-kód **Könyvelési kód** mezőjében adja meg, pontosan úgy, ahogy az IMA-ban szerepel. Az AI Finance Team mindkettőt összeveti a cég IMA-listáival, és megnevezi a kategóriát vagy az ÁFA-kódot, amelyet az IMA nem ismerne. Így tesz akkor is, ha a főkönyvi szám az IMA-ban gyűjtőszámla. Az IMA-ban soha nem hoz létre főkönyvi számlát vagy ÁFA kulcsot.
+
+Partnert csak akkor vesz fel, ha a szállító címében van irányítószám, város és utca, mert az IMA cím nélküli partnerre nem fogad számlát. Ha valamelyik hiányzik, a számla az **Új szállító hiányos címmel** kártyán vár: egészítse ki a címet a partner oldalán, vagy vegye fel a partnert az IMA-ban, és nyomja meg a **Listák frissítése** gombot. A két okból megálló számla két kártyán szerepel.
+
+A **Tételsor kategória nélkül** kártya **Javítás** gombja oldalsó panelt nyit: soronként választ kategóriát, és a választás azonnal mentődik. Az a kategória, amelynek a Kódja nincs a cég IMA számlatükrében, a listában nem választható.
+
+### Elakadt
+
+Az elutasított számla sora egy mondatban megmondja az okot, alatta az IMA saját üzenete áll. Az IMA-ban ilyenkor nem jött létre számla. Rendezze az okot, és nyomja meg az **Újraküldés** gombot.
+
+Az IMA akkor is elutasítja a számlát, ha ettől a partnertől már van nála ilyen számú számla, például kézzel rögzítve, és másodikat nem hoz létre. Nézze meg az IMA-ban, és ha ugyanaz a számla, nyomja meg a **Már bent van az IMA-ban** gombot: a számla átkerül az **Elküldve** fülre.
+
+Ha a küldésre nem jött válasz, az **Ellenőrzés az IMA-ban** újra elküldi ugyanazt a kérést. Ha a számla bent van, az IMA ezt jelzi, ha nincs, most létrejön, így nem duplázódhat. A válasz nélkül maradt küldést az AI Finance Team feladás közben egyszer magától megismétli, így a számla csak akkor kerül ide, ha másodszor sem jött válasz. Ha inkább maga nézi meg az IMA-ban, jelölje a soron: **Megvan az IMA-ban** vagy **Nincs az IMA-ban**.
+
+### Iktatószám
+
+A feladott számla az IMA-ban az AIFT azonosítóját kapja iktatószámként, például AH2-INV-2026-0295. Az IMA iktatószám nélkül nem engedi lekönyvelni a számlát, így ezt nem kell kézzel beírnia. A szállító saját számlaszáma külön mezőben, változatlanul megy át.
+
+Ha az iroda az IMA-ban a saját rendje szerint iktat, kapcsolja ki a **Beállítások → Számozás** oldalon az **AIFT azonosító küldése iktatószámként** kapcsolót. Ilyenkor a számla iktatószám nélkül érkezik, és könyvelés előtt az IMA-ban kell megadni. A kapcsoló a később feladott számlákra hat, a már átadott számlák iktatószáma nem változik.
+
+Miután az IMA átvette a számlát, az AI Finance Team visszaolvassa az iktatószámát. Ha az IMA nem vette át, ezt a számla sora az **Elküldve** fülön jelzi, és könyvelés előtt az IMA-ban kell megadni. Ha az IMA-ban más iktatószám áll a számlán, a sor azt mutatja.
+
+### Részben le nem vonható áfa
+
+Az IMA számlasorán nincs mező a százaléknak, ezért az AI Finance Team megjegyzésként írja a számlára, és a **Küldhető** fülön a sor mutatja a százalékot. Könyvelés előtt ellenőrizze az IMA-ban a levonható részt.
+
+## Állapot az IMA-ban
+
+Az IMA magától nem jelzi vissza a könyvelést. Nyomja meg az **Elküldve** fülön az **Állapot frissítése az IMA-ból** gombot, és az AI Finance Team beolvassa az IMA számlalistáját: minden elküldött számlánál megjelenik, hogy **Könyvelve** vagy **Nincs könyvelve**, és hogy **Kiegyenlítve** van-e, vagy mennyi az IMA-ban még nyitott összeg, a cég saját pénznemében.
+
+Az a számla, amelyet az IMA-ban lekönyveltek, mindenhol **Visszaigazolva** lesz, ahol az átadás állapota látszik. Ha az IMA-ban visszavonják a könyvelést, a következő frissítés a **Visszaigazolva** jelzést is visszaveszi.
+
+A beolvasás az IMA-ban semmit nem változtat, és az AI Finance Teamben sem írja át a számla fizetési állapotát: a nyitott összeg az IMA képe, az Öné mellett. Magától semmi nem frissül, ezért a táblázat fölötti sor megmondja, mikor volt az utolsó beolvasás. A könyvelt és kiegyenlített számlát a frissítés már nem kérdezi le újra. A kézzel „bent van az IMA-ban” jelölésű számlának nincs IMA azonosítója, ezért az állapota nem olvasható be.
+
+## Kimenő számlák
+
+Az időszak melletti **Bejövő / Kimenő** kapcsoló az oldalt a kimenő számlákra váltja: ugyanaz a négy fül és ugyanaz a feladás. Egy feladásban egy irány megy. Az IMA a saját számlázójából és a NAV-ból is kap kimenő számlát, ezért innen csak azt küldje, amit az IMA máshonnan nem kap meg, különben a számla kétszer szerepel a könyvelésben.
+
+Az IMA a kimenő számlán a saját fizetési módját kéri. A **Beállítások → IMA** oldal **Fizetési módok a kimenő számlákhoz** részén adja meg, melyik IMA fizetési mód felel meg az átutalásnak, a készpénznek, a bankkártyának és minden másnak. Ahol az IMA listájában pontosan egy ilyen fizetési mód van, az AI Finance Team választás nélkül azt használja, és a sor ezt jelzi. Amíg nincs kiválasztva, az ilyen fizetési módú számla a **Javítandó** fülön vár, a **Nincs IMA fizetési mód kiválasztva** kártyán.
+
+Kimenő jóváíró és sztornó számla nem megy: ezek a **Kimenő jóváíró vagy sztornó számla** kártyán várnak, és az IMA-ban rögzíti őket.
+
+Az AI Finance Team nem tart másolatot az IMA vevőlistájáról, ezért a feladás előtt az oldal nem mondja meg, van-e a vevőnek partnerkártyája. A feladás közben ugyanúgy megkeresi a vevőt az IMA-ban, mint a szállítót, és a hiányzót vevő típusú partnerként felveszi. Ha a hiányzó vevő címében nincs irányítószám, város vagy utca, a számla nem megy el, és ezzel az okkal az **Elakadt** fülre kerül.
+
+Kimenő számla az AI Finance Teamtől nem kap iktatószámot. A számlák az IMA vevői számlái közé, könyveletlenül érkeznek.
+
+## Bank
+
+Az oldal **Bank** fülén a banki tételek az IMA várakozó bankimportjai közé adhatók fel, ahol Ön dolgozza fel és könyveli őket. Az AI Finance Team az IMA-ban nem könyvel, és nem egyenlít ki számlát.
+
+Először a **Beállítások → IMA** oldal **Bankszámlák** részén párosítsa a bankszámlákat a cég IMA bankszámláival. Ahol a számlaszám egyezik, a párosítás a **Listák frissítése** után magától megtörténik. Olyan IMA bankszámla nem választható, amelyhez az IMA-ban nincs főkönyvi szám rendelve, mert az IMA arra nem fogad tételt.
+
+A **Küldhető** fülön azok a tételek vannak kijelölve, amelyekhez az AI Finance Teamben már van párosított számla vagy kategória. A többit kézzel jelölheti ki. Az IMA várakozó bankimportjában nincs mező a számlának vagy a főkönyvi számnak, ezért amit az AI Finance Team a tételről tud, a közlemény végén, szövegként megy át, például „AIFT: számla KSZ-2026/129” vagy „AIFT: 5320 Bankköltség”.
+
+A **Feladás az IMA-ba** előbb egy ablakban megmutatja, hány tétel megy, mennyi a jóváírás és a terhelés összesen, és milyen napok között. Egyszerre legfeljebb 1000 tétel adható fel, és az oldal megvárja az IMA válaszát. Az AI Finance Team a feladott tételt nem tudja törölni vagy visszavonni az IMA-ból, és egy tétel csak egyszer megy át. Ha az IMA elutasítja a kérést, semmi nem kerül be, és az oldal kiírja az IMA üzenetét. Ha a feladásra nem jött válasz, az **Ismétlés** ugyanazt a kérést küldi el újra, így az IMA nem veszi fel kétszer a tételeket.
+
+A **Javítandó** fül okonként mutatja, mi állítja meg a tételt: a bankszámla nincs párosítva, a párosított IMA bankszámla nem fogad tételt, vagy a tétel pénzneme más, mint az IMA bankszámláé. Az **Elküldve** fül mutatja, ki és mikor adta fel a tételt.
+
+### A feladott tételek az IMA-ban
+
+Az IMA-ban a tételek a **Pénzügy / Számvitel → Bank → Bank import → Általános import** képernyőn vannak. Válassza ki a bankszámlát, majd az **Előző bank import folytatása** listából a feladás időpontját. Az AI Finance Team megjegyzése a **Leírás** oszlopban önállóan áll, a **Közlemény** oszlopban pedig a szöveg végén.
+
+A párosításhoz olvassa be jobb oldalon a nyitott számlákat (**Számlák beolvasása / Aktualizálás**), majd az **Automatizmusok** menüből indítsa el a **Számla szám alapú részleges egyezés** pontot. Ez megmutatja a banki tételt és a hozzá talált számlát, és Ön az **OK** gombbal fogadja el. Az első elfogadáskor az IMA megkérdezi, melyik bankkivonathoz kerüljenek a sorok. A **Közlemény alapú összevezetés** arra a tételre ad javaslatot, amelynek a közleménye pontosan a számlaszám, ezért a megjegyzéssel feladott tételekhez a részleges egyezés való.
+
+## Kapcsolódó cikkek
+
+- [Exportok és átadás](/exports): az Exportok oldal, a Könyvelőprogram beállítás és az átadás állapotai
+- [Főkönyv](/ledger): a számlák és a banki tranzakciók böngészése, szűrése és exportja
+- [Egyéni kategórialisták](/custom-categories): a költséghely és a munkaszám forrása
+- [ÁFA-kódok a számlákon](/vat-codes-on-invoices)

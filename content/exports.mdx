@@ -1,0 +1,49 @@
+# Exports and the handover to your accounting program
+
+This article covers the **Exports** page: where a workspace hands its invoices and bank lines over to the accounting program, how you set the program, and how you follow what has been handed over. Each program has its own article, from the settings to loading the file.
+
+## The Exports page
+
+Clicking **Exports** opens a page with one tile per destination: the Ledger and seven accounting programs. A tile says what goes there and when this workspace last handed something over. The workspace's own accounting software comes first. Each program has its own page:
+
+| Page | What it sends | To |
+|---|---|---|
+| [**RLB**](/rlb) | sales and purchase invoices and bank movements, in one CSV file | the office's RLB-60 |
+| [**HessynKettős**](/hessyn-kettos) | outgoing sales invoices only, in one CSV file | HessynKettős, through its Számlázz.hu import |
+| [**IMA**](/ima) | supplier invoices, corrective invoices included, and customer invoices without credit notes, one by one, each with its partner and its invoice document, and bank lines into IMA's waiting bank imports | the office's IMA, through IMA's API |
+| [**Business Central**](/business-central) | expense invoices as drafts and bank lines as unposted journal lines, written straight in | the client's Business Central |
+| [**Profit**](/profit) | customer and supplier invoices and bank movements, as DBF files in one ZIP | the office's Eurosoft PROFIT, through EDI receive |
+| [**Kontír.NET**](/kontir) | customer and supplier invoices and bank movements, as XML files in one ZIP | the office's Infotéka Kontír.NET, through its XML file load |
+| [**SMARTBooks**](/smartbooks) | purchase invoices, and sales invoices if you switch them on, one by one | the office's SMARTBooks, filled in by the SMARTBooks helper in Claude |
+
+All seven need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. In the menu, Business Central appears once it is connected and IMA once it is the workspace's accounting software. Until then their tiles say what is missing and link to it. Business Central has its own article: [Business Central](/business-central). SMARTBooks opens in every workspace, and we switch its sending on when you ask us.
+
+## Setting the accounting software
+
+Under **Settings → Ledger defaults → Accounting software**, name the program this workspace hands its invoices over to: **RLB**, **Eurosoft Profit**, **Infotéka Kontír.NET**, **HessynKettős**, **Business Central**, **SMARTBooks** or **IMA**. One per workspace, because a workspace is one client. It can stay empty, and then nothing below appears and the exports work as before. The first time you choose a program, the dialog says how many invoices will show as **To hand over** before you save. If there are none, it saves without asking.
+
+**Show only this program under Exports.** With this switch below the program, the menu shows only the Ledger and the chosen program for every member of the workspace, and clicking **Exports** opens that program directly. It is on when you choose a new program, and you can turn it off. It only hides: earlier exports are kept, and a saved link to another program's page still opens.
+
+## The handover states
+
+With a program set, every handover is recorded on the invoice: each RLB, Profit and Kontír.NET export (a period exported again included), each HessynKettős file, each Business Central send, each SMARTBooks invoice once SMARTBooks reports it filled in, and each invoice sent to IMA. The invoice list then has the **To hand over to the accounting software** to-do and a **Handover** group in the **Workflow** filter:
+
+| Value | Meaning |
+|---|---|
+| **To hand over** | With bookkeeping approval on: approved for bookkeeping, and not handed over since the approval. With it off: every line coded, and never handed over, or changed since |
+| **Handed over** | Handed over, and nothing changed since |
+| **Changed after the handover** | The amounts, the dates, the partner or a line's category or VAT code changed after the last handover, so it is due again |
+| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted, SMARTBooks when the adatexport the helper reads shows the invoice booked (Könyvelt), IMA when a refresh of the state on its **Sent** tab finds the invoice posted there. HessynKettős, Profit and Kontír.NET never confirm |
+
+AI Finance Team knows what it handed over, never what is booked, so no invoice reads "booked". Business Central receives only expense invoices from AI Finance Team and the HessynKettős file carries only sales invoices. An invoice going the other way is still To hand over there, until you mark it handed over manually or set it aside as Not to be booked (see below). The invoice's **Approvals** card shows the last handover, whether the invoice changed since, and the confirmation with its evidence.
+
+## Invoices handed over by hand or not to be booked
+
+An invoice handed over some other way is taken off the list on its page: under **Accept to-dos**, tick **Handed over manually**, add a note if you like, and accept; this needs the **"Run exports"** permission. Its history shows it. With bookkeeping approval on, a **Not to be booked** decision takes the invoice off the list too, whatever its reason: **Already booked** for an invoice booked by hand in the accounting program, **Sales invoice** for an outgoing invoice that is not booked from here, such as a sales invoice in a Business Central workspace. See [Filing and Bookkeeping Approval](/filing-and-bookkeeping-approval#not-to-be-booked-checked-but-not-booked). Handovers made before the record began are read from the export history, but only from 12 October 2026 for HessynKettős; older ones can be cleared the same way.
+
+## Related
+
+- [Ledger](/ledger): browsing, filtering and exporting invoices and bank transactions
+- [Monthly closing](/closing)
+- [Filing and bookkeeping approval](/filing-and-bookkeeping-approval)
+- [VAT in exports](/vat-in-exports): why an invoice can be left out of an export

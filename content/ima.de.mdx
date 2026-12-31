@@ -1,0 +1,140 @@
+# IMA
+
+Die Seite **IMA** sendet fertige Eingangsrechnungen und ihre Korrekturrechnungen über die IMA-API an IMA (In mid Air ERP). Ausgangsrechnungen gehen ebenfalls, Gutschriften und Stornos ausgenommen (siehe unten, **Ausgangsrechnungen**). Bankbuchungen lassen sich über den Reiter **Bank** übergeben. Geprüft und gebucht wird in IMA. Die Übergabe schalten wir je Arbeitsbereich auf Anfrage frei. Bis dahin zeigt die Seite die Listen und weist darauf hin, dass die Übergabe noch nicht eingeschaltet ist.
+
+## Die Schritte in Kürze
+
+1. **Freischalten.** Bitten Sie uns, die IMA-Übergabe für den Arbeitsbereich freizuschalten.
+2. **Verbindung.** Tragen Sie unter **Einstellungen → IMA** den API-Schlüssel, den IMA-Benutzernamen und den Firmencode ein.
+3. **Bereitschaft.** Sehen Sie dort nach, welche Kategorien und USt.-Codes in IMA noch keine Entsprechung haben, und ergänzen Sie sie.
+4. **Übergabe.** Klicken Sie im Reiter **Übergabebereit** der Seite **IMA** auf **An IMA übergeben**.
+5. **Korrigieren.** Beheben Sie, was in den Reitern **Zu korrigieren** und **Hängt** steht.
+6. **Buchen.** Prüfen und buchen Sie die Rechnungen in IMA und aktualisieren Sie danach ihren Stand im Reiter **Übergeben**.
+
+## Einstellungen
+
+### Einstellungen → IMA
+
+Sie geben einmal drei Angaben ein.
+
+- Den **API-Schlüssel** schickt der IMA-Support auf Anfrage an die Kontaktperson der Lizenz. Er ist nicht der Lizenzschlüssel, der im IMA-Programm eingetragen ist. Er wird verschlüsselt gespeichert und nie wieder angezeigt.
+- Für den **IMA-Benutzernamen** wird ein eigener Benutzer nur für dieses Unternehmen empfohlen.
+- Der **Firmencode** steht im IMA-Menü Cégek.
+
+**Verbindung testen und speichern** liest die Sachkonten und Steuerschlüssel des Unternehmens aus IMA. Lehnt IMA die Angaben ab, wird nichts gespeichert. Eine gespeicherte Verbindung steht in einer Zeile mit Benutzer und Firmencode, **Daten ändern** öffnet die Felder wieder.
+
+In einem anderen Arbeitsbereich derselben Kanzlei bietet die Seite **Den gespeicherten API-Schlüssel der Kanzlei verwenden** an. So wird der Schlüssel je Kanzlei einmal eingegeben. Das Angebot erscheint nur für Personen, die auch in dem Arbeitsbereich an das Buchhaltungsprogramm übergeben dürfen, in dem der Schlüssel schon gespeichert ist.
+
+**Listen aktualisieren** liest die Listen und die Lieferantenpartner des Unternehmens erneut. **Verbindung trennen** löscht den gespeicherten Schlüssel dieses Arbeitsbereichs. Bereits übergebene Rechnungen bleiben in IMA.
+
+### Bereitschaft
+
+Dieser Block der Einstellungsseite zählt die Aufwandskategorien, deren **Code** im IMA-Kontenplan des Unternehmens steht, und die verwendeten Eingangs-USt.-Codes, die einen IMA-Steuerschlüssel haben. Unter **Ausgangsrechnungen** zeigt er dieselben zwei Zahlen für die Ertragskategorien und die Ausgangs-USt.-Codes. Er nennt die fehlenden, jeweils mit einem Link dorthin, wo Sie den Wert eintragen, und die Partnerkarten, die AI Finance Team in IMA angelegt hat. In einem IMA-Arbeitsbereich bieten das Feld **Code** der Kategorie und das Feld **Buchhaltungscode** des USt.-Codes die Werte aus IMA an, durchsuchbar nach Code oder Name. **Von Hand eingeben** wechselt zu einem einfachen Feld.
+
+### USt.-Codes
+
+IMA hat je Steuersatz einen Steuerschlüssel, zum Beispiel **27%** für Waren und Dienstleistungen gleichermaßen. AI Finance Team führt dafür getrennte USt.-Codes. Wenn Sie die Buchhaltungssoftware auf IMA stellen, sind im Arbeitsbereich deshalb die AIFT-Codes die eindeutigen (**Einstellungen → USt.-Einstellungen**, **AIFT-interne USt-Codes verwenden**), und mehrere USt.-Codes können denselben IMA-Steuerschlüssel tragen. Hat der Arbeitsbereich einen aktiven USt.-Code ohne AIFT-Code, bleibt der Schalter unverändert, und Sie können ihn selbst einschalten.
+
+### Kostenstelle und Arbeitsnummer
+
+IMA nimmt auf jeder Rechnungszeile eine Kostenstelle und eine Arbeitsnummer an. Unter **Kostenstelle und Arbeitsnummer** auf **Einstellungen → IMA** geben Sie an, welche [Liste eigener Kategorien](/custom-categories) dafür steht. Von da an geht eine Zeile mit einem Wert aus dieser Liste mit dieser Kostenstelle oder Arbeitsnummer an IMA, bei Eingangs- und bei Ausgangsrechnungen. Die Kennung ist der **Code** der Kategorie, ohne Code ihr Name.
+
+AI Finance Team sendet nur einen Code, den die IMA-Liste der Firma bereits enthält, in der Schreibweise von IMA. IMA würde aus einem unbekannten Code eine neue Kostenstelle oder Arbeitsnummer anlegen, ein Tippfehler käme so in die Buchhaltung. Unter jeder gewählten Liste steht, von wie vielen Kategorien IMA den Code kennt und welche fehlen.
+
+Eine Rechnung mit einer solchen Zeile wartet unter **Zu korrigieren**, auf der Karte **Der Code der Kostenstelle ist nicht unter den IMA-Kostenstellen der Firma** oder **Der Code der Arbeitsnummer ist nicht unter den IMA-Arbeitsnummern der Firma**: Legen Sie den Code in IMA an und klicken Sie auf **Listen aktualisieren**, oder ändern Sie den Code der Kategorie. Solange die beiden Listen von IMA nicht eingelesen sind, warten solche Rechnungen unter **Die Kostenstellen und Arbeitsnummern von IMA wurden noch nicht eingelesen**: Klicken Sie auf **Listen aktualisieren**.
+
+Im Reiter **Übergabebereit** zeigt die geöffnete Zeile unter jeder Position die Kostenstelle und die Arbeitsnummer. Eine Liste kann nur für ein Feld stehen. Bankzeilen tragen keines von beiden, und eine bereits gesendete Rechnung wird nicht geändert.
+
+## Rechnungen übergeben
+
+Die Seite öffnet mit **Gesamter Zeitraum** und zeigt damit jede noch nicht übergebene Rechnung. Mit eingeschaltetem [fokussiertem Zeitraum](/focused-period) folgt sie diesem. Die Seite hat vier Reiter, und jede Rechnung des Zeitraums steht auf genau einem. Im Reiter **Übergabebereit** ist beim Öffnen der Seite jede Rechnung ausgewählt. Der Pfeil am Zeilenanfang öffnet die Positionen der Rechnung mit Sachkonto, IMA-Steuerschlüssel und Nettobetrag.
+
+| Reiter | Was dort steht |
+|---|---|
+| **Übergabebereit** | Rechnungen, die übergeben werden können |
+| **Zu korrigieren** | Etwas in AI Finance Team hält die Rechnung auf. Je Ursache eine Karte, mit einem Link dorthin, wo Sie sie beheben, und mit ihren Rechnungen |
+| **Hängt** | IMA hat die Rechnung abgelehnt, oder auf die Übergabe kam keine Antwort |
+| **Übergeben** | IMA hat sie angenommen. Die Zeile zeigt, wer sie wann übergeben hat, die IMA-ID der Rechnung und nach einer Aktualisierung ihren Stand in IMA. Ab jetzt gilt die Rechnung als **Übergeben** |
+
+**An IMA übergeben** öffnet zuerst einen Dialog: wie viele Rechnungen gehen, ihr Bruttobetrag je Währung, der Zeitraum der Rechnungsdaten und wie viele neue Partner in IMA entstehen. AI Finance Team kann keine Rechnung aus IMA löschen oder zurückziehen, hier können Sie es sich also noch überlegen.
+
+Nach **Übergeben** läuft die Übergabe im Hintergrund, mit höchstens 500 Rechnungen in einer Übergabe. Sie können die Seite schließen, die Übergabe läuft weiter. Ein Block über den Reitern zeigt den Fortschritt und wer sie gestartet hat, und das Panel **Uploads** unten rechts zeigt sie auf jeder Seite des Arbeitsbereichs. Nach **Anhalten** wird die Rechnung, die gerade übergeben wird, noch abgeschlossen, die übrigen bleiben im Reiter **Übergabebereit**. Die Übergabe endet von selbst, wenn IMA dreimal hintereinander nicht antwortet oder die Verbindungsdaten nicht akzeptiert. Je Arbeitsbereich läuft eine Übergabe zur selben Zeit.
+
+Während der Übergabe liest AI Finance Team die Lieferantenpartner des Unternehmens aus IMA und sucht den Lieferanten der Rechnung darunter anhand der Steuernummer. Der Name entscheidet nur, wenn mehrere Partner dieselbe Steuernummer haben oder der Lieferant keine hat. Ist der Lieferant nicht in IMA, steht schon vor der Übergabe **Neuer Partner in IMA** in der Zeile, und AI Finance Team legt ihn als Partner vom Typ Lieferant an.
+
+Am Ende der Übergabe bleibt der Block als **Ergebnis der Übergabe** über den Reitern stehen, für alle Benutzer des Arbeitsbereichs, bis ihn jemand mit **Schließen** ausblendet. Er zählt die übergebenen, die von IMA abgelehnten, die unbeantworteten und die nicht übergebenen Rechnungen, mit dem Grund. Er nennt die Rechnungen, bei denen etwas zu tun ist, und listet die angelegten Partner auf. Die Buchungsgruppe eines so angelegten Partners wählt IMA, prüfen Sie sie daher vor dem Buchen in IMA.
+
+Jede Position trägt ihr Sachkonto und ihren IMA-Steuerschlüssel. Das Rechnungsdokument wird angehängt (PDF, JPEG, PNG, TIFF oder WebP, bis 10 MB). Die Rechnungen kommen ungebucht an. In IMA warten sie unter Számlázás → Számla rögzítés → Szállítói számla rögzítés.
+
+### Zu korrigieren
+
+Das Sachkonto ist der **Code** der Kategorie. Den IMA-Steuerschlüssel tragen Sie unter **Stammdaten → USt.-Codes** im Feld **Buchhaltungscode** des USt.-Codes ein, genau wie in IMA. AI Finance Team vergleicht beides mit den IMA-Listen des Unternehmens und nennt die Kategorie oder den USt.-Code, den IMA nicht kennen würde. Das gilt auch, wenn das Sachkonto in IMA ein Sammelkonto ist. In IMA legt es nie Sachkonten oder Steuerschlüssel an.
+
+Einen Partner legt es nur an, wenn die Adresse des Lieferanten Postleitzahl, Ort und Straße enthält, weil IMA für einen Partner ohne Adresse keine Rechnung annimmt. Fehlt eines davon, wartet die Rechnung unter **Neuer Lieferant mit unvollständiger Adresse**: Ergänzen Sie die Adresse auf der Seite des Partners, oder legen Sie den Partner in IMA an und klicken Sie auf **Listen aktualisieren**. Eine Rechnung mit zwei Ursachen steht auf zwei Karten.
+
+Auf der Karte **Position ohne Kategorie** öffnet **Korrigieren** ein Seitenfenster: Sie wählen je Position eine Kategorie, und jede Auswahl wird sofort gespeichert. Eine Kategorie, deren Code nicht im IMA-Kontenplan des Unternehmens steht, kann in der Liste nicht gewählt werden.
+
+### Hängt
+
+Bei einer abgelehnten Rechnung nennt die Zeile den Grund in einem Satz, darunter steht die Meldung von IMA. In IMA wurde keine Rechnung angelegt. Beheben Sie die Ursache und klicken Sie auf **Erneut übergeben**.
+
+IMA lehnt eine Rechnung auch ab, wenn es von diesem Partner schon eine mit derselben Nummer hat, zum Beispiel von Hand erfasst, und legt keine zweite an. Sehen Sie in IMA nach, und wenn es dieselbe Rechnung ist, klicken Sie auf **Ist bereits in IMA**: Die Rechnung wechselt in den Reiter **Übergeben**.
+
+Kam auf die Übergabe keine Antwort, sendet **In IMA prüfen** dieselbe Anfrage noch einmal. Ist die Rechnung dort, meldet IMA das, und ist sie es nicht, wird sie jetzt angelegt, sie kann also nicht doppelt entstehen. Während einer Übergabe wiederholt AI Finance Team eine unbeantwortete Übergabe einmal selbst, eine Rechnung kommt also nur hierher, wenn auch der zweite Versuch ohne Antwort blieb. Wenn Sie lieber selbst in IMA nachsehen, markieren Sie die Zeile: **Ist in IMA** oder **Ist nicht in IMA**.
+
+### Eingangsnummer
+
+Eine übergebene Rechnung erhält in IMA ihre AIFT-Kennung als Eingangsnummer (iktatószám), zum Beispiel AH2-INV-2026-0295. Ohne Eingangsnummer lässt IMA die Rechnung nicht buchen, Sie müssen sie also nicht von Hand eintragen. Die Rechnungsnummer des Lieferanten wird unverändert in ihrem eigenen Feld übergeben.
+
+Erfasst die Kanzlei die Rechnungen in IMA nach eigener Nummerierung, schalten Sie unter **Einstellungen → Nummerierung** den Schalter **AIFT-Kennung als Eingangsnummer senden** aus. Die Rechnung kommt dann ohne Eingangsnummer an, und Sie tragen sie vor dem Buchen in IMA ein. Der Schalter gilt für später übergebene Rechnungen. Die Eingangsnummer einer bereits übergebenen Rechnung ändert sich nicht.
+
+Nachdem IMA eine Rechnung angenommen hat, liest AI Finance Team ihre Eingangsnummer zurück. Hat IMA sie nicht übernommen, steht das in der Zeile der Rechnung auf dem Reiter **Übergeben**, und Sie tragen vor dem Buchen eine Eingangsnummer in IMA ein. Steht in IMA eine andere Eingangsnummer, zeigt die Zeile sie an.
+
+### Teilweise nicht abzugsfähige USt
+
+Die Rechnungsposition in IMA hat kein Feld für den Prozentsatz, deshalb schreibt AI Finance Team ihn als Kommentar auf die Rechnung, und die Zeile im Reiter **Übergabebereit** zeigt den Prozentsatz. Prüfen Sie vor dem Buchen den abzugsfähigen Anteil in IMA.
+
+## Stand in IMA
+
+IMA meldet eine Buchung nicht von selbst zurück. Klicken Sie auf dem Reiter **Übergeben** auf **Stand aus IMA aktualisieren**, und AI Finance Team liest die Rechnungsliste von IMA: Bei jeder übergebenen Rechnung steht dann **Gebucht** oder **Nicht gebucht** sowie **Ausgeglichen** oder der in IMA noch offene Betrag, in der eigenen Währung der Firma.
+
+Eine Rechnung, die in IMA gebucht wurde, gilt überall als **Vom Programm bestätigt**, wo der Übergabestand angezeigt wird. Wird die Buchung in IMA zurückgenommen, nimmt die nächste Aktualisierung auch die Bestätigung zurück.
+
+Das Lesen ändert nichts in IMA und ändert auch nicht den Zahlungsstatus der Rechnung in AI Finance Team: Der offene Betrag ist die Sicht von IMA, neben Ihrer eigenen. Von selbst wird nichts aktualisiert, deshalb sagt die Zeile über der Tabelle, wann der Stand zuletzt gelesen wurde. Eine gebuchte und ausgeglichene Rechnung wird nicht erneut abgefragt. Eine Rechnung, die Sie von Hand als in IMA vorhanden markiert haben, hat keine IMA-ID, daher kann ihr Stand nicht gelesen werden.
+
+## Ausgangsrechnungen
+
+Der Schalter **Eingang / Ausgang** neben dem Zeitraum stellt die Seite auf Ausgangsrechnungen um: dieselben vier Reiter und dieselbe Übergabe. Eine Übergabe enthält eine Richtung. IMA erhält Ausgangsrechnungen auch aus der eigenen Fakturierung und von NAV. Übergeben Sie von hier deshalb nur, was IMA nicht anderswoher erhält, sonst steht die Rechnung zweimal in der Buchhaltung.
+
+IMA verlangt auf einer Ausgangsrechnung die eigene Zahlungsart. Unter **Zahlungsarten für Ausgangsrechnungen** auf **Einstellungen → IMA** legen Sie fest, welche IMA-Zahlungsart der Überweisung, dem Bargeld, der Karte und allem anderen entspricht. Wo die IMA-Liste genau eine Zahlungsart dieser Art enthält, verwendet AI Finance Team sie ohne Auswahl, und die Zeile sagt das. Solange keine gewählt ist, wartet eine Rechnung mit dieser Zahlungsart im Reiter **Zu korrigieren** unter **Keine IMA-Zahlungsart gewählt**.
+
+Ausgangsgutschriften und Stornos gehen nicht: Sie warten unter **Ausgangsgutschrift oder Storno**, und Sie erfassen sie in IMA.
+
+AI Finance Team hält keine Kopie der IMA-Kundenliste, deshalb sagt die Seite vor der Übergabe nicht, ob der Kunde eine Partnerkarte hat. Während der Übergabe sucht es den Kunden in IMA auf dieselbe Weise wie einen Lieferanten und legt einen fehlenden als Partner vom Typ Kunde an. Fehlt in der Adresse des fehlenden Kunden die Postleitzahl, der Ort oder die Straße, wird die Rechnung nicht übergeben und kommt mit diesem Grund in den Reiter **Hängt**.
+
+Eine Ausgangsrechnung erhält von AI Finance Team keine Eingangsnummer. Die Rechnungen kommen ungebucht unter den Ausgangsrechnungen von IMA an.
+
+## Bank
+
+Im Reiter **Bank** der Seite übergeben Sie Bankbuchungen in die wartenden Bankimporte von IMA, wo Sie sie verarbeiten und buchen. AI Finance Team bucht nichts in IMA und gleicht dort keine Rechnung aus.
+
+Ordnen Sie zuerst unter **Einstellungen → IMA** im Abschnitt **Bankkonten** die Bankkonten den IMA-Bankkonten der Firma zu. Wo die Kontonummern übereinstimmen, entsteht die Zuordnung nach **Listen aktualisieren** von selbst. Ein IMA-Bankkonto ohne Sachkonto in IMA lässt sich nicht wählen, weil IMA darauf keine Buchung annimmt.
+
+Im Reiter **Übergabebereit** sind die Buchungen ausgewählt, die in AI Finance Team schon eine zugeordnete Rechnung oder eine Kategorie haben. Die übrigen wählen Sie von Hand aus. Der wartende Bankimport von IMA hat kein Feld für eine Rechnung oder ein Sachkonto, deshalb geht das, was AI Finance Team über eine Buchung weiß, als Text am Ende des Verwendungszwecks mit, zum Beispiel „AIFT: számla KSZ-2026/129“ oder „AIFT: 5320 Bankköltség“.
+
+**An IMA übergeben** öffnet zuerst ein Fenster: wie viele Buchungen gehen, die Summe der Gutschriften und der Belastungen, und zwischen welchen Tagen. Es gehen höchstens 1000 Buchungen auf einmal, und die Seite wartet auf die Antwort von IMA. AI Finance Team kann eine übergebene Buchung in IMA nicht löschen oder zurückziehen, und eine Buchung geht nur einmal. Lehnt IMA die Anfrage ab, wird nichts geschrieben, und die Seite zeigt die Meldung von IMA. Kam auf die Übergabe keine Antwort, sendet **Wiederholen** dieselbe Anfrage erneut, IMA übernimmt die Buchungen daher nicht doppelt.
+
+**Zu korrigieren** zeigt nach Ursache, was eine Buchung aufhält: Das Bankkonto ist nicht zugeordnet, das zugeordnete IMA-Bankkonto nimmt keine Buchungen an, oder die Währung der Buchung weicht von der des IMA-Bankkontos ab. **Übergeben** zeigt, wer die Buchung wann übergeben hat.
+
+### Die übergebenen Buchungen in IMA
+
+In IMA stehen die Buchungen im Bildschirm **Pénzügy / Számvitel → Bank → Bank import → Általános import**. Wählen Sie das Bankkonto und dann in der Liste **Előző bank import folytatása** den Zeitpunkt der Übergabe. Der Hinweis von AI Finance Team steht in der Spalte **Leírás** allein und in der Spalte **Közlemény** am Ende des Textes.
+
+Für die Zuordnung lesen Sie rechts die offenen Rechnungen ein (**Számlák beolvasása / Aktualizálás**) und starten dann im Menü **Automatizmusok** den Punkt **Számla szám alapú részleges egyezés**. Er zeigt die Bankbuchung und die dazu gefundene Rechnung, und Sie bestätigen mit **OK**. Bei der ersten Bestätigung fragt IMA, zu welchem Kontoauszug die Zeilen gehören. **Közlemény alapú összevezetés** schlägt nur eine Buchung vor, deren Verwendungszweck genau die Rechnungsnummer ist, für Buchungen mit Hinweis ist deshalb der Teilabgleich der richtige.
+
+## Verwandte Artikel
+
+- [Exporte und Übergabe](/exports): die Seite Exporte, die Einstellung Buchhaltungssoftware und die Stände der Übergabe
+- [Hauptbuch](/ledger): Rechnungen und Banktransaktionen durchsehen, filtern und exportieren
+- [Eigene Kategorielisten](/custom-categories): die Quelle für Kostenstelle und Arbeitsnummer
+- [USt.-Codes auf Rechnungen](/vat-codes-on-invoices)

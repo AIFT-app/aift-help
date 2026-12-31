@@ -1,0 +1,157 @@
+# IMA
+
+The **IMA** page sends ready supplier invoices and their corrective invoices into IMA (In mid Air ERP) through IMA's API. Customer invoices go too, credit notes and cancellations excepted (see **Customer invoices** below). Bank lines can be sent from the **Bank** tab. You check and post in IMA. We switch the sending on per workspace when you ask us. Until then the page shows the lists and says that sending is not switched on yet.
+
+## The steps in short
+
+1. **Switching on.** Ask us to switch IMA sending on for the workspace.
+2. **Connection.** On **Settings → IMA**, enter the API key, the IMA user name and the company code.
+3. **Readiness.** On the same page, see which categories and VAT codes have no counterpart in IMA yet, and fill them in.
+4. **Send.** On the **Ready** tab of the **IMA** page, press **Send to IMA**.
+5. **Fix.** Settle what is on the **To fix** and **Stuck** tabs.
+6. **Booking.** In IMA, check and post the invoices, then refresh their state on the **Sent** tab.
+
+## Settings
+
+### Settings → IMA
+
+You enter three things once.
+
+- IMA support sends the **API key** to the licence's contact person on request. It is not the licence key entered in the IMA program. It is stored encrypted and never shown again.
+- The **IMA user name** is best a separate user for this company only.
+- The **Company code** is shown in IMA's Cégek menu.
+
+**Test and save connection** reads the company's GL accounts and VAT keys from IMA. If IMA refuses the data, nothing is saved. A saved connection shows as one line with the user and the company code, and **Change details** opens the fields again.
+
+On another workspace of the same office the page offers **Use the office's saved API key**, so the key is typed once per office. The offer appears only for someone who may send to the accounting program on the workspace that already holds the key.
+
+**Refresh lists** reads the lists and the company's supplier partners again. **Disconnect** deletes this workspace's stored key. Invoices already sent stay in IMA.
+
+### Readiness
+
+This block on the settings page counts the expense categories whose **Code** is in the company's IMA chart of accounts, and the purchase VAT codes in use that have an IMA VAT key. Under **Customer invoices** it shows the same two counts for the income categories and the sales VAT codes. It lists the missing ones, each with a link to where you enter it, and the partner cards AI Finance Team created in IMA. On an IMA workspace the category's **Code** field and the VAT code's **Accounting code** field offer IMA's own values, searchable by code or name. **Type it by hand** switches to a plain field.
+
+### VAT codes
+
+IMA has one VAT key per rate, for example **27%** for goods and services alike. AI Finance Team keeps a separate VAT code for each. So when you set the accounting software to IMA, the workspace switches to AIFT codes as the unique ones (**Settings → VAT settings**, **Use AIFT internal VAT codes**), and several VAT codes can carry the same IMA VAT key. If the workspace has an active VAT code without an AIFT code, the switch is left as it is, and you can turn it on yourself.
+
+### Cost centre and work number
+
+IMA takes a cost centre and a work number on each invoice line. Under **Cost centre and work number** on **Settings → IMA** you choose which [custom category list](/custom-categories) stands for each. From then on a line with a value from that list goes to IMA with that cost centre or work number, on purchase and on sales invoices. The identifier is the category's **Code**, or its name when it has none.
+
+AI Finance Team sends only a code that the company's IMA list already has, in IMA's own spelling. IMA would create a new cost centre or work number from an unknown code, so a typing mistake would end up in the books. Under each chosen list the block says how many of its categories IMA has and names the ones it lacks.
+
+An invoice with such a line waits on **To fix**, under **The cost centre code is not among the company's IMA cost centres** or **The work number code is not among the company's IMA work numbers**: add the code in IMA and press **Refresh lists**, or change the category's Code. Until IMA's two lists have been read, such invoices wait under **IMA's cost centres and work numbers have not been read yet**: press **Refresh lists**.
+
+On the **Ready** tab the opened row shows the cost centre and the work number under each line. One list can stand for one field only. Bank lines carry neither, and an invoice already sent is not changed.
+
+## Sending invoices
+
+The page opens at **All time**, so it shows every invoice not sent yet. With a [focused period](/focused-period) on, it follows that. The page has four tabs, and every invoice of the period is on exactly one. On **Ready** every invoice is ticked when the page opens. The arrow at the start of a row opens the invoice's lines with the GL number, the IMA VAT key and the net amount.
+
+| Tab | What is on it |
+|---|---|
+| **Ready** | Invoices that can be sent |
+| **To fix** | Something in AI Finance Team stops the invoice. One card per cause, with a link to where you fix it and the invoices it holds |
+| **Stuck** | IMA rejected the invoice, or the send got no answer |
+| **Sent** | IMA accepted it. The row shows who sent it and when, IMA's own id of the invoice, and, after a refresh, its state in IMA. From here the invoice is **Handed over** |
+
+**Send to IMA** first opens a dialog: how many invoices go, their gross total per currency, the range of invoice dates, and how many new partners will be created in IMA. AI Finance Team cannot delete or withdraw an invoice from IMA, so this is the place to reconsider.
+
+After **Send** the send runs in the background, with at most 500 invoices in one send. You can close the page, the send keeps going. A block above the tabs shows how far it is and who started it, and the **Uploads** panel in the bottom-right corner shows it on every page of the workspace. After **Stop** the invoice being sent finishes and the rest stay on **Ready**. The send stops by itself when IMA does not answer three invoices in a row, or when it does not accept the connection details. One send runs per workspace at a time.
+
+During the send AI Finance Team reads the company's supplier partners from IMA and looks up the invoice's supplier among them by tax number. The name decides only when several partners share a tax number, or when the supplier has none. If the supplier is not in IMA, the row says **New partner in IMA** before the send, and AI Finance Team adds it as a partner of type supplier.
+
+When the send ends, the block stays above the tabs as **What the send did** for every user of the workspace, until somebody puts it away with **Close**. It counts the invoices sent, rejected by IMA, left without an answer and not sent, with the reason. It names the invoices that need a person and lists the partners it added. IMA chooses the posting group of a partner added this way, so check it in IMA before posting.
+
+Every line carries its GL number and its IMA VAT key. The invoice document goes attached (PDF, JPEG, PNG, TIFF or WebP, up to 10 MB). The invoices arrive unposted. In IMA they wait under Számlázás → Számla rögzítés → Szállítói számla rögzítés.
+
+### To fix
+
+The GL number is the category's **Code**. Enter the IMA VAT key under **Master data → VAT codes**, in the VAT code's **Accounting code** field, exactly as IMA shows it. AI Finance Team compares both to the company's IMA lists and names the category or the VAT code that IMA would not know. It does the same when the GL number is a summary account in IMA. It never creates GL accounts or VAT keys in IMA.
+
+It adds a partner only when the supplier's address has a postcode, a city and a street, because IMA accepts no invoice for a partner without an address. If one is missing, the invoice waits under **New supplier with an incomplete address**: complete the address on the partner's page, or add the partner in IMA and press **Refresh lists**. An invoice with two causes is on two cards.
+
+On the **Line without a category** card, **Fix** opens a side panel: you pick a category per line, and each choice is saved at once. A category whose Code is not in the company's IMA chart of accounts cannot be picked in the list.
+
+### Stuck
+
+For a rejected invoice the row says the reason in a sentence and shows IMA's own message under it. No invoice was created in IMA. Settle the cause and press **Send again**.
+
+IMA also rejects an invoice when it already holds one with the same number from the same partner, for example one entered by hand, and creates no second one. Look at it in IMA, and if it is the same invoice, press **It is already in IMA**: the invoice moves to **Sent**.
+
+For a send that got no answer, **Check in IMA** sends the same request again. If the invoice is there, IMA says so, and if it is not, it is created now, so it cannot be doubled. During a send AI Finance Team repeats a send that got no answer once by itself, so an invoice gets here only when the second try got no answer either. If you would rather look in IMA yourself, mark the row **It is in IMA** or **It is not in IMA**.
+
+### Filing number
+
+A sent invoice gets its AIFT id as its filing number (iktatószám) in IMA, for example AH2-INV-2026-0295. IMA does not post an invoice without a filing number, so you do not have to type one. The supplier's own invoice number travels unchanged in its own field.
+
+If the office files invoices in IMA under its own numbering, switch off **Send the AIFT id as the filing number** under **Settings → Numbering**. The invoice then arrives without a filing number, and you enter one in IMA before posting. The switch applies to invoices sent afterwards. The filing number of an invoice already sent does not change.
+
+After IMA accepts an invoice, AI Finance Team reads its filing number back. If IMA did not keep it, the invoice's row on the **Sent** tab says so, and you enter a filing number in IMA before posting. If IMA holds a different filing number, the row shows it.
+
+### Partly non-deductible VAT
+
+IMA's invoice line has no field for the percent, so AI Finance Team writes it as a comment on the invoice, and the row on **Ready** shows the percent. Check the deductible share in IMA before you post.
+
+## State in IMA
+
+IMA does not report a booking by itself. Press **Refresh state from IMA** on the **Sent** tab and AI Finance Team reads IMA's invoice list: each sent invoice then says **Posted** or **Not posted**, and **Settled** or the amount still open in IMA, in the company's own currency.
+
+An invoice IMA has posted becomes **Confirmed** everywhere the handover state is shown. If the booking is taken back in IMA, the next refresh takes the **Confirmed** back too.
+
+The read changes nothing in IMA, and it does not change the invoice's payment status in AI Finance Team: the open amount is IMA's view, next to yours. Nothing refreshes by itself, so the line above the table says when the state was last read. An invoice that is posted and settled is not asked for again. An invoice you marked by hand as being in IMA has no IMA id, so its state cannot be read.
+
+## Customer invoices
+
+The **Purchase / Sales** switch next to the period turns the page to customer invoices: the same four tabs and the same send. One send holds one direction. IMA also gets customer invoices from its own invoicing and from NAV, so send from here only what IMA does not get elsewhere, otherwise the invoice is in the books twice.
+
+IMA asks for its own payment method on a customer invoice. Under **Payment methods for customer invoices** on **Settings → IMA** you choose which IMA payment method stands for bank transfer, cash, card, and anything else. Where IMA's list has exactly one payment method of that kind, AI Finance Team uses it without a choice, and the row says so. Until one is chosen, an invoice with that payment method waits on **To fix** under **No IMA payment method chosen**.
+
+Customer credit notes and cancellations do not go: they wait under **Customer credit note or cancellation**, and you enter them in IMA.
+
+AI Finance Team keeps no copy of IMA's customer list, so before the send the page does not say whether the customer has a partner card. During the send it looks the customer up in IMA the same way as a supplier, and adds a missing one as a partner of type customer. If the missing customer's address has no postcode, city or street, the invoice is not sent and moves to **Stuck** with that reason.
+
+A customer invoice gets no filing number from AI Finance Team. The invoices arrive unposted among IMA's customer invoices.
+
+## Bank
+
+On the page's **Bank** tab you send bank lines into IMA's waiting bank imports, where you process and post them. AI Finance Team posts nothing in IMA and settles no invoice there.
+
+First pair the bank accounts with the company's IMA bank accounts under **Bank accounts** on **Settings → IMA**. Where the account numbers agree, the pair is made by itself after **Refresh lists**. An IMA bank account with no ledger account in IMA cannot be chosen, because IMA takes no line on it.
+
+On **Ready** the lines that already have a matched invoice or a category in AI Finance Team are ticked. You can tick the others by hand. IMA's waiting bank import has no field for an invoice or a ledger number, so what AI Finance Team knows about a line travels as text at the end of the remittance, for example "AIFT: számla KSZ-2026/129" or "AIFT: 5320 Bankköltség".
+
+**Send to IMA** first opens a dialog that shows how many lines go, the money in and out in total, and between which days. At most 1000 lines go at once, and the page waits for IMA's answer. AI Finance Team cannot delete or withdraw a sent line from IMA, and a line goes only once. If IMA refuses the request, nothing is written and the page shows IMA's message. If the send got no answer, **Repeat** sends the same request again, so IMA does not take the lines twice.
+
+**To fix** shows by cause what stops a line: the bank account is not paired, the paired IMA bank account takes no lines, or the line's currency differs from the IMA bank account's. **Sent** shows who sent the line and when.
+
+### The sent lines in IMA
+
+In IMA the lines are on the **Pénzügy / Számvitel → Bank → Bank import → Általános import** screen. Choose the bank account, then pick the time of the send from the **Előző bank import folytatása** list. AI Finance Team's note stands alone in the **Leírás** column and at the end of the text in the **Közlemény** column.
+
+To pair, read the open invoices into the right-hand side (**Számlák beolvasása / Aktualizálás**), then run **Számla szám alapú részleges egyezés** from the **Automatizmusok** menu. It shows the bank line and the invoice it found for it, and you accept with **OK**. On the first accept IMA asks which bank statement the lines go to. **Közlemény alapú összevezetés** proposes a pair for a line whose remittance is exactly the invoice number, so for lines sent with a note the partial match is the one to use.
+
+## Related
+
+- [Exports and handover](/exports): the Exports page, the Accounting software setting and the handover states
+- [Ledger](/ledger): browsing, filtering and exporting invoices and bank transactions
+- [Custom category lists](/custom-categories): where cost centres and work numbers come from
+- [VAT codes on invoices](/vat-codes-on-invoices)
+
+{/*
+  The aift-web files this article describes, one `mirrors:` line each.
+  aift-web scripts/help-impact.mjs reads them (aift-ops/docs/help-drift-guards.md).
+  mirrors: src/app/(app)/workspaces/[workspaceId]/exports/ima/_components/ImaPanel.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/exports/ima/_components/ImaTabs.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/exports/ima/_components/ImaParts.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/exports/ima/view.ts
+  mirrors: src/components/workspace/ImaNumberingSettings.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaConnectionSettings.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaListsStatus.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaReadiness.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaSalesPaymentMethods.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaDimensionMapping.tsx
+  mirrors: src/components/ima/ImaCodeField.tsx
+  mirrors: src/app/(app)/workspaces/[workspaceId]/settings/ima/_components/ImaMasterLists.tsx
+*/}

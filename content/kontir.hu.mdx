@@ -1,0 +1,81 @@
+# Infotéka Kontír.NET
+
+A **Kontír.NET** oldal a kimenő és bejövő számlákat, valamint a banki tételeket az Infotéka Kontír.NET **XML állomány betöltése** formájában adja át: naplónként egy XML fájl egy ZIP csomagban, `kontir_<tól>_<ig>.zip` néven. Az oldal előbb ellenőriz, és amíg valami akadályoz, a **Fájl előállítása** gomb nem nyomható.
+
+## A lépések röviden
+
+1. **Beállítás.** A **Kontír.NET** oldal három beállításkártyáján adja meg a főkönyvi számokat, az áfabontást és bankszámlánként a főkönyvi számot.
+2. **ÁFA-kódok.** A **Törzsadatok → ÁFA-kódok** oldalon írja be minden ÁFA-kód **Könyvelési kód** mezőjébe a Kontír.NET kétjegyű áfa gyűjtőkódját.
+3. **Ellenőrzés.** Az **Export készítése** kártyán válassza ki, mi kerüljön a csomagba, és javítsa, amit az oldal akadályként felsorol.
+4. **Export.** Nyomja meg a **Fájl előállítása** gombot, és töltse le a ZIP csomagot.
+5. **Betöltés.** A Kontír.NET-ben töltse be a fájlokat a fájlnév száma szerinti sorrendben, majd futtassa az **Ellenőrzés** és a **Véglegesítés** lépést.
+
+## A csomag fájljai
+
+A csomag fájljai, a betöltés sorrendjében. Csak az a fájl készül el, amelyikbe jut tétel:
+
+| Fájl | Mi van benne | Melyik naplóba töltse be |
+|---|---|---|
+| `1-szallito.xml` | a bejövő számlák | Szállító |
+| `2-vevo.xml` | a kimenő számlák | Vevő |
+| `3-vegyes-afa.xml` | a fordított adózású beszerzések fizetendő és levonható áfája | Vegyes |
+| `4-bank-<főkönyvi szám>.xml` | a banki tételek, főkönyvi számonként külön fájlban | Bank |
+
+## Beállítás
+
+Három csukott kártya tartja a beállításokat:
+
+1. **Főkönyvi számok beállítása**: belföldi és külföldi vevő, belföldi és külföldi szállító, fizetendő áfa, előzetes áfa és a fordított áfa elszámolási számlája, kezdetben 311, 317, 4541, 4542, 467, 4661 és 4794. Olyan számot adjon meg, amelyre a Kontír.NET-ben könyvelni lehet, mert gyűjtőszámlát a program nem fogad el. A kártya azt is megmutatja, hány ÁFA-kódnak van kétjegyű Kontír.NET áfa gyűjtőkódja. Ezt a **Törzsadatok → ÁFA-kódok** oldalon, az ÁFA-kód **Könyvelési kód** mezőjében adja meg, a Kontír.NET áfa gyűjtőkód törzse szerint.
+2. **Áfabontás és költséghely**: itt adja meg a **nem levonható áfa gyűjtőkódját** (két számjegy, a Kontír.NET áfa gyűjtőkód törzse szerint) és, ha kell, a **főkönyvi számát**. Ha megadja a kódot, a részben levonható áfájú beszerzési sor két kontírozásként kerül a fájlba (lásd lent). Főkönyvi szám nélkül a nem levonható rész bruttó összege a sor költségszámlájára kerül, ahogy egy iroda kézzel is könyveli. Üres kóddal az export nem bont. Ugyanitt választja ki, melyik **egyéni kategórialista** adja a Kontír.NET **költséghely**, **költségviselő** és **munkaszám** bontását. Az azonosító a kategória **Kódja**, kód nélkül a neve, legfeljebb 20 karakter.
+3. **Bankszámlák**: bankszámlánként a bankszámla főkönyvi száma a Kontír.NET-ben, például 384. Főkönyvi szám nélkül a bankszámla tételei nem exportálhatók.
+
+## Ellenőrzés és export
+
+Az **Export készítése** kártyán:
+
+- **Számlák / Bank / Mindkettő**: mi kerüljön a csomagba. Ha legalább egy bankszámlának van főkönyvi száma, a **Mindkettő** az alapértelmezett.
+- **Új / Exportálva / Mind**: a csomagba pontosan a kiválasztott állapot tételei kerülnek, a gomb mellett a darabszámukkal. Kezdetben az **Új** van kiválasztva, vagyis amit még nem adott át.
+- A **Tételek** táblázat soronként mutatja, mi kerül a csomagba: **Új**, vagy **Exportálva** a dátummal. Az **Akadály** jelzi, ha egy sor még nem kerülhet bele.
+- A **Mi akadályozza a többit** lista a hibákat sorolja fel, a **Javítás itt** megnyitja a számlát, a banki tételt vagy a beállítást, ahol javítható.
+- A **Tudnivalók, nem akadály** doboz azt számolja meg, amivel a Kontír.NET-ben még dolga lesz (lásd lent).
+
+## Ismételt export
+
+A Kontír.NET nem szűri ki az ismétlést: amit másodszor tölt be, azt másodszor is lekönyveli. Már exportált tételt csak akkor adjon át újra, ha előbb törölte a Kontír.NET-ben. Az oldal ilyenkor külön figyelmeztet.
+
+## Betöltés a Kontír.NET-ben
+
+A Kontír.NET-ben: csomagolja ki a csomagot, és minden fájlt a saját naplójában töltsön be az **XML állomány betöltése** funkcióval, a fájlnév száma szerinti sorrendben. Betöltés után futtassa az **Ellenőrzés**, majd a **Véglegesítés** lépést. Az első betöltésnél véglegesítés előtt nézze át az áfaanalitikát és a partnerek folyószámláját.
+
+## Hogyan kerülnek a tételek a fájlba
+
+A számlák így kerülnek a fájlba:
+
+| A számla | Mi kerül a fájlba |
+|---|---|
+| Belföldi számla | Tételsoronként a kategória **Kódja** a költség- vagy bevételszámla, az ellenszámla a szállító vagy a vevő, az áfa az áfaszámlára megy az ÁFA-kód gyűjtőkódjával |
+| Devizás számla | A deviza- és a forintösszeg is, a számlán tárolt árfolyammal |
+| Fordított adózású beszerzés (közösségi beszerzés, belföldi fordított adózás, külföldről vett szolgáltatás) | A számla áfa nélkül a Szállító fájlba, a fizetendő és a levonható áfa pedig párban a Vegyes fájlba. Ha megadta a nem levonható áfa gyűjtőkódját, a levonható sor csak a levonható részt tartalmazza, a nem levonható rész pedig egy harmadik sorban a megadott főkönyvi számra kerül. Kód nélkül a teljes áfa levonhatóként megy át, ilyenkor a Vegyes tételt a Kontír.NET-ben módosítsa |
+| Részben vagy egészben le nem vonható áfájú beszerzés | Ha megadta a nem levonható áfa gyűjtőkódját: a sor nettója és áfája a le nem vonható százalék arányában két kontírozásra bomlik. A levonható rész a sor saját gyűjtőkódjával az előzetes áfa számlájára megy. A nem levonható rész a megadott kóddal megy át: ha adott meg főkönyvi számot, az áfája arra kerül. Főkönyvi szám nélkül a nem levonható rész bruttó összege (nettó és áfa együtt) a sor költségszámlájára kerül, és az előzetes áfa számláján 0 Ft áfával, ezzel a bruttóval mint alappal jelenik meg. Példa: 10 000 Ft + 2 700 Ft áfás telefonszámla, 30% nem levonható: 7 000 Ft + 1 890 Ft áfa a sor kódjával, és 3 810 Ft 0 Ft áfával a megadott kóddal. Kód nélkül az export nem bont, és a **Tudnivalók, nem akadály** doboz megszámolja az érintett számlákat |
+| Költséghely, költségviselő, munkaszám | Ha a soron vagy a számla nélküli banki tételen van érték a kiválasztott egyéni kategórialistából, a kontírozás egy bontást kap a teljes nettó összegére. Azonos főkönyvi számú, de eltérő költséghelyű sorok külön kontírozásként mennek át |
+| A partner címe | Belföldi partnernél a település, az irányítószám, valamint a közterület neve, jellege és a házszám. Ha a cím nem bontható fel egyértelműen, a teljes utcasor a közterület nevébe kerül. Külföldi partnernél csak az ország |
+| Helyesbítő vagy sztornó számla | Előjelesen. Az eredeti számlához a Kontír.NET-ben kapcsolja |
+| Készpénzes számla | Nyitott marad a partner számláján. A kiegyenlítést a Kontír.NET pénztárában könyvelje |
+
+A banki tételek bankszámlánként és hónaponként egy bizonylatba kerülnek, a hónap utolsó napjával. Az ellenszámla:
+
+| A banki tétel | Ellenszámla |
+|---|---|
+| Számlára párosítva | A vevő vagy a szállító, hivatkozással a számla sorszámára, így a Kontír.NET kiegyenlíti a számlát |
+| Több számlára párosítva | Számlánként egy sor, a maradék a partnerhez |
+| „Nem kell hozzá számla” | A kategória **Kódja** |
+| Párosítatlan | A vevő vagy a szállító a pénz iránya szerint, számlahivatkozás nélkül. A számlával a Kontír.NET-ben vezesse össze |
+
+Forintból fizetett devizás számlánál az árfolyam-különbözetet a Kontír.NET maga könyveli, az export nem ír rá külön sort.
+
+## Kapcsolódó cikkek
+
+- [Exportok és átadás](/exports): az Exportok oldal, a Könyvelőprogram beállítás és az átadás állapotai
+- [Főkönyv](/ledger): a számlák és a banki tranzakciók böngészése, szűrése és exportja
+- [ÁFA-kódok a számlákon](/vat-codes-on-invoices)
+- [Egyéni kategórialisták](/custom-categories): a költséghely és a munkaszám forrása

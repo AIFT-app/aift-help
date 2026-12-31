@@ -1,0 +1,81 @@
+# Infotéka Kontír.NET
+
+Die Seite **Kontír.NET** übergibt Ausgangs- und Eingangsrechnungen sowie Bankbewegungen im Format **XML állomány betöltése** (XML-Datei laden) an Infotéka Kontír.NET: eine XML-Datei pro Journal in einer ZIP-Datei namens `kontir_<von>_<bis>.zip`. Die Seite prüft zuerst, und die Schaltfläche **Datei erstellen** bleibt gesperrt, solange etwas blockiert.
+
+## Die Schritte in Kürze
+
+1. **Einstellungen.** Tragen Sie auf den drei Einstellungskarten der Seite **Kontír.NET** die Sachkonten, die USt.-Aufteilung und je Bankkonto das Sachkonto ein.
+2. **USt.-Codes.** Tragen Sie unter **Stammdaten → USt.-Codes** im Feld **Buchhaltungscode** jedes USt.-Codes den zweistelligen áfa gyűjtőkód von Kontír.NET ein.
+3. **Prüfen.** Wählen Sie auf der Karte **Export erstellen**, was in das Paket kommt, und beheben Sie, was die Seite als Hindernis aufführt.
+4. **Export.** Klicken Sie auf **Datei erstellen** und laden Sie die ZIP-Datei herunter.
+5. **Laden.** Laden Sie in Kontír.NET die Dateien in der Reihenfolge der Nummer im Dateinamen und führen Sie danach **Ellenőrzés** und **Véglegesítés** aus.
+
+## Die Dateien im Paket
+
+Die Dateien des Pakets in der Reihenfolge des Ladens. Eine Datei entsteht nur, wenn sie Positionen enthält:
+
+| Datei | Was sie enthält | In dieses Journal laden |
+|---|---|---|
+| `1-szallito.xml` | die Eingangsrechnungen | Szállító (Lieferanten) |
+| `2-vevo.xml` | die Ausgangsrechnungen | Vevő (Kunden) |
+| `3-vegyes-afa.xml` | die geschuldete und die abziehbare USt. der Erwerbe mit Steuerschuldumkehr | Vegyes (Sonstiges) |
+| `4-bank-<Sachkontonummer>.xml` | die Bankbewegungen, je Sachkontonummer des Bankkontos eine eigene Datei | Bank |
+
+## Einstellungen
+
+Drei eingeklappte Karten halten die Einstellungen:
+
+1. **Sachkonten einrichten**: Kunde Inland und Ausland, Lieferant Inland und Ausland, Umsatzsteuer, Vorsteuer und das Verrechnungskonto der selbst berechneten USt., anfangs 311, 317, 4541, 4542, 467, 4661 und 4794. Geben Sie eine Nummer an, auf die Kontír.NET buchen kann, denn ein Sammelkonto lehnt das Programm ab. Die Karte zeigt außerdem, wie viele USt.-Codes einen zweistelligen Kontír.NET-USt.-Sammelcode (áfa gyűjtőkód) tragen. Sie tragen ihn unter **Stammdaten → USt.-Codes** im Feld **Buchhaltungscode** des USt.-Codes ein, nach der Sammelcode-Liste von Kontír.NET.
+2. **USt.-Aufteilung und Kostenstelle**: Hier geben Sie den **USt.-Sammelcode der nicht abzugsfähigen USt.** an (zwei Ziffern, nach der Sammelcode-Liste von Kontír.NET) und, wenn nötig, ihr **Sachkonto**. Mit dem Code kommt eine Einkaufszeile mit teilweise abzugsfähiger USt. als zwei Kontierungen in die Datei (siehe unten). Ohne Sachkonto geht der nicht abzugsfähige Teil mit seinem Bruttobetrag auf das Aufwandskonto der Zeile, so wie ein Büro ihn von Hand bucht. Ohne Code teilt der Export nichts auf. Auf derselben Karte wählen Sie, welche **Liste eigener Kategorien** die Aufteilung nach **Kostenstelle** (költséghely), **Kostenträger** (költségviselő) und **Arbeitsnummer** (munkaszám) in Kontír.NET füllt. Die Kennung ist der **Code** der Kategorie, ohne Code ihr Name, höchstens 20 Zeichen.
+3. **Bankkonten**: pro Bankkonto die Sachkontonummer des Kontos in Kontír.NET, zum Beispiel 384. Ohne Sachkontonummer können die Bewegungen des Kontos nicht exportiert werden.
+
+## Prüfen und exportieren
+
+Auf der Karte **Export erstellen**:
+
+- **Rechnungen / Bank / Beides**: was in das Paket kommt. Sobald ein Bankkonto eine Sachkontonummer hat, ist **Beides** voreingestellt.
+- **Neu / Exportiert / Alle**: das Paket enthält genau die Positionen des gewählten Status, mit ihrer Anzahl neben jeder Schaltfläche. Anfangs ist **Neu** gewählt, also was Sie noch nicht übergeben haben.
+- Die Tabelle **Positionen** zeigt Zeile für Zeile, was in das Paket kommt: **Neu** oder **Exportiert** mit Datum. **Blockiert** markiert eine Zeile, die noch nicht hineinkann.
+- Die Liste **Was die übrigen aufhält** nennt die Probleme; **Hier beheben** öffnet die Rechnung, die Bankbewegung oder die Einstellung, wo es behoben wird.
+- Der Kasten **Hinweise, kein Hindernis** zählt, was in Kontír.NET noch zu tun bleibt (siehe unten).
+
+## Erneut exportieren
+
+Kontír.NET filtert eine Wiederholung nicht heraus: Was Sie ein zweites Mal laden, wird ein zweites Mal gebucht. Übergeben Sie eine exportierte Position nur erneut, nachdem Sie sie in Kontír.NET gelöscht haben. Die Seite warnt darum gesondert.
+
+## Laden in Kontír.NET
+
+In Kontír.NET: entpacken Sie das Paket und laden Sie jede Datei in ihrem eigenen Journal mit **XML állomány betöltése**, in der Reihenfolge der Nummer im Dateinamen. Führen Sie nach dem Laden **Ellenőrzés** (Prüfung) und dann **Véglegesítés** (Abschluss) aus. Sehen Sie beim ersten Laden vor dem Abschluss die USt.-Analytik und die Partnersalden durch.
+
+## Wie die Posten in die Dateien kommen
+
+So kommen die Rechnungen in die Datei:
+
+| Die Rechnung | Was in die Datei kommt |
+|---|---|
+| Inlandsrechnung | Pro Position ist der **Code** der Kategorie das Aufwands- oder Ertragskonto, das Gegenkonto ist der Lieferant oder der Kunde, und die USt. geht mit dem Sammelcode des USt.-Codes auf das USt.-Konto |
+| Fremdwährungsrechnung | Der Fremdwährungs- und der HUF-Betrag, mit dem auf der Rechnung gespeicherten Kurs |
+| Erwerb mit Steuerschuldumkehr (innergemeinschaftlicher Erwerb, inländische Steuerschuldumkehr, Dienstleistung aus dem Ausland) | Die Rechnung ohne USt. in der Lieferantendatei, die geschuldete und die abziehbare USt. als Paar in der Vegyes-Datei. Mit dem Sammelcode der nicht abzugsfähigen USt. enthält die Vorsteuerzeile nur den abzugsfähigen Teil, und der nicht abzugsfähige Teil geht in einer dritten Zeile auf das angegebene Sachkonto. Ohne Code geht die gesamte USt. als abzugsfähig hinüber, dann ändern Sie den Vegyes-Posten in Kontír.NET |
+| Einkauf mit teilweise oder ganz nicht abzugsfähiger USt. | Mit dem Sammelcode der nicht abzugsfähigen USt.: Netto und USt. der Zeile werden nach dem nicht abzugsfähigen Prozentsatz in zwei Kontierungen aufgeteilt. Der abzugsfähige Teil geht mit dem Sammelcode der Zeile auf das Vorsteuerkonto. Der nicht abzugsfähige Teil geht mit dem angegebenen Code hinüber: Mit Sachkonto geht seine USt. auf dieses Konto. Ohne Sachkonto geht sein Bruttobetrag (Netto und USt. zusammen) auf das Aufwandskonto der Zeile, und er erscheint auf dem Vorsteuerkonto mit 0 USt. und diesem Bruttobetrag als Bemessungsgrundlage. Beispiel: eine Telefonrechnung über 10.000 HUF + 2.700 HUF USt., 30 % nicht abzugsfähig: 7.000 HUF + 1.890 HUF USt. mit dem Code der Zeile und 3.810 HUF mit 0 USt. unter dem angegebenen Code. Ohne Code teilt der Export nichts auf, und der Kasten **Hinweise, kein Hindernis** zählt die betroffenen Rechnungen |
+| Kostenstelle, Kostenträger, Arbeitsnummer | Hat die Zeile oder eine Bankbewegung ohne Rechnung einen Wert aus der gewählten Liste eigener Kategorien, erhält ihre Kontierung eine Aufteilung über den gesamten Nettobetrag. Zeilen mit demselben Sachkonto und verschiedenen Kostenstellen gehen als getrennte Kontierungen hinüber |
+| Adresse des Partners | Bei einem inländischen Partner Ort, Postleitzahl sowie Straßenname, Straßenart und Hausnummer. Lässt sich die Adresse nicht eindeutig zerlegen, kommt die ganze Straßenzeile in den Straßennamen. Bei einem ausländischen Partner nur das Land |
+| Korrektur- oder Stornorechnung | Mit Vorzeichen. Verknüpfen Sie sie in Kontír.NET mit der ursprünglichen Rechnung |
+| Bar bezahlte Rechnung | Bleibt auf dem Partnerkonto offen. Buchen Sie den Ausgleich im Kassenjournal von Kontír.NET |
+
+Die Bankbewegungen kommen pro Bankkonto und Monat in einen Beleg, datiert auf den letzten Tag des Monats. Das Gegenkonto:
+
+| Die Bankbewegung | Gegenkonto |
+|---|---|
+| Einer Rechnung zugeordnet | Kunde oder Lieferant, mit Verweis auf die Rechnungsnummer, damit Kontír.NET die Rechnung ausgleicht |
+| Mehreren Rechnungen zugeordnet | Eine Zeile pro Rechnung, der Rest auf den Partner |
+| „Keine Rechnung nötig“ | Der **Code** der Kategorie |
+| Nicht zugeordnet | Kunde oder Lieferant nach Zahlungsrichtung, ohne Rechnungsbezug. Ordnen Sie sie in Kontír.NET der Rechnung zu |
+
+Wird eine Fremdwährungsrechnung in HUF bezahlt, bucht Kontír.NET die Kursdifferenz selbst; der Export schreibt dafür keine eigene Zeile.
+
+## Verwandte Artikel
+
+- [Exporte und Übergabe](/exports): die Seite Exporte, die Einstellung Buchhaltungssoftware und die Stände der Übergabe
+- [Hauptbuch](/ledger): Rechnungen und Banktransaktionen durchsehen, filtern und exportieren
+- [USt.-Codes auf Rechnungen](/vat-codes-on-invoices)
+- [Eigene Kategorielisten](/custom-categories): die Quelle für Kostenstelle und Arbeitsnummer
