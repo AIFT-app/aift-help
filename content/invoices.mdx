@@ -80,6 +80,7 @@ The labels you meet most often:
 | **Category to review** | After a later category correction the line is still on the overturned category: change it or keep it; not shown for a handed-over invoice (only people who can change a category see it; see [When a correction contradicts an earlier one](/categorization)) |
 | **Data suggestion waiting** | A [booking rule on a custom category value](/custom-categories#booking-a-line-by-its-value) or a [narrowing value](/custom-categories#only-from-these-categories) would set something else on a line, because a person set the line, the AI was only Medium sure of the value, or the invoice was approved for bookkeeping or exported, or the AI only suggests a narrowing value: accept or dismiss it on the **Lines & VAT** tab, or acknowledge it with **OK**; not shown on a handed-over invoice (only for people who can change a category) |
 | **VAT codes incomplete** / **VAT coded by default** | Lines without a VAT code / lines coded with the default code |
+| **Category or VAT code of the other direction** | A line's category or VAT code belongs to the invoice's other direction, for example a cost category on a sales invoice. Set the line, or accept it if it is deliberate (see [below](#category-or-vat-code-of-the-other-direction)) |
 | **Line total differs from the header** | The line items do not add up to the invoice's totals |
 | **Overdue** | Unpaid after its due date. An unpaid invoice that is not yet due is no to-do. Shown only in a workspace with a bank account (a bank connection or uploaded statements), because without one nothing marks an invoice paid |
 | **Match suggestion awaiting a decision** | AI Finance Team suggests a bank transaction for it; confirm or reject it |
@@ -107,6 +108,35 @@ Where a document is expected, an invoice without one gets the **Document needed*
 When you accept on one invoice that no document will come (**No document expected**), the to-do leaves the invoice and the client is no longer asked for it: the request also disappears from [Missing receipts](/documents-needed). From then on the invoice carries the grey **No document expected** label.
 
 Before saving, the dialog states how many invoices will have the to-do and how many open document requests to the client will close. When you narrow the setting, the requests that are already open close. When you widen it again later, the same requests reopen, and the client gets no second message about them. Changing the setting takes the **"Edit master data"** permission.
+
+### Category or VAT code of the other direction
+
+A category or a VAT code can belong to one direction only: a cost category to an expense, a revenue category to income, a purchase VAT code to an expense, a sales VAT code to income. When a line carries one of the other direction, the invoice gets the **Category or VAT code of the other direction** to-do. On the **Lines & VAT** tab the line shows an **Other direction** marker beside its category or its VAT code.
+
+What counts as the other direction:
+
+- **Category**: if the category has a **Direction**, that decides. If it has none, in a Hungarian workspace the first digit of its **Code** decides: account classes 5 and 8 are costs and expenses, so they fit an expense only, and account class 9 is revenue, so it fits income only. Every other code fits both directions. In a workspace of another country a category with no direction fits both.
+- **VAT code**: the VAT code's own direction decides. Where VAT coding of invoices is switched off, AI Finance Team does not check the VAT code.
+
+There are two ways to settle it:
+
+1. Pick a category or VAT code that fits the direction on the line. The to-do goes.
+2. If the line is like this on purpose, tick **Deliberate, it stays** under **Accept to-dos** on the invoice's page and accept. The **Other direction** marker stays on the line, in grey. The acceptance covers what you saw then: if another category or VAT code that does not fit is put on a line later, the to-do comes back.
+
+While the to-do is open:
+
+- the **bookkeeping approval** cannot be given for the invoice. Where bookkeeping approval is switched on, only a person who may approve bookkeeping can accept the to-do (see [Filing and Bookkeeping Approval](/filing-and-bookkeeping-approval));
+- the **IMA** and **SMARTBooks** pages do not send the invoice, and name the reason (see [IMA](/ima) and [SMARTBooks](/smartbooks)).
+
+The other exports and the Business Central send do not hold the invoice back for this reason.
+
+**When an invoice's direction changes** (Income to Expense or back), AI Finance Team fits the lines to the new direction:
+
+- a category of the old direction is taken off the line, also when a person picked it, and the AI categorises that line again;
+- a VAT code of the old direction is replaced by the new direction's code, if the VAT setup has one that fits the line. If it has none, the line is left without a code and shows under the **VAT codes incomplete** to-do;
+- a category that fits both directions stays on the line.
+
+The invoice's **History** tab keeps the category and the VAT code that were taken off. Where categorisation of invoices is switched off, the category stays in place and the to-do flags it.
 
 ### Finding invoices
 
@@ -137,7 +167,7 @@ If filing, bookkeeping or payment approval is switched on in the workspace and y
 
 When you pick the **VAT codes incomplete** to-do, **Re-run VAT coding** appears above the table, at the left of the pager. It runs on every invoice of the workspace with a missing VAT code, whatever the other filters, and fills only the missing codes. It skips invoices without a direction, because they need their company first (**Company needed**), so the confirmation may list fewer invoices than the to-do.
 
-Some to-dos are right as they are: the extracted data was checked, a line total differs on purpose, no document will come, the default VAT code is correct, the invoice was handed over to the accounting software another way (**Handed over manually**, which needs the **"Run exports"** permission). The invoice's page then shows **Accept to-dos**: tick what is right, add a note if you like, and click **Accept**. The to-do goes, and the invoice keeps who accepted it, when, and the note. If the data changes afterwards, the to-do comes back. Where filing or bookkeeping approval is waiting on the invoice, that approval accepts these to-dos instead, and the **Approvals** card says which ones.
+Some to-dos are right as they are: the extracted data was checked, a line total differs on purpose, no document will come, the default VAT code is correct, a line's category or VAT code belongs to the other direction on purpose (**Deliberate, it stays**), the invoice was handed over to the accounting software another way (**Handed over manually**, which needs the **"Run exports"** permission). The invoice's page then shows **Accept to-dos**: tick what is right, add a note if you like, and click **Accept**. The to-do goes, and the invoice keeps who accepted it, when, and the note. If the data changes afterwards, the to-do comes back. Where filing or bookkeeping approval is waiting on the invoice, that approval accepts these to-dos instead, and the **Approvals** card says which ones. **Deliberate, it stays** is the exception: the approval does not accept it, it has to be accepted before the approval (see [Category or VAT code of the other direction](#category-or-vat-code-of-the-other-direction)).
 
 ## Purchase tickets (felvásárlási jegy)
 
