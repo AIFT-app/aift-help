@@ -69,7 +69,7 @@ The first set follows the setting above and is what your accounting system shoul
 
 ## Invoices Held Back For Missing VAT Codes
 
-The **Ledger export** leaves out any invoice with a line that has no VAT code, because it would import as an unbookable fragment. **RLB and Hessyn do not**: they will ship an un-coded invoice with an empty return-line cell. The **RLB** page lists these invoices before the export, in the **Fix before export** panel, because for a 27% purchase line RLB then fills in return line 66 by itself. See [Ledger](/ledger). The Hessyn page does not warn about them.
+The **Ledger export** leaves out any invoice with a line that has no VAT code, because it would import as an unbookable fragment. **RLB and Hessyn do not**: they will ship an un-coded invoice with an empty return-line cell. The **RLB** page lists these invoices before the export, in the **Fix before export** panel, because for a 27% purchase line RLB then fills in return line 66 by itself. See [RLB](/rlb). The Hessyn page does not warn about them.
 
 The file still downloads. A line under the Ledger's filters tells you how many invoices are left out, before you export and again after it, when it also says how many invoices the file holds. Its **Review & fix** link opens the invoice list with exactly those invoices. The file lists them too, on its last sheet, **Excluded Invoices** (in the CSV bundle, `excluded_invoices.csv`).
 

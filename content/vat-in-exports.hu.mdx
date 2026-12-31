@@ -69,7 +69,7 @@ Az **ÁFA arányosítási %** oszlopként kerül ki a Cégek lapra, és sehol ne
 
 ## Hiányzó ÁFA-kódok miatt visszatartott számlák
 
-A **Főkönyv** export kihagy minden olyan számlát, amelynek van ÁFA-kód nélküli sora, mert könyvelhetetlen töredékként importálódna. **Az RLB és a Hessyn nem**: ezek a kód nélküli számlát is elküldik, üres bevallási sor cellával. Az **RLB** oldal az export előtt felsorolja ezeket a számlákat a **Javítás exportálás előtt** panelen, mert egy 27%-os beszerzési sorhoz az RLB ilyenkor magától a 66-os bevallási sort választja. Részletek: [Főkönyv](/ledger). A Hessyn oldal nem figyelmeztet rájuk.
+A **Főkönyv** export kihagy minden olyan számlát, amelynek van ÁFA-kód nélküli sora, mert könyvelhetetlen töredékként importálódna. **Az RLB és a Hessyn nem**: ezek a kód nélküli számlát is elküldik, üres bevallási sor cellával. Az **RLB** oldal az export előtt felsorolja ezeket a számlákat a **Javítás exportálás előtt** panelen, mert egy 27%-os beszerzési sorhoz az RLB ilyenkor magától a 66-os bevallási sort választja. Részletek: [RLB](/rlb). A Hessyn oldal nem figyelmeztet rájuk.
 
 A fájl ettől még letöltődik. A Főkönyv szűrői alatt egy mondat megmondja, hány számla marad ki, már az export előtt. Az export után azt is, hány számla van a fájlban. Az **Áttekintés és javítás** hivatkozás a számlalistát nyitja meg, pontosan ezekkel a számlákkal. A fájl is felsorolja őket az utolsó lapján, amelynek neve **Excluded Invoices** (a CSV csomagban `excluded_invoices.csv`).
 

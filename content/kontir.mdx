@@ -1,0 +1,81 @@
+# Infotéka Kontír.NET
+
+The **Kontír.NET** page hands customer and supplier invoices and bank movements to Infotéka Kontír.NET in its **XML állomány betöltése** (load XML file) format: one XML file per journal in one ZIP, named `kontir_<from>_<to>.zip`. The page checks first, and the **Generate file** button stays off while anything blocks.
+
+## The steps in short
+
+1. **Settings.** On the three settings cards of the **Kontír.NET** page, enter the GL accounts, the VAT split and a GL number per bank account.
+2. **VAT codes.** Under **Master data → VAT codes**, type Kontír.NET's two-digit áfa gyűjtőkód into the **Accounting code** field of every VAT code.
+3. **Check.** On the **Generate export** card, choose what goes in the package and fix what the page lists as blocking.
+4. **Export.** Press **Generate file** and download the ZIP.
+5. **Load.** In Kontír.NET, load the files in the order of the number in the file name, then run **Ellenőrzés** and **Véglegesítés**.
+
+## The files in the package
+
+The files of the package, in loading order. A file is built only when it has items:
+
+| File | What it holds | Load it in this journal |
+|---|---|---|
+| `1-szallito.xml` | supplier invoices | Szállító (supplier) |
+| `2-vevo.xml` | customer invoices | Vevő (customer) |
+| `3-vegyes-afa.xml` | the output and input VAT of reverse-charge purchases | Vegyes (general) |
+| `4-bank-<GL number>.xml` | bank movements, one file per bank GL number | Bank |
+
+## Settings
+
+Three collapsed cards hold the settings:
+
+1. **Set up GL accounts**: domestic and foreign customer, domestic and foreign supplier, output VAT, input VAT and the clearing account of self-charged VAT, by default 311, 317, 4541, 4542, 467, 4661 and 4794. Enter a number Kontír.NET can book on, because the program refuses a summary account. The card also shows how many VAT codes carry a two-digit Kontír.NET VAT collection code (áfa gyűjtőkód). You enter it under **Master data → VAT codes**, in the VAT code's **Accounting code** field, following Kontír.NET's own list of collection codes.
+2. **VAT split and cost centre**: enter the **VAT collection code of non-deductible VAT** (two digits, from Kontír.NET's own list of collection codes) and, if you need one, its **GL number**. With the code set, a purchase line whose VAT is partly deductible goes in the file as two postings (see below). Without a GL number the non-deductible part goes to the line's cost account at its gross amount, the way an office books it by hand. With no code the export does not split. The same card is where you choose which **custom category list** fills Kontír.NET's **cost centre** (költséghely), **cost bearer** (költségviselő) and **work number** (munkaszám) split. The identifier is the category's **Code**, or its name when it has none, at most 20 characters.
+3. **Bank accounts**: for each bank account, its GL number in Kontír.NET, for example 384. Without a GL number the account's movements cannot be exported.
+
+## Checking and exporting
+
+On the **Generate export** card:
+
+- **Invoices / Bank / Both**: what goes in the package. Once a bank account has a GL number, **Both** is the default.
+- **New / Exported / All**: the package carries exactly the items of the chosen state, with their count beside each button. **New**, what you have not handed over yet, is selected at first.
+- The **Items** table shows, row by row, what goes in the package: **New**, or **Exported** with its date. **Blocked** marks a row that cannot go in yet.
+- The **What blocks the rest** list names the problems; **Fix it here** opens the invoice, the bank movement or the setting where it is fixed.
+- The **Good to know, not blocking** box counts what still needs your attention in Kontír.NET (see below).
+
+## Exporting again
+
+Kontír.NET does not filter out a repeat: what you load a second time is booked a second time. Hand an exported item over again only after deleting it in Kontír.NET. The page warns about this separately.
+
+## Loading in Kontír.NET
+
+In Kontír.NET: unzip the package and load each file in its own journal with **XML állomány betöltése**, in the order of the number in the file name. After loading run **Ellenőrzés** (check), then **Véglegesítés** (finalize). On the first load, review the VAT analytics and the partner balances before you finalize.
+
+## How the items are written to the files
+
+This is how invoices go in the file:
+
+| The invoice | What goes in the file |
+|---|---|
+| Domestic invoice | For each line the category's **Code** is the expense or income account, the contra account is the supplier or the customer, and the VAT goes to the VAT account with the VAT code's collection code |
+| Foreign-currency invoice | Both the foreign and the HUF amount, at the rate stored on the invoice |
+| Reverse-charge purchase (EU purchase, domestic reverse charge, service bought from abroad) | The invoice without VAT in the supplier file, and the output and input VAT as a pair in the Vegyes file. With the collection code of non-deductible VAT set, the input line holds the deductible part only, and the non-deductible part goes on a third line to the GL number you entered. Without the code the whole VAT goes over as deductible, and you change the Vegyes entry in Kontír.NET |
+| Purchase with partly or fully non-deductible VAT | With the collection code of non-deductible VAT set: the line's net and VAT are split into two postings by the non-deductible percentage. The deductible part goes to the input VAT account with the line's own collection code. The non-deductible part goes over with the code you entered: with a GL number set, its VAT goes to that account. Without a GL number the non-deductible part's gross amount (net and VAT together) goes to the line's cost account, and it shows on the input VAT account with 0 VAT and that gross as its base. Example: a phone bill of HUF 10,000 + HUF 2,700 VAT, 30% non-deductible: HUF 7,000 + HUF 1,890 VAT with the line's code, and HUF 3,810 with 0 VAT under the code you entered. Without the code the export does not split, and the **Good to know, not blocking** box counts the invoices concerned |
+| Cost centre, cost bearer, work number | When the line, or a bank movement that needs no invoice, has a value from the chosen custom category list, its posting gets one split over the whole net amount. Lines with the same GL number and different cost centres go over as separate postings |
+| The partner's address | For a domestic partner the town, the postcode, and the street name, street type and house number. When the address cannot be split with certainty, the whole street line goes in the street name. For a foreign partner the country only |
+| Corrective or cancelling invoice | With its sign. Link it to the original invoice in Kontír.NET |
+| Cash-paid invoice | Stays open on the partner account. Book the settlement in the Kontír.NET cash journal |
+
+Bank movements go into one document per bank account and month, dated the last day of the month. The contra account:
+
+| The bank movement | Contra account |
+|---|---|
+| Matched to an invoice | Customer or supplier, referencing the invoice number, so Kontír.NET settles the invoice |
+| Matched to several invoices | One row per invoice, the remainder to the partner |
+| "No invoice needed" | The category's **Code** |
+| Unmatched | Customer or supplier by the money's direction, without an invoice reference. Match it to the invoice in Kontír.NET |
+
+When a foreign-currency invoice is paid in HUF, Kontír.NET books the exchange difference itself, so the export writes no separate row for it.
+
+## Related
+
+- [Exports and handover](/exports): the Exports page, the Accounting software setting and the handover states
+- [Ledger](/ledger): browsing, filtering and exporting invoices and bank transactions
+- [VAT codes on invoices](/vat-codes-on-invoices)
+- [Custom category lists](/custom-categories): where cost centres and work numbers come from
