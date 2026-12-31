@@ -28,7 +28,7 @@ Once the list is in place, select records on the **Invoices** or **Bank transact
 
 - **Code**, optional: your own identifier, typically the GL account number. The AI reads it together with the name. When two categories share a name, the code and the description are what set them apart for the AI.
 - **Name**.
-- **Direction**: income, expense, or neither. This decides what the AI may choose for a line or a transaction, and what the picker offers. A category with no direction is offered for both directions.
+- **Direction**: income, expense, or neither. This decides what the AI may choose for a line or a transaction, and where the picker lists the category. A category with no direction is offered for both directions. On an invoice in a Hungarian workspace its **Code** can still tie it to one direction (see [Working with Invoices](/invoices#category-or-vat-code-of-the-other-direction)).
 - **Description**, optional, and worth writing: the AI reads it when a case is ambiguous. On a cash category it can name the partner's bank account: the AI sees the account each bank transaction was paid to or from, so payments under one partner name can go to different categories. For example, every tax payment is named NAV, and only the NAV account says which tax it is: “NAV, account 10032000-06055819” on the social security contribution category and “NAV, account 10032000-06055950” on the personal income tax category.
 - **Active**.
 - On a cash category only, **Books without invoice**: transactions in this category book straight to their GL account and are marked as needing no invoice.
@@ -104,7 +104,7 @@ A custom category value can also narrow the choice: with [Only from these catego
 - **On an invoice**: open the invoice, and on a line click the pencil next to the category to pick another. This needs "Edit invoices".
 - **On a bank transaction**: open the transaction and choose in the **Category** field. This needs "Edit bank transactions", and an archived category is refused.
 
-Only categories whose direction fits are offered, plus any category with no direction, and in a workspace with several companies only those offered to the record's company. A category already set stays, even if it is not on that list. When the category on an invoice line belongs to the invoice's other direction, the line gets an **Other direction** marker and the invoice a to-do. When an invoice's direction changes, AI Finance Team takes a category of the old direction off the line and the AI categorises the line again (see [Working with Invoices](/invoices#category-or-vat-code-of-the-other-direction)).
+On a bank transaction only categories whose direction fits are offered, plus any category with no direction. On an invoice line the list shows the categories that fit the invoice's direction first and the other direction's categories last, under **Other direction**. Those stay choosable, for a line that is like that on purpose. In a workspace with several companies both lists hold only the categories offered to the record's company. A category already set stays, even if it is not on that list. When the category on an invoice line belongs to the invoice's other direction, the line gets an **Other direction** marker and the invoice a to-do. When an invoice's direction changes, AI Finance Team takes a category of the old direction off the line and the AI categorises the line again (see [Working with Invoices](/invoices#category-or-vat-code-of-the-other-direction)).
 
 ### What a correction teaches
 
