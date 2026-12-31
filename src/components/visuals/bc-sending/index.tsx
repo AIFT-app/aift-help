@@ -72,6 +72,8 @@
 // mirrors: src/components/date-range/date-range-filter.tsx
 // mirrors: src/components/layout/PageTitleRow.tsx
 // mirrors: src/components/ProgramSettingsLink.tsx
+// mirrors: src/components/ExportPageTitle.tsx
+// mirrors: src/components/ProgramIcon.tsx
 
 import clsx from 'clsx'
 import { ChevronDownIcon, ChevronRightIcon, PaperClipIcon } from '@heroicons/react/16/solid'
@@ -86,6 +88,7 @@ import { Select } from '@/components/catalyst/select'
 import { Text } from '@/components/catalyst/text'
 import { formatAmount, formatDateTime } from '../format'
 import { AppScreen, Figure, Pin } from '../kit'
+import { ProgramTitleIcon } from '../program-icon'
 import {
   ALT,
   BLOCKED_ROWS,
@@ -322,9 +325,13 @@ export function BcSendPageFigure({ locale, children }: FigureProps) {
         <AppScreen minWidth={SCREEN_MIN_WIDTH}>
           <div className="mx-auto max-w-screen-lg px-4 py-8">
             {/* PageTitleRow */}
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3">
               <div className="min-w-0 flex-1 basis-56">
-                <Heading>{t('bc_export_readiness.page_title')}</Heading>
+                {/* ExportPageTitle */}
+                <div className="flex items-center gap-2.5">
+                  <ProgramTitleIcon program="business_central" />
+                  <Heading className="min-w-0 self-baseline">{t('nav.exports.business_central')}</Heading>
+                </div>
               </div>
               <div className="flex max-w-full flex-wrap items-center gap-2">
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
