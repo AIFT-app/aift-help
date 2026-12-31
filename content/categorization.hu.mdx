@@ -28,7 +28,7 @@ Ha a lista megvan, jelölje ki a tételeket a **Számlák** vagy a **Banki tranz
 
 - **Kód**, választható: a saját azonosítója, jellemzően a főkönyvi szám. Az AI a névvel együtt olvassa. Ha két kategóriának ugyanaz a neve, az AI számára a kód és a leírás különbözteti meg őket.
 - **Név**.
-- **Irány**: bevétel, kiadás vagy egyik sem. Ez dönti el, mit választhat az AI egy tételhez vagy egy tranzakcióhoz, és mit kínál fel a kategóriaválasztó. Az irány nélküli kategóriát mindkét irányban felkínálja.
+- **Irány**: bevétel, kiadás vagy egyik sem. Ez dönti el, mit választhat az AI egy tételhez vagy egy tranzakcióhoz, és hol áll a kategória a kategóriaválasztó listájában. Az irány nélküli kategóriát mindkét irányban felkínálja. Számlán, magyar munkaterületen a **Kód** ettől még egy irányhoz kötheti (lásd [Számlák kezelése](/invoices#irányhoz-nem-illő-kategória-vagy-áfa-kód)).
 - **Leírás**, választható, és érdemes megírni: az AI elolvassa, ha egy eset kétes.
 - **Aktív**.
 - Csak pénzforgalmi kategóriánál a **Nem kell hozzá számla**: az ebbe a kategóriába sorolt tranzakciók közvetlenül a főkönyvi számukra könyvelődnek, és megkapják a „nem kell hozzá számla” jelölést.
@@ -103,7 +103,7 @@ Egy egyéni kategória értéke szűkítheti is a választást: a [Csak ezek kö
 - **Számlán**: nyissa meg a számlát, és egy tételnél a kategória melletti ceruzára kattintva válasszon másikat. Ehhez a "Számlák szerkesztése" jog kell.
 - **Banki tranzakción**: nyissa meg a tranzakciót, és válasszon a **Kategória** mezőben. Ehhez a "Banki tranzakciók szerkesztése" jog kell, archivált kategóriát pedig nem fogad el.
 
-Csak az olyan kategóriákat kínálja fel, amelyek iránya illik, valamint az irány nélkülieket, több cég esetén pedig csak azokat, amelyeket a tétel cége megkap. A már beállított kategória akkor is megmarad, ha nincs ezek között. Ha egy számla tételsorán a kategória a számla másik irányához tartozik, a sor **Másik irány** jelölést, a számla pedig teendőt kap. Ha a számla iránya megváltozik, a régi irányhoz tartozó kategóriát az AI Finance Team leveszi a sorról, és az AI újra kategorizálja a sort (lásd [Számlák kezelése](/invoices#irányhoz-nem-illő-kategória-vagy-áfa-kód)).
+Banki tranzakciónál csak az olyan kategóriákat kínálja fel, amelyek iránya illik, valamint az irány nélkülieket. Számla tételsoránál a lista elöl a számla irányához illő kategóriákat mutatja, a másik irány kategóriáit pedig a végén, **Másik irány** felirat alatt. Ezek is választhatók, ha a sor szándékosan ilyen. Több cég esetén mindkét listában csak azok a kategóriák állnak, amelyeket a tétel cége megkap. A már beállított kategória akkor is megmarad, ha nincs ezek között. Ha egy számla tételsorán a kategória a számla másik irányához tartozik, a sor **Másik irány** jelölést, a számla pedig teendőt kap. Ha a számla iránya megváltozik, a régi irányhoz tartozó kategóriát az AI Finance Team leveszi a sorról, és az AI újra kategorizálja a sort (lásd [Számlák kezelése](/invoices#irányhoz-nem-illő-kategória-vagy-áfa-kód)).
 
 ### Mit tanít egy javítás
 
