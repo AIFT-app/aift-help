@@ -71,9 +71,11 @@
 // mirrors: src/app/(app)/workspaces/[workspaceId]/exports/business-central/bc-refusal.ts
 // mirrors: src/components/date-range/date-range-filter.tsx
 // mirrors: src/components/layout/PageTitleRow.tsx
+// mirrors: src/components/ProgramSettingsLink.tsx
 
 import clsx from 'clsx'
 import { ChevronDownIcon, ChevronRightIcon, PaperClipIcon } from '@heroicons/react/16/solid'
+import { Cog6ToothIcon } from '@heroicons/react/20/solid'
 import type { Locale } from '@/lib/i18n'
 import { Badge } from '@/components/catalyst/badge'
 import { Button } from '@/components/catalyst/button'
@@ -325,13 +327,22 @@ export function BcSendPageFigure({ locale, children }: FigureProps) {
                 <Heading>{t('bc_export_readiness.page_title')}</Heading>
               </div>
               <div className="flex max-w-full flex-wrap items-center gap-2">
-                <Pin n={1} at="left" cancel="-mr-2" />
-                {/* BcPushAllButton, at rest */}
-                <div className="flex flex-col items-end gap-1">
-                  <Button>{t('bc_push_menu.button')}</Button>
-                  <p className="text-right text-xs text-zinc-500 dark:text-zinc-400">
-                    {t('bc_push_menu.all_count', { invoices: PAGE.sendable, lines: PAGE.bankLines })}
-                  </p>
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                  {/* ProgramSettingsLink */}
+                  <a className="-m-2 inline-flex items-center gap-1.5 rounded-lg p-2 text-sm/6 font-medium whitespace-nowrap text-zinc-600 dark:text-zinc-400">
+                    <Cog6ToothIcon aria-hidden="true" className="size-4 shrink-0" />
+                    <span className="self-baseline">{t('exports_hub.settings_link')}</span>
+                  </a>
+                  {/* BcPushAllButton, at rest */}
+                  <div className="flex flex-col items-end gap-1">
+                    <div className="flex">
+                      <Pin n={1} at="above" cancel="" />
+                      <Button className="self-baseline">{t('bc_push_menu.button')}</Button>
+                    </div>
+                    <p className="text-right text-xs text-zinc-500 dark:text-zinc-400">
+                      {t('bc_push_menu.all_count', { invoices: PAGE.sendable, lines: PAGE.bankLines })}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
