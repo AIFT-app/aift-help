@@ -14,6 +14,17 @@ Die Seite **RLB** ist das Hauptbuch, eingeschränkt auf das, was das Büro in RL
 
 Die Einstellungen der RLB-Datei stehen unter **Einstellungen → RLB**. Der Menüpunkt erscheint, wenn RLB das Buchhaltungsprogramm des Arbeitsbereichs ist. Der Link **Einstellungen** oben auf der RLB-Exportseite, neben der Schaltfläche **Exportieren**, führt in jedem Arbeitsbereich dorthin. Die Seite hat drei Teile, jeder mit eigener Schaltfläche **Speichern**.
 
+<RlbSettingsFigure>
+Die ersten beiden Teile von **Einstellungen → RLB**, in einem Arbeitsbereich mit zwei Bankkonten. Die Nummern entsprechen der Liste darunter, die Absätze danach beschreiben die Einzelheiten.
+</RlbSettingsFigure>
+
+1. Der Schalter legt fest, ob Bankzeilen „Keine Rechnung nötig“ in der Datei den Partnernamen enthalten.
+2. **Speichern** speichert nur diesen Teil. Die Schaltfläche wird aktiv, sobald Sie etwas geändert haben.
+3. **Partner**: das Kundenkonto und das Lieferantenkonto.
+4. **Bankkonto (Standard)**: bei mehr als einem Bankkonto eine Schaltfläche, die das Sachkonto jedes Bankkontos öffnet.
+5. **USt.**: die Konten für Umsatzsteuer und Vorsteuer sowie das Verrechnungskonto Reverse Charge.
+6. **Kursdifferenzen**: die Konten für Kursverlust und Kursgewinn bezahlter Fremdwährungsrechnungen.
+
 **Bankzeilen.** Der Schalter **Partnername bei Bankzeilen „Keine Rechnung nötig“** ist standardmäßig eingeschaltet. Die Datei enthält dann auch bei diesen Zeilen den Partnernamen, und wenn RLB ihn nicht kennt, kann es ihn als neuen Partner anlegen. Schalten Sie ihn aus, wenn Sie zum Beispiel Löhne, Steuern und Bankgebühren ohne Partner buchen möchten. Name und Steuernummer sind dann in der Datei leer, die Beschreibung der Transaktion bleibt. Der Partner der Transaktion in AI Finance Team ändert sich nicht.
 
 Der Name bleibt immer, wenn der **Code** der Transaktionskategorie mit 31 oder 45 beginnt oder dem hier angegebenen Kunden- oder Lieferantenkonto entspricht. Diese Konten stimmt das Büro je Partner ab. Ohne Namen bucht RLB die Zeile ohne Hinweis, und später ist nicht zu sehen, zu wem sie gehört.
@@ -66,11 +77,32 @@ Ein weiterer gelber Hinweis zeigt, bei wie vielen Reverse-Charge-USt-Codes die E
 
 **Exportieren** neben dem Seitentitel fragt, was in die Datei kommt: **Gemischt (Bank + Rechnungen)**, **Nur Bank** oder **Nur Rechnungen**. Sie erhalten eine TÖBBSOROS-CSV-Datei, in Windows-1250 kodiert, wie RLB es erwartet, mit dem Namen `rlb_tobbsoros_<von>_<bis>.csv`. Es gelten die Grenzen des Hauptbuchs, gezählt mit einem Eintrag je Rechnung und je Banktransaktion: über 50.000 werden Sie um Bestätigung gebeten, über 200.000 wird der Export abgelehnt. **Letzte Exporte** unten auf der Seite listet die letzten zehn Dateien mit Zeitraum und Anzahl der Einträge.
 
+<RlbExportPageFigure>
+Der obere Teil der Seite **RLB** mit geöffnetem Menü **Exportieren**. Die Nummern entsprechen der Liste darunter. Die Anzahlen sind Beispiele.
+</RlbExportPageFigure>
+
+1. **Einstellungen** führt zu **Einstellungen → RLB**.
+2. **Exportieren** öffnet das Menü, das fragt, was in die Datei kommt.
+3. **Nur Rechnungen**: Exportieren Sie diese Datei zuerst und lesen Sie sie zuerst ein.
+4. **Nur Bank**: Exportieren Sie diese Datei als zweite, für denselben Zeitraum, und lesen Sie sie danach ein.
+5. Der Hinweis zur Reihenfolge der beiden Dateien. Auf den drei Buchungsreitern ist er immer zu sehen.
+6. Die Bereitschaftszeile: hier vier zu behebende Einträge mit **Prüfen & beheben**, daneben der eigene Hinweis auf einen USt-Code mit falscher Erklärungszeile.
+
 **Nichts wird ausgelassen, weil es schon einmal exportiert wurde.** Exportieren Sie denselben Zeitraum zweimal, kommen dieselben Zeilen zweimal heraus; halten Sie also fest, was das Büro bereits eingelesen hat, **Letzte Exporte** hilft dabei. Rechnungen, die RLB direkt von der NAV erhält, lassen sich weglassen: Stellen Sie unter **Weitere Filter** den Filter **NAV- / OSA-Rechnungen** auf **Ausschließen**. Bankzeilen, die sie bezahlen, verweisen weiterhin auf sie.
 
 ## Einlesen in RLB
 
 **Lesen Sie zwei Dateien in RLB ein, in dieser Reihenfolge: zuerst die Rechnungen, dann die Bank.** Exportieren Sie zuerst eine Datei **Nur Rechnungen** und buchen Sie sie in RLB. Exportieren Sie danach für denselben Zeitraum eine Datei **Nur Bank** und buchen Sie auch diese. RLB kann einen Ausgleich nur gegen eine bereits gebuchte Rechnung buchen, deshalb müssen die Rechnungen zuerst kommen. Beide Dateien haben denselben Namen, lesen Sie also die erste ein, bevor Sie die zweite herunterladen.
+
+<RlbImportScreenFigure>
+Das Importfenster von RLB mit einer geladenen Rechnungsdatei. Die Nummern entsprechen der Liste unten. Das Programm gibt es nur auf Ungarisch, die Rechnungen sind Beispiele.
+</RlbImportScreenFigure>
+
+1. Öffnen Sie in RLB **Könyvelés**, **Automatikus könyvelés csv-ből** und dann noch einmal **Automatikus könyvelés csv-ből**, und wählen Sie die Datei mit **Fájl kiválasztás**.
+2. **Napló**: das Journal, das RLB aus der Datei bucht (Vevő, Szállító, Bank oder Vegyes). RLB bucht jeweils ein Journal, laden Sie die Datei für das nächste Journal deshalb erneut.
+3. **Kp.-s számlák autom. kiegyenlítése**: gleicht Barrechnungen sofort gegen die Kasse aus (siehe unten).
+4. Die geladenen Zeilen. **Könyvelhető** in der Spalte **Státusz** bedeutet, dass RLB die Zeile buchen kann. Mit **Csak az ellenőrzendő tételeket mutassa** bleiben nur die Zeilen, die RLB ablehnt.
+5. **Számlák könyvelése** bucht die Zeilen des gewählten Journals.
 
 **Lesen Sie die gemischte Datei nicht zweimal ein.** Ist ein Partner noch nicht in RLB und enthält die Datei sowohl eine Rechnung als auch eine Bankzeile für ihn, kann RLB ihn unter zwei Partnercodes anlegen. Beim zweiten Lauf erkennt RLB die bereits gebuchte Rechnung dann nicht und bucht sie noch einmal. Haben Sie früher eine gemischte Datei zweimal eingelesen, prüfen Sie in der RLB-Liste **Összes napló**, ob eine Belegnummer doppelt vorkommt.
 

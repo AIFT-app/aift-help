@@ -4,7 +4,18 @@ This article covers the **Exports** page: where a workspace hands its invoices a
 
 ## The Exports page
 
-Clicking **Exports** opens a page with one tile per destination: the Ledger and seven accounting programs. A tile says what goes there and when this workspace last handed something over. The workspace's own accounting software comes first. If that program has a settings page (Business Central, IMA, RLB or SMARTBooks), its tile also has a **Settings** link. The same link is at the top of these four programs' export pages. Each program has its own page:
+Clicking **Exports** opens a page with one tile per destination: the Ledger and seven accounting programs. A tile says what goes there and when this workspace last handed something over. The workspace's own accounting software comes first. If that program has a settings page (Business Central, IMA, RLB or SMARTBooks), its tile also has a **Settings** link. The same link is at the top of these four programs' export pages. Each program has its own page.
+
+<ExportTilesFigure>The Exports page of a workspace whose accounting software is RLB.</ExportTilesFigure>
+
+1. The **Exports** page, opened from the menu.
+2. The workspace's own program comes first, marked **This workspace's accounting software**.
+3. When this workspace last handed something over to the program. Until the first handover the tile says **Nothing handed over from here yet**.
+4. **Settings** opens the program's settings page. Only the own program's tile has this link.
+5. A tile with a dashed border cannot be used yet. It says what is missing and links to the page that settles it.
+6. SMARTBooks opens in every workspace. Its tile says **Ask us to switch the sending on.** until we have switched it on.
+
+What each page sends, and where:
 
 | Page | What it sends | To |
 |---|---|---|
@@ -16,7 +27,7 @@ Clicking **Exports** opens a page with one tile per destination: the Ledger and 
 | [**Kontír.NET**](/kontir) | customer and supplier invoices and bank movements, as XML files in one ZIP | the office's Infotéka Kontír.NET, through its XML file load |
 | [**SMARTBooks**](/smartbooks) | purchase invoices, and sales invoices if you switch them on, one by one | the office's SMARTBooks, filled in by the SMARTBooks helper in Claude |
 
-All seven need the same **"Run exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. In the menu, Business Central appears once it is connected and IMA once it is the workspace's accounting software. Until then their tiles say what is missing and link to it. Business Central has its own article: [Business Central](/business-central). SMARTBooks opens in every workspace, and we switch its sending on when you ask us.
+All seven need the same **"Run accounting exports"** permission as the Ledger, and client-side users never see them. The files are in Hungarian whatever your interface language, because the programs that read them expect it. In the menu, Business Central appears once it is connected and IMA once it is the workspace's accounting software. Until then their tiles say what is missing and link to it. Business Central has its own article: [Business Central](/business-central). SMARTBooks opens in every workspace, and we switch its sending on when you ask us.
 
 ## Setting the accounting software
 
@@ -26,20 +37,29 @@ Under **Settings → Ledger defaults → Accounting software**, name the program
 
 ## The handover states
 
-With a program set, every handover is recorded on the invoice: each RLB, Profit and Kontír.NET export (a period exported again included), each HessynKettős file, each Business Central send, each SMARTBooks invoice once SMARTBooks reports it filled in, and each invoice sent to IMA. The invoice list then has the **To hand over to the accounting software** to-do and a **Handover** group in the **Workflow** filter:
+With a program set, every handover is recorded on the invoice: each RLB, Profit and Kontír.NET export (a period exported again included), each HessynKettős file, each Business Central send, each SMARTBooks invoice once SMARTBooks reports it filled in, and each invoice sent to IMA. The invoice list then has the **To hand over to the accounting software** to-do and a **Handover** group in the **Workflow** filter.
+
+<HandoverFilterFigure>The More filters panel of the invoice list, with the Workflow filter open on its Handover group.</HandoverFilterFigure>
+
+1. The **Workflow** filter is in the **More filters** panel of the invoice list.
+2. The **Workflow** row. Once a value is ticked, the row names it.
+3. The **Handover** group. It is there only while an accounting software is set.
+4. A ticked value: the list shows only the invoices in this state. Tick several to see all of them together.
+
+The values:
 
 | Value | Meaning |
 |---|---|
 | **To hand over** | With bookkeeping approval on: approved for bookkeeping, and not handed over since the approval. With it off: every line coded, and never handed over, or changed since |
 | **Handed over** | Handed over, and nothing changed since |
 | **Changed after the handover** | The amounts, the dates, the partner or a line's category or VAT code changed after the last handover, so it is due again |
-| **Confirmed** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted, SMARTBooks when the adatexport the helper reads shows the invoice booked (Könyvelt), IMA when a refresh of the state on its **Sent** tab finds the invoice posted there. HessynKettős, Profit and Kontír.NET never confirm |
+| **Confirmed by the program** | The program reported the booking back: RLB when its OSA register links the invoice and gives it a journal number, Business Central when a resend finds the document posted, SMARTBooks when the adatexport the helper reads shows the invoice booked (Könyvelt), IMA when a refresh of the state on its **Sent** tab finds the invoice posted there. HessynKettős, Profit and Kontír.NET never confirm |
 
 AI Finance Team knows what it handed over, never what is booked, so no invoice reads "booked". Business Central receives only expense invoices from AI Finance Team and the HessynKettős file carries only sales invoices. An invoice going the other way is still To hand over there, until you mark it handed over manually or set it aside as Not to be booked (see below). The invoice's **Approvals** card shows the last handover, whether the invoice changed since, and the confirmation with its evidence.
 
 ## Invoices handed over by hand or not to be booked
 
-An invoice handed over some other way is taken off the list on its page: under **Accept to-dos**, tick **Handed over manually**, add a note if you like, and accept; this needs the **"Run exports"** permission. Its history shows it. With bookkeeping approval on, a **Not to be booked** decision takes the invoice off the list too, whatever its reason: **Already booked** for an invoice booked by hand in the accounting program, **Sales invoice** for an outgoing invoice that is not booked from here, such as a sales invoice in a Business Central workspace. See [Filing and Bookkeeping Approval](/filing-and-bookkeeping-approval#not-to-be-booked-checked-but-not-booked). Handovers made before the record began are read from the export history, but only from 12 October 2026 for HessynKettős; older ones can be cleared the same way.
+An invoice handed over some other way is taken off the list on its page: under **Accept to-dos**, tick **Handed over manually**, add a note if you like, and accept; this needs the **"Run accounting exports"** permission. Its history shows it. With bookkeeping approval on, a **Not to be booked** decision takes the invoice off the list too, whatever its reason: **Already booked** for an invoice booked by hand in the accounting program, **Sales invoice** for an outgoing invoice that is not booked from here, such as a sales invoice in a Business Central workspace. See [Filing and Bookkeeping Approval](/filing-and-bookkeeping-approval#not-to-be-booked-checked-but-not-booked). Handovers made before the record began are read from the export history, but only from 12 October 2026 for HessynKettős; older ones can be cleared the same way.
 
 ## Related
 

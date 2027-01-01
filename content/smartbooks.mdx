@@ -19,11 +19,15 @@ Each company of the workspace connects to its own SMARTBooks company, with its f
 
 This page shows one row per company with the state of its sending: **Running** (and since when), **Nothing sent yet**, or **Stopped** (and since when).
 
-- For a running company, **Send sales invoices too** lets you send customer invoices as well, separately from purchase invoices. It is off by default.
-- **SMARTBooks gets no invoices from NAV** is for a company whose NAV connection is off in SMARTBooks: the helper then records every invoice you send as a new invoice, corrective and cancelling invoices and the sales invoices you send included, see below. Also off by default. Turn it on only when SMARTBooks really gets nothing from NAV for that company, otherwise the invoices go in twice.
-- **Stop**, after you confirm, stops the company's sending: AI Finance Team sends no more invoices and the helper gets no new ones. The invoices already sent stay in SMARTBooks. For a stopped company the **Send** button is off, and the **Invoices** card says since when sending is stopped, with a link to this page.
-- **Restart** here starts the company's sending again.
-- At the bottom of the page, the **SMARTBooks helper** section has the helper's newest version to download.
+<SmartbooksSettingsFigure>
+The Settings → SMARTBooks page with a running and a stopped company. The numbers match the list below. The companies are examples.
+</SmartbooksSettingsFigure>
+
+1. For a running company, **Send sales invoices too** lets you send customer invoices as well, separately from purchase invoices. It is off by default.
+2. **SMARTBooks gets no invoices from NAV** is for a company whose NAV connection is off in SMARTBooks: the helper then records every invoice you send as a new invoice, corrective and cancelling invoices and the sales invoices you send included, see below. Also off by default. Turn it on only when SMARTBooks really gets nothing from NAV for that company, otherwise the invoices go in twice.
+3. **Stop**, after you confirm, stops the company's sending: AI Finance Team sends no more invoices and the helper gets no new ones. The invoices already sent stay in SMARTBooks. For a stopped company the **Send** button is off, and the **Invoices** card says since when sending is stopped, with a link to this page.
+4. **Restart** here starts the company's sending again.
+5. At the bottom of the page, the **SMARTBooks helper** section has the helper's newest version to download.
 
 The menu item appears only in a workspace whose Accounting software is SMARTBooks. Elsewhere, open the page from the links on the **SMARTBooks** export page. Client-side users do not see it. Sending, stopping and restarting need the **"Push into the accounting system"** permission.
 
@@ -37,9 +41,21 @@ On the **Bank statements** card every company's bank accounts can be picked, wit
 
 ## Sending invoices
 
+<SmartbooksInvoicesFigure>
+The Invoices card with two invoices ticked for sending. The numbers match the list below, and the badges are explained under The states on the page. The invoices are examples.
+</SmartbooksInvoicesFigure>
+
 1. **Send**: choose the period and its date basis, and, with sales invoices on, the direction. The page lists every invoice of the period with its state. **Send** sends only the ticked invoices. The checkbox in the header ticks every **Ready** and **Unknown whether it went in** invoice. Tick a **Rejected** invoice one by one, after you fix it. The button shows the number of ticked invoices. One Send carries at most 100 invoices per company. The rest go with the next Send. AI Finance Team switches SMARTBooks sending on for each client workspace. Until then the page says so and **Send** stays off.
 2. **Previous sends**: the **Previous sends** link on either card opens **Exports → SMARTBooks → Previous sends**, on the **Invoices** tab from the **Invoices** card and on the **Bank statements** tab from the **Bank statements** card. On the **Invoices** tab every Send is one row, grouped by day: the time, who sent, how many invoices, and where those invoices stand now (in SMARTBooks, waiting for the helper, rejected, unknown whether it went in, voided or deleted). Click a row to see its invoices with their state, registration number and rejection reason.
 3. **Refresh** reads what SMARTBooks reported since the last refresh. When an invoice has waited for the helper for more than a day, the page says how many wait and for how long: ask the helper in Claude to fill in the waiting invoices.
+
+<SmartbooksHistoryFigure>
+Previous sends on the Invoices tab. The numbers match the list below. The sends are examples.
+</SmartbooksHistoryFigure>
+
+1. The two tabs: **Invoices** and **Bank statements**.
+2. One row per Send: the time, who sent it, and how many purchase or sales invoices went.
+3. Where the invoices of that Send stand now. A row opens on a click.
 
 The helper can only fill an invoice that is already in SMARTBooks's **Szállító számla** list in **Új** state. If SMARTBooks does not record NAV invoices automatically, they wait in **Pénzügy → Adatfeldolgozó központ** as "Feldolgozásra vár". Process them there before you send, or the helper rejects them and gives that as the reason in the row.
 
@@ -48,7 +64,7 @@ The helper can only fill an invoice that is already in SMARTBooks's **Szállít�
 | State | Meaning |
 |---|---|
 | **Ready** | Can be sent |
-| **Incomplete** | Something in the table above is missing |
+| **Incomplete** | Something in the table below is missing |
 | **Waiting for the helper** | In the queue. The helper has not filled it in yet |
 | **In SMARTBooks, not booked** | The helper filled it in, and it waits in SMARTBooks as Új. From here the invoice counts as handed over. If the row also says **Already in SMARTBooks, the helper did not record it again**, the helper did not create the invoice, because it was already there |
 | **Booked**, **Closed**, **Voided**, **Deleted in SMARTBooks** | What SMARTBooks reported about the invoice since. The helper reads SMARTBooks's adatexport at the end of every run, once you set it up (see [Custom Claude skills](/claude-skills)). Closed and Booked also show the registration number (iktatószám). A Booked invoice is **Confirmed by the program** in the **Handover** filter |
@@ -108,6 +124,17 @@ It lists every difference, those on the invoices of the last 90 days first: a GL
 Every difference is fixed in AI Finance Team, in the category's **Code** or in the VAT code's **Accounting code**. The helper never creates a GL account or a VAT code in SMARTBooks. You decide whether to go on with the differences: the helper rejects the invoices they affect, and you can send those again after the fix.
 
 ## Bank statements
+
+<SmartbooksBankFigure>
+The Bank statements card right after Send was pressed for November. The numbers match the list below. The account and the amounts are examples.
+</SmartbooksBankFigure>
+
+1. **Bank account** and **Month**: one account, one closed calendar month.
+2. **Opening balance** and **Closing balance**, each with a line saying where the figure came from.
+3. **Statement number**. Left empty, the file carries the month, shown greyed.
+4. The check: the sum of the lines, the opening balance and the lines, and whether that matches the closing balance.
+5. **Send** and **Download (xlsx)**. **Send** is off here because the month already waits for the helper.
+6. The latest Send of this account's month: its state, the time, and **Withdraw** while it still waits. Under it, how the lines were paired.
 
 At the bottom of the page the **Bank statements** card puts one bank account's lines for one calendar month into the shape of SMARTBooks's bank statement import (xlsx). Pick the **Bank account** and the **Month** (one of the 13 months before the current one), and type the **Statement number** from the bank's statement. If you leave it empty, the file carries the month as the statement number, for example 2026/11 (shown greyed in the field), because SMARTBooks does not import a statement without one. The **Opening balance** and the **Closing balance** are filled in from the bank wherever AI Finance Team has a figure from it:
 

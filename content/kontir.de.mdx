@@ -23,7 +23,11 @@ Die Dateien des Pakets in der Reihenfolge des Ladens. Eine Datei entsteht nur, w
 
 ## Einstellungen
 
-Drei eingeklappte Karten halten die Einstellungen:
+Drei eingeklappte Karten halten die Einstellungen. Ein Klick auf den Titel öffnet eine Karte, und eine eingeklappte Karte zeigt rechts, was gespeichert ist.
+
+<KontirSettingsFigure>
+Die Einstellungskarten der Kontír.NET-Seite, **USt.-Aufteilung und Kostenstelle** geöffnet. Die Nummern entsprechen der Liste darunter. Die Werte sind Beispiele.
+</KontirSettingsFigure>
 
 1. **Sachkonten einrichten**: Kunde Inland und Ausland, Lieferant Inland und Ausland, Umsatzsteuer, Vorsteuer und das Verrechnungskonto der selbst berechneten USt., anfangs 311, 317, 4541, 4542, 467, 4661 und 4794. Geben Sie eine Nummer an, auf die Kontír.NET buchen kann, denn ein Sammelkonto lehnt das Programm ab. Die Karte zeigt außerdem, wie viele USt.-Codes einen zweistelligen Kontír.NET-USt.-Sammelcode (áfa gyűjtőkód) tragen. Sie tragen ihn unter **Stammdaten → USt.-Codes** im Feld **Buchhaltungscode** des USt.-Codes ein, nach der Sammelcode-Liste von Kontír.NET.
 2. **USt.-Aufteilung und Kostenstelle**: Hier geben Sie den **USt.-Sammelcode der nicht abzugsfähigen USt.** an (zwei Ziffern, nach der Sammelcode-Liste von Kontír.NET) und, wenn nötig, ihr **Sachkonto**. Mit dem Code kommt eine Einkaufszeile mit teilweise abzugsfähiger USt. als zwei Kontierungen in die Datei (siehe unten). Ohne Sachkonto geht der nicht abzugsfähige Teil mit seinem Bruttobetrag auf das Aufwandskonto der Zeile, so wie ein Büro ihn von Hand bucht. Ohne Code teilt der Export nichts auf. Auf derselben Karte wählen Sie, welche **Liste eigener Kategorien** die Aufteilung nach **Kostenstelle** (költséghely), **Kostenträger** (költségviselő) und **Arbeitsnummer** (munkaszám) in Kontír.NET füllt. Die Kennung ist der **Code** der Kategorie, ohne Code ihr Name, höchstens 20 Zeichen.
@@ -33,10 +37,20 @@ Drei eingeklappte Karten halten die Einstellungen:
 
 Auf der Karte **Export erstellen**:
 
-- **Rechnungen / Bank / Beides**: was in das Paket kommt. Sobald ein Bankkonto eine Sachkontonummer hat, ist **Beides** voreingestellt.
-- **Neu / Exportiert / Alle**: das Paket enthält genau die Positionen des gewählten Status, mit ihrer Anzahl neben jeder Schaltfläche. Anfangs ist **Neu** gewählt, also was Sie noch nicht übergeben haben.
+<KontirExportFigure>
+Die Karte **Export erstellen** nach der Prüfung, mit einem Hindernis. Die Nummern entsprechen der Liste darunter. Die Anzahlen sind Beispiele.
+</KontirExportFigure>
+
+1. Der Zeitraum, nach dem davor genannten Datum (hier das Leistungsdatum). Er beginnt beim Vormonat. Mit eingeschaltetem [fokussiertem Zeitraum](/focused-period) folgt die Seite diesem.
+2. **Rechnungen / Bank / Beides**: was in das Paket kommt. Sobald ein Bankkonto eine Sachkontonummer hat, ist **Beides** voreingestellt.
+3. Das Ergebnis der Prüfung: wie viele Rechnungen und Bankbewegungen in das Paket können und wie viele der Zeitraum enthält.
+4. **Neu / Exportiert / Alle**: das Paket enthält genau die Positionen des gewählten Status, mit ihrer Anzahl neben jeder Schaltfläche. Anfangs ist **Neu** gewählt, also was Sie noch nicht übergeben haben.
+5. Die Liste **Was die übrigen aufhält** nennt die Probleme mit ihrer Anzahl. **Hier beheben** öffnet das Panel **Vor dem Export beheben**, das die betroffenen Positionen auflistet, jeweils mit einem Link zur Rechnung, zur Bankbewegung oder zur Einstellung, wo es behoben wird.
+6. **Datei erstellen** bleibt ausgeschaltet, solange etwas blockiert, und der Grund steht daneben.
+
+Außerdem auf der Karte:
+
 - Die Tabelle **Positionen** zeigt Zeile für Zeile, was in das Paket kommt: **Neu** oder **Exportiert** mit Datum. **Blockiert** markiert eine Zeile, die noch nicht hineinkann.
-- Die Liste **Was die übrigen aufhält** nennt die Probleme; **Hier beheben** öffnet die Rechnung, die Bankbewegung oder die Einstellung, wo es behoben wird.
 - Der Kasten **Hinweise, kein Hindernis** zählt, was in Kontír.NET noch zu tun bleibt (siehe unten).
 
 ## Erneut exportieren
@@ -46,6 +60,16 @@ Kontír.NET filtert eine Wiederholung nicht heraus: Was Sie ein zweites Mal lade
 ## Laden in Kontír.NET
 
 In Kontír.NET: entpacken Sie das Paket und laden Sie jede Datei in ihrem eigenen Journal mit **XML állomány betöltése**, in der Reihenfolge der Nummer im Dateinamen. Führen Sie nach dem Laden **Ellenőrzés** (Prüfung) und dann **Véglegesítés** (Abschluss) aus. Sehen Sie beim ersten Laden vor dem Abschluss die USt.-Analytik und die Partnersalden durch.
+
+<KontirLoadScreenFigure>
+Das Fenster Könyvelés in Kontír.NET mit einer geladenen Lieferantendatei. Die Nummern entsprechen der Liste unten. Das Programm gibt es nur auf Ungarisch, die Rechnungen sind Beispiele.
+</KontirLoadScreenFigure>
+
+1. **Napló**: das Journal der Datei, hier Szállító.
+2. **Fiók**: Fach 6, **Betöltött adatok**. Die geladenen Belege warten hier bis zur Finalisierung.
+3. **Betöltés**: hier wählen Sie die XML-Datei.
+4. **Ellenőrzés**: die eigene Prüfung des Programms. **Nem található hiba!** bedeutet, dass es keinen Fehler gefunden hat.
+5. **Véglegesítés**: bucht die geladenen Belege. Das Programm antwortet **Sikeres véglegesítés!**.
 
 ## Wie die Posten in die Dateien kommen
 

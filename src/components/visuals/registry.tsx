@@ -75,6 +75,13 @@ import { VatCompositionFigure } from './vat-composition'
 import { NarrowedLinesFigure, ValueDescriptionFigure, ValueNarrowingFigure } from './custom-categories'
 import { ExtraDataCardFigure } from './extra-data'
 import { OwnMailboxConnectedFigure, OwnMailboxRevokedFigure, OwnMailboxSenderLineFigure } from './own-mailbox'
+import { ExportTilesFigure, HandoverFilterFigure } from './export-hub'
+import { RlbSettingsFigure, RlbExportPageFigure } from './rlb'
+import { ProfitSettingsFigure, ProfitExportFigure } from './profit'
+import { KontirSettingsFigure, KontirExportFigure } from './kontir'
+import { SmartbooksSettingsFigure, SmartbooksInvoicesFigure, SmartbooksBankFigure, SmartbooksHistoryFigure } from './smartbooks'
+import { ImaSettingsFigure, ImaTabsFigure, ImaSendDialogFigure, ImaBankFigure } from './ima'
+import { KontirLoadScreenFigure, ProfitReceiveScreenFigure, RlbImportScreenFigure } from './program-screens'
 
 type WithLocale = { locale: Locale; children?: React.ReactNode }
 
@@ -169,6 +176,25 @@ const FIGURES: Record<string, (props: WithLocale) => React.ReactNode> = {
   OwnMailboxConnectedFigure,
   OwnMailboxRevokedFigure,
   OwnMailboxSenderLineFigure,
+  ExportTilesFigure,
+  HandoverFilterFigure,
+  RlbSettingsFigure,
+  RlbExportPageFigure,
+  ProfitSettingsFigure,
+  ProfitExportFigure,
+  KontirSettingsFigure,
+  KontirExportFigure,
+  SmartbooksSettingsFigure,
+  SmartbooksInvoicesFigure,
+  SmartbooksBankFigure,
+  SmartbooksHistoryFigure,
+  ImaSettingsFigure,
+  ImaTabsFigure,
+  ImaSendDialogFigure,
+  ImaBankFigure,
+  RlbImportScreenFigure,
+  ProfitReceiveScreenFigure,
+  KontirLoadScreenFigure,
 }
 
 export function visualComponents(locale: Locale) {

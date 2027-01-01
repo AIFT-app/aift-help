@@ -17,11 +17,14 @@ Az **IMA** oldal a kész bejövő számlákat és helyesbítő számláikat kül
 
 Egyszer három adatot ad meg.
 
-- Az **API-kulcsot** az IMA ügyfélszolgálata küldi meg a licenc kapcsolattartójának, kérésre. Ez nem azonos az IMA programban megadott licenckulccsal. Titkosítva tároljuk, és nem jelenik meg újra.
-- Az **IMA felhasználónév** mezőbe külön, csak ehhez a céghez tartozó felhasználót javasolunk.
-- A **Cégkód** az IMA Cégek menüjében látható.
+<ImaSettingsFigure>A **Beállítások → IMA** oldal egy már összekapcsolt munkaterületen, az **Adatok módosítása** gomb után: a kapcsolat mezői, alattuk a Felkészültség blokk.</ImaSettingsFigure>
 
-A **Kapcsolat tesztelése és mentése** beolvassa a cég főkönyvi számait és ÁFA kulcsait az IMA-ból. Ha az IMA elutasítja az adatokat, semmi nem mentődik. A mentett kapcsolat egy sorban látszik a felhasználóval és a cégkóddal, az **Adatok módosítása** újra megnyitja a mezőket.
+1. Az **API-kulcsot** az IMA ügyfélszolgálata küldi meg a licenc kapcsolattartójának, kérésre. Ez nem azonos az IMA programban megadott licenckulccsal. Titkosítva tároljuk, és nem jelenik meg újra.
+2. Az **IMA felhasználónév** mezőbe külön, csak ehhez a céghez tartozó felhasználót javasolunk.
+3. A **Cégkód** az IMA Cégek menüjében látható.
+4. A **Kapcsolat tesztelése és mentése** beolvassa a cég főkönyvi számait és ÁFA kulcsait az IMA-ból. Ha az IMA elutasítja az adatokat, semmi nem mentődik. A mentett kapcsolat egy sorban látszik a felhasználóval és a cégkóddal, az **Adatok módosítása** újra megnyitja a mezőket.
+5. A **Felkészültség** megszámolja, a munkaterület törzsadataiból mennyit ismer már a cég IMA-ja. A következő rész írja le.
+6. A **Hiányzó kategóriák** kinyitja a hiányzók listáját, mindegyiknél hivatkozással oda, ahol megadhatja.
 
 Az iroda egy másik munkaterületén az oldal felajánlja: **Az iroda mentett API-kulcsát használom**. Így a kulcsot irodánként egyszer kell beírni. Az ajánlat csak annak jelenik meg, aki azon a munkaterületen is küldhet a könyvelőprogramba, ahol a kulcs már el van mentve.
 
@@ -56,7 +59,24 @@ Az oldal kezdetben **Teljes időszak** beállítással nyílik, vagyis minden m�
 | **Elakadt** | Az IMA elutasította a számlát, vagy a küldésre nem jött válasz |
 | **Elküldve** | Az IMA elfogadta. A sor mutatja, ki és mikor küldte, a számla IMA azonosítóját, és frissítés után az IMA-beli állapotát. A számla innentől **Átadva** |
 
-A **Feladás az IMA-ba** először egy ablakot nyit: hány számla megy, mekkora a bruttó összegük pénznemenként, milyen keltezések között, és hány új partner jön létre az IMA-ban. Az AI Finance Team nem tud számlát törölni vagy visszavonni az IMA-ból, ezért itt még meggondolhatja.
+<ImaTabsFigure>Az IMA oldal **Javítandó** füle, két okkal.</ImaTabsFigure>
+
+1. A négy fül, mindegyiken a rajta lévő számlák számával. Itt a **Javítandó** van nyitva.
+2. Okonként egy kártya. A kártya címe megnevezi, mi állítja meg a számlákat.
+3. A **Javítás** gomb csak a **Tételsor kategória nélkül** kártyán van: ez az ok ezen az oldalon rendezhető.
+4. A **Számlák** sor felsorolja az okhoz tartozó számlákat. Ahol a kártyán hivatkozás visz oda, ahol az ok rendezhető, ez a lista csukva van.
+
+A **Feladás az IMA-ba** először egy ablakot nyit, amely megmutatja, mi megy.
+
+<ImaSendDialogFigure>A feladás előtti ablak öt számlával.</ImaSendDialogFigure>
+
+1. Hány számla megy.
+2. Mekkora a bruttó összegük, pénznemenként.
+3. Milyen keltezések között.
+4. Hány új partner jön létre az IMA-ban.
+5. A **Feladás** gomb indítja a küldést.
+
+Az AI Finance Team nem tud számlát törölni vagy visszavonni az IMA-ból, ezért itt még meggondolhatja.
 
 A **Feladás** gomb után a küldés a háttérben megy, egy feladásban legfeljebb 500 számlával. Az oldalt bezárhatja, a feladás nem áll le. A fülek felett egy blokk mutatja, hol tart és ki indította, a jobb alsó sarokban lévő **Feltöltések** panel pedig a munkaterület minden oldalán. A **Leállítás** után az éppen küldött számla még befejeződik, a többi a **Küldhető** fülön marad. A feladás magától megáll, ha az IMA egymás után három számlára nem válaszol, vagy ha nem fogadja el a kapcsolat adatait. Egy munkaterületen egyszerre egy feladás futhat.
 
@@ -122,9 +142,17 @@ Először a **Beállítások → IMA** oldal **Bankszámlák** részén párosí
 
 A **Küldhető** fülön azok a tételek vannak kijelölve, amelyekhez az AI Finance Teamben már van párosított számla vagy kategória. A többit kézzel jelölheti ki. Az IMA várakozó bankimportjában nincs mező a számlának vagy a főkönyvi számnak, ezért amit az AI Finance Team a tételről tud, a közlemény végén, szövegként megy át, például „AIFT: számla KSZ-2026/129” vagy „AIFT: 5320 Bankköltség”.
 
+<ImaBankFigure>A **Bank** fül négy küldhető banki tétellel, közülük kettő kijelölve.</ImaBankFigure>
+
+1. Az oldal **Bank** füle.
+2. Három fül: **Küldhető**, **Javítandó** és **Elküldve**.
+3. A **Feladás az IMA-ba** gomb, a kijelölt tételek számával.
+4. **AIFT megjegyzés**: az a szöveg, amely a közlemény végén megy át.
+5. Amelyik tételhez még nincs számla és kategória, annál **nincs** áll, és nincs kijelölve.
+
 A **Feladás az IMA-ba** előbb egy ablakban megmutatja, hány tétel megy, mennyi a jóváírás és a terhelés összesen, és milyen napok között. Egyszerre legfeljebb 1000 tétel adható fel, és az oldal megvárja az IMA válaszát. Az AI Finance Team a feladott tételt nem tudja törölni vagy visszavonni az IMA-ból, és egy tétel csak egyszer megy át. Ha az IMA elutasítja a kérést, semmi nem kerül be, és az oldal kiírja az IMA üzenetét. Ha a feladásra nem jött válasz, az **Ismétlés** ugyanazt a kérést küldi el újra, így az IMA nem veszi fel kétszer a tételeket.
 
-A **Javítandó** fül okonként mutatja, mi állítja meg a tételt: a bankszámla nincs párosítva, a párosított IMA bankszámla nem fogad tételt, vagy a tétel pénzneme más, mint az IMA bankszámláé. Az **Elküldve** fül mutatja, ki és mikor adta fel a tételt.
+A **Javítandó** fül okonként mutatja, mi állítja meg a tételt: a bankszámla nincs párosítva, a párosított IMA bankszámla nem fogad tételt, a tétel pénzneme más, mint az IMA bankszámláé, vagy a tétel összege nulla. Nulla összegű tételt az IMA nem fogad, ezekkel nincs teendője. Az **Elküldve** fül mutatja, ki és mikor adta fel a tételt.
 
 ### A feladott tételek az IMA-ban
 
