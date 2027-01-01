@@ -23,7 +23,11 @@ A csomag fájljai, a betöltés sorrendjében. Csak az a fájl készül el, amel
 
 ## Beállítás
 
-Három csukott kártya tartja a beállításokat:
+Három csukott kártya tartja a beállításokat. A kártya a címére kattintva nyílik ki, csukva pedig a jobb oldalán mutatja, mi van elmentve.
+
+<KontirSettingsFigure>
+A Kontír.NET oldal beállításkártyái, az **Áfabontás és költséghely** kinyitva. A számok az alábbi listának felelnek meg. Az értékek példák.
+</KontirSettingsFigure>
 
 1. **Főkönyvi számok beállítása**: belföldi és külföldi vevő, belföldi és külföldi szállító, fizetendő áfa, előzetes áfa és a fordított áfa elszámolási számlája, kezdetben 311, 317, 4541, 4542, 467, 4661 és 4794. Olyan számot adjon meg, amelyre a Kontír.NET-ben könyvelni lehet, mert gyűjtőszámlát a program nem fogad el. A kártya azt is megmutatja, hány ÁFA-kódnak van kétjegyű Kontír.NET áfa gyűjtőkódja. Ezt a **Törzsadatok → ÁFA-kódok** oldalon, az ÁFA-kód **Könyvelési kód** mezőjében adja meg, a Kontír.NET áfa gyűjtőkód törzse szerint.
 2. **Áfabontás és költséghely**: itt adja meg a **nem levonható áfa gyűjtőkódját** (két számjegy, a Kontír.NET áfa gyűjtőkód törzse szerint) és, ha kell, a **főkönyvi számát**. Ha megadja a kódot, a részben levonható áfájú beszerzési sor két kontírozásként kerül a fájlba (lásd lent). Főkönyvi szám nélkül a nem levonható rész bruttó összege a sor költségszámlájára kerül, ahogy egy iroda kézzel is könyveli. Üres kóddal az export nem bont. Ugyanitt választja ki, melyik **egyéni kategórialista** adja a Kontír.NET **költséghely**, **költségviselő** és **munkaszám** bontását. Az azonosító a kategória **Kódja**, kód nélkül a neve, legfeljebb 20 karakter.
@@ -33,10 +37,20 @@ Három csukott kártya tartja a beállításokat:
 
 Az **Export készítése** kártyán:
 
-- **Számlák / Bank / Mindkettő**: mi kerüljön a csomagba. Ha legalább egy bankszámlának van főkönyvi száma, a **Mindkettő** az alapértelmezett.
-- **Új / Exportálva / Mind**: a csomagba pontosan a kiválasztott állapot tételei kerülnek, a gomb mellett a darabszámukkal. Kezdetben az **Új** van kiválasztva, vagyis amit még nem adott át.
+<KontirExportFigure>
+Az **Export készítése** kártya az ellenőrzés után, egy akadállyal. A számok az alábbi listának felelnek meg. A darabszámok példák.
+</KontirExportFigure>
+
+1. Az időszak, az előtte álló dátum szerint (itt a teljesítés dátuma). Kezdetben az előző hónap. Bekapcsolt [fókuszált időszaknál](/focused-period) az oldal azt követi.
+2. **Számlák / Bank / Mindkettő**: mi kerüljön a csomagba. Ha legalább egy bankszámlának van főkönyvi száma, a **Mindkettő** az alapértelmezett.
+3. Az ellenőrzés eredménye: hány számla és hány banki tétel kerülhet a csomagba, és mennyi van az időszakban.
+4. **Új / Exportálva / Mind**: a csomagba pontosan a kiválasztott állapot tételei kerülnek, a gomb mellett a darabszámukkal. Kezdetben az **Új** van kiválasztva, vagyis amit még nem adott át.
+5. A **Mi akadályozza a többit** lista a hibákat sorolja fel a darabszámukkal. A **Javítás itt** megnyitja a **Javítás exportálás előtt** panelt, amely felsorolja az érintett tételeket, és mindegyiknél a számlára, a banki tételre vagy a beállításra mutat, ahol javítható.
+6. A **Fájl előállítása** gomb nem nyomható, amíg valami akadályoz, és mellette áll az ok.
+
+Ugyanezen a kártyán még:
+
 - A **Tételek** táblázat soronként mutatja, mi kerül a csomagba: **Új**, vagy **Exportálva** a dátummal. Az **Akadály** jelzi, ha egy sor még nem kerülhet bele.
-- A **Mi akadályozza a többit** lista a hibákat sorolja fel, a **Javítás itt** megnyitja a számlát, a banki tételt vagy a beállítást, ahol javítható.
 - A **Tudnivalók, nem akadály** doboz azt számolja meg, amivel a Kontír.NET-ben még dolga lesz (lásd lent).
 
 ## Ismételt export
@@ -46,6 +60,16 @@ A Kontír.NET nem szűri ki az ismétlést: amit másodszor tölt be, azt másod
 ## Betöltés a Kontír.NET-ben
 
 A Kontír.NET-ben: csomagolja ki a csomagot, és minden fájlt a saját naplójában töltsön be az **XML állomány betöltése** funkcióval, a fájlnév száma szerinti sorrendben. Betöltés után futtassa az **Ellenőrzés**, majd a **Véglegesítés** lépést. Az első betöltésnél véglegesítés előtt nézze át az áfaanalitikát és a partnerek folyószámláját.
+
+<KontirLoadScreenFigure>
+A Kontír.NET Könyvelés ablaka egy betöltött szállítói fájllal. A számok az alábbi listának felelnek meg. A számlák példák.
+</KontirLoadScreenFigure>
+
+1. **Napló**: a fájl naplója, itt Szállító.
+2. **Fiók**: a 6. fiók, **Betöltött adatok**. A betöltött bizonylatok itt várnak a véglegesítésig.
+3. **Betöltés**: itt választja ki az XML fájlt.
+4. **Ellenőrzés**: a program saját ellenőrzése. A **Nem található hiba!** üzenet azt jelenti, hogy nem talált hibát.
+5. **Véglegesítés**: lekönyveli a betöltött bizonylatokat. A program válasza: **Sikeres véglegesítés!**.
 
 ## Hogyan kerülnek a tételek a fájlba
 

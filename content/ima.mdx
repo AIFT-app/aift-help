@@ -17,11 +17,14 @@ The **IMA** page sends ready supplier invoices and their corrective invoices int
 
 You enter three things once.
 
-- IMA support sends the **API key** to the licence's contact person on request. It is not the licence key entered in the IMA program. It is stored encrypted and never shown again.
-- The **IMA user name** is best a separate user for this company only.
-- The **Company code** is shown in IMA's Cégek menu.
+<ImaSettingsFigure>**Settings → IMA** on a connected workspace, after **Change details**: the connection fields, and under them the Readiness block.</ImaSettingsFigure>
 
-**Test and save connection** reads the company's GL accounts and VAT keys from IMA. If IMA refuses the data, nothing is saved. A saved connection shows as one line with the user and the company code, and **Change details** opens the fields again.
+1. IMA support sends the **API key** to the licence's contact person on request. It is not the licence key entered in the IMA program. It is stored encrypted and never shown again.
+2. The **IMA user name** is best a separate user for this company only.
+3. The **Company code** is shown in IMA's Cégek menu.
+4. **Test and save connection** reads the company's GL accounts and VAT keys from IMA. If IMA refuses the data, nothing is saved. A saved connection shows as one line with the user and the company code, and **Change details** opens the fields again.
+5. **Readiness** counts how much of the workspace's master data the company's IMA already knows. The next section describes it.
+6. **Missing categories** opens the list of what is missing, each with a link to where you enter it.
 
 On another workspace of the same office the page offers **Use the office's saved API key**, so the key is typed once per office. The offer appears only for someone who may send to the accounting program on the workspace that already holds the key.
 
@@ -56,7 +59,24 @@ The page opens at **All time**, so it shows every invoice not sent yet. With a [
 | **Stuck** | IMA rejected the invoice, or the send got no answer |
 | **Sent** | IMA accepted it. The row shows who sent it and when, IMA's own id of the invoice, and, after a refresh, its state in IMA. From here the invoice is **Handed over** |
 
-**Send to IMA** first opens a dialog: how many invoices go, their gross total per currency, the range of invoice dates, and how many new partners will be created in IMA. AI Finance Team cannot delete or withdraw an invoice from IMA, so this is the place to reconsider.
+<ImaTabsFigure>The **To fix** tab of the IMA page, with two causes.</ImaTabsFigure>
+
+1. The four tabs, each with the number of invoices on it. **To fix** is open here.
+2. One card per cause. The card's title names what stops the invoices.
+3. **Fix** is on the **Line without a category** card only: this cause is settled on this page.
+4. **Invoices** lists the invoices the cause holds. A card with a link to where the cause is settled keeps this list folded.
+
+**Send to IMA** first opens a dialog that says what goes.
+
+<ImaSendDialogFigure>The dialog before a send of five invoices.</ImaSendDialogFigure>
+
+1. How many invoices go.
+2. Their gross total, per currency.
+3. The range of invoice dates.
+4. How many new partners will be created in IMA.
+5. **Send** starts the send.
+
+AI Finance Team cannot delete or withdraw an invoice from IMA, so this is the place to reconsider.
 
 After **Send** the send runs in the background, with at most 500 invoices in one send. You can close the page, the send keeps going. A block above the tabs shows how far it is and who started it, and the **Uploads** panel in the bottom-right corner shows it on every page of the workspace. After **Stop** the invoice being sent finishes and the rest stay on **Ready**. The send stops by itself when IMA does not answer three invoices in a row, or when it does not accept the connection details. One send runs per workspace at a time.
 
@@ -122,9 +142,17 @@ First pair the bank accounts with the company's IMA bank accounts under **Bank a
 
 On **Ready** the lines that already have a matched invoice or a category in AI Finance Team are ticked. You can tick the others by hand. IMA's waiting bank import has no field for an invoice or a ledger number, so what AI Finance Team knows about a line travels as text at the end of the remittance, for example "AIFT: számla KSZ-2026/129" or "AIFT: 5320 Bankköltség".
 
+<ImaBankFigure>The **Bank** tab with four bank lines ready to send, two of them ticked.</ImaBankFigure>
+
+1. The page's **Bank** tab.
+2. Three tabs: **Ready**, **To fix** and **Sent**.
+3. **Send to IMA**, with the number of ticked lines.
+4. **AIFT note**: the text that travels at the end of the remittance.
+5. A line with no invoice and no category yet says **none** and is not ticked.
+
 **Send to IMA** first opens a dialog that shows how many lines go, the money in and out in total, and between which days. At most 1000 lines go at once, and the page waits for IMA's answer. AI Finance Team cannot delete or withdraw a sent line from IMA, and a line goes only once. If IMA refuses the request, nothing is written and the page shows IMA's message. If the send got no answer, **Repeat** sends the same request again, so IMA does not take the lines twice.
 
-**To fix** shows by cause what stops a line: the bank account is not paired, the paired IMA bank account takes no lines, or the line's currency differs from the IMA bank account's. **Sent** shows who sent the line and when.
+**To fix** shows by cause what stops a line: the bank account is not paired, the paired IMA bank account takes no lines, the line's currency differs from the IMA bank account's, or the line's amount is zero. IMA takes no line with a zero amount, and there is nothing for you to do with those. **Sent** shows who sent the line and when.
 
 ### The sent lines in IMA
 
