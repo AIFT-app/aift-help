@@ -11,7 +11,11 @@ Die Seite **Profit** übergibt Ausgangs- und Eingangsrechnungen sowie Bankbewegu
 
 ## Einstellungen
 
-Drei eingeklappte Karten halten die Einstellungen:
+Drei eingeklappte Karten halten die Einstellungen. Ein Klick auf den Titel öffnet eine Karte, und eine eingeklappte Karte zeigt rechts, was gespeichert ist.
+
+<ProfitSettingsFigure>
+Die Einstellungskarten der Profit-Seite, **Profit-Einstellungen** geöffnet. Die Nummern entsprechen der Liste darunter. Die Werte sind Beispiele.
+</ProfitSettingsFigure>
 
 1. **Profit-Einstellungen**: das Journal für Ausgangsrechnungen (beginnt mit K, zum Beispiel KB), das für Eingangsrechnungen (beginnt mit E, zum Beispiel EB), das Geschäftsjahr, das eigene Bankkonto, der Code für Kartenzahlung und der Schalter für Rechnungszeilen.
 2. **Sachkonten einrichten**: Kunde, Lieferant, Umsatzsteuer und Vorsteuer, anfangs 311, 4541, 467 und 466. Das sind die eigenen Nummern von Profit; die RLB-Einstellungen bleiben unberührt.
@@ -21,10 +25,20 @@ Drei eingeklappte Karten halten die Einstellungen:
 
 Auf der Karte **Export erstellen**:
 
-- **Rechnungen / Bank / Beides**: was in die Datei kommt. Sobald ein Bankkonto ein Journal hat, ist **Beides** voreingestellt.
-- **Neu / Exportiert / Alle**: die Datei enthält genau die Positionen des gewählten Status, mit ihrer Anzahl neben jeder Schaltfläche. Anfangs ist **Neu** gewählt, also was noch nie in Profit war.
+<ProfitExportFigure>
+Die Karte **Export erstellen** nach der Prüfung, mit einem Hindernis. Die Nummern entsprechen der Liste darunter. Die Anzahlen sind Beispiele.
+</ProfitExportFigure>
+
+1. Der Zeitraum, nach dem davor genannten Datum (hier das Leistungsdatum). Er beginnt beim Vormonat. Mit eingeschaltetem [fokussiertem Zeitraum](/focused-period) folgt die Seite diesem.
+2. **Rechnungen / Bank / Beides**: was in die Datei kommt. Sobald ein Bankkonto ein Journal hat, ist **Beides** voreingestellt.
+3. Das Ergebnis der Prüfung: wie viele Rechnungen und Bankbewegungen in die Datei können und wie viele der Zeitraum enthält.
+4. **Neu / Exportiert / Alle**: die Datei enthält genau die Positionen des gewählten Status, mit ihrer Anzahl neben jeder Schaltfläche. Anfangs ist **Neu** gewählt, also was noch nie in Profit war.
+5. Die Liste **Was die übrigen aufhält** nennt die Probleme mit ihrer Anzahl. **Hier beheben** öffnet das Panel **Vor dem Export beheben**, das die betroffenen Positionen auflistet, jeweils mit einem Link zur Rechnung, zur Bankbewegung oder zur Einstellung, wo es behoben wird.
+6. **Datei erstellen** bleibt ausgeschaltet, solange etwas blockiert, und der Grund steht daneben.
+
+Außerdem auf der Karte:
+
 - Die Tabelle **Positionen** zeigt Zeile für Zeile, was in die Datei kommt: **Neu** oder **Exportiert** mit Datum. **Ausgelassen** und **Blockiert** markieren eine Zeile, die nicht hineinkann.
-- Die Liste **Was die übrigen aufhält** nennt die Probleme; **Hier beheben** öffnet die Rechnung, die Bankbewegung oder die Einstellung, wo es behoben wird.
 
 ## Erneut exportieren
 
@@ -33,6 +47,14 @@ Auf der Karte **Export erstellen**:
 ## Empfang in Profit
 
 In Profit: kopieren Sie die Dateien des Pakets in den Profit-Programmordner, öffnen Sie ein Journal für Ausgangsrechnungen und starten Sie **Eszközök / EDI fogadása**. Profit zeigt die Positionen vor dem Buchen in einer Tabelle.
+
+<ProfitReceiveScreenFigure>
+Die Tabelle der Belege in Profit vor dem Empfang. Die Nummern entsprechen der Liste unten. Das Programm gibt es nur auf Ungarisch, die Belege sind Beispiele.
+</ProfitReceiveScreenFigure>
+
+1. Der Hinweis sagt, dass dies die Übersicht vor dem Empfang ist und dass **Esc** sie schließt.
+2. Eine Zeile je Beleg des Pakets.
+3. **N_saj_szam** ist die eigene Nummer des Belegs in Profit, **N_biz_szam** die Belegnummer.
 
 ## Wie Bankbewegungen gebucht werden
 
