@@ -11,7 +11,11 @@ A **Profit** oldal a kimenő és bejövő számlákat, valamint a banki tételek
 
 ## Beállítás
 
-Három csukott kártya tartja a beállításokat:
+Három csukott kártya tartja a beállításokat. A kártya a címére kattintva nyílik ki, csukva pedig a jobb oldalán mutatja, mi van elmentve.
+
+<ProfitSettingsFigure>
+A Profit oldal beállításkártyái, a **Profit beállítások** kinyitva. A számok az alábbi listának felelnek meg. Az értékek példák.
+</ProfitSettingsFigure>
 
 1. **Profit beállítások**: a kimenő számlák naplója (K betűvel kezdődik, például KB), a bejövő számláké (E betűvel, például EB), a gazdasági év, a saját bankszámla, a kártyás fizetés kódja és a számlasorok kapcsolója.
 2. **Főkönyvi számok beállítása**: vevő, szállító, fizetendő áfa és előzetes áfa, kezdetben 311, 4541, 467 és 466. Ezek a Profit saját számai, az RLB beállításait nem érintik.
@@ -21,10 +25,20 @@ Három csukott kártya tartja a beállításokat:
 
 Az **Export készítése** kártyán:
 
-- **Számlák / Bank / Mindkettő**: mi kerüljön a fájlba. Ha legalább egy bankszámlának van naplója, a **Mindkettő** az alapértelmezett.
-- **Új / Exportálva / Mind**: a fájlba pontosan a kiválasztott állapot tételei kerülnek, a gomb mellett a darabszámukkal. Kezdetben az **Új** van kiválasztva, vagyis ami még nem volt a Profitban.
+<ProfitExportFigure>
+Az **Export készítése** kártya az ellenőrzés után, egy akadállyal. A számok az alábbi listának felelnek meg. A darabszámok példák.
+</ProfitExportFigure>
+
+1. Az időszak, az előtte álló dátum szerint (itt a teljesítés dátuma). Kezdetben az előző hónap. Bekapcsolt [fókuszált időszaknál](/focused-period) az oldal azt követi.
+2. **Számlák / Bank / Mindkettő**: mi kerüljön a fájlba. Ha legalább egy bankszámlának van naplója, a **Mindkettő** az alapértelmezett.
+3. Az ellenőrzés eredménye: hány számla és hány banki tétel kerülhet a fájlba, és mennyi van az időszakban.
+4. **Új / Exportálva / Mind**: a fájlba pontosan a kiválasztott állapot tételei kerülnek, a gomb mellett a darabszámukkal. Kezdetben az **Új** van kiválasztva, vagyis ami még nem volt a Profitban.
+5. A **Mi akadályozza a többit** lista a hibákat sorolja fel a darabszámukkal. A **Javítás itt** megnyitja a **Javítás exportálás előtt** panelt, amely felsorolja az érintett tételeket, és mindegyiknél a számlára, a banki tételre vagy a beállításra mutat, ahol javítható.
+6. A **Fájl előállítása** gomb nem nyomható, amíg valami akadályoz, és mellette áll az ok.
+
+Ugyanezen a kártyán még:
+
 - A **Tételek** táblázat soronként mutatja, mi kerül a fájlba: **Új**, vagy **Exportálva** a dátummal. A **Kimarad** és az **Akadály** jelzi, ha egy sor mégsem kerülhet bele.
-- A **Mi akadályozza a többit** lista a hibákat sorolja fel, a **Javítás itt** megnyitja a számlát, a banki tételt vagy a beállítást, ahol javítható.
 
 ## Ismételt export
 
@@ -33,6 +47,14 @@ Már exportált tételt csak akkor adjon át újra, ha előbb törölte a Profit
 ## Fogadás a Profitban
 
 A Profitban: másolja a csomag fájljait a Profit programmappájába, nyisson meg egy kimenő naplót, és indítsa az **Eszközök / EDI fogadása** menüpontot. A Profit fogadás előtt táblázatban mutatja a tételeket.
+
+<ProfitReceiveScreenFigure>
+A Profit fogadás előtti táblázata. A számok az alábbi listának felelnek meg. A bizonylatok példák.
+</ProfitReceiveScreenFigure>
+
+1. A felirat szerint ez a fogadás előtti áttekintés, az **Esc** billentyű zárja be.
+2. A csomag minden bizonylata egy sor.
+3. Az **N_saj_szam** a bizonylat saját száma a Profitban, az **N_biz_szam** a bizonylatszám.
 
 ## Hogyan könyvelődnek a banki tételek
 

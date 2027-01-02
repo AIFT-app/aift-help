@@ -11,7 +11,11 @@ The **Profit** page hands customer and supplier invoices and bank movements to E
 
 ## Settings
 
-Three collapsed cards hold the settings:
+Three collapsed cards hold the settings. A click on a card's title opens it, and a collapsed card shows on its right what is saved.
+
+<ProfitSettingsFigure>
+The settings cards of the Profit page, with **Profit settings** opened. The numbers match the list below. The values are examples.
+</ProfitSettingsFigure>
 
 1. **Profit settings**: the customer invoice journal (starts with K, for example KB), the supplier invoice journal (starts with E, for example EB), the fiscal year, the own bank account, the card payment code and the invoice lines switch.
 2. **Set up GL accounts**: customer, supplier, output VAT and input VAT, by default 311, 4541, 467 and 466. These are Profit's own numbers and do not touch the RLB settings.
@@ -21,10 +25,20 @@ Three collapsed cards hold the settings:
 
 On the **Generate export** card:
 
-- **Invoices / Bank / Both**: what goes in the file. Once a bank account has a journal, **Both** is the default.
-- **New / Exported / All**: the file carries exactly the items of the chosen state, with their count beside each button. **New**, what was never in Profit, is selected at first.
+<ProfitExportFigure>
+The **Generate export** card after the check, with one blocker. The numbers match the list below. The counts are examples.
+</ProfitExportFigure>
+
+1. The period, by the date named before it (here the fulfillment date). It starts at the previous month. With a [focused period](/focused-period) on, the page follows it.
+2. **Invoices / Bank / Both**: what goes in the file. Once a bank account has a journal, **Both** is the default.
+3. The result of the check: how many invoices and bank movements can go in the file, and how many the period holds.
+4. **New / Exported / All**: the file carries exactly the items of the chosen state, with their count beside each button. **New**, what was never in Profit, is selected at first.
+5. The **What blocks the rest** list names the problems with a count for each. **Fix it here** opens the **Fix before export** panel, which lists the items concerned, each with a link to the invoice, the bank movement or the setting where it is fixed.
+6. **Generate file** stays off while anything blocks, and the reason stands beside it.
+
+Also on the card:
+
 - The **Items** table shows, row by row, what goes in the file: **New**, or **Exported** with its date. **Left out** and **Blocked** mark a row that cannot go in.
-- The **What blocks the rest** list names the problems; **Fix it here** opens the invoice, the bank movement or the setting where it is fixed.
 
 ## Exporting again
 
@@ -33,6 +47,14 @@ Hand an exported item over again only after deleting it in Profit. For an invoic
 ## Receiving in Profit
 
 In Profit: copy the package's files into the Profit program folder, open a customer invoice journal, and start **Eszközök / EDI fogadása**. Profit shows the items in a table before it books them.
+
+<ProfitReceiveScreenFigure>
+Profit's table of the documents before it receives them. The numbers match the list below. The program is Hungarian only, and the documents are examples.
+</ProfitReceiveScreenFigure>
+
+1. The note says that this is the overview before receiving, and that **Esc** closes it.
+2. One row for each document in the package.
+3. **N_saj_szam** is the document's own number in Profit, **N_biz_szam** is the document number.
 
 ## How bank movements are booked
 

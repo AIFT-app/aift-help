@@ -17,11 +17,14 @@ Die Seite **IMA** sendet fertige Eingangsrechnungen und ihre Korrekturrechnungen
 
 Sie geben einmal drei Angaben ein.
 
-- Den **API-Schlüssel** schickt der IMA-Support auf Anfrage an die Kontaktperson der Lizenz. Er ist nicht der Lizenzschlüssel, der im IMA-Programm eingetragen ist. Er wird verschlüsselt gespeichert und nie wieder angezeigt.
-- Für den **IMA-Benutzernamen** wird ein eigener Benutzer nur für dieses Unternehmen empfohlen.
-- Der **Firmencode** steht im IMA-Menü Cégek.
+<ImaSettingsFigure>**Einstellungen → IMA** in einem bereits verbundenen Arbeitsbereich, nach **Daten ändern**: die Felder der Verbindung, darunter der Block Bereitschaft.</ImaSettingsFigure>
 
-**Verbindung testen und speichern** liest die Sachkonten und Steuerschlüssel des Unternehmens aus IMA. Lehnt IMA die Angaben ab, wird nichts gespeichert. Eine gespeicherte Verbindung steht in einer Zeile mit Benutzer und Firmencode, **Daten ändern** öffnet die Felder wieder.
+1. Den **API-Schlüssel** schickt der IMA-Support auf Anfrage an die Kontaktperson der Lizenz. Er ist nicht der Lizenzschlüssel, der im IMA-Programm eingetragen ist. Er wird verschlüsselt gespeichert und nie wieder angezeigt.
+2. Für den **IMA-Benutzernamen** wird ein eigener Benutzer nur für dieses Unternehmen empfohlen.
+3. Der **Firmencode** steht im IMA-Menü Cégek.
+4. **Verbindung testen und speichern** liest die Sachkonten und Steuerschlüssel des Unternehmens aus IMA. Lehnt IMA die Angaben ab, wird nichts gespeichert. Eine gespeicherte Verbindung steht in einer Zeile mit Benutzer und Firmencode, **Daten ändern** öffnet die Felder wieder.
+5. **Bereitschaft** zählt, wie viel von den Stammdaten des Arbeitsbereichs das IMA des Unternehmens schon kennt. Der nächste Abschnitt beschreibt den Block.
+6. **Fehlende Kategorien** öffnet die Liste der fehlenden Einträge, jeweils mit einem Link dorthin, wo Sie sie eintragen.
 
 In einem anderen Arbeitsbereich derselben Kanzlei bietet die Seite **Den gespeicherten API-Schlüssel der Kanzlei verwenden** an. So wird der Schlüssel je Kanzlei einmal eingegeben. Das Angebot erscheint nur für Personen, die auch in dem Arbeitsbereich an das Buchhaltungsprogramm übergeben dürfen, in dem der Schlüssel schon gespeichert ist.
 
@@ -56,7 +59,24 @@ Die Seite öffnet mit **Gesamter Zeitraum** und zeigt damit jede noch nicht übe
 | **Hängt** | IMA hat die Rechnung abgelehnt, oder auf die Übergabe kam keine Antwort |
 | **Übergeben** | IMA hat sie angenommen. Die Zeile zeigt, wer sie wann übergeben hat, die IMA-ID der Rechnung und nach einer Aktualisierung ihren Stand in IMA. Ab jetzt gilt die Rechnung als **Übergeben** |
 
-**An IMA übergeben** öffnet zuerst einen Dialog: wie viele Rechnungen gehen, ihr Bruttobetrag je Währung, der Zeitraum der Rechnungsdaten und wie viele neue Partner in IMA entstehen. AI Finance Team kann keine Rechnung aus IMA löschen oder zurückziehen, hier können Sie es sich also noch überlegen.
+<ImaTabsFigure>Der Reiter **Zu korrigieren** der IMA-Seite, mit zwei Ursachen.</ImaTabsFigure>
+
+1. Die vier Reiter, jeder mit der Zahl seiner Rechnungen. Hier ist **Zu korrigieren** geöffnet.
+2. Je Ursache eine Karte. Der Titel der Karte nennt, was die Rechnungen aufhält.
+3. **Korrigieren** steht nur auf der Karte **Position ohne Kategorie**: Diese Ursache beheben Sie auf dieser Seite.
+4. **Rechnungen** listet die Rechnungen der Ursache auf. Hat die Karte einen Link dorthin, wo Sie die Ursache beheben, ist diese Liste eingeklappt.
+
+**An IMA übergeben** öffnet zuerst einen Dialog, der zeigt, was übergeben wird.
+
+<ImaSendDialogFigure>Der Dialog vor der Übergabe von fünf Rechnungen.</ImaSendDialogFigure>
+
+1. Wie viele Rechnungen gehen.
+2. Ihr Bruttobetrag, je Währung.
+3. Der Zeitraum der Rechnungsdaten.
+4. Wie viele neue Partner in IMA entstehen.
+5. **Übergeben** startet die Übergabe.
+
+AI Finance Team kann keine Rechnung aus IMA löschen oder zurückziehen, hier können Sie es sich also noch überlegen.
 
 Nach **Übergeben** läuft die Übergabe im Hintergrund, mit höchstens 500 Rechnungen in einer Übergabe. Sie können die Seite schließen, die Übergabe läuft weiter. Ein Block über den Reitern zeigt den Fortschritt und wer sie gestartet hat, und das Panel **Uploads** unten rechts zeigt sie auf jeder Seite des Arbeitsbereichs. Nach **Anhalten** wird die Rechnung, die gerade übergeben wird, noch abgeschlossen, die übrigen bleiben im Reiter **Übergabebereit**. Die Übergabe endet von selbst, wenn IMA dreimal hintereinander nicht antwortet oder die Verbindungsdaten nicht akzeptiert. Je Arbeitsbereich läuft eine Übergabe zur selben Zeit.
 
@@ -122,9 +142,17 @@ Ordnen Sie zuerst unter **Einstellungen → IMA** im Abschnitt **Bankkonten** di
 
 Im Reiter **Übergabebereit** sind die Buchungen ausgewählt, die in AI Finance Team schon eine zugeordnete Rechnung oder eine Kategorie haben. Die übrigen wählen Sie von Hand aus. Der wartende Bankimport von IMA hat kein Feld für eine Rechnung oder ein Sachkonto, deshalb geht das, was AI Finance Team über eine Buchung weiß, als Text am Ende des Verwendungszwecks mit, zum Beispiel „AIFT: számla KSZ-2026/129“ oder „AIFT: 5320 Bankköltség“.
 
+<ImaBankFigure>Der Reiter **Bank** mit vier übergabebereiten Bankbuchungen, zwei davon ausgewählt.</ImaBankFigure>
+
+1. Der Reiter **Bank** der Seite.
+2. Drei Reiter: **Übergabebereit**, **Zu korrigieren** und **Übergeben**.
+3. **An IMA übergeben**, mit der Zahl der ausgewählten Buchungen.
+4. **AIFT-Hinweis**: der Text, der am Ende des Verwendungszwecks mitgeht.
+5. Eine Buchung, die noch keine Rechnung und keine Kategorie hat, zeigt **keiner** und ist nicht ausgewählt.
+
 **An IMA übergeben** öffnet zuerst ein Fenster: wie viele Buchungen gehen, die Summe der Gutschriften und der Belastungen, und zwischen welchen Tagen. Es gehen höchstens 1000 Buchungen auf einmal, und die Seite wartet auf die Antwort von IMA. AI Finance Team kann eine übergebene Buchung in IMA nicht löschen oder zurückziehen, und eine Buchung geht nur einmal. Lehnt IMA die Anfrage ab, wird nichts geschrieben, und die Seite zeigt die Meldung von IMA. Kam auf die Übergabe keine Antwort, sendet **Wiederholen** dieselbe Anfrage erneut, IMA übernimmt die Buchungen daher nicht doppelt.
 
-**Zu korrigieren** zeigt nach Ursache, was eine Buchung aufhält: Das Bankkonto ist nicht zugeordnet, das zugeordnete IMA-Bankkonto nimmt keine Buchungen an, oder die Währung der Buchung weicht von der des IMA-Bankkontos ab. **Übergeben** zeigt, wer die Buchung wann übergeben hat.
+**Zu korrigieren** zeigt nach Ursache, was eine Buchung aufhält: Das Bankkonto ist nicht zugeordnet, das zugeordnete IMA-Bankkonto nimmt keine Buchungen an, die Währung der Buchung weicht von der des IMA-Bankkontos ab, oder der Betrag der Buchung ist null. IMA nimmt keine Buchung mit Betrag null an, hier ist nichts zu tun. **Übergeben** zeigt, wer die Buchung wann übergeben hat.
 
 ### Die übergebenen Buchungen in IMA
 

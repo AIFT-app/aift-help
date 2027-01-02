@@ -14,6 +14,17 @@ The **RLB** page is the Ledger narrowed to what the office books in RLB-60: the 
 
 The settings of the RLB file are on **Settings → RLB**. The menu item shows when RLB is the workspace's accounting program. The **Settings** link at the top of the RLB export page, next to the **Export** button, takes you there in every workspace. The page has three parts, each with its own **Save** button.
 
+<RlbSettingsFigure>
+The first two parts of **Settings → RLB**, in a workspace with two bank accounts. The numbers match the list below, and the paragraphs after it give the details.
+</RlbSettingsFigure>
+
+1. The switch decides whether “No invoice needed” bank rows carry the partner name in the file.
+2. **Save** stores this part only. It becomes active once you have changed something.
+3. **Partners**: the customer account and the supplier account.
+4. **Bank account (default)**: with more than one bank account, a button that opens the GL number of each bank account.
+5. **VAT**: the accounts for output and input VAT, and the reverse-charge clearing account.
+6. **Exchange differences**: the accounts for the exchange loss and gain on paid foreign-currency invoices.
+
 **Bank rows.** The switch **Partner name on “No invoice needed” bank rows** is on by default. The file then carries the partner name on these rows too, and if RLB does not know the name, it can add it as a new partner. Switch it off if you want to book, for example, wages, taxes and bank fees without a partner. The name and the tax number are then empty in the file, and the transaction's description stays. The partner of the transaction in AI Finance Team does not change.
 
 The name always stays when the **Code** of the transaction's category starts with 31 or 45, or is the customer or supplier account set here. The office reconciles these accounts partner by partner. Without a name RLB books the row without a word, and later nobody can see whose it is.
@@ -66,11 +77,32 @@ Another yellow notice shows how many reverse-charge VAT codes have no deductible
 
 **Export**, beside the page title, asks what goes in the file: **Mixed (bank + invoices)**, **Bank only** or **Invoice only**. You get one TÖBBSOROS CSV file, encoded in Windows-1250 as RLB expects, named `rlb_tobbsoros_<from>_<to>.csv`. The Ledger's limits apply, counting one item per invoice and one per bank transaction: above 50,000 you are asked to confirm, above 200,000 the export is refused. **Recent exports**, at the bottom of the page, lists the last ten files with their period and item count.
 
+<RlbExportPageFigure>
+The top of the **RLB** page with the **Export** menu open. The numbers match the list below. The counts are examples.
+</RlbExportPageFigure>
+
+1. **Settings** takes you to **Settings → RLB**.
+2. **Export** opens the menu that asks what goes in the file.
+3. **Invoice only**: export this file first and load it first.
+4. **Bank only**: export this file second, for the same period, and load it second.
+5. The notice about the order of the two files. It is always there on the three booking tabs.
+6. The readiness line: here four items to fix, with **Review & fix**, and beside it the separate notice about a VAT code with a wrong return line.
+
 **Nothing is skipped because it was exported before.** Export the same period twice and the same rows come out twice, so keep track of what the office has already imported; **Recent exports** helps. Invoices RLB already receives straight from NAV can be left out: under **More filters**, set **NAV / OSA invoices** to **Exclude**. Bank lines that pay them still refer to them.
 
 ## Loading into RLB
 
 **Load two files into RLB, in this order: invoices first, then the bank.** First export an **Invoice only** file and book it in RLB. Then export a **Bank only** file for the same period and book that too. RLB can only book a settlement against an invoice that is already booked, so the invoices have to come first. The two files have the same name, so load the first one before you download the second.
+
+<RlbImportScreenFigure>
+RLB's own import window with an invoice file loaded. The numbers match the list below. The program is Hungarian only, and the invoices are examples.
+</RlbImportScreenFigure>
+
+1. In RLB open **Könyvelés**, **Automatikus könyvelés csv-ből**, then **Automatikus könyvelés csv-ből** again, and pick the file with **Fájl kiválasztás**.
+2. **Napló**: the journal RLB books from the file (Vevő, Szállító, Bank or Vegyes). RLB books one journal at a time, so load the file again for the next journal.
+3. **Kp.-s számlák autom. kiegyenlítése**: settles cash invoices against the cash account at once (see below).
+4. The loaded rows. **Könyvelhető** in the **Státusz** column means RLB can book the row. Tick **Csak az ellenőrzendő tételeket mutassa** to see only the rows RLB refuses.
+5. **Számlák könyvelése** books the rows of the chosen journal.
 
 **Do not load the mixed file twice.** When a partner is not in RLB yet and the file has both an invoice and a bank line for it, RLB can create the partner under two codes. On the second run it then does not recognise the invoice it already booked, and books it again. If you loaded a mixed file twice before, look in RLB's **Összes napló** list for a document number that appears twice.
 
